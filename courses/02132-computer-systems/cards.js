@@ -1,6 +1,7 @@
+// Flashcards for 02132 Computer Systems. Format: see README.md, "Add or edit flashcards".
 // Each card: [source, question, [correct, wrong, wrong, wrong], explanation, {c: code, i: image}]
 // Card ids are topic + position, so only ever append to a list: saved progress depends on it.
-const DECK = {
+DECKS['02132'] = {
 num: ["Numbers and data", [
 ["L1","How many different values can `n` bits represent?",["2ⁿ","2ⁿ − 1","2·n","n²"],"Each extra bit doubles the number of patterns. The largest unsigned value is 2ⁿ − 1, because counting starts at 0."],
 ["L1","What is the range of an n-bit two's complement integer?",["−2ⁿ⁻¹ to 2ⁿ⁻¹ − 1","−2ⁿ⁻¹ to 2ⁿ⁻¹","−2ⁿ to 2ⁿ − 1","−(2ⁿ⁻¹ − 1) to 2ⁿ⁻¹ − 1"],"There is one more negative value than positive, because zero uses one of the patterns that start with 0."],

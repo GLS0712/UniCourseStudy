@@ -1,0 +1,10 @@
+{
+  "name": "unicoursestudy",
+  "version": "2.0.0",
+  "private": true,
+  "description": "Study tools for my university courses",
+  "scripts": {
+    "check": "node scripts/check.mjs",
+    "start": "npx --yes http-server -c-1 -o"
+  }
+}
