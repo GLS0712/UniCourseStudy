@@ -1,0 +1,10 @@
+{
+  "name": "computer-systems-flashcards",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Multiple-choice flashcards for DTU 02132 Computer Systems",
+  "scripts": {
+    "check": "node scripts/check-cards.mjs",
+    "start": "npx --yes http-server -c-1 -o"
+  }
+}

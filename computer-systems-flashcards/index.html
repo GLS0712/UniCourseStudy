@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Computer systems flashcards</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="style.css">
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+</head>
+<body>
+<main>
+<header>
+  <h1>Computer systems flashcards</h1>
+  <div class="pick">
+    <label>Topic<select id="topic"></select></label>
+    <label>From<select id="src"><option value="all">Slides and exams</option><option value="L">Slides</option><option value="E">Past exams</option></select></label>
+    <label>Cards<select id="pile"><option value="all">All</option><option value="new">Not answered yet</option><option value="miss">Missed last time</option><option value="star">Starred</option></select></label>
+  </div>
+</header>
+<section aria-label="Card">
+  <div id="card">
+    <div id="play">
+      <div class="meta"><span id="from"></span><button id="star" aria-pressed="false" aria-label="Star this card"><svg viewBox="0 0 24 24"><path d="M12 3l2.7 5.9 6.3.8-4.6 4.4 1.2 6.4L12 17.3l-5.6 3.2 1.2-6.4L3 9.7l6.3-.8z"/></svg></button></div>
+      <h2 id="q" tabindex="-1"></h2>
+      <pre id="code" hidden></pre>
+      <div id="fig" hidden><img id="pic" alt="Figure from the exam question"></div>
+      <div id="opts"></div>
+      <div id="why" aria-live="polite"></div>
+      <div class="nav"><button class="btn" id="back">Previous</button><button class="btn" id="show">Show answer</button><button class="btn main" id="next">Skip</button></div>
+    </div>
+    <div id="end" hidden><p class="big" id="score"></p><p id="msg"></p><div class="nav"><button class="btn main" id="again" style="margin:0">Start again</button><button class="btn" id="missed">Repeat the missed ones</button></div></div>
+  </div>
+  <p id="hint">Keys: 1 to 4 to answer, Enter for next, S to star.</p>
+</section>
+<aside aria-label="Progress">
+  <div class="round"><span id="left"></span><span id="now"></span></div>
+  <h3>Your progress</h3>
+  <p id="sum"></p>
+  <p id="sync">Progress is saved in this browser.</p>
+  <div id="list"></div>
+  <button id="reset">Clear all progress</button>
+</aside>
+</main>
+<script src="cards.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
