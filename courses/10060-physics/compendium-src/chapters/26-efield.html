@@ -1,0 +1,153 @@
+<h1 id="efield">Electric charges and fields</h1>
+<p>This chapter covers fall lecture 7 (electric charges and fields, <i>elektriske ladninger og felter</i>) and the exercises repeated at the start of lectures 8 and 9. You learn what charge is, how to use Coulomb's law with several charges, how to use electric potential energy in energy conservation, and how to draw and compute electric fields from point charges and charge distributions. Everything parallels gravitation, so keep the previous chapter in mind.</p>
+
+<h2 id="efield-charge">Electric charge</h2>
+<p>All matter consists of positive protons, negative electrons and neutral neutrons. Charge (<i>ladning</i>) is measured in coulomb (C).</p>
+<ul>
+<li><b>Charge is quantised.</b> The smallest free charge is the elementary charge (<i>elementarladning</i>). A proton has \(+e\), an electron \(-e\), and every free charge is a whole multiple of \(e\).</li>
+<li><b>Charge is conserved.</b> In a closed system the total charge never changes. Rubbing a balloon only moves electrons from one body to another.</li>
+</ul>
+<div class="formula">\[ e = 1.602\cdot10^{-19}\ \text{C} \]</div>
+<div class="tip"><p>1 C is a huge charge: it is \(1/1.602\cdot10^{-19} = 6.24\cdot10^{18}\) elementary charges. Typical lab charges are μC (\(10^{-6}\) C) or nC (\(10^{-9}\) C).</p></div>
+
+<h2 id="efield-coulomb">Coulomb's law</h2>
+<p>Two charges \(q_1\) and \(q_2\) at distance \(r\) act on each other with the electric force. The force <b>from 1 on 2</b> is</p>
+<div class="formula">\[ \vec F_E = \frac{1}{4\pi\epsilon_0}\,\frac{q_1 q_2}{r^2}\,\hat r, \qquad F_E = \frac{1}{4\pi\epsilon_0}\,\frac{|q_1 q_2|}{r^2} \]
+\[ \epsilon_0 = 8.85\cdot10^{-12}\ \frac{\text{C}^2}{\text{N\,m}^2}, \qquad k = \frac{1}{4\pi\epsilon_0} = 8.99\cdot10^{9}\ \frac{\text{N\,m}^2}{\text{C}^2} \]</div>
+<p>\(\hat r\) points from 1 towards 2. If \(q_1q_2 > 0\) (like charges) the force on 2 points away from 1: they <b>repel</b>. If \(q_1q_2 &lt; 0\) (opposite charges) it points towards 1: they <b>attract</b>. \(\epsilon_0\) is the vacuum permittivity (<i>vakuumpermittivitet</i>).</p>
+<p><b>Superposition.</b> With several charges, the force on one charge is the <b>vector sum</b> of the forces from each of the others. Each pair acts as if the others were not there.</p>
+<div class="example"><p class="h">Example: force between two charges</p>
+<p>\(+2.0\) μC and \(-3.0\) μC are 0.10 m apart.</p>
+<p>\(F = 8.99\cdot10^{9}\cdot\dfrac{2.0\cdot10^{-6}\cdot3.0\cdot10^{-6}}{0.10^2} = 5.4\) N. Opposite signs, so the force is attractive.</p>
+<p class="answer">F = 5.4 N, attractive</p></div>
+<div class="example"><p class="h">Example: net force from two source charges (lecture 7)</p>
+<p>\(q_2 = -3e\) sits at the origin. \(q_1 = 2e\) is at distance \(d\) straight above it on the y-axis, and \(q_3 = -5e\) is at distance \(2d\) on the positive x-axis. \(d = 2.0\cdot10^{-7}\) m. What is the net force on \(q_2\)?</p>
+<p>1. Directions first. \(q_1\) and \(q_2\) have opposite signs: \(q_2\) is pulled <b>up</b>, towards \(q_1\). \(q_3\) and \(q_2\) are both negative: \(q_2\) is pushed <b>left</b>, away from \(q_3\).</p>
+<p>2. Sizes: \(F_y = k\dfrac{2e\cdot3e}{d^2} = 3.46\cdot10^{-14}\) N, \(F_x = -k\dfrac{3e\cdot5e}{(2d)^2} = -2.16\cdot10^{-14}\) N.</p>
+<p>3. Add as vectors: \(F = \sqrt{F_x^2+F_y^2} = 4.08\cdot10^{-14}\) N, at \(\tan^{-1}(3.46/2.16) = 58°\) above the negative x-axis.</p>
+<p class="answer">F = 4.08·10⁻¹⁴ N, pointing up and to the left, 58° above the −x-axis</p></div>
+<div class="tip"><p>Method for several charges: (1) draw each force with its direction from attract/repel, (2) compute each size with \(|q_1q_2|\), (3) split into x and y components and add. Never add the sizes directly.</p></div>
+
+<h2 id="efield-compare">Gravity and electrostatics compared</h2>
+<table>
+<tr><th></th><th>Gravitation</th><th>Electrostatics</th></tr>
+<tr><td>Force</td><td>\(\vec F_g = -G\dfrac{m_1m_2}{r^2}\hat r\)</td><td>\(\vec F_E = \dfrac{1}{4\pi\epsilon_0}\dfrac{q_1q_2}{r^2}\hat r\)</td></tr>
+<tr><td>Depends on</td><td>mass (always positive)</td><td>charge (+ or −)</td></tr>
+<tr><td>Direction</td><td>always attractive</td><td>attractive or repulsive</td></tr>
+<tr><td>Distance</td><td>\(1/r^2\)</td><td>\(1/r^2\)</td></tr>
+<tr><td>Conservative</td><td>yes, \(\vec F_g = -\nabla U\)</td><td>yes, \(\vec F_E = -\nabla U\)</td></tr>
+<tr><td>Potential energy</td><td>\(U = -G\dfrac{m_1m_2}{r}\) (always \(\le 0\))</td><td>\(U = \dfrac{1}{4\pi\epsilon_0}\dfrac{q_1q_2}{r}\) (either sign)</td></tr>
+</table>
+<p>Both fall off as \(1/r^2\), and the charge plays the same role as the mass. But the electric force is typically much stronger. For two protons, the ratio does not depend on the distance:</p>
+<div class="formula">\[ \frac{F_E}{F_g} = \frac{k e^2}{G m_p^2} = \frac{8.99\cdot10^{9}\cdot(1.602\cdot10^{-19})^2}{6.67\cdot10^{-11}\cdot(1.67\cdot10^{-27})^2} = 1.2\cdot10^{36} \]</div>
+<p>Gravity still dominates at large scales because planets are almost exactly neutral, so their electric forces cancel, while masses only add up.</p>
+
+<h2 id="efield-energy">Electric potential energy</h2>
+<p>The Coulomb force is conservative, so it has a potential energy. As for gravity, the zero point is at infinite distance:</p>
+<div class="formula">\[ U = \frac{1}{4\pi\epsilon_0}\,\frac{q_1q_2}{r} \]</div>
+<ul>
+<li>Like charges: \(U > 0\). You must push them together, so energy is stored, and it is released if they fly apart.</li>
+<li>Opposite charges: \(U &lt; 0\), like gravity. You must add energy to separate them.</li>
+<li>For several charges, \(U\) is the sum over <b>every pair</b> (each pair once).</li>
+</ul>
+<p>Use it in energy conservation and in the work theorem:</p>
+<div class="formula">\[ K_1 + U_1 = K_2 + U_2, \qquad W_\text{field} = -\Delta U \]</div>
+<div class="example long"><p class="h">Example: assembling four charges (lecture 7)</p>
+<p>How much work must an external agent do to bring +2.0, +3.0, +4.0 and +5.0 μC from infinity to the corners of a square with side 1.0 cm? (2.0 and 3.0 μC on the bottom corners, 4.0 above 3.0, 5.0 above 2.0.)</p>
+<p>Bring them one at a time. The work for each is its potential energy with the charges already in place. The diagonal is \(\sqrt2\cdot1.0\) cm.</p>
+<p>\(W_1 = 0\) (no other charges yet).</p>
+<p>\(W_2 = k\dfrac{(2.0)(3.0)\cdot10^{-12}}{0.010} = 5.4\) J.</p>
+<p>\(W_3 = k\,(4.0\cdot10^{-6})\left(\dfrac{2.0\cdot10^{-6}}{\sqrt2\cdot0.010}+\dfrac{3.0\cdot10^{-6}}{0.010}\right) = 15.9\) J.</p>
+<p>\(W_4 = k\,(5.0\cdot10^{-6})\left(\dfrac{2.0\cdot10^{-6}}{0.010}+\dfrac{3.0\cdot10^{-6}}{\sqrt2\cdot0.010}+\dfrac{4.0\cdot10^{-6}}{0.010}\right) = 36.5\) J.</p>
+<p class="answer">W = 0 + 5.4 + 15.9 + 36.5 = 57.8 J (= the potential energy of the final configuration)</p></div>
+<div class="example"><p class="h">Example: charges in a triangle (exercise repeated in lecture 9)</p>
+<p>Two charges \(+q\) sit at the bottom corners of an equilateral triangle and \(-q\) at the top. Which statements are true?</p>
+<p><b>Total U:</b> one ++ pair gives \(+kq^2/a\), two +− pairs give \(-2kq^2/a\). Sum: \(-kq^2/a &lt; 0\). Negative.</p>
+<p><b>Force on −q:</b> both +q attract it, with equal forces towards each of them. The x-components cancel, so the net force points <b>straight down</b>.</p>
+<p><b>Force on the left +q:</b> pushed left by the right +q, but also pulled up-right towards −q. So not straight left.</p>
+<p><b>Field midway between the +q charges:</b> their fields cancel; the field from −q points towards −q, i.e. <b>straight up</b>.</p>
+<p><b>Zero potential:</b> \(V\) goes to \(-\infty\) near −q and to \(+\infty\) near each +q, so somewhere between them inside the triangle \(V = 0\).</p>
+<p class="answer">True: force on −q is straight down; field at the midpoint is straight up; there are zero points of V inside the triangle. U is negative.</p></div>
+
+<h2 id="efield-field">The electric field and field lines</h2>
+<p>The electric field \(\vec E\) is a vector at every point in space. It is the force per charge on a small positive test charge:</p>
+<div class="formula">\[ \vec E = \frac{\vec F_E}{q} \qquad\Longleftrightarrow\qquad \vec F_E = q\vec E, \qquad [E] = \text{N/C} = \text{V/m} \]</div>
+<p>A positive charge feels a force <b>along</b> \(\vec E\); a negative charge feels a force <b>opposite</b> to \(\vec E\).</p>
+<h3 id="efield-lines">Field lines</h3>
+<ul>
+<li>Field lines start on positive charges and end on negative charges (or go to infinity).</li>
+<li>At each point the field is tangent to the field line.</li>
+<li>The density of lines shows the strength: lines close together mean a strong field.</li>
+<li>Field lines never cross, because the field has only one direction at each point.</li>
+</ul>
+<figure><svg width="330" height="120" viewBox="0 0 330 120" xmlns="http://www.w3.org/2000/svg" font-family="sans-serif" font-size="12">
+<defs><marker id="efa" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto"><path d="M0 0 L7 3.5 L0 7 Z" fill="#1f4e79"/></marker></defs>
+<g stroke="#1f4e79" stroke-width="1.3" marker-end="url(#efa)">
+<line x1="75" y1="60" x2="125" y2="60"/><line x1="45" y1="60" x2="5" y2="60"/><line x1="60" y1="45" x2="60" y2="8"/><line x1="60" y1="75" x2="60" y2="112"/>
+<line x1="71" y1="49" x2="100" y2="20"/><line x1="49" y1="49" x2="20" y2="20"/><line x1="71" y1="71" x2="100" y2="100"/><line x1="49" y1="71" x2="20" y2="100"/>
+<line x1="320" y1="60" x2="285" y2="60"/><line x1="180" y1="60" x2="235" y2="60"/><line x1="260" y1="8" x2="260" y2="45"/><line x1="260" y1="112" x2="260" y2="75"/>
+<line x1="300" y1="20" x2="271" y2="49"/><line x1="220" y1="20" x2="249" y2="49"/><line x1="300" y1="100" x2="271" y2="71"/><line x1="220" y1="100" x2="249" y2="71"/>
+</g>
+<circle cx="60" cy="60" r="11" fill="#d9534f"/><text x="55" y="65" fill="#fff">+</text>
+<circle cx="260" cy="60" r="11" fill="#3b7dd8"/><text x="256" y="64" fill="#fff">−</text>
+</svg><figcaption>Field lines point away from a positive charge and towards a negative charge.</figcaption></figure>
+
+<h3 id="efield-point">Field from a point charge</h3>
+<p>Put a test charge \(q\) at distance \(r\) from a charge \(Q\) and divide Coulomb's force by \(q\):</p>
+<div class="formula">\[ \vec E = \frac{1}{4\pi\epsilon_0}\,\frac{Q}{r^2}\,\hat r, \qquad E = \frac{1}{4\pi\epsilon_0}\,\frac{|Q|}{r^2} \]</div>
+<p>\(\hat r\) points from \(Q\) to the point. The field points radially outwards for \(Q>0\) and inwards for \(Q&lt;0\). For several charges, add the fields as vectors (superposition):</p>
+<div class="formula">\[ \vec E = \frac{1}{4\pi\epsilon_0}\sum_i \frac{q_i}{r_i^2}\,\hat r_i \]</div>
+<div class="example"><p class="h">Example: field from a 5.0 nC charge</p>
+<p>At 0.30 m: \(E = 8.99\cdot10^{9}\cdot\dfrac{5.0\cdot10^{-9}}{0.30^2} = 499\) N/C, pointing away from the charge.</p>
+<p class="answer">E = 499 N/C ≈ 5.0·10² N/C</p></div>
+<div class="example"><p class="h">Example: the field of a helium nucleus (lecture 7)</p>
+<p>In an ionised helium atom the electron is most likely at \(r = 26.5\cdot10^{-12}\) m from the nucleus. The nucleus has two protons, \(Q = 2e\).</p>
+<p>\(E = \dfrac{1}{4\pi\cdot8.85\cdot10^{-12}}\cdot\dfrac{2\cdot1.602\cdot10^{-19}}{(26.5\cdot10^{-12})^2} = 4.1\cdot10^{12}\) N/C, radially outwards (the nucleus is positive).</p>
+<p class="answer">E = 4.1·10¹² N/C, away from the nucleus</p></div>
+<div class="example"><p class="h">Example: four charges on a square (training exam 2025, Q18)</p>
+<p>A square with side \(a\) is centred on the origin with its corners on the axes: \(+q\) at the two corners on the x-axis, \(-q\) at the two on the y-axis. Which statements hold?</p>
+<p><b>Field at the origin:</b> the two \(+q\) are equally far away on opposite sides, so their fields cancel there. The same holds for the two \(-q\). So \(\vec E = 0\) at (0,0). It is <b>not</b> zero at other points of the axes, where the distances differ.</p>
+<p><b>Force on the left \(+q\) (charge 1):</b> pushed left by the other \(+q\) (distance \(\sqrt2 a\)): \(\frac{kq^2}{2a^2}\). Pulled towards each \(-q\) (distance \(a\)): the vertical parts cancel, the horizontal parts add to \(2\cdot\frac{kq^2}{a^2}\cos45° = 1.41\frac{kq^2}{a^2}\) to the right. Net: parallel to the x-axis, pointing <b>right</b> (inwards). By the same argument the force on each \(-q\) points inwards along the y-axis.</p>
+<p><b>Potential energy:</b> 4 side pairs (+−) at distance \(a\) give \(-4\frac{kq^2}{a}\); 2 diagonal pairs (++ and −−) at \(\sqrt2a\) give \(+\frac{2}{\sqrt2}\frac{kq^2}{a}\). Sum \(= -2.59\,kq^2/a &lt; 0\).</p>
+<p class="answer">E = 0 at (0,0); the force on charge 1 points right along the x-axis; U is negative.</p></div>
+<div class="tip"><p>Symmetry is the fastest tool: equal charges at equal distances on opposite sides of a point cancel each other's field there.</p></div>
+
+<h2 id="efield-dist">Fields from charge distributions</h2>
+<p>For charge spread out continuously, split it into small pieces \(dq\), treat each as a point charge, and integrate. The charge density tells you \(dq\):</p>
+<div class="formula">\[ \vec E = \frac{1}{4\pi\epsilon_0}\int \frac{dq}{r^2}\,\hat r, \qquad dq = \begin{cases}\lambda\,dl & \text{1D, } \lambda \text{ in C/m}\\ \sigma\,dA & \text{2D, } \sigma \text{ in C/m}^2\\ \rho\,dV & \text{3D, } \rho \text{ in C/m}^3\end{cases} \]</div>
+
+<h3 id="efield-plane">Infinite plane: \(E = \sigma/2\epsilon_0\)</h3>
+<p>Find the field at distance \(a\) from an infinite plane with surface charge density \(\sigma\). Use polar coordinates in the plane, \(dA = r\,dr\,d\theta\). By symmetry only the component perpendicular to the plane survives; it carries a factor \(\cos\phi = a/\sqrt{r^2+a^2}\):</p>
+<div class="formula">\[ E = \frac{1}{4\pi\epsilon_0}\int_0^{2\pi}\!\!\int_0^\infty \frac{\sigma\cos\phi}{r^2+a^2}\,r\,dr\,d\theta = \frac{\sigma\,2\pi}{4\pi\epsilon_0}\int_0^\infty\frac{r\,a}{(r^2+a^2)^{3/2}}dr = \frac{\sigma}{2\epsilon_0}\left[-\frac{a}{\sqrt{r^2+a^2}}\right]_0^\infty = \frac{\sigma}{2\epsilon_0} \]</div>
+<p>The distance \(a\) drops out: the field is the <b>same at every distance</b>, perpendicular to the plane, pointing away from it if \(\sigma>0\) and towards it if \(\sigma&lt;0\).</p>
+<div class="formula">\[ E_\text{plane} = \frac{\sigma}{2\epsilon_0}, \qquad E_\text{between two plates } \pm\sigma = \frac{\sigma}{\epsilon_0}, \qquad E_\text{line} = \frac{\lambda}{2\pi\epsilon_0 r} \]</div>
+<p><b>Two plates</b> with \(+\sigma\) and \(-\sigma\): between them both fields point from + to −, so they add to \(\sigma/\epsilon_0\). Outside they cancel. <b>An infinite line</b> with charge \(\lambda\) per length gives a field that falls as \(1/r\) (on the repetition slide written \(\frac{1}{4\pi\epsilon_0}\frac{2\lambda}{r}\)).</p>
+<div class="note"><p>One plane: \(\sigma/2\epsilon_0\). Two oppositely charged plates (a capacitor or the plates of a velocity selector): \(\sigma/\epsilon_0\). Exams use both; read carefully which one you have.</p></div>
+
+<div class="example"><p class="h">Example: electron under a charged plane (exercise from lecture 8)</p>
+<p>An infinite plane with charge density \(-\sigma\) (\(\sigma = 1.0\) μC/m²) hangs \(d = 1.0\) cm above a neutral surface. An electron leaves the surface at \(v_0 = 2.0\cdot10^{7}\) m/s at \(\theta = 60°\) to the surface. (a) Field and force? (b) Path? (c) Does it fall back?</p>
+<p>(a) \(E = \sigma/2\epsilon_0\), the same everywhere. The plane is negative, so \(\vec E\) points <b>up</b>, towards it. The electron is negative, so the force is <b>down</b> (the plane repels it): \(F = eE = \dfrac{e\sigma}{2\epsilon_0} = 9.05\cdot10^{-15}\) N, and \(a = F/m_e = 9.93\cdot10^{15}\) m/s². Gravity (\(9.8\) m/s²) is negligible.</p>
+<p>(b) A constant downward acceleration: the same as a thrown ball near the ground, so a <b>parabola</b>.</p>
+<p>(c) Top height of a projectile: \(h = \dfrac{v_{0y}^2}{2a} = \dfrac{v_0^2\sin^2\theta}{2a} = \dfrac{(2.0\cdot10^{7})^2\cdot0.75}{2\cdot9.93\cdot10^{15}} = 1.5\) cm.</p>
+<p class="answer">h = 1.5 cm > d = 1.0 cm, so the electron hits the plane before reaching its top point.</p></div>
+
+<h3 id="efield-floor">Exam type: a charged particle above a charged floor</h3>
+<div class="example"><p class="h">Example: June 2025, Q20</p>
+<p>A particle with \(m = 50\) g and \(q = 1.0\) μC is released from rest halfway up a room of height 2.5 m. The floor has \(\sigma = 5.0\) μC/m² (treat as infinite). \(g = 9.8\) m/s². What happens?</p>
+<p>1. Field from the floor: \(E = \dfrac{\sigma}{2\epsilon_0} = \dfrac{5.0\cdot10^{-6}}{2\cdot8.85\cdot10^{-12}} = 2.82\cdot10^{5}\) N/C, upwards.</p>
+<p>2. Forces: \(qE = 0.28\) N up, \(mg = 0.49\) N down. Net \(0.21\) N <b>down</b>, and it is constant because \(E\) does not depend on height.</p>
+<p>3. Work over \(h = 1.25\) m: \(K = (mg - qE)\,h = \left(mg - \dfrac{q\sigma}{2\epsilon_0}\right)h = 0.21\cdot1.25 = 0.26\) J.</p>
+<p class="answer">The particle hits the floor with K = 0.26 J</p></div>
+
+<h2 id="efield-summary">Summary</h2>
+<table>
+<tr><th>Situation</th><th>Formula</th></tr>
+<tr><td>Force between point charges</td><td>\(F = \dfrac{|q_1q_2|}{4\pi\epsilon_0 r^2}\), like repel, opposite attract</td></tr>
+<tr><td>Potential energy of a pair</td><td>\(U = \dfrac{q_1q_2}{4\pi\epsilon_0 r}\), sum over all pairs</td></tr>
+<tr><td>Force from a field</td><td>\(\vec F = q\vec E\)</td></tr>
+<tr><td>Point charge</td><td>\(E = \dfrac{|Q|}{4\pi\epsilon_0 r^2}\)</td></tr>
+<tr><td>Infinite line</td><td>\(E = \dfrac{\lambda}{2\pi\epsilon_0 r}\)</td></tr>
+<tr><td>Infinite plane</td><td>\(E = \dfrac{\sigma}{2\epsilon_0}\), independent of distance</td></tr>
+<tr><td>Between plates \(\pm\sigma\)</td><td>\(E = \dfrac{\sigma}{\epsilon_0}\)</td></tr>
+</table>
+<p>Details: <a href="#efield-lines">field lines</a>, <a href="#efield-point">point charges</a>, <a href="#efield-plane">the infinite plane</a>, <a href="#efield-floor">the charged floor</a>.</p>

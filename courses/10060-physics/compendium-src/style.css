@@ -1,0 +1,50 @@
+/* Look copied from the F# exam guide: Inter, navy headings, light grey tables, warm callouts. */
+@page { size: A4; margin: 22mm 19mm 20mm 19mm; }
+:root { --navy: #1b3a5c; --blue: #285a8c; --line: #c9d3dd; --head: #e8edf2; --warm: #fbf4ec; --warmline: #b0682a; --grey: #f4f5f7; --ink: #1d1d1f; }
+html { font-family: Inter, sans-serif; font-size: 10.4pt; line-height: 1.5; color: var(--ink); -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+body { margin: 0; }
+h1, h2, h3 { break-after: avoid; font-weight: 700; }
+.title { font-size: 25pt; line-height: 1.15; margin: 0 0 10pt; color: #000; }
+h1 { font-size: 17pt; color: var(--navy); border-bottom: 2.2pt solid var(--navy); padding-bottom: 4pt; margin: 22pt 0 10pt; }
+h2 { font-size: 13pt; color: var(--blue); margin: 16pt 0 6pt; }
+h3 { font-size: 11pt; color: var(--navy); margin: 12pt 0 4pt; }
+h4 { font-size: 10.4pt; margin: 10pt 0 3pt; break-after: avoid; }
+p { margin: 0 0 7pt; }
+ul, ol { margin: 0 0 7pt; padding-left: 18pt; }
+li { margin: 1.5pt 0; }
+a { color: var(--blue); text-decoration: none; }
+code { font-family: 'JetBrains Mono', monospace; font-size: 0.9em; }
+.part { font-size: 9pt; text-transform: uppercase; letter-spacing: 0.08em; color: #6b7785; margin: 26pt 0 -14pt; font-weight: 600; }
+
+/* Contents in two columns, like the F# guide */
+.toc { columns: 2; column-gap: 18pt; font-size: 9.2pt; line-height: 1.45; margin-top: 8pt; }
+.toc a { color: var(--blue); }
+.toc .c { break-inside: avoid; margin-bottom: 3pt; }
+.toc .c > .r a { color: var(--ink); font-weight: 600; }
+.toc .s { padding-left: 10pt; }
+.toc .n { display: inline-block; min-width: 22pt; color: #6b7785; }
+.toc .r { display: flex; gap: 6pt; align-items: baseline; }
+.toc .r a { flex: 1; }
+.toc .pg { color: #6b7785; }
+.after-toc { break-after: page; }
+
+table { border-collapse: collapse; width: 100%; margin: 4pt 0 9pt; font-size: 9.6pt; break-inside: avoid; }
+th, td { border: 0.75pt solid var(--line); padding: 3.5pt 6pt; text-align: left; vertical-align: top; }
+th { background: var(--head); font-weight: 600; }
+
+.note { background: var(--warm); border-left: 3.5pt solid var(--warmline); padding: 8pt 11pt; margin: 6pt 0 10pt; break-inside: avoid; }
+.note > :last-child, .tip > :last-child, .example > :last-child, .formula > :last-child { margin-bottom: 0; }
+.tip { background: #eef4fa; border-left: 3.5pt solid var(--blue); padding: 8pt 11pt; margin: 6pt 0 10pt; break-inside: avoid; }
+.formula { background: var(--grey); border: 0.75pt solid #dde1e6; border-radius: 3pt; padding: 6pt 11pt; margin: 6pt 0 10pt; break-inside: avoid; }
+.formula .katex-display { margin: 4pt 0; }
+.example { background: var(--grey); border-radius: 3pt; padding: 8pt 11pt; margin: 6pt 0 10pt; break-inside: avoid; }
+.example.long { break-inside: auto; }
+.example .h { font-weight: 600; color: var(--navy); margin-bottom: 3pt; }
+.answer { font-weight: 600; }
+.src { color: #6b7785; font-size: 8.8pt; }
+figure { margin: 6pt 0 10pt; text-align: center; break-inside: avoid; }
+figure svg, figure img { max-width: 100%; }
+figcaption { font-size: 8.8pt; color: #5b6673; margin-top: 2pt; }
+.katex { font-size: 1.06em; }
+.katex-display { margin: 6pt 0; }
+.cols { display: grid; grid-template-columns: 1fr 1fr; gap: 0 14pt; }

@@ -1,0 +1,135 @@
+<h1 id="store">Energy storage and flywheels</h1>
+<p>This chapter covers spring lecture 13, "Energitema 1" (the energy theme). It puts the mechanics of the semester to work on a real problem: renewable energy needs storage, and a <b>flywheel</b> (svinghjul) stores energy as rotational kinetic energy. The physics is the <a href="#rot-energy">rotational kinetic energy</a> and <a href="#rot-linear">circular motion</a> from the rotation chapter, plus one new idea: <b>material stress</b>. The lecture's main result is that the energy a flywheel can hold per volume depends only on the strength of its material: \(E/V \le \sigma_\text{max}/2\).</p>
+
+<h2 id="store-world">Setting the stage: world energy and power</h2>
+<p>The world uses about 570 EJ of primary energy per year (2021, BP Statistical Review). Converted to a power (energy per time):</p>
+<div class="formula">\[ P = \frac{570\cdot10^{18}\,\text{J}}{365.25\cdot24\cdot3600\,\text{s}} = 1.8\cdot10^{13}\,\text{W} = 18\,\text{TW} \]</div>
+<table>
+<tr><th>Source</th><th>Share of world primary energy (2021)</th></tr>
+<tr><td>Oil</td><td>31.2 %</td></tr>
+<tr><td>Coal</td><td>27.2 %</td></tr>
+<tr><td>Gas</td><td>24.7 %</td></tr>
+<tr><td>Hydropower</td><td>6.9 %</td></tr>
+<tr><td>Renewables (wind, solar, …)</td><td>5.7 %</td></tr>
+<tr><td>Nuclear</td><td>4.3 %</td></tr>
+</table>
+<div class="example"><p class="h">Quiz: rank the energy sources, largest first (lecture 13)</p>
+<p>Fossil fuels dominate: oil, then coal, then gas, together more than 80 %. The rest is small.</p>
+<p class="answer">Oil > coal > gas ≫ the rest. (The quiz key lists nuclear, hydropower, renewables; by the percentages on the slide, hydropower 6.9 % is in fact above nuclear 4.3 %.)</p></div>
+<p><b>Orders of magnitude.</b> 1 W; kilo \(10^3\); mega \(10^6\); giga \(10^9\); tera \(10^{12}\). Denmark uses about 24 GW in total (about 4.5 GW of it as electricity). Per person: 18 TW / 7.9 billion ≈ 2.3 kW for the world average, 24 GW / 5.9 million ≈ 4.1 kW in Denmark, and about 8.4 kW in the USA.</p>
+<div class="note"><p><b>Energy vs power.</b> Power is energy per time: 1 W = 1 J/s. A kWh is an energy: \(1\,\text{kWh} = 1000\,\text{W}\cdot3600\,\text{s} = 3.6\,\text{MJ}\); 1 Wh = 3600 J. "EJ per year" is an energy rate, i.e. a power.</p></div>
+
+<h2 id="store-why">Why store energy, and how</h2>
+<p>The sun does not always shine and the wind does not always blow, while the demand follows its own daily pattern. A grid with much wind and solar needs <b>energy storage</b>. Several time scales matter, and each has its own technology:</p>
+<table>
+<tr><th>Time scale</th><th>Solves</th><th>Technologies</th><th>Mechanism</th><th>Main disadvantage</th></tr>
+<tr><td>Summer–winter</td><td>Seasonal variations</td><td>Hydropower (pumped hydro); synthetic fuels</td><td>Physical, \(E = mgh\); chemical</td><td>Needs mountains; synthetic fuels have very low conversion efficiency</td></tr>
+<tr><td>Weeks</td><td>Weather variations</td><td>Batteries (redox-flow); compressed air (CAES)</td><td>Electrochemical; physical, \(E \sim pV\)</td><td>Expensive, may need scarce elements; CAES needs underground caverns, so-so efficiency</td></tr>
+<tr><td>Day–night (hours)</td><td>Demand variations, solar on/off</td><td>Batteries</td><td>Electrochemical</td><td>Expensive, scarce elements</td></tr>
+<tr><td>Minutes</td><td>Grid frequency instability (industrial loads, clouds over solar)</td><td>Flywheels, ultracapacitors</td><td>Physical, \(E = \tfrac12mv^2\); electrostatic</td><td>Expensive, dangerous (flywheels)</td></tr>
+<tr><td>Sub-second</td><td>Grid shocks, spikes, electrical faults</td><td>Flywheels, ultracapacitors</td><td>Physical, \(E = \tfrac12mv^2\)</td><td>Expensive, dangerous</td></tr>
+</table>
+<p><b>The big picture.</b> On a chart of discharge time against storage capacity, flywheels sit in the corner of small capacity (kWh to MWh) and short discharge times (seconds to minutes); batteries cover minutes to hours; compressed air, pumped hydro and hydrogen/methane (power-to-gas) cover days to months and GWh to TWh. So flywheels are <b>not</b> relevant for large-scale storage, but they are relevant for <b>short-duration, high-power</b> storage and delivery. Batteries plus flywheels make sense together with wind and solar. Example: at a 15 MW solar plant in Yamanashi, Japan, a flywheel smooths out the dips when clouds pass over the solar field.</p>
+<div class="example"><p class="h">Example: how much is 1 m³ of pumped water worth?</p>
+<p>Lift 1 m³ of water (1000 kg) 100 m: \(E = mgh = 1000\cdot9.82\cdot100 = 9.8\cdot10^5\) J ≈ 1 MJ ≈ 0.27 kWh. Pumped hydro works because water is cheap and lakes are big, not because the energy per volume is high (compare the 125 MJ/m³ of a steel flywheel below).</p>
+<p class="answer">E ≈ 0.98 MJ per m³ per 100 m</p></div>
+
+<h2 id="store-flywheel">The flywheel: energy as rotation</h2>
+<p>A flywheel stores energy as <b>rotational kinetic energy</b>. A motor spins it up (charging); when energy is needed, the same machine runs as a generator and brakes it (discharging). Flywheels are old (steel flywheels smoothed steam engines around 1890) and new (a 3 MW flywheel stabilises the grid frequency in the Netherlands, 2022).</p>
+<div class="formula">\[ E_\text{kin} = \tfrac12I\omega^2 \]</div>
+<p>The energy grows with \(\omega^2\) but only linearly with \(I\) (and so with the mass). Doubling the speed gives four times the energy; doubling the mass only twice. So a flywheel should spin as fast as possible. The lecture's four questions about such a device:</p>
+<table>
+<tr><th>Question</th><th>Answer</th></tr>
+<tr><td>In what form is the energy stored?</td><td>Rotational kinetic energy \(\tfrac12I\omega^2\)</td></tr>
+<tr><td>What limits how much energy can be stored?</td><td>The strength of the material: the rim needs a centripetal force, carried as stress, and too high a speed tears the wheel apart</td></tr>
+<tr><td>What limits how long it can be stored?</td><td>Friction in the bearings and air drag (so: vacuum housing, magnetic or superconducting bearings)</td></tr>
+<tr><td>What limits how much power can be delivered?</td><td>The motor/generator and the power electronics (and the torque the shaft can carry, \(P = \tau\omega\))</td></tr>
+</table>
+<p><b>Three ways to the kinetic energy.</b> The speed is different at different radii, \(v(r) = r\omega\). (1) Integrate the kinetic energy of the mass at each radius, \(E = \tfrac12\int v(r)^2\,dm\). (2) Look up the moment of inertia and use \(E = \tfrac12I\omega^2\). (3) Choose a simple geometry where all the mass is at the same radius, so it all has the same speed and \(E = \tfrac12mv^2\). The lecture uses (3): a thin hoop.</p>
+<div class="example"><p class="h">Example: energy delivered while slowing down (lecture 13 card)</p>
+<p>A flywheel with \(I = 50\) kg·m² slows from 600 rad/s to 300 rad/s. The energy delivered is the drop in kinetic energy: \(E = \tfrac12I(\omega_1^2 - \omega_2^2) = \tfrac12\cdot50\cdot(360000 - 90000)\).</p>
+<p class="answer">E = 6.75 MJ</p></div>
+<div class="note"><p>Do not write \(\tfrac12I(\omega_1 - \omega_2)^2\) (= 2.25 MJ). Energy goes with the square of the speed, so at half the speed a <b>quarter</b> of the energy is left, and three quarters have been delivered.</p></div>
+<div class="example"><p class="h">Example: the JET fusion experiment's flywheels (lecture 13)</p>
+<p>The JET tokamak (Oxford, UK) has two flywheels of 775 t each (installed 1981) that spin up to 225 rpm; each stores 3.75 GJ and can deliver up to 400 MW. Together, 2 × 400 MW is about the electrical capacity of the Avedøre power station (793 MW). Spin them up slowly from the grid, and let them deliver a huge power for the short experiment.</p>
+<p>\(\omega = 2\pi\cdot225/60 = 23.6\) rad/s. \(I = 2E/\omega^2 = 2\cdot3.75\cdot10^9/23.6^2 = 1.35\cdot10^7\) kg·m². At full power one wheel empties in \(3.75\cdot10^9/(4\cdot10^8) = 9.4\) s. Energy per mass: \(3.75\cdot10^9/7.75\cdot10^5 = 4.8\) kJ/kg = 4.8 J/g: a slow steel wheel stores little per kilogram.</p>
+<p class="answer">I ≈ 1.4·10⁷ kg·m², 9.4 s at 400 MW, 4.8 J/g</p></div>
+
+<h2 id="store-stress">Stress and strain</h2>
+<p>To know how fast a wheel can spin we need to know when it breaks. Pull on a rod with a force \(F\) spread over the cross-section \(A_0\):</p>
+<div class="formula">\[ \sigma = \frac{F}{A_0}\;\;[\text{N/m}^2 = \text{Pa}], \qquad \epsilon = \frac{\Delta L}{L_0}\;\;[\text{dimensionless}] \]</div>
+<p><b>Stress</b> (spænding) \(\sigma\) is force per area: the same force is far harder on a thin rod than on a thick one. Stress causes <b>strain</b> (tøjning) \(\epsilon\), the relative stretch. At small stress the material behaves like a spring and the strain is reversible: \(\sigma = Y\epsilon\), with Young's modulus \(Y\) (elasticitetsmodul) as the "spring constant" of the material.</p>
+<p>Above a maximum stress \(\sigma_\text{max}\) the material breaks (a <b>brittle</b> material like carbon fibre) or deforms permanently (a <b>ductile</b> material like most metals, which flow before they break). A flywheel must stay below \(\sigma_\text{max}\) everywhere. For metals one uses the yield strength (flydespænding), for fibres the ultimate (tensile) strength (brudstyrke).</p>
+<table>
+<tr><th>Material (values used in the lecture)</th><th>\(\sigma_\text{max}\) (MPa)</th><th>Density (g/cm³)</th></tr>
+<tr><td>Structural steel ASTM A36 (yield)</td><td>250</td><td>7.8</td></tr>
+<tr><td>High-strength steel ASTM A514 (yield)</td><td>690</td><td>7.8</td></tr>
+<tr><td>Aluminium alloy 2014-T6 (yield)</td><td>414</td><td>2.8</td></tr>
+<tr><td>Carbon fibre laminate (ultimate)</td><td>1600</td><td>1.75</td></tr>
+</table>
+<p>1 MPa = \(10^6\) Pa = \(10^6\) N/m² = 1 N/mm². So 1600 MPa means a carbon fibre rod with 1 mm² cross-section can carry 1600 N, the weight of about 160 kg.</p>
+<div class="example"><p class="h">Exam type: how thick must the carbon fibre be? (Summer 2024, Q14)</p>
+<p>A 50 kg ball on a carbon-fibre rod of length \(R = 1.0\) m spins in a horizontal circle at \(v = 100\) m/s. The fibre breaks above \(\sigma_\text{max} = 1600\) MPa. Smallest diameter?</p>
+<p>The rod must carry the centripetal force: \(F = mv^2/R = 50\cdot100^2/1.0 = 5.0\cdot10^5\) N. The area must be at least \(A = F/\sigma_\text{max} = 5.0\cdot10^5/1.6\cdot10^9 = 3.1\cdot10^{-4}\) m². With \(A = \pi d^2/4\):</p>
+<div class="formula">\[ d = \sqrt{\frac{4A}{\pi}} = \sqrt{\frac{4mv^2}{\pi R\,\sigma_\text{max}}} = 0.020\,\text{m} \]</div>
+<p class="answer">d = 2.0 cm (option A)</p></div>
+<div class="note"><p>\(A = \pi d^2/4 = \pi r^2\). Using \(A = \pi d^2\) gives 1.0 cm (option B). Convert MPa to Pa (\(\times10^6\)) before dividing.</p></div>
+
+<h2 id="store-hoop">Stress in a spinning hoop</h2>
+<p>The lecture's strategy for finding the maximum speed: (1) simplify the geometry, (2) assume uniform circular motion, (3) use circular motion to find the stress, (4) relate the stress to the energy, (5) find the limiting energy density for different materials.</p>
+<p><b>Geometry.</b> The flywheel is a thin hoop: inner radius \(R\), thickness \(\Delta R \ll R\), length (depth) \(L\), cross-section \(A = \Delta R\,L\). All its mass moves at the same speed \(v = R\omega\). Its volume is \(V \approx 2\pi RA\), so its mass is \(m = \rho V = \rho\,2\pi RA\).</p>
+<p><b>Circular motion.</b> Every bit of the hoop moves in a circle with \(a_c = R\omega^2\) towards the centre. A small piece at angle \(\theta\) with angle width \(d\theta\) has mass \(dm = \dfrac{m}{2\pi}d\theta\), and needs a centripetal force \(dF = a_c\,dm\) towards the centre, with y-component \(dF_y = a_c\sin\theta\,dm\).</p>
+<figure><svg width="300" height="150" viewBox="0 0 300 150" font-family="Inter,sans-serif" font-size="11">
+<defs><marker id="stoar" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 z" fill="#c0392b"/></marker></defs>
+<path d="M 70 110 A 80 80 0 0 1 230 110" fill="none" stroke="#1f5fa8" stroke-width="6"/>
+<circle cx="150" cy="110" r="3" fill="#333"/><text x="140" y="128">centre</text>
+<line x1="150" y1="110" x2="207" y2="53" stroke="#333" stroke-dasharray="3,3"/><text x="180" y="95">R</text>
+<line x1="70" y1="110" x2="70" y2="145" stroke="#c0392b" stroke-width="2" marker-end="url(#stoar)"/><text x="40" y="140" fill="#c0392b">T</text>
+<line x1="230" y1="110" x2="230" y2="145" stroke="#c0392b" stroke-width="2" marker-end="url(#stoar)"/><text x="240" y="140" fill="#c0392b">T</text>
+<line x1="150" y1="45" x2="150" y2="85" stroke="#c0392b" stroke-width="1.5" marker-end="url(#stoar)"/><text x="102" y="68">needed</text><text x="102" y="80">inward</text><text x="102" y="92">force</text>
+</svg><figcaption>The upper half of the hoop needs a net force \(mR\omega^2/\pi\) towards the centre. It comes from the tension \(T\) in the material at the two cuts.</figcaption></figure>
+<p><b>Force on half the hoop.</b> Add up the y-components for the upper half (\(\theta\) from 0 to \(\pi\)); the x-components cancel by symmetry:</p>
+<div class="formula">\[ F_y = \int_0^\pi R\omega^2\sin\theta\,\frac{m}{2\pi}\,d\theta = \frac{mR\omega^2}{2\pi}\Big[-\cos\theta\Big]_0^\pi = \frac{mR\omega^2}{\pi} \]</div>
+<p>Nothing touches the hoop, so this force must come from the material of the other half, pulling through the two cut surfaces. Each cut carries a tension \(T\): \(2T = mR\omega^2/\pi\), so</p>
+<div class="formula">\[ T = \frac{mR\omega^2}{2\pi}, \qquad \sigma = \frac TA = \frac{\rho\,2\pi RA\cdot R\omega^2}{2\pi A} \;\Rightarrow\; \boxed{\sigma = \rho R^2\omega^2 = \rho v^2} \]</div>
+<p>The stress grows with the density, with the <b>square</b> of the radius and with the <b>square</b> of the angular speed. It does not depend on the cross-section: a thicker hoop has more mass to hold, and more material to hold it with. Setting \(\sigma = \sigma_\text{max}\) gives the largest allowed rim speed:</p>
+<div class="formula">\[ v_\text{max} = R\,\omega_\text{max} = \sqrt{\frac{\sigma_\text{max}}{\rho}} \]</div>
+<div class="example"><p class="h">Example: how fast may a steel hoop spin?</p>
+<p>Structural steel, \(\sigma_\text{max} = 250\) MPa, \(\rho = 7800\) kg/m³, \(R = 0.50\) m. \(v_\text{max} = \sqrt{250\cdot10^6/7800} = 179\) m/s, \(\omega_\text{max} = 179/0.50 = 358\) rad/s = 3420 rpm.</p>
+<p>With a cross-section of 10 cm × 10 cm (\(A = 0.010\) m²): \(m = 7800\cdot2\pi\cdot0.50\cdot0.010 = 245\) kg and \(E = \tfrac12mv^2 = 3.9\) MJ ≈ 1.1 kWh. Check: \(T = \sigma A = 2.5\cdot10^6\) N \(= mR\omega^2/(2\pi)\). ✓</p>
+<p class="answer">v_max = 179 m/s (3420 rpm at R = 0.5 m), E ≈ 3.9 MJ</p></div>
+<div class="note"><p><b>Bigger is not better at the same ω.</b> Doubling the radius at the same \(\omega\) doubles the rim speed and quadruples the stress. A large flywheel must spin more slowly; the limit is on the rim <b>speed</b>, \(v_\text{max} = \sqrt{\sigma_\text{max}/\rho}\).</p></div>
+
+<h2 id="store-density">The limit: energy per volume and per mass</h2>
+<p>Now relate the energy to the stress. All the hoop's mass moves at \(v = R\omega\):</p>
+<div class="formula">\[ E_\text{kin} = \tfrac12mR^2\omega^2, \qquad \frac{E_\text{kin}}{V} = \tfrac12\rho R^2\omega^2 = \frac{\sigma}{2} \]</div>
+<div class="formula">\[ \frac{E_\text{kin}}{V} \le \frac{\sigma_\text{max}}{2}, \qquad \frac{E_\text{kin}}{m} \le \frac{\sigma_\text{max}}{2\rho} = \tfrac12v_\text{max}^2 \]</div>
+<p><b>A remarkable result:</b> the maximum energy per volume depends <b>only</b> on the maximum stress of the material, not on its density, the radius or the speed. Per kilogram, which is what matters in a vehicle or a power bank, it depends on <b>strength over density</b>, \(\sigma_\text{max}/\rho\). So a flywheel should be made of a light, strong material: a light material can spin faster before it breaks, and the energy per kilogram is \(v^2/2\).</p>
+<table>
+<tr><th>Material</th><th>\(E/V\le\sigma_\text{max}/2\)</th><th>\(E/m\le\sigma_\text{max}/2\rho\)</th><th>\(v_\text{max} = \sqrt{\sigma_\text{max}/\rho}\)</th></tr>
+<tr><td>Structural steel (250 MPa, 7.8 g/cm³)</td><td>125 MJ/m³</td><td>16 J/g</td><td>179 m/s</td></tr>
+<tr><td>High-strength steel (690 MPa, 7.8 g/cm³)</td><td>345 MJ/m³</td><td>44 J/g</td><td>297 m/s</td></tr>
+<tr><td>Aluminium 2014-T6 (414 MPa, 2.8 g/cm³)</td><td>207 MJ/m³</td><td>74 J/g</td><td>385 m/s</td></tr>
+<tr><td>Carbon fibre (1600 MPa, 1.75 g/cm³)</td><td>800 MJ/m³</td><td>460 J/g</td><td>956 m/s</td></tr>
+</table>
+<div class="tip"><p><b>Units.</b> 1 MJ/m³ = 1 J/cm³, and dividing J/cm³ by g/cm³ gives J/g directly: steel \(125/7.8 = 16\) J/g, carbon fibre \(800/1.75 = 457\) J/g. Note also 1 J/g = 1 kJ/kg.</p></div>
+<div class="example"><p class="h">Example: power bank versus flywheel (lecture 13)</p>
+<p>A power bank is marked 10000 mAh, 3.8 V, 38 Wh, and weighs 220 g. Energy: \(38\,\text{Wh} = 38\cdot3600\,\text{J} = 0.137\) MJ. Per mass: \(0.137\cdot10^6/220 = 620\) J/g.</p>
+<p>(The Wh value is charge times voltage: \(10\,\text{Ah}\cdot3.8\,\text{V} = 38\) Wh.) A steel flywheel gives at most 16 J/g, a carbon-fibre one 460 J/g: even the best flywheel holds less per kilogram than a lithium battery. Its strengths are power (fast charge and discharge), lifetime and no chemistry.</p>
+<p class="answer">Power bank 620 J/g; steel flywheel ≤ 16 J/g; carbon fibre ≤ 460 J/g</p></div>
+<div class="example"><p class="h">Quiz: and a Mars bar? (lecture 13)</p>
+<p>A chocolate bar has roughly 450 kcal per 100 g. With 1 kcal = 4.184 kJ: \(450\cdot4184/100 \approx 1.9\cdot10^4\) J/g.</p>
+<p class="answer">≈ 19 kJ/g: about 30 times the power bank and 40 times a carbon-fibre flywheel. Chemical fuels store far more energy per mass than any mechanical storage.</p></div>
+
+<h2 id="store-real">Real flywheels</h2>
+<p>A real flywheel loses its energy slowly through two kinds of friction: <b>friction in the bearings</b> and <b>air drag</b>. Modern flywheels therefore run in a vacuum housing and float on magnetic or superconducting bearings. The lecture's example is a 2 m diameter carbon-fibre flywheel on a superconducting bearing (a Japanese demonstration project), connected to a solar power plant to even out its output.</p>
+<p>Summary of the design rules:</p>
+<table>
+<tr><th>Want</th><th>Design choice</th><th>Why</th></tr>
+<tr><td>Much energy per kg</td><td>Light, strong material (carbon fibre)</td><td>\(E/m \le \sigma_\text{max}/(2\rho)\)</td></tr>
+<tr><td>Much energy per volume</td><td>Strong material</td><td>\(E/V \le \sigma_\text{max}/2\)</td></tr>
+<tr><td>Mass where it counts</td><td>Mass in a rim far from the axis</td><td>\(I = \sum mr^2\): a ring (\(MR^2\)) stores twice as much as a solid disc (\(\tfrac12MR^2\)) of the same mass, radius and \(\omega\)</td></tr>
+<tr><td>Long storage time</td><td>Vacuum, magnetic/superconducting bearings</td><td>Less air drag and bearing friction</td></tr>
+<tr><td>Safety</td><td>Containment; brittle fibres that shred rather than burst into large pieces</td><td>Huge kinetic energy is released if the wheel fails</td></tr>
+</table>
+<div class="tip"><p><b>Exam recipe for "will it break?" problems.</b> Find the force the material must carry (here the centripetal force \(mv^2/R\), or \(T = mR\omega^2/2\pi\) for a hoop), divide by the cross-section to get \(\sigma = F/A\), and compare with \(\sigma_\text{max}\). Solve for the unknown: the area, the speed or the radius.</p></div>

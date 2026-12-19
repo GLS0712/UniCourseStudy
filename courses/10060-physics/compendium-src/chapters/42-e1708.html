@@ -1,0 +1,206 @@
+<h1 id="ex-e1708">Exam August 2017</h1>
+<p>Written exam in Physics 1 (course 10018), 26 August 2017 (re-exam): 15 multiple-choice questions, all aids allowed. Some questions have one correct option, others a combination. Flashcards cite it as <span class="src">E1708</span>.</p>
+<p>Try each question yourself before you read the solution. Numbers were checked in Python with \(g = 9.82\,\text{m/s}^2\) and \(R = 8.314\,\text{J/(mol\,K)}\).</p>
+
+<table>
+<tr><th>Q</th><th>Topic</th><th>Answer</th><th>Q</th><th>Topic</th><th>Answer</th></tr>
+<tr><td>1</td><td>Accelerate, then brake</td><td>B</td><td>9</td><td>Bearing force on a swing</td><td>D</td></tr>
+<tr><td>2</td><td>Two x–t graphs</td><td>C, E</td><td>10</td><td>Stick held by a finger</td><td>D</td></tr>
+<tr><td>3</td><td>Object dropped from a plane</td><td>D</td><td>11</td><td>α as a function of angle</td><td>A</td></tr>
+<tr><td>4</td><td>Free-body diagrams, Atwood</td><td>C</td><td>12</td><td>Name the processes</td><td>A</td></tr>
+<tr><td>5</td><td>Barrel with a hole (Torricelli)</td><td>A</td><td>13</td><td>Ideal gas law</td><td>A</td></tr>
+<tr><td>6</td><td>Pearl in a cup, circular motion</td><td>C, G</td><td>14</td><td>Where heat goes in</td><td>A, B</td></tr>
+<tr><td>7</td><td>Runner and swimmer</td><td>A, D, H, L</td><td>15</td><td>Carnot efficiency</td><td>D</td></tr>
+<tr><td>8</td><td>Elastic collision</td><td>A</td><td></td><td></td><td></td></tr>
+</table>
+
+<!-- ============================================================ -->
+<h2 id="ex-e1708-q1">Question 1: Accelerate, then brake twice as hard</h2>
+<p><b>Asked:</b> a car starts from rest, accelerates with \(a\), then brakes with \(2a\) until it stops. The whole trip takes \(T\). How far does it go?</p>
+<p><b>Idea:</b> draw the \(v\)–\(t\) graph. It is a triangle, and the distance is its area. The top speed is reached at the switch time \(t_1\).</p>
+<div class="example"><p class="h">Solution</p>
+<p>Top speed: \(v_{max} = at_1 = 2a\,t_2\), so \(t_1 = 2t_2\). With \(t_1+t_2 = T\): \(t_1 = \tfrac23T\), \(t_2 = \tfrac13T\).</p>
+<p>\(v_{max} = a\cdot\tfrac23T = \tfrac23aT\).</p>
+<p>Distance = triangle area \(= \tfrac12\cdot T\cdot v_{max} = \tfrac12\cdot T\cdot\tfrac23aT = \tfrac13aT^2\).</p>
+<p class="answer">Answer: B, \(\tfrac13aT^2\)</p></div>
+<div class="tip"><p>Check by phases: \(\tfrac12a\left(\tfrac23T\right)^2 = \tfrac29aT^2\) while speeding up, \(\tfrac12\cdot2a\left(\tfrac13T\right)^2 = \tfrac19aT^2\) while braking. Sum \(\tfrac39aT^2 = \tfrac13aT^2\).</p></div>
+
+<!-- ============================================================ -->
+<h2 id="ex-e1708-q2">Question 2: Two particles, x–t graphs</h2>
+<p><b>Asked:</b> two particles start together at \(x=0\), \(t=0\). One (dashed) shoots up quickly, goes over a top, comes back down a bit and then rises slowly. The other (solid) rises slowly, then faster and faster. The curves cross at \(t_0\). Which statements hold at \(t_0\)?</p>
+<p><b>Idea:</b> on an x–t graph, the height is the position, the slope is the velocity, and the average velocity is \(\Delta x/\Delta t\). Distance travelled counts every back-and-forth, displacement does not.</p>
+<div class="example"><p class="h">Solution</p>
+<ul>
+<li>C, same position: yes, the curves cross at \(t_0\).</li>
+<li>A and B, same speed / velocity: no. At \(t_0\) the solid curve is steep, the dashed one almost flat.</li>
+<li>D, same distance: no. The dashed particle went up, back down, and up again, so it travelled further than its displacement. The solid one moved one way only.</li>
+<li>E, same average velocity: yes. Same displacement \(x(t_0) - 0\) in the same time.</li>
+</ul>
+<p class="answer">Answer: C and E</p></div>
+
+<!-- ============================================================ -->
+<h2 id="ex-e1708-q3">Question 3: Object dropped from a plane</h2>
+<p><b>Asked:</b> a plane flies horizontally at speed \(v\), height \(h\), and drops an object. How far does the object move horizontally before it lands? No air resistance.</p>
+<p><b>Idea:</b> projectile motion: horizontal and vertical motion are independent. The object starts with the plane's horizontal speed \(v\) and zero vertical speed.</p>
+<div class="example"><p class="h">Solution</p>
+<p>Vertical: \(h = \tfrac12gt^2\Rightarrow t = \sqrt{2h/g}\).</p>
+<p>Horizontal: constant speed, \(L = vt = v\sqrt{\dfrac{2h}{g}}\).</p>
+<p class="answer">Answer: D, \(L = v\sqrt{2h/g}\)</p></div>
+<div class="note"><p>A (\(\tfrac12gt^2\)) is the vertical drop, not a horizontal distance. The mass \(m\) does not enter (C is wrong).</p></div>
+
+<!-- ============================================================ -->
+<h2 id="ex-e1708-q4">Question 4: Free-body diagrams for an Atwood machine</h2>
+<p><b>Asked:</b> masses \(M &gt; m\) hang on each side of a massless, frictionless pulley. Which pair of free-body diagrams (arrows: tension up, weight down) is right once they move?</p>
+<p><b>Idea:</b> a massless string over a frictionless, massless pulley has the <i>same</i> tension \(T\) on both sides. \(M\) accelerates down, so its weight is bigger than \(T\). \(m\) accelerates up, so \(T\) is bigger than its weight.</p>
+<div class="formula">\[ T = \frac{2Mm}{M+m}g,\qquad mg &lt; T &lt; Mg \]</div>
+<div class="example"><p class="h">Solution</p>
+<p>Look for: equally long tension arrows on both blocks, the \(M\) weight arrow longer than its tension arrow, the \(m\) weight arrow shorter than its tension arrow.</p>
+<ul>
+<li>A: tension on \(m\) much longer than on \(M\). Wrong (different tensions).</li>
+<li>B: tension on \(M\) much longer than on \(m\). Wrong.</li>
+<li>C: equal tensions; \(Mg &gt; T\) and \(mg &lt; T\). Right.</li>
+<li>D: \(M\) has no tension, \(m\) has no weight. Wrong.</li>
+</ul>
+<p class="answer">Answer: C</p></div>
+
+<!-- ============================================================ -->
+<h2 id="ex-e1708-q5">Question 5: Water barrel with a hole (Torricelli)</h2>
+<p><b>Asked:</b> water flows into a wide barrel at \(Q = 3.2\cdot10^{-4}\,\text{m}^3/\text{s}\) and out of a round hole of radius 0.50 cm at the bottom. The surface speed is about 0. At what water height \(h_1\) is there equilibrium?</p>
+<p><b>Idea:</b> Bernoulli from the surface (speed 0, pressure \(p_0\)) to the jet (pressure \(p_0\)) gives Torricelli's law. Equilibrium: what flows out equals what flows in.</p>
+<div class="formula">\[ v = \sqrt{2gh},\qquad Q = Av\quad\Rightarrow\quad h = \frac{(Q/A)^2}{2g} \]</div>
+<div class="example"><p class="h">Solution</p>
+<p>\(A = \pi(0.0050)^2 = 7.854\cdot10^{-5}\,\text{m}^2\).</p>
+<p>\(v = Q/A = 3.2\cdot10^{-4}/7.854\cdot10^{-5} = 4.07\) m/s.</p>
+<p>\(h_1 = \dfrac{4.07^2}{2\cdot9.82} = 0.845\) m.</p>
+<p class="answer">Answer: A, \(h_1 = 0.84\) m</p></div>
+<div class="note"><p>Use the radius, not the diameter, in \(\pi r^2\). If the level is lower than 0.84 m, less flows out than in, so the level rises until the two match: a stable equilibrium.</p></div>
+
+<!-- ============================================================ -->
+<h2 id="ex-e1708-q6">Question 6: Pearl circling in a cup</h2>
+<p><b>Asked:</b> a pearl (mass \(m\)) moves with speed \(v\) in a horizontal circle of radius \(R\) on the smooth bottom of a cup, pressed against the side wall. The wall leans outwards at angle \(\theta\) from the vertical. The bottom pushes with \(n_1\), the wall with \(n_2\). Which equations are right?</p>
+<figure><svg width="220" height="120" viewBox="0 0 220 120" font-family="Inter,sans-serif" font-size="11">
+<line x1="20" y1="100" x2="150" y2="100" stroke="#333" stroke-width="1.5"/><line x1="150" y1="100" x2="180" y2="10" stroke="#333" stroke-width="1.5"/>
+<line x1="150" y1="100" x2="150" y2="20" stroke="#999" stroke-dasharray="3 3"/>
+<path d="M 150 50 A 50 50 0 0 0 166 52" fill="none" stroke="#333"/><text x="153" y="45">θ</text>
+<circle cx="138" cy="91" r="9" fill="#333"/>
+<line x1="138" y1="91" x2="138" y2="55" stroke="#1f5fa8" stroke-width="1.5"/><polygon points="134,57 138,49 142,57" fill="#1f5fa8"/><text x="122" y="52">n₁</text>
+<line x1="138" y1="91" x2="98" y2="78" stroke="#c33" stroke-width="1.5"/><polygon points="101,74 93,76 99,82" fill="#c33"/><text x="80" y="72">n₂</text>
+<text x="20" y="115">axis of the circle is to the left</text>
+</svg><figcaption>Side view. The wall's normal force is perpendicular to the wall: inward and a little upward.</figcaption></figure>
+<p><b>Idea:</b> uniform circular motion: the net force is horizontal, toward the centre, size \(mv^2/R\); vertically the forces balance. The normal force from the wall is perpendicular to the wall. Because the wall leans outward, its inner surface faces inward <i>and upward</i>. Its components are \(n_2\cos\theta\) inward and \(n_2\sin\theta\) upward.</p>
+<div class="example"><p class="h">Solution</p>
+<p>Vertical (no acceleration): \(n_1 + n_2\sin\theta - mg = 0\Rightarrow n_1 + n_2\sin\theta = mg\). That is C.</p>
+<p>Horizontal (toward the centre): \(n_2\cos\theta = m\dfrac{v^2}{R}\). That is G.</p>
+<p>A (\(n_1 = mg\)) is false because the wall carries part of the weight. B ignores the angle. D, E, F, H mix up sin and cos or the directions.</p>
+<p class="answer">Answer: C and G</p></div>
+<div class="note"><p>Draw the wall and its normal carefully. If you think the normal points down, you get \(n_1 = mg + n_2\sin\theta\), which is not among the options; that is the hint that the wall pushes up.</p></div>
+
+<!-- ============================================================ -->
+<h2 id="ex-e1708-q7">Question 7: A runner and a swimmer</h2>
+<p><b>Asked:</b> a person starts running on the ground, another starts swimming in water, both from rest. Compare the momentum and the kinetic energy that each person and the ground/water get from their interaction.</p>
+<p><b>Idea:</b> Newton's 3rd law: the forces are equal and opposite for the same time, so the impulses (momentum changes) are equal in size. Kinetic energy is \(K = p^2/(2m)\): with equal \(p\), the lighter body gets more energy.</p>
+<div class="example"><p class="h">Solution</p>
+<p>Momentum: in both cases the two partners get equal and opposite momentum. <b>A and D true</b>; B, C, E, F false.</p>
+<p>Runner and ground: the ground is attached to the whole Earth, \(m_{Earth}\gg m_{runner}\), so \(K_{ground} = p^2/(2m_{Earth})\approx0\). <b>H true</b> (the runner gets more).</p>
+<p>Swimmer and water: the swimmer pushes away a small amount of water, much lighter than the swimmer, and sets it moving fast. With equal \(p\) the water gets more kinetic energy. <b>L true</b>. That is why swimming wastes much more energy than running.</p>
+<p class="answer">Answer: A, D, H and L</p></div>
+<div class="note"><p>The momentum part is certain. The swimmer part depends on a physical judgement (the mass of water pushed back is less than the swimmer's mass), which the exam expects you to make; the point of the question is the contrast with the runner.</p></div>
+
+<!-- ============================================================ -->
+<h2 id="ex-e1708-q8">Question 8: Elastic collision, m and 4m</h2>
+<p><b>Asked:</b> block A (mass \(m\)) moves right at \(u\), block B (\(4m\)) moves left at \(u\). They collide elastically (springs). Find the velocities afterwards.</p>
+<p><b>Idea:</b> in a 1D elastic collision, momentum and kinetic energy are conserved. The quick route: in the centre-of-mass frame each velocity just reverses, so</p>
+<div class="formula">\[ v_{cm} = \frac{m_Av_A+m_Bv_B}{m_A+m_B},\qquad v' = 2v_{cm} - v \]</div>
+<div class="example"><p class="h">Solution</p>
+<p>\(v_{cm} = \dfrac{mu + 4m(-u)}{5m} = -\tfrac35u\).</p>
+<p>\(v_A' = 2\left(-\tfrac35u\right) - u = -\tfrac{11}5u\), \(v_B' = 2\left(-\tfrac35u\right) + u = -\tfrac15u\).</p>
+<p>Check momentum: \(m\left(-\tfrac{11}5u\right) + 4m\left(-\tfrac15u\right) = -3mu\) ✓. Energy before: \(\tfrac12mu^2 + \tfrac12(4m)u^2 = \tfrac52mu^2\). After: \(\tfrac12m\cdot\tfrac{121}{25}u^2 + \tfrac12(4m)\cdot\tfrac{1}{25}u^2 = \tfrac{121+4}{50}mu^2 = \tfrac52mu^2\) ✓.</p>
+<p class="answer">Answer: A, \(v_A = -\tfrac{11}5u\), \(v_B = -\tfrac15u\)</p></div>
+<div class="note"><p>D (\(-u\) and \(u\)) conserves energy but not momentum: it would only be right for equal masses. B (both stop) needs zero total momentum.</p></div>
+
+<!-- ============================================================ -->
+<h2 id="ex-e1708-q9">Question 9: Force on the axle of a swing</h2>
+<p><b>Asked:</b> a swing of length \(L\) (massless rods) turns about O. The child (mass \(M\)) is a uniform rod of length \(L/3\) along the swing rods, from \(2L/3\) to \(L\) below O, with \(I_O = \tfrac{19}{27}ML^2\). The swing is released with the centre of mass \(h\) above its lowest position. Find the force on the bearing at the lowest point.</p>
+<p><b>Idea:</b> energy conservation gives \(\omega\) at the bottom. At the bottom the centre of mass moves in a circle of radius \(r_{cm}\), so the bearing must provide weight plus centripetal force: \(F - Mg = M\omega^2r_{cm}\). (At the bottom the gravity torque is zero, so there is no tangential acceleration.)</p>
+<div class="example"><p class="h">Solution</p>
+<p>Centre of mass: \(r_{cm} = \tfrac23L + \tfrac16L = \tfrac56L\). (Check \(I_O = \tfrac1{12}M\left(\tfrac L3\right)^2 + M\left(\tfrac56L\right)^2 = \tfrac{76}{108}ML^2 = \tfrac{19}{27}ML^2\) ✓.)</p>
+<p>Energy: \(Mgh = \tfrac12I_O\omega^2\Rightarrow\omega^2 = \dfrac{2Mgh}{\tfrac{19}{27}ML^2} = \dfrac{54}{19}\dfrac{gh}{L^2}\).</p>
+<p>Bearing: \(F = Mg + M\omega^2r_{cm} = Mg + M\cdot\dfrac{54}{19}\dfrac{gh}{L^2}\cdot\dfrac56L = Mg\left(1 + \dfrac{45}{19}\dfrac hL\right)\).</p>
+<p class="answer">Answer: D, \(F = Mg\left(1 + \tfrac{45}{19}\tfrac hL\right)\)</p></div>
+<div class="note"><p>Option B, \(Mg(1 + 2h/L)\), is what you get for a point mass at distance \(L\) (\(v^2 = 2gh\), \(F = Mg + Mv^2/L\)). The extended child changes both \(I\) and \(r_{cm}\).</p></div>
+
+<!-- ============================================================ -->
+<h2 id="ex-e1708-q10">Question 10: Stick held up by a finger</h2>
+<p><b>Asked:</b> a uniform stick (mass \(m\), length \(L\)) stands on a frictionless bearing A at its lower end, tilted \(\theta\) from the vertical. A finger at the top end pushes with a horizontal force \(F\) to hold it still. Find \(F\).</p>
+<p><b>Idea:</b> static equilibrium: the net torque about A is zero. Taking torques about the bearing removes the unknown bearing force.</p>
+<div class="example"><p class="h">Solution</p>
+<p>Gravity acts at the middle; its lever arm (horizontal distance from A) is \(\tfrac L2\sin\theta\): torque \(mg\tfrac L2\sin\theta\).</p>
+<p>The horizontal force acts at the top; its lever arm (vertical distance from A) is \(L\cos\theta\): torque \(FL\cos\theta\).</p>
+<p>Balance: \(FL\cos\theta = mg\tfrac L2\sin\theta\Rightarrow F = \tfrac12mg\tan\theta\).</p>
+<p class="answer">Answer: D, \(F = \tfrac12mg\tan\theta\)</p></div>
+
+<!-- ============================================================ -->
+<h2 id="ex-e1708-q11">Question 11: Angular acceleration of the falling stick</h2>
+<p><b>Asked:</b> the finger is removed and the stick swings down around A (through the bottom and up the other side). Which graph shows the angular acceleration against the angle? The figure defines the positive rotation as clockwise, the same way \(\theta\) grows from the upward vertical. Graphs: A is \(+\sin\), B is \(-\sin\), C is \(+\cos\)-like with a minimum at \(\pi\), D has a maximum at \(\pi\).</p>
+<p><b>Idea:</b> \(\tau = I\alpha\) about A, with \(I = \tfrac13mL^2\) for a rod about its end.</p>
+<div class="formula">\[ \alpha = \frac{mg\tfrac L2\sin\theta}{\tfrac13mL^2} = \frac{3g}{2L}\sin\theta \]</div>
+<div class="example"><p class="h">Solution</p>
+<p>The stick falls in the direction of growing \(\theta\) (clockwise, positive), so \(\alpha &gt; 0\) for \(0 &lt; \theta &lt; \pi\), largest when the stick is horizontal (\(\theta = \pi/2\)), zero when it hangs straight down (\(\theta = \pi\)) and negative on the way up the other side. The graphs run from about 0.8 rad to \(2\pi - 0.8\) rad, the swing from the release angle to the same height on the other side.</p>
+<p>This is \(+\sin\theta\): maximum at \(\pi/2\), minimum at \(3\pi/2\).</p>
+<p class="answer">Answer: A</p></div>
+<div class="note"><p>Figure B is the same curve with the wrong sign. Check the direction arrow in the figure before you choose.</p></div>
+
+<!-- ============================================================ -->
+<h2 id="ex-e1708-q12">Question 12: Name the four processes</h2>
+<p><b>Asked:</b> a cycle for a monatomic ideal gas, a→b→c→d→a. a→b is horizontal (constant \(p\)), b→c a falling curve, c→d vertical (constant \(V\)), d→a a steeper curve back up to a. Given \(T_b = T_c\), \(T_d \ne T_a\), and no heat exchange in d→a. Name the processes.</p>
+<figure><svg width="230" height="140" viewBox="0 0 230 140" font-family="Inter,sans-serif" font-size="11">
+<line x1="30" y1="125" x2="220" y2="125" stroke="#333"/><line x1="30" y1="125" x2="30" y2="8" stroke="#333"/>
+<text x="212" y="138">V</text><text x="18" y="14">p</text>
+<path d="M 60 25 L 110 25" stroke="#1f5fa8" stroke-width="2"/><path d="M 110 25 Q 150 50 200 70" fill="none" stroke="#1f5fa8" stroke-width="2"/>
+<path d="M 200 70 L 200 105" stroke="#1f5fa8" stroke-width="2"/><path d="M 200 105 Q 90 90 60 25" fill="none" stroke="#1f5fa8" stroke-width="2"/>
+<text x="54" y="20">a</text><text x="108" y="20">b</text><text x="205" y="70">c</text><text x="205" y="110">d</text>
+</svg><figcaption>a→b isobaric, b→c isothermal, c→d isochoric, d→a adiabatic.</figcaption></figure>
+<div class="example"><p class="h">Solution</p>
+<ul>
+<li>a→b: constant pressure, <b>isobaric</b>.</li>
+<li>b→c: \(T_b = T_c\) and a smooth curve: <b>isothermal</b> (\(pV\) = const).</li>
+<li>c→d: constant volume, <b>isochoric</b>.</li>
+<li>d→a: no heat exchanged: <b>adiabatic</b>. It cannot be isothermal because \(T_d\ne T_a\).</li>
+</ul>
+<p class="answer">Answer: A (isobaric, isothermal, isochoric, adiabatic)</p></div>
+<div class="tip"><p>An adiabat is steeper than an isotherm in the pV-diagram (\(pV^\gamma\) = const with \(\gamma &gt; 1\)), which fits the picture: d→a climbs more steeply than b→c falls.</p></div>
+
+<!-- ============================================================ -->
+<h2 id="ex-e1708-q13">Question 13: Pressure in state c</h2>
+<p><b>Asked:</b> \(n = 1.50\) mol, \(T_b = 120\,^\circ\text{C}\), \(V_c = 2.50\) L. Find \(p_c\).</p>
+<p><b>Idea:</b> b→c is isothermal, so \(T_c = T_b = 393.15\) K. Then the ideal gas law.</p>
+<div class="example"><p class="h">Solution</p>
+<p>\(p_c = \dfrac{nRT_c}{V_c} = \dfrac{1.50\cdot8.314\cdot393.15}{2.50\cdot10^{-3}} = 1.96\cdot10^6\) Pa.</p>
+<p class="answer">Answer: A, \(1.96\cdot10^6\) Pa</p></div>
+<div class="note"><p>Units: kelvin, not °C (with 120 you get \(0.599\cdot10^6\) Pa, option B), and m³, not litres (with 2.50 you get 1960 Pa, option C).</p></div>
+
+<!-- ============================================================ -->
+<h2 id="ex-e1708-q14">Question 14: In which processes does heat go in?</h2>
+<p><b>Idea:</b> first law \(Q = \Delta U + W\), with \(\Delta U = \tfrac32nR\Delta T\) for a monatomic gas and \(W\) = area under the path (positive when \(V\) grows).</p>
+<div class="example"><p class="h">Solution</p>
+<ul>
+<li>a→b, isobaric expansion: \(T\) rises (\(\Delta U&gt;0\)) and \(W&gt;0\), so \(Q = nC_p\Delta T &gt; 0\). Heat in.</li>
+<li>b→c, isothermal expansion: \(\Delta U = 0\), \(Q = W = nRT\ln(V_c/V_b) &gt; 0\). Heat in.</li>
+<li>c→d, isochoric pressure drop: \(W = 0\), \(T\) falls, \(Q = nC_V\Delta T &lt; 0\). Heat out.</li>
+<li>d→a, adiabatic: \(Q = 0\).</li>
+</ul>
+<p class="answer">Answer: A and B</p></div>
+
+<!-- ============================================================ -->
+<h2 id="ex-e1708-q15">Question 15: Best possible efficiency between the extreme temperatures</h2>
+<p><b>Asked:</b> \(V_a = 1.0\) L, \(V_b = 1.5\) L (and \(V_c = V_d = 2.50\) L, \(T_b = 393.15\) K from Q13). What efficiency could an ideal (Carnot) engine have between the lowest and highest temperature of this cycle?</p>
+<p><b>Idea:</b> the Carnot efficiency \(e = 1 - T_C/T_H\) uses the absolute minimum and maximum temperatures of the cycle. So first find where \(T\) is highest and lowest.</p>
+<div class="example long"><p class="h">Solution</p>
+<p><b>Where are the extremes?</b> \(T\) rises along a→b, is constant along b→c, falls along c→d, and rises along d→a (adiabatic compression heats the gas). So \(T_{max} = T_b = T_c\) and \(T_{min} = T_d\), <i>not</i> \(T_a\).</p>
+<p>\(T_{max} = 393.15\) K.</p>
+<p>a→b is isobaric: \(T_a = T_b\dfrac{V_a}{V_b} = 393.15\cdot\dfrac{1.0}{1.5} = 262.1\) K.</p>
+<p>d→a is adiabatic, so \(TV^{\gamma-1}\) is constant, with \(\gamma = \tfrac53\) (monatomic) and \(V_d = V_c = 2.50\) L:</p>
+<p>\(T_d = T_a\left(\dfrac{V_a}{V_d}\right)^{\gamma-1} = 262.1\cdot\left(\dfrac{1.0}{2.5}\right)^{2/3} = 262.1\cdot0.543 = 142.3\) K.</p>
+<p>\(e_{Carnot} = 1 - \dfrac{142.3}{393.15} = 0.64\).</p>
+<p class="answer">Answer: D, \(e = 0.64\)</p></div>
+<div class="note"><p>The trap is option A (0.33 = \(1 - 262/393\)): it takes \(T_a\) as the lowest temperature. But the gas is <i>colder</i> at d than at a, because d→a is an adiabatic compression that heats it. Check: \(p_d = nRT_d/V_d = 0.71\cdot10^6\) Pa, below \(p_c = 1.96\cdot10^6\) Pa, as the figure shows.</p></div>

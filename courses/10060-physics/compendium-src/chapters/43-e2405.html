@@ -1,0 +1,204 @@
+<h1 id="ex-e2405">Exam Summer 2024</h1>
+<p>Written exam in Physics (Polytechnical Foundation), course 10060, 23 May 2024: 2 hours, 14 multiple-choice questions, all aids but no internet. Wrong answers lower the grade, "Do not know" is neutral. Some questions have several correct options. Flashcards cite it as <span class="src">E2405</span>. This exam covers the spring semester: uncertainty, kinematics, scaling, forces, momentum and rotation.</p>
+<p>Try each question yourself before you read the solution. Numbers were checked in Python with \(g = 9.82\,\text{m/s}^2\).</p>
+
+<table>
+<tr><th>Q</th><th>Topic</th><th>Answer</th><th>Q</th><th>Topic</th><th>Answer</th></tr>
+<tr><td>1</td><td>Throw time with uncertainty</td><td>I</td><td>8</td><td>Forces on the top box</td><td>C (3)</td></tr>
+<tr><td>2</td><td>Size of the uncertainty terms</td><td>B, C, E</td><td>9</td><td>Forces on the middle box</td><td>F (6)</td></tr>
+<tr><td>3</td><td>Position from a v–t graph</td><td>I</td><td>10</td><td>Forces on the bottom box</td><td>E (5)</td></tr>
+<tr><td>4</td><td>When does a car turn?</td><td>C, D, E, F</td><td>11</td><td>2D collision, equal masses</td><td>B</td></tr>
+<tr><td>5</td><td>Identify a projectile</td><td>F</td><td>12</td><td>ω of a pulley vs y</td><td>C</td></tr>
+<tr><td>6</td><td>Natural scales</td><td>B, D, F, H</td><td>13</td><td>Disc dropped on a disc</td><td>D</td></tr>
+<tr><td>7</td><td>Forces on an incline</td><td>B, D, G</td><td>14</td><td>Rotating ball on a fibre</td><td>A</td></tr>
+</table>
+
+<!-- ============================================================ -->
+<h2 id="ex-e2405-q1">Question 1: When does the stone land? (with uncertainty)</h2>
+<p><b>Asked:</b> a stone is thrown straight up from \(h = 1.60\pm0.05\) m with \(v_0 = 4.20\pm0.05\) m/s; \(g = 9.82\pm0.01\,\text{m/s}^2\). The uncertainties are independent. When does it hit the ground, with uncertainty?</p>
+<p><b>Idea:</b> solve the equation of motion for \(t\), then propagate the uncertainties. For a function \(t(h, v_0, g)\) of independent inputs:</p>
+<div class="formula">\[ \delta t = \sqrt{\left(\frac{\partial t}{\partial h}\delta h\right)^2 + \left(\frac{\partial t}{\partial v_0}\delta v_0\right)^2 + \left(\frac{\partial t}{\partial g}\delta g\right)^2} \]</div>
+<div class="example long"><p class="h">Solution</p>
+<p><b>Value.</b> With up positive and the ground at 0: \(0 = h + v_0t - \tfrac12gt^2\). The positive root is</p>
+<p>\(t = \dfrac{v_0 + \sqrt{v_0^2 + 2gh}}{g}\). With \(s = \sqrt{4.20^2 + 2\cdot9.82\cdot1.60} = 7.005\) m/s: \(t = \dfrac{4.20 + 7.005}{9.82} = 1.1410\) s.</p>
+<p><b>Partial derivatives</b> (differentiate the formula, or nudge each input in Python):</p>
+<table>
+<tr><th>Input</th><th>\(\partial t/\partial x\)</th><th>Value</th><th>\(\times\,\delta x\)</th></tr>
+<tr><td>\(h\)</td><td>\(1/s\)</td><td>0.1428 s/m</td><td>0.0071 s</td></tr>
+<tr><td>\(v_0\)</td><td>\((1 + v_0/s)/g\)</td><td>0.1629 s²/m</td><td>0.0081 s</td></tr>
+<tr><td>\(g\)</td><td>\(h/(gs) - (v_0+s)/g^2\)</td><td>\(-0.0929\) s³/m</td><td>0.0009 s</td></tr>
+</table>
+<p>\(\delta t = \sqrt{0.0071^2 + 0.0081^2 + 0.0009^2} = 0.0109\) s.</p>
+<p><b>Rounding.</b> The uncertainty starts with a 1, so keep two significant digits: \(\delta t = 0.011\) s, and give \(t\) to the same decimal place.</p>
+<p class="answer">Answer: I, \(t = 1.141\pm0.011\) s</p></div>
+<div class="note"><p>A (\(1.14\pm0.01\) s) is the same result rounded to one digit; the course rule keeps two digits when the first digit of the uncertainty is 1. F (\(-0.286\) s) is the negative root of the quadratic: a time before the throw, not physical.</p></div>
+
+<!-- ============================================================ -->
+<h2 id="ex-e2405-q2">Question 2: Which input gives the largest uncertainty?</h2>
+<p><b>Asked:</b> with \(\delta t(h)\), \(\delta t(v)\), \(\delta t(g)\) the three contributions from Question 1, which inequalities hold?</p>
+<div class="example"><p class="h">Solution</p>
+<p>From the table above: \(\delta t(h) = 0.0071\) s, \(\delta t(v) = 0.0081\) s, \(\delta t(g) = 0.0009\) s.</p>
+<ul>
+<li>A \(\delta t(h) &gt; \delta t(v)\): false. B \(\delta t(h) &lt; \delta t(v)\): true.</li>
+<li>C \(\delta t(h) &gt; \delta t(g)\): true. D: false.</li>
+<li>E \(\delta t(v) &gt; \delta t(g)\): true. F: false.</li>
+</ul>
+<p class="answer">Answer: B, C and E</p></div>
+<div class="tip"><p>Quick sense check with relative uncertainties: \(g\) is known to 0.1 %, \(v_0\) to 1.2 %, \(h\) to 3 %. But \(h\) is not automatically the biggest term: the sensitivity \(\partial t/\partial x\) matters too. Here \(h\) and \(v_0\) are close, so you have to compute.</p></div>
+
+<!-- ============================================================ -->
+<h2 id="ex-e2405-q3">Question 3: Position from a velocity graph</h2>
+<p><b>Asked:</b> \(v = 4\) m/s constant from 0 to 4 s, then rising linearly to 10 m/s at \(t = 10\) s. \(x(0) = 10.0\) m. Find \(x(10\,\text{s})\).</p>
+<p><b>Idea:</b> displacement = area under the \(v\)–\(t\) graph. Position = start position + displacement.</p>
+<div class="formula">\[ x(t) = x_0 + \int_0^t v\,dt \]</div>
+<div class="example"><p class="h">Solution</p>
+<p>0–4 s: rectangle \(4\cdot4 = 16\) m. 4–10 s: trapezoid \(\tfrac12(4+10)\cdot6 = 42\) m.</p>
+<p>\(x(10) = 10.0 + 16 + 42 = 68.0\) m.</p>
+<p class="answer">Answer: I, \(x = 68.0\) m</p></div>
+<div class="note"><p>58.0 m (option G) is the displacement alone: it forgets the start position \(x_0 = 10\) m.</p></div>
+
+<!-- ============================================================ -->
+<h2 id="ex-e2405-q4">Question 4: When does the car turn?</h2>
+<p><b>Asked:</b> six pairs of arrows \(\vec v\), \(\vec a\) for a car. \(\vec v\) always points up (forward). \(\vec a\): A forward, B backward, C to the left, D to the right, E forward-left, F backward-left. In which cases does the car turn?</p>
+<p><b>Idea:</b> split \(\vec a\) into a part along \(\vec v\) (changes the speed) and a part perpendicular to \(\vec v\) (changes the direction). The car turns whenever the perpendicular part is not zero.</p>
+<div class="formula">\[ a_\parallel = \frac{dv}{dt}\ \text{(speed)},\qquad a_\perp = \frac{v^2}{r}\ \text{(direction)} \]</div>
+<div class="example"><p class="h">Solution</p>
+<ul>
+<li>A: \(\vec a\parallel\vec v\): speeds up, straight line.</li>
+<li>B: \(\vec a\) opposite \(\vec v\): brakes, straight line.</li>
+<li>C, D: \(\vec a\perp\vec v\): turns left / right at constant speed.</li>
+<li>E: turns left while speeding up. F: turns left while braking.</li>
+</ul>
+<p class="answer">Answer: C, D, E and F</p></div>
+
+<!-- ============================================================ -->
+<h2 id="ex-e2405-q5">Question 5: Which throw lands at the red dot?</h2>
+<p><b>Asked:</b> nine trajectories from the origin, speeds 10, 11, 12 m/s and angles 40°, 50°, 60°, no air resistance. The red dot is at \(x\approx10.7\) m on the ground. Which throw is it?</p>
+<p><b>Idea:</b> for a launch and landing at the same height,</p>
+<div class="formula">\[ R = \frac{v_0^2\sin2\theta}{g},\qquad H = \frac{(v_0\sin\theta)^2}{2g} \]</div>
+<div class="example"><p class="h">Solution</p>
+<table>
+<tr><th>\(v_0\) (m/s)</th><th>40°: R, H</th><th>50°: R, H</th><th>60°: R, H</th></tr>
+<tr><td>10</td><td>10.03, 2.10</td><td>10.03, 2.99</td><td>8.82, 3.82</td></tr>
+<tr><td>11</td><td>12.13, 2.55</td><td>12.13, 3.62</td><td>10.67, 4.62</td></tr>
+<tr><td>12</td><td>14.44, 3.03</td><td>14.44, 4.30</td><td>12.70, 5.50</td></tr>
+</table>
+<p>Only 11 m/s at 60° lands near 10.7 m (and its top, 4.6 m, matches the curve that ends at the dot).</p>
+<p class="answer">Answer: F, 11 m/s and 60°</p></div>
+<div class="note"><p>40° and 50° give the same range (complementary angles: \(\sin80^\circ = \sin100^\circ\)), so two curves end at each of 10.0, 12.1 and 14.4 m. The 60° throws land alone, which is why the dot can be identified.</p></div>
+
+<!-- ============================================================ -->
+<h2 id="ex-e2405-q6">Question 6: Natural scales for length and time</h2>
+<p><b>Asked:</b> the model \(a = f(m, v, L, g, F)\). Which are natural scales of length \(\lambda\) and time \(\tau\)? Options: \(\lambda = v,\ L,\ vL,\ v^2/g\); \(\tau = L/g,\ L/v,\ v/L,\ \sqrt{mL/F}\).</p>
+<p><b>Idea:</b> a natural scale is a combination of the model's parameters with the right unit. Check the dimensions of each option: \([v] = \text{m/s}\), \([g] = \text{m/s}^2\), \([F] = \text{kg\,m/s}^2\).</p>
+<div class="example"><p class="h">Solution</p>
+<table>
+<tr><th>Option</th><th>Unit</th><th>Scale?</th></tr>
+<tr><td>A \(\lambda = v\)</td><td>m/s</td><td>no</td></tr>
+<tr><td>B \(\lambda = L\)</td><td>m</td><td>length ✓</td></tr>
+<tr><td>C \(\lambda = vL\)</td><td>m²/s</td><td>no</td></tr>
+<tr><td>D \(\lambda = v^2/g\)</td><td>(m²/s²)/(m/s²) = m</td><td>length ✓</td></tr>
+<tr><td>E \(\tau = L/g\)</td><td>m/(m/s²) = s²</td><td>no (\(\sqrt{L/g}\) would be)</td></tr>
+<tr><td>F \(\tau = L/v\)</td><td>s</td><td>time ✓</td></tr>
+<tr><td>G \(\tau = v/L\)</td><td>1/s</td><td>no</td></tr>
+<tr><td>H \(\tau = \sqrt{mL/F}\)</td><td>\(\sqrt{\text{kg\,m}/(\text{kg\,m/s}^2)}\) = s</td><td>time ✓</td></tr>
+</table>
+<p class="answer">Answer: B, D, F and H</p></div>
+<div class="note"><p>E is the trap: \(L/g\) looks like the pendulum time, but the pendulum time is \(\sqrt{L/g}\). Always write out the units.</p></div>
+
+<!-- ============================================================ -->
+<h2 id="ex-e2405-q7">Question 7: Force diagram for a box on a smooth incline</h2>
+<p><b>Asked:</b> a box is pulled up a <i>smooth</i> incline by a constant force \(\vec T\) along the slope. Seven arrows A–G: A straight up, B up along the slope, C horizontal right, D straight down, E down along the slope, F horizontal left, G perpendicular to the slope (up and a little left). Which belong in the force diagram?</p>
+<div class="example"><p class="h">Solution</p>
+<p>List the things that touch the box, plus gravity:</p>
+<ul>
+<li>Gravity: straight down, D.</li>
+<li>The rope: \(\vec T\) up along the slope, B.</li>
+<li>The incline: a normal force perpendicular to the surface, G. Smooth means no friction, so E is not there.</li>
+</ul>
+<p class="answer">Answer: B, D and G</p></div>
+<div class="note"><p>Do not draw "the component of gravity along the slope" as an extra force (E): it is part of D. And the normal force is perpendicular to the surface, not vertical (A).</p></div>
+
+<!-- ============================================================ -->
+<h2 id="ex-e2405-q8">Question 8: How many forces act on the top box?</h2>
+<p><b>Asked:</b> three boxes are stacked, \(m_1\) on \(m_2\) on \(m_3\) on the floor. A force \(\vec F\) pulls the middle box to the right. All contact surfaces are rough, and the three boxes accelerate to the right together. How many forces act on \(m_1\)?</p>
+<p><b>Idea:</b> count one force per contact (normal force and friction are counted separately) plus gravity. A box that accelerates needs a net force in that direction.</p>
+<div class="example"><p class="h">Solution</p>
+<p>\(m_1\) touches only \(m_2\).</p>
+<ol>
+<li>Gravity \(m_1g\), down.</li>
+<li>Normal force from \(m_2\), up.</li>
+<li>Static friction from \(m_2\), to the right. It is the only horizontal force, and \(m_1\) accelerates right, so it must be there.</li>
+</ol>
+<p class="answer">Answer: C, exactly three forces</p></div>
+
+<!-- ============================================================ -->
+<h2 id="ex-e2405-q9">Question 9: How many forces act on the middle box?</h2>
+<div class="example"><p class="h">Solution</p>
+<p>\(m_2\) touches \(m_1\) (above), \(m_3\) (below) and is pulled by \(\vec F\).</p>
+<ol>
+<li>Gravity \(m_2g\), down.</li>
+<li>The pull \(\vec F\), right.</li>
+<li>Normal force from \(m_1\), down (\(m_1\) rests on it).</li>
+<li>Friction from \(m_1\), left (Newton's 3rd law partner of the force that drags \(m_1\) right).</li>
+<li>Normal force from \(m_3\), up.</li>
+<li>Friction from \(m_3\), left: \(m_2\) drags \(m_3\) to the right, so \(m_3\) pushes back on \(m_2\) to the left.</li>
+</ol>
+<p class="answer">Answer: F, exactly six forces</p></div>
+<div class="note"><p>Options B and C both read "three forces" in the exam (a typo); neither is right.</p></div>
+
+<!-- ============================================================ -->
+<h2 id="ex-e2405-q10">Question 10: How many forces act on the bottom box?</h2>
+<div class="example"><p class="h">Solution</p>
+<p>\(m_3\) touches \(m_2\) (above) and the floor (below).</p>
+<ol>
+<li>Gravity \(m_3g\), down.</li>
+<li>Normal force from \(m_2\), down.</li>
+<li>Friction from \(m_2\), right (this drives \(m_3\) forward).</li>
+<li>Normal force from the floor, up.</li>
+<li>Kinetic friction from the floor, left (the floor is rough and the box slides on it).</li>
+</ol>
+<p class="answer">Answer: E, exactly five forces</p></div>
+<div class="tip"><p>Method for all three: go round each box and name every body that touches it. Each touching body gives a normal force, and a friction force if the surface is rough and something drags along it. Then add gravity and any applied force. Never add "ma" as a force.</p></div>
+
+<!-- ============================================================ -->
+<h2 id="ex-e2405-q11">Question 11: 2D collision of equal masses</h2>
+<p><b>Asked:</b> particles A and B with equal masses collide. Before: \(\vec v_A\) points down-right, \(\vec v_B\) up-right, equally long. After: \(\vec v_A'\) points up-right with the same length. Which arrow is \(\vec v_B'\)? (A up-right, B down-right, C down-left, D up-left.)</p>
+<p><b>Idea:</b> momentum is conserved as a vector. With equal masses the masses cancel: \(\vec v_A + \vec v_B = \vec v_A' + \vec v_B'\).</p>
+<div class="example"><p class="h">Solution</p>
+<p>Take the arrows as \(\vec v_A = (1,-1)\), \(\vec v_B = (1,1)\), \(\vec v_A' = (1,1)\) (in the same units).</p>
+<p>\(\vec v_B' = \vec v_A + \vec v_B - \vec v_A' = (2, 0) - (1,1) = (1,-1)\): down-right, same length.</p>
+<p>The particles have simply swapped velocities, as in a head-on elastic collision of equal masses.</p>
+<p class="answer">Answer: B (down-right)</p></div>
+
+<!-- ============================================================ -->
+<h2 id="ex-e2405-q12">Question 12: Angular velocity of a pulley against the box's position</h2>
+<p><b>Asked:</b> a box (mass \(m\)) falls from rest and turns a frictionless pulley (mass \(M\)) via a string that does not slip. \(y\) is the box's position, measured downward. Which curve shows \(\omega(y)\)? (A straight line, B rising ever faster, C \(\sqrt{\ }\)-shaped, steep at first then flattening, D S-shaped, E flat then shooting up.)</p>
+<p><b>Idea:</b> all forces are constant, so the box has a constant acceleration \(a\). With constant acceleration from rest, \(v^2 = 2ay\). No slipping means \(v = \omega r\).</p>
+<div class="formula">\[ a = \frac{mg}{m + I/r^2},\qquad \omega = \frac vr = \frac{\sqrt{2ay}}{r}\ \propto\ \sqrt y \]</div>
+<div class="example"><p class="h">Solution</p>
+<p>\(\omega\propto\sqrt y\): zero at \(y = 0\), with an infinitely steep start that flattens out. The box hangs on the side that makes the pulley turn in the positive (clockwise) direction, so \(\omega &gt; 0\).</p>
+<p class="answer">Answer: C</p></div>
+<div class="note"><p>\(\omega\) is linear in <i>time</i> (\(\omega = \alpha t\)), so A is the graph of \(\omega(t)\), not \(\omega(y)\). Read the axis label.</p></div>
+
+<!-- ============================================================ -->
+<h2 id="ex-e2405-q13">Question 13: Disc dropped onto a spinning disc</h2>
+<p><b>Asked:</b> a disc with \(I_1\) spins at \(\omega_1\) on a smooth surface. A non-spinning disc \(I_2\) is placed on top. After a while they spin together at \(\omega_2 = \tfrac35\omega_1\). Find \(I_2\).</p>
+<p><b>Idea:</b> friction between the discs is internal; the smooth surface gives no torque about the axis. So angular momentum is conserved (a rotational completely inelastic collision; kinetic energy is lost to friction).</p>
+<div class="formula">\[ I_1\omega_1 = (I_1 + I_2)\,\omega_2 \]</div>
+<div class="example"><p class="h">Solution</p>
+<p>\(I_1\omega_1 = (I_1+I_2)\cdot\tfrac35\omega_1\Rightarrow I_1 + I_2 = \tfrac53I_1\Rightarrow I_2 = \tfrac23I_1\).</p>
+<p class="answer">Answer: D, \(I_2 = \tfrac23I_1\)</p></div>
+<div class="note"><p>Energy is <i>not</i> conserved here: \(K_2/K_1 = \dfrac{(I_1+I_2)\omega_2^2}{I_1\omega_1^2} = \tfrac53\cdot\tfrac9{25} = \tfrac35\). Using energy conservation gives a wrong \(I_2\).</p></div>
+
+<!-- ============================================================ -->
+<h2 id="ex-e2405-q14">Question 14: How thick must the carbon fibre be?</h2>
+<p><b>Asked:</b> a 50 kg ball on a carbon-fibre rod of length \(R = 1.0\) m spins in a horizontal circle at \(v = 100\) m/s. The fibre breaks above \(\sigma_{max} = 1600\) MPa (stress = force/area). What is the smallest diameter?</p>
+<p><b>Idea:</b> the rod must supply the centripetal force. That force divided by the cross-section area must stay below \(\sigma_{max}\).</p>
+<div class="formula">\[ F = \frac{mv^2}{R},\qquad A = \frac{F}{\sigma_{max}} = \frac{\pi d^2}{4}\quad\Rightarrow\quad d = \sqrt{\frac{4mv^2}{\pi R\sigma_{max}}} \]</div>
+<div class="example"><p class="h">Solution</p>
+<p>\(F = \dfrac{50\cdot100^2}{1.0} = 5.0\cdot10^5\) N.</p>
+<p>\(A = \dfrac{5.0\cdot10^5}{1600\cdot10^6} = 3.125\cdot10^{-4}\,\text{m}^2\).</p>
+<p>\(d = \sqrt{\dfrac{4\cdot3.125\cdot10^{-4}}{\pi}} = 0.0199\) m \(= 2.0\) cm.</p>
+<p class="answer">Answer: A, \(d = 2.0\) cm</p></div>
+<div class="note"><p>Use \(A = \pi d^2/4 = \pi r^2\), not \(\pi d^2\) (that gives 1.0 cm, option B). MPa = \(10^6\) Pa = \(10^6\,\text{N/m}^2\).</p></div>

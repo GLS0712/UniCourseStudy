@@ -1,0 +1,289 @@
+<h1 id="rot">Rotation</h1>
+<p>This chapter covers spring lectures 11 and 12, "Rotation 1" and "Rotation 2" (textbook ch. 10 and 11). The central idea of both lectures: <b>split every motion into the motion of the centre of mass and a rotation about the centre of mass</b>. The centre of mass moves as if all the mass and all the external forces were there (\(M\vec a_\text{cm} = \sum\vec F_\text{ext}\)). The rotation follows its own copy of Newton's laws, with angle for position, moment of inertia for mass and torque for force (\(I_\text{cm}\alpha = \sum\tau_\text{cm}\)). Almost every formula in this chapter is a translation formula you already know, written in rotation letters.</p>
+
+<h2 id="rot-kinematics">Angular quantities and rotation kinematics</h2>
+<p>A <b>rigid body</b> (stift legeme) keeps its shape: when it turns about a fixed axis, every part of it turns through the same angle in the same time. So one angle describes the whole body:</p>
+<table>
+<tr><th>Quantity</th><th>Danish</th><th>Definition</th><th>Unit</th><th>Translation partner</th></tr>
+<tr><td>Angle (angular position)</td><td>vinkel</td><td>\(\theta = s/r\)</td><td>rad</td><td>\(x\)</td></tr>
+<tr><td>Angular velocity</td><td>vinkelhastighed</td><td>\(\omega = d\theta/dt\)</td><td>rad/s</td><td>\(v = dx/dt\)</td></tr>
+<tr><td>Angular acceleration</td><td>vinkelacceleration</td><td>\(\alpha = d\omega/dt = d^2\theta/dt^2\)</td><td>rad/s²</td><td>\(a = dv/dt\)</td></tr>
+</table>
+<p>The angle must be in <b>radians</b>: \(\theta = s/r\) is arc length over radius, so one full turn is \(2\pi\) rad. Machines are usually given in revolutions per minute (rpm, omdrejninger pr. minut) or per second:</p>
+<div class="formula">\[ \omega = 2\pi f = \frac{2\pi}{T}, \qquad \omega\,[\text{rad/s}] = \frac{2\pi\cdot \text{rpm}}{60} \]</div>
+<p>With <b>constant angular acceleration</b> the equations are exactly the constant-acceleration equations with \(x\to\theta\), \(v\to\omega\), \(a\to\alpha\):</p>
+<div class="formula">\[ \omega = \omega_0 + \alpha t, \qquad \theta - \theta_0 = \omega_0 t + \tfrac12\alpha t^2, \qquad \omega^2 = \omega_0^2 + 2\alpha(\theta - \theta_0) \]</div>
+<p>As in 1D, the last one has no time in it, and for a general (non-constant) \(\alpha(t)\) you integrate: \(\omega(t) = \omega_0 + \int_0^t\alpha\,dt\), \(\theta(t) = \theta_0 + \int_0^t\omega\,dt\).</p>
+<div class="example"><p class="h">Example: a fan that is switched off</p>
+<p>A fan turns at 300 rpm and slows down uniformly to rest in 10 s. How many turns does it make while stopping?</p>
+<p>\(\omega_0 = 2\pi\cdot 300/60 = 31.4\) rad/s. \(\alpha = (0 - 31.4)/10 = -3.14\) rad/s². \(\theta = \omega_0t + \tfrac12\alpha t^2 = 314.2 - 157.1 = 157.1\) rad (or \(\tfrac12(\omega_0 + \omega)t\)). In turns: \(157.1/(2\pi)\).</p>
+<p class="answer">θ = 157 rad = 25 turns</p></div>
+
+<h3 id="rot-linear">Linear and angular quantities for a point at radius r</h3>
+<p>A point at distance \(r\) from the axis moves along a circle. Differentiating the arc length \(s = r\theta\) gives its speed and its tangential acceleration; the radial (centripetal) acceleration is the one from circular motion:</p>
+<div class="formula">\[ v = r\omega, \qquad a_\text{tan} = \frac{dv}{dt} = r\alpha, \qquad a_\text{rad} = a_c = \frac{v^2}{r} = \omega^2 r = v\omega \]</div>
+<p>All points share \(\omega\) and \(\alpha\), but \(v\), \(a_\text{tan}\) and \(a_\text{rad}\) grow with the distance from the axis. The total acceleration is \(a = \sqrt{a_\text{tan}^2 + a_\text{rad}^2}\). With constant angular speed, \(a_\text{tan} = 0\) but \(a_\text{rad}\) is not.</p>
+<div class="example"><p class="h">Quiz: two points on a disc (lecture 11)</p>
+<p>Point A is three times as far from the axis as point B. B has speed \(v\). Both have the same \(\omega\), so \(v_A = 3r_B\,\omega = 3v\). (Their centripetal accelerations differ by the same factor 3, since \(a_c = \omega^2r\).)</p>
+<p class="answer">v_A = 3v (option B)</p></div>
+<div class="example"><p class="h">Example: accelerations of a point on a wheel</p>
+<p>A point 0.20 m from the axis, at an instant where \(\omega = 10\) rad/s and \(\alpha = 4.0\) rad/s². \(v = 0.20\cdot10 = 2.0\) m/s, \(a_\text{tan} = 0.20\cdot 4.0 = 0.80\) m/s², \(a_\text{rad} = 10^2\cdot0.20 = 20\) m/s², \(a = \sqrt{0.80^2 + 20^2}\).</p>
+<p class="answer">a ≈ 20.0 m/s², almost entirely radial</p></div>
+<div class="note"><p><b>Radians only.</b> \(v = r\omega\) and \(a = r\alpha\) are only true with \(\omega\) in rad/s. A centrifuge at 10000 rpm has \(\omega = 2\pi\cdot10000/60 = 1047\) rad/s, not 10000 and not 167.</p></div>
+
+<h2 id="rot-inertia">Moment of inertia</h2>
+<p>The <b>moment of inertia</b> (inertimoment) \(I\) is the rotational partner of mass: it measures how hard it is to change the rotation. It depends not just on the mass but on <b>how far the mass is from the axis</b>, squared. For point masses and for a continuous body:</p>
+<div class="formula">\[ I = \sum_i m_i r_i^2, \qquad I = \int r_\perp^2\,dm = \int_V \rho(\vec r)\,r_\perp^2\,dV \;\Big(= \frac MV\int_V r_\perp^2\,dV \text{ for constant density}\Big) \]</div>
+<p>\(r_\perp\) is the perpendicular distance to the rotation axis (not to the origin). Unit kg·m². A single point mass \(m\) at distance \(r\) has \(I = mr^2\). Where does \(r^2\) come from? The kinetic energy of the pieces is \(\sum\tfrac12m_iv_i^2 = \sum\tfrac12m_i(r_i\omega)^2 = \tfrac12\big(\sum m_ir_i^2\big)\omega^2\): one factor \(r\) from the speed, squared.</p>
+<div class="note"><p><b>I belongs to an axis.</b> The same body has different moments of inertia about different axes. Always say (and check) which axis. Mass far from the axis counts the most; mass on the axis counts nothing.</p></div>
+<div class="example"><p class="h">Quiz: dumbbell (lecture 11)</p>
+<p>Two point masses \(m\), a distance \(2L\) apart, axis A through the middle. Each mass is at \(r = L\): \(I = mL^2 + mL^2\).</p>
+<p class="answer">I = 2mL² (option C)</p></div>
+<div class="example"><p class="h">Quiz: which axis gives the largest I? (lecture 11)</p>
+<p>Two masses \(m\) on a massless rod of length \(r\). (a) Axis in the middle: \(2m(r/2)^2 = 0.50\,mr^2\). (b) Axis at \(r/5\) from one end: \(m(r/5)^2 + m(4r/5)^2 = \tfrac{17}{25}mr^2 = 0.68\,mr^2\). (c) Axis through one mass: \(0 + mr^2 = 1.00\,mr^2\).</p>
+<p class="answer">(c) is largest; the middle axis (a) gives the smallest</p></div>
+<h3 id="rot-rod-integral">Calculating I: the uniform rod</h3>
+<p>A thin uniform rod with mass \(M\) and length \(L\) has \(dm = (M/L)\,dx\). Put the axis at distance \(h\) from one end, so \(x\) runs from \(-h\) to \(L-h\) (lecture 11):</p>
+<div class="formula">\[ I = \int_{-h}^{L-h}x^2\frac ML\,dx = \frac{M}{3L}\Big[(L-h)^3 + h^3\Big] = M\Big(\frac{L^2}{3} - Lh + h^2\Big) \]</div>
+<p>About one end (\(h = 0\)): \(I = \tfrac13ML^2\). About the centre (\(h = L/2\)): \(I = \tfrac1{12}ML^2\), four times smaller, because less mass is far out.</p>
+<h3 id="rot-inertia-table">Table of moments of inertia</h3>
+<p>These are the textbook values shown in lecture 11 (Figure 10.20). Learn the common ones; the rest you look up.</p>
+<table>
+<tr><th>Body (mass M)</th><th>Axis</th><th>I</th></tr>
+<tr><td>Point mass at distance r</td><td>any</td><td>\(Mr^2\)</td></tr>
+<tr><td>Thin ring / hoop / thin-walled cylinder, radius R</td><td>symmetry axis</td><td>\(MR^2\)</td></tr>
+<tr><td>Thick-walled (hollow) cylinder, radii \(R_1, R_2\)</td><td>symmetry axis</td><td>\(\tfrac12M(R_1^2 + R_2^2)\)</td></tr>
+<tr><td>Solid cylinder or disc, radius R</td><td>symmetry axis</td><td>\(\tfrac12MR^2\)</td></tr>
+<tr><td>Solid cylinder, radius R, length L</td><td>through centre, ⊥ to the axis</td><td>\(\tfrac14MR^2 + \tfrac1{12}ML^2\)</td></tr>
+<tr><td>Thin rod, length L</td><td>through centre, ⊥ to rod</td><td>\(\tfrac1{12}ML^2\)</td></tr>
+<tr><td>Thin rod, length L</td><td>through one end, ⊥ to rod</td><td>\(\tfrac13ML^2\)</td></tr>
+<tr><td>Solid sphere, radius R</td><td>any diameter</td><td>\(\tfrac25MR^2\)</td></tr>
+<tr><td>Thin spherical shell, radius R</td><td>any diameter</td><td>\(\tfrac23MR^2\)</td></tr>
+<tr><td>Hoop, radius R</td><td>any diameter</td><td>\(\tfrac12MR^2\)</td></tr>
+<tr><td>Thin plate (slab), sides a, b</td><td>⊥ through centre</td><td>\(\tfrac1{12}M(a^2 + b^2)\)</td></tr>
+</table>
+<p>Write them as \(I = cMR^2\): the factor \(c\) tells how far out the mass sits on average. Ring \(c = 1\) (all mass at R), solid cylinder \(c = \tfrac12\), solid sphere \(c = \tfrac25\) (much mass near the centre). Moments of inertia about the <b>same axis add</b>, so composite bodies are sums (and a hole is subtracted).</p>
+
+<h2 id="rot-parallel">Centre of mass and the parallel-axis theorem</h2>
+<p>The <b>centre of mass</b> (massemidtpunkt) is the mass-weighted average position:</p>
+<div class="formula">\[ \vec r_\text{cm} = \frac{m_1\vec r_1 + m_2\vec r_2 + \dots + m_N\vec r_N}{m_1 + m_2 + \dots + m_N} = \frac{\sum m_i\vec r_i}{\sum m_i} \]</div>
+<p>For a homogeneous body with a symmetry axis or centre, the centre of mass lies on it (the middle of a rod, the centre of a disc or sphere). It does not have to lie inside the body (a donut, a high jumper arched over the bar).</p>
+<p>The lecture uses it to simplify inertia calculations. If you know \(I_\text{cm}\) about an axis through the centre of mass, the moment of inertia about any <b>parallel</b> axis a distance \(d\) away is</p>
+<div class="formula">\[ I_\parallel = I_\text{cm} + Md^2 \]</div>
+<p>\(M\) is the mass of the body, \(d\) the distance between the two parallel axes. The extra term is the moment of inertia of a point mass \(M\) at the centre of mass. Since \(Md^2 \ge 0\), <b>the axis through the centre of mass gives the smallest I</b> of all parallel axes.</p>
+<div class="example"><p class="h">Example: rod about its end from the centre value</p>
+<p>\(I_\text{cm} = \tfrac1{12}ML^2\), and the end is \(d = L/2\) from the centre: \(I = \tfrac1{12}ML^2 + M\tfrac{L^2}{4} = \tfrac{1+3}{12}ML^2\).</p>
+<p class="answer">I_end = ML²/3, the same as the direct integral</p></div>
+<div class="example"><p class="h">Quiz: rod with a ball at the end (lecture 11)</p>
+<p>A rod (mass \(M\), length \(L\)) turns about one end. At the other end sits a ball, a thin spherical shell with mass \(M\) and radius \(R = L/5\), so its centre is \(d = L + R = 1.2L\) from the axis.</p>
+<p>Rod: \(\tfrac13ML^2 = 0.333\,ML^2\). Ball: \(I_\text{cm} + Md^2 = \tfrac23M\big(\tfrac L5\big)^2 + M(1.2L)^2 = 0.027\,ML^2 + 1.44\,ML^2\). Sum: \(1.80\,ML^2\).</p>
+<p class="answer">I = 1.8 ML² (option B)</p></div>
+<div class="note"><p>Forgetting \(R\) in the distance (using \(d = L\)) gives \(1.36\,ML^2\), and treating the ball as a point mass at \(1.2L\) gives \(1.77\,ML^2\): the parallel-axis term \(Md^2\) is by far the biggest part. Measure \(d\) to the ball's <b>centre</b>.</p></div>
+<div class="example"><p class="h">Exam type: T-shaped pendulum (May 2017, Q8)</p>
+<p>A vertical rod (\(m\), \(L\)) hangs from its top end A. A horizontal rod (\(m\), \(L\)) is fixed at its middle to the lower end. Vertical rod about its end: \(\tfrac13mL^2 = \tfrac4{12}mL^2\). Horizontal rod: its centre is \(L\) below A, so \(\tfrac1{12}mL^2 + mL^2 = \tfrac{13}{12}mL^2\). Add (same axis).</p>
+<p class="answer">I_A = 17mL²/12 (option C). Without the mL² term you get 5mL²/12.</p></div>
+
+<h2 id="rot-energy">Rotational kinetic energy and energy conservation</h2>
+<p>A body rotating about a fixed axis has kinetic energy (rotationsenergi)</p>
+<div class="formula">\[ K_\text{rot} = \tfrac12 I\omega^2 \]</div>
+<p>It is just \(\sum\tfrac12m_iv_i^2\) with \(v_i = r_i\omega\) (see <a href="#rot-inertia">moment of inertia</a>). It is not a new kind of energy, only the kinetic energy of all the pieces. So it simply joins the energy equation from the energy chapters:</p>
+<div class="formula">\[ K_{1,\text{trans}} + K_{1,\text{rot}} + U_1 + W_\text{other} = K_{2,\text{trans}} + K_{2,\text{rot}} + U_2 \]</div>
+<p>The potential energy of an extended body is \(U = Mgy_\text{cm}\): use the height of the centre of mass. A body that turns about an axis through its own centre of mass has no change in \(U\).</p>
+<h3 id="rot-work-power">Work and power of a torque</h3>
+<p>A force applied tangentially at radius \(R\) does work \(F\cdot s = F\cdot R\theta\). With the torque \(\tau = FR\) (see <a href="#rot-torque">torque</a>):</p>
+<div class="formula">\[ W = \int_{\theta_1}^{\theta_2}\tau\,d\theta \;(= \tau\Delta\theta \text{ for constant } \tau), \qquad P = \tau\omega, \qquad W_\text{tot} = \Delta K_\text{rot} = \tfrac12I\omega_2^2 - \tfrac12I\omega_1^2 \]</div>
+<div class="example"><p class="h">Quiz: centrifuge rotor (lecture 11)</p>
+<p>A centrifuge rotor is a thick-walled hollow cylinder, \(M = 1\) kg, inner radius 5 cm, outer radius 6 cm, at 500 turns per second.</p>
+<p>\(I = \tfrac12M(R_1^2 + R_2^2) = \tfrac12\cdot1\cdot(0.05^2 + 0.06^2) = 3.05\cdot10^{-3}\) kg·m². \(\omega = 2\pi\cdot500 = 3142\) rad/s. \(K = \tfrac12\cdot3.05\cdot10^{-3}\cdot3142^2 = 1.51\cdot10^4\) J.</p>
+<p class="answer">K ≈ 15 kJ (option B)</p></div>
+<div class="example"><p class="h">Example: flywheel energy (lecture 11 card)</p>
+<p>A solid disc flywheel, \(M = 20\) kg, \(R = 0.30\) m, at 3000 rpm. \(I = \tfrac12MR^2 = 0.90\) kg·m², \(\omega = 2\pi\cdot3000/60 = 314.2\) rad/s. \(K = \tfrac12I\omega^2 = \tfrac12\cdot\tfrac12MR^2\omega^2 = \tfrac14MR^2\omega^2\).</p>
+<p class="answer">K = 44.4 kJ</p></div>
+<div class="example"><p class="h">Quiz: cable unwound from a drum (lecture 11, textbook example)</p>
+<p>A massless cable is wrapped around a solid cylinder (50 kg, diameter 0.120 m) on a fixed horizontal axle. You pull with \(F = 9.0\) N until 2.0 m of cable has come off. The cable does not slip. Find \(\omega\) and the cable speed.</p>
+<p>Work: \(W = Fs = 9.0\cdot2.0 = 18\) J, all of it to rotational energy (no height change, no friction). \(I = \tfrac12\cdot50\cdot0.060^2 = 0.090\) kg·m². \(\tfrac12I\omega^2 = 18 \Rightarrow \omega = \sqrt{2\cdot18/0.090} = 20\) rad/s. Cable speed = rim speed: \(v = R\omega = 0.060\cdot20\).</p>
+<p class="answer">ω = 20 rad/s, v = 1.2 m/s</p></div>
+<div class="note"><p>Use the <b>radius</b>, 0.060 m, not the diameter. Check with the torque: \(\tau = FR = 0.54\) N·m, \(\Delta\theta = 2.0/0.060 = 33.3\) rad, \(W = \tau\Delta\theta = 18\) J. Same thing.</p></div>
+<div class="example long"><p class="h">Example: weight on a pulley with mass (lecture 11)</p>
+<p>A weight \(m\) hangs from a string wound around a pulley (solid disc, mass \(M\), radius \(R\), \(I_\text{cm} = \tfrac12MR^2\)) on a frictionless axle. It is released from rest a height \(h\) above the floor. Find its speed when it hits the floor.</p>
+<p>The string does not slip, so the rim moves with the weight: \(\omega = v/R\). Energy (the pulley does not change height): \(mgh = \tfrac12mv^2 + \tfrac12\cdot\tfrac12MR^2\cdot\dfrac{v^2}{R^2} = \tfrac12\big(m + \tfrac12M\big)v^2\).</p>
+<div class="formula">\[ v = \sqrt{\frac{2mgh}{m + M/2}} = \sqrt{\frac{2gh}{1 + M/(2m)}} \]</div>
+<p>Numbers: \(m = 2.0\) kg, \(M = 4.0\) kg, \(h = 1.5\) m: \(v = \sqrt{2\cdot9.82\cdot1.5/2} = 3.84\) m/s. In free fall it would be \(\sqrt{2gh} = 5.43\) m/s: part of the energy goes into spinning the pulley. \(R\) cancels: only the mass of the pulley and its shape factor matter.</p>
+<p class="answer">v = 3.84 m/s (free fall: 5.43 m/s)</p></div>
+
+<h2 id="rot-torque">Torque</h2>
+<p>Whether a force turns a body depends not only on its size, but on <b>where</b> and in <b>which direction</b> it acts. The turning effect is the <b>torque</b> (kraftmoment):</p>
+<div class="formula">\[ \vec\tau = \vec r\times\vec F, \qquad \tau = rF\sin\phi = F\,(r\sin\phi) = F\,l, \qquad [\tau] = \text{N·m} \]</div>
+<p>\(\vec r\) goes <b>from</b> the rotation point (axis) <b>to</b> the point where the force acts; \(\phi\) is the angle between \(\vec r\) and \(\vec F\). Two equivalent readings: only the component \(F\sin\phi\) perpendicular to \(\vec r\) turns the body (the radial part just pulls on the axle); or the full force times its <b>lever arm</b> (arm, momentarm) \(l = r\sin\phi\), the perpendicular distance from the axis to the line of action. A force whose line of action passes through the axis gives zero torque.</p>
+<figure><svg width="330" height="140" viewBox="0 0 330 140" font-family="Inter,sans-serif" font-size="11">
+<defs><marker id="rotar" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 z" fill="#c0392b"/></marker><marker id="rotab" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 z" fill="#1f5fa8"/></marker></defs>
+<circle cx="50" cy="100" r="5" fill="#333"/><text x="30" y="122">axis O</text>
+<line x1="50" y1="100" x2="200" y2="100" stroke="#1f5fa8" stroke-width="2" marker-end="url(#rotab)"/><text x="120" y="116" fill="#1f5fa8">r</text>
+<line x1="200" y1="100" x2="250" y2="30" stroke="#c0392b" stroke-width="2" marker-end="url(#rotar)"/><text x="255" y="30" fill="#c0392b">F</text>
+<line x1="200" y1="100" x2="285" y2="100" stroke="#999" stroke-dasharray="3,3"/><text x="214" y="94">φ</text>
+<line x1="186" y1="120" x2="270" y2="2" stroke="#c0392b" stroke-dasharray="4,3" stroke-width="1"/>
+<line x1="50" y1="100" x2="132" y2="41" stroke="#333" stroke-dasharray="2,2"/><text x="60" y="62">l = r sin φ</text>
+<text x="190" y="135">line of action</text>
+</svg><figcaption>Torque about O: \(\tau = rF\sin\phi = Fl\), with the lever arm \(l\) perpendicular to the line of action.</figcaption></figure>
+<p><b>Direction.</b> Torque is a vector along the rotation axis, found with the <b>right-hand rule</b>: turn (screw) from \(\vec r\) to \(\vec F\); the thumb gives \(\vec\tau\). In a plane problem, counter-clockwise is "out of the page" (usually positive) and clockwise is "into the page". In components: \(\tau_z = xF_y - yF_x\).</p>
+<div class="example"><p class="h">Quiz: which force gives the largest torque about O? (lecture 12)</p>
+<p>Four forces of equal size act on a horizontal bar with O at the right end. \(F_1\) points straight up at the far left end; \(F_2\) points along the bar (towards O); \(F_3\) points straight up at the middle; \(F_4\) points diagonally down at the middle. \(F_2\) has its line of action through O: \(\tau = 0\). \(F_3\) is perpendicular but closer than \(F_1\). \(F_4\) acts at the same point as \(F_3\) but only its perpendicular component counts. \(F_1\) has both the largest \(r\) and \(\sin\phi = 1\).</p>
+<p class="answer">F₁ (option A)</p></div>
+<div class="example"><p class="h">Exam type: stick held up by a finger (Aug 2017, Q10)</p>
+<p>A uniform stick (\(m\), \(L\)) stands on a frictionless bearing A at its lower end, at angle \(\theta\) to the vertical. A finger at the top pushes horizontally with \(F\) and holds it still. Static equilibrium: net torque about A is zero (the unknown bearing force has no torque about A). Gravity at the middle has lever arm \(\tfrac L2\sin\theta\); the horizontal force at the top has lever arm \(L\cos\theta\): \(FL\cos\theta = mg\tfrac L2\sin\theta\).</p>
+<p class="answer">F = ½ mg tan θ (option D)</p></div>
+<div class="tip"><p><b>Choose the rotation point cleverly.</b> In equilibrium (\(\sum\vec F = 0\) and \(\sum\tau = 0\)) you may take torques about any point. Pick the point where an unknown force acts (a bearing, a contact point): that force then drops out.</p></div>
+
+<h2 id="rot-newton2">Newton's second law for rotation</h2>
+<p>Take a small mass \(m_i\) at radius \(r_i\). Only the tangential force turns it: \(F_{i,\text{tan}} = m_ia_{i,\text{tan}} = m_ir_i\alpha\). Multiply by \(r_i\) to get the torque, and sum over the body. Internal forces cancel in pairs, so only external torques remain:</p>
+<div class="formula">\[ \sum\tau_\text{ext} = \Big(\sum m_ir_i^2\Big)\alpha = I\alpha \qquad\text{(fixed axis, or axis through the centre of mass)} \]</div>
+<p>This is the rotation copy of \(\sum F = ma\): torque for force, moment of inertia for mass, angular acceleration for acceleration. The slides call it the "impulsmomentsætning" (IMS), because it comes from \(d\vec L/dt = \sum\vec\tau\) (see <a href="#rot-angmom">angular momentum</a>). For a body that moves <b>and</b> rotates, use both laws at once:</p>
+<div class="formula">\[ M\vec a_\text{cm} = \sum\vec F_\text{ext}, \qquad I_\text{cm}\alpha = \sum\tau_\text{cm} \]</div>
+<div class="example"><p class="h">Example: torque on a wheel (lecture 12 card)</p>
+<p>A torque of 0.50 N·m acts on a wheel with \(I = 0.020\) kg·m², starting from rest. \(\alpha = \tau/I = 25\) rad/s². After 3.0 s: \(\omega = \alpha t = \tau t/I = 25\cdot3.0\).</p>
+<p class="answer">ω = 75 rad/s</p></div>
+<div class="example"><p class="h">Example: cable around a pulley (lecture 12)</p>
+<p>The drum from the <a href="#rot-energy">energy section</a>: solid cylinder, \(M = 50\) kg, \(R = 0.060\) m, pulled by a cable with \(F = 9.0\) N. \(\tau = FR\), \(I = \tfrac12MR^2\): \(\alpha = \dfrac{FR}{\tfrac12MR^2} = \dfrac{2F}{MR} = \dfrac{2\cdot9.0}{50\cdot0.060}\). The cable accelerates at \(a = R\alpha = 0.36\) m/s².</p>
+<p class="answer">α = 6.0 rad/s² (after 2.0 m of cable: ω² = 2αθ = 2·6.0·33.3 → ω = 20 rad/s, as with energy)</p></div>
+<div class="example long"><p class="h">Example: weight on a pulley, with forces (lecture 12, two bodies)</p>
+<p>Same set-up as the energy example: weight \(m\), pulley a solid disc \(M\), \(R\). Now find the acceleration and the string tension. Draw one free-body diagram per body; positive directions: weight down, pulley turning so the weight goes down.</p>
+<p>Weight: \(mg - T = ma\). Pulley: only the string tension has a torque about the axle: \(TR = I\alpha = \tfrac12MR^2\alpha\). String does not slip: \(a = R\alpha\). So \(T = \tfrac12Ma\), and</p>
+<div class="formula">\[ a = \frac{mg}{m + M/2} = \frac{mg}{m + I/R^2}, \qquad T = \tfrac12Ma, \qquad v = \sqrt{2ah} \]</div>
+<p>With \(m = 2.0\) kg, \(M = 4.0\) kg: \(a = 2.0\cdot9.82/4.0 = 4.91\) m/s², \(T = 9.82\) N (less than \(mg = 19.6\) N), and after \(h = 1.5\) m, \(v = \sqrt{2\cdot4.91\cdot1.5} = 3.84\) m/s: the same as with energy.</p>
+<p class="answer">a = 4.91 m/s², T = 9.82 N, v = 3.84 m/s</p></div>
+<div class="note"><p><b>The tension is not mg.</b> With a heavy pulley the two string pieces (or string and weight) have different forces; the difference is what turns the pulley. Only for a massless pulley is the tension the same on both sides.</p></div>
+<div class="example"><p class="h">Exam type: ω of a pulley against the box's position (Summer 2024, Q12)</p>
+<p>A falling box turns a pulley. All forces are constant, so \(a\) is constant and \(v^2 = 2ay\). With \(v = \omega r\): \(\omega = \sqrt{2ay}/r\propto\sqrt y\), steep at the start and flattening out. (\(\omega\) is linear in <b>time</b>, not in \(y\).)</p>
+<p class="answer">The √y-shaped curve (option C)</p></div>
+<div class="example"><p class="h">Exam type: angular acceleration at the turning point (May 2017, Q12)</p>
+<p>A bullet of mass \(m_2\) sits on the rim of a cylinder (\(m_1\), \(R\)) and has swung up to angle \(\theta\) from the bottom, where \(\omega = 0\). The torque is not zero: the bullet's weight has lever arm \(R\sin\theta\), and turns it back. \(\alpha = \dfrac{\tau}{I} = -\dfrac{m_2gR\sin\theta}{(\tfrac12m_1 + m_2)R^2}\).</p>
+<p class="answer">α_max = −m₂g sin θ / (R(½m₁ + m₂)) (option A)</p></div>
+<h3 id="rot-yoyo">The yo-yo: which way does it roll?</h3>
+<p>A yo-yo (outer radius \(R\), axle radius \(r\)) stands on a rough table and rolls without slipping when the string is pulled. Take torques about the <b>contact point P</b> with the table: friction and the normal force act at P and drop out, so only the string force decides. If its line of action passes so that it turns the yo-yo clockwise about P, the yo-yo rolls to the right; counter-clockwise: to the left.</p>
+<div class="example"><p class="h">Quiz: yo-yo pulled to the right / pulled up (lecture 12)</p>
+<p><b>String pulled horizontally to the right</b> from the axle: the line of action lies above P, so the torque about P is clockwise. The yo-yo rolls to the right (towards the pull) and winds up the string.</p>
+<p><b>String pulled straight up</b> from the right side of the axle: the line of action is a horizontal distance \(r\) to the right of P, and an upward force there turns the yo-yo counter-clockwise about P. The yo-yo rolls to the left.</p>
+<p class="answer">Horizontal pull: rolls right (A). Vertical pull: rolls left (B).</p></div>
+<p>For a string leaving the bottom of the axle at angle \(\phi\) above the horizontal, the line of action passes exactly through P when \(\cos\phi = r/R\). Then there is no torque about P and the yo-yo stays at rest; for a flatter pull (\(\cos\phi > r/R\)) it rolls towards you, for a steeper pull it rolls away.</p>
+<h3 id="rot-pendulum">Physical pendulum</h3>
+<p>A rigid body swinging about a pivot a distance \(d\) above its centre of mass: gravity gives \(\tau = -Mgd\sin\theta\), so \(I\ddot\theta = -Mgd\sin\theta\). For small angles \(\sin\theta\approx\theta\), simple harmonic motion with</p>
+<div class="formula">\[ \omega_0^2 = \frac{Mgd}{I}, \qquad T = 2\pi\sqrt{\frac{I}{Mgd}} \]</div>
+<p>A uniform rod (length \(l\)) about its end: \(I = \tfrac13Ml^2\), \(d = l/2\), so \(\ddot\theta = -\tfrac{3g}{2l}\sin\theta\) (the equation given in Dec 2024, Q4) and \(T = 2\pi\sqrt{2l/(3g)} = 1.64\) s for 1.00 m; at 45° amplitude the numerical solution gives 1.70 s. The T-pendulum of May 2017 Q9 has \(I = \tfrac{17}{12}mL^2\), \(M = 2m\), \(d = \tfrac34L\), so \(T = 2\pi\sqrt{17L/(18g)}\).</p>
+
+<h2 id="rot-rolling">Rolling without slipping</h2>
+<p>A wheel that rolls without slipping (ren rulning) turns exactly once for every circumference it moves forward. This <b>geometric constraint</b> (geometrisk bånd) links translation and rotation:</p>
+<div class="formula">\[ x_\text{cm} = R\theta, \qquad v_\text{cm} = R\omega, \qquad a_\text{cm} = R\alpha \]</div>
+<p>The velocity of a point on the wheel is the centre-of-mass velocity plus the rotation velocity. At the contact point they cancel: <b>the contact point is momentarily at rest</b>. The top moves at \(2v_\text{cm}\).</p>
+<figure><svg width="300" height="130" viewBox="0 0 300 130" font-family="Inter,sans-serif" font-size="11">
+<defs><marker id="rotag" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 z" fill="#1f5fa8"/></marker></defs>
+<line x1="20" y1="115" x2="280" y2="115" stroke="#333"/>
+<circle cx="120" cy="65" r="50" fill="#f3f3f3" stroke="#333"/>
+<circle cx="120" cy="65" r="3" fill="#333"/>
+<line x1="120" y1="65" x2="170" y2="65" stroke="#1f5fa8" stroke-width="2" marker-end="url(#rotag)"/><text x="175" y="69">v_cm</text>
+<line x1="120" y1="15" x2="220" y2="15" stroke="#1f5fa8" stroke-width="2" marker-end="url(#rotag)"/><text x="225" y="19">2v_cm</text>
+<circle cx="120" cy="115" r="3" fill="#c0392b"/><text x="128" y="128">P: v = 0</text>
+</svg><figcaption>Rolling without slipping: speed 0 at the contact point, \(v_\text{cm}\) at the centre, \(2v_\text{cm}\) at the top.</figcaption></figure>
+<p>The kinetic energy is translation of the centre of mass plus rotation about it:</p>
+<div class="formula">\[ K = K_\text{trans} + K_\text{rot} = \tfrac12Mv_\text{cm}^2 + \tfrac12I_\text{cm}\omega^2 = \tfrac12\Big(M + \frac{I_\text{cm}}{R^2}\Big)v_\text{cm}^2 = \tfrac12(1 + c)Mv_\text{cm}^2 \]</div>
+<p>with \(I_\text{cm} = cMR^2\). Because the contact point does not slide, <b>static friction does no work</b> on a rolling body: mechanical energy is conserved.</p>
+<h3 id="rot-race">Rolling down a slope: the race</h3>
+<p>A body rolls from rest down a height \(h\): \(Mgh = \tfrac12(1 + c)Mv^2\), so</p>
+<div class="formula">\[ v = \sqrt{\frac{2gh}{1 + c}}, \qquad a = \frac{g\sin\theta}{1 + c} \;\text{ on a slope at angle }\theta \]</div>
+<p>Mass and radius cancel. Only the shape factor \(c = I_\text{cm}/(MR^2)\) matters: the smaller \(c\), the less energy goes into rotation and the faster the body. (A block sliding without friction has \(c = 0\) and is fastest.)</p>
+<table>
+<tr><th>Body</th><th>c</th><th>v after h = 1.00 m</th><th>a on a 30° slope</th></tr>
+<tr><td>Sliding block (no friction)</td><td>0</td><td>4.43 m/s</td><td>4.91 m/s²</td></tr>
+<tr><td>Solid sphere</td><td>2/5</td><td>3.75 m/s</td><td>3.51 m/s²</td></tr>
+<tr><td>Solid cylinder</td><td>1/2</td><td>3.62 m/s</td><td>3.27 m/s²</td></tr>
+<tr><td>Thin-walled hollow cylinder</td><td>1</td><td>3.13 m/s</td><td>2.46 m/s²</td></tr>
+</table>
+<div class="example"><p class="h">Quiz: race between rolling balls and bodies (lecture 11)</p>
+<p>(1) A small light ball and a big heavy ball, both homogeneous: same \(c = 2/5\), and \(M\), \(R\) cancel. (2) A solid sphere, a hollow cylinder and a solid cylinder with the same radius: \(c = 2/5\) &lt; \(1/2\) &lt; \(1\).</p>
+<p class="answer">(1) They arrive together (C). (2) The solid sphere is first (B), then the solid cylinder, then the hollow cylinder.</p></div>
+<p><b>With forces.</b> Static friction \(f\) acts up the slope at the contact point. Translation: \(Mg\sin\theta - f = Ma\). Rotation about the centre: \(fR = I_\text{cm}\alpha = I_\text{cm}a/R\). Together: \(a = g\sin\theta/(1 + c)\) and \(f = \dfrac{c}{1+c}Mg\sin\theta\). Friction is needed to make the body spin; on a frictionless slope it would slide without turning.</p>
+<div class="example"><p class="h">Exam type: block pulling a rolling cylinder up a slope (training exam, Q11)</p>
+<p>A 1.00 kg block hangs on a rope that runs over a massless pulley to the axle of a solid cylinder (also 1.00 kg, \(r = 8\) cm) on a 30° slope. Released from rest; speed after the block has fallen \(d = 10\) cm? Energy: the block loses \(mgd\), the cylinder gains \(mgd\sin30°\), net \(\tfrac12mgd\). Kinetic: block \(\tfrac12mv^2\), rolling cylinder \(\tfrac12(1 + \tfrac12)mv^2 = \tfrac34mv^2\); total \(\tfrac54mv^2\). \(v = \sqrt{2gd/5} = \sqrt{2\cdot9.82\cdot0.10/5}\).</p>
+<p class="answer">v = 0.63 m/s (option C); the radius cancels</p></div>
+<h3 id="rot-sliding">Sliding before rolling: the bowling ball</h3>
+<p>The rolling condition \(v = R\omega\) is <b>not</b> automatic. A bowling ball thrown with speed \(v_0\) and no spin slides at first: the contact point moves forward relative to the lane, so <b>kinetic friction</b> \(f = \mu_kMg\) acts backwards. It does two things at once: it slows the centre of mass down (\(a = -\mu_kg\)) and its torque \(fR\) spins the ball up (\(\alpha = fR/I_\text{cm} = \tfrac52\mu_kg/R\) for a solid sphere). Sliding stops when \(v = R\omega\):</p>
+<div class="formula">\[ v_0 - \mu_kgt = \tfrac52\mu_kg\,t \;\Rightarrow\; t = \frac{2v_0}{7\mu_kg}, \qquad v_\text{roll} = \tfrac57v_0 \]</div>
+<p>After that the contact point is at rest, friction becomes static (and zero on a level lane), and the ball rolls on at constant speed. Example: \(v_0 = 7.0\) m/s, \(\mu_k = 0.20\): \(t = 14/(7\cdot0.20\cdot9.82) = 1.02\) s and \(v = 5.0\) m/s.</p>
+<div class="example"><p class="h">Exam type: bowling ball just released (June 2025, Q13)</p>
+<p>The ball moves to the right with no rotation; positive rotation in the figure is counter-clockwise. Friction points left: acceleration negative. Its torque about the centre is clockwise: angular acceleration negative. The contact point slides, so the friction is kinetic, and \(v \ne \pm r\omega\) yet (\(\omega\) is still zero at release).</p>
+<p class="answer">B (a &lt; 0), D (α &lt; 0), F (kinetic friction), I (v = ±rω does not hold)</p></div>
+
+<h2 id="rot-angmom">Angular momentum</h2>
+<p>Torque is the rotation partner of force; <b>angular momentum</b> (impulsmoment, vinkelmoment) is the partner of momentum. For a particle with momentum \(\vec p = m\vec v\) at position \(\vec r\) from a chosen origin:</p>
+<div class="formula">\[ \vec L = \vec r\times\vec p = \vec r\times m\vec v, \qquad L = mvr\sin\phi = p\,r_\perp \]</div>
+<p>\(r_\perp = r\sin\phi\) is the perpendicular distance from the origin to the line along which the particle moves. A particle moving straight towards or away from the origin has \(L = 0\). Direction: right-hand rule from \(\vec r\) to \(\vec p\), exactly as for torque. A particle in a circle of radius \(r\) has \(L = mvr\), constant in uniform circular motion, even though \(\vec p\) changes direction all the time.</p>
+<p>For a rigid body rotating about a fixed (symmetry) axis, every piece moves in a circle: \(L = \sum m_iv_ir_i = \sum m_ir_i^2\omega\):</p>
+<div class="formula">\[ L = I\omega, \qquad [L] = \text{kg·m}^2\text{/s}, \qquad K_\text{rot} = \tfrac12I\omega^2 = \frac{L^2}{2I} \]</div>
+<p>Differentiating \(\vec L = \vec r\times\vec p\) gives the rotational form of Newton's second law (the "impulsmomentsætning"): </p>
+<div class="formula">\[ \frac{d\vec L}{dt} = \sum\vec\tau_\text{ext} \qquad\Big(\text{compare } \frac{d\vec p}{dt} = \sum\vec F_\text{ext}\Big) \]</div>
+<p>It holds for any origin fixed in an inertial frame (and for the centre of mass), as long as \(\vec L\) and \(\vec\tau\) are taken about the <b>same</b> point. For \(L = I\omega\) with constant \(I\) it gives back \(\sum\tau = I\alpha\).</p>
+<table>
+<tr><th>Translation</th><th>Rotation</th></tr>
+<tr><td>Force \(\vec F\)</td><td>Torque \(\vec\tau = \vec r\times\vec F\) (kraftmoment)</td></tr>
+<tr><td>Momentum \(\vec p = m\vec v\) (impuls)</td><td>Angular momentum \(\vec L = \vec r\times\vec p = I\vec\omega\) (impulsmoment)</td></tr>
+<tr><td>\(\sum\vec F = d\vec p/dt\)</td><td>\(\sum\vec\tau = d\vec L/dt\)</td></tr>
+</table>
+<div class="example"><p class="h">Quiz: which momentum gives L out of the board? (lecture 12)</p>
+<p>The same figure as the torque quiz, with momenta. \(\vec r\) goes from O (right end of the bar) to the particle, so it points left. \(\vec P_1\) and \(\vec P_3\) point up: \(\vec r\times\vec P\) is clockwise, into the board. \(\vec P_2\) points along the bar: \(L = 0\). \(\vec P_4\) points down and to the right: \(L_z = xP_y - yP_x = (-a)(-P_y) > 0\), counter-clockwise, out of the board.</p>
+<p class="answer">P₄ (option D)</p></div>
+<div class="example"><p class="h">Exam type: angular momenta of four particles (Dec 2024, Q10)</p>
+<p>Use \(L = m|xv_y - yv_x|\). A at \((-1,1)\) moving up at \(u\): \(L_A = mu\). B at \((1,1)\) moving right at \(2u\): \(L_B = 2mu\). C moving straight away from the origin: \(L_C = 0\). D at \((1,-1)\) moving diagonally up-right at \(2u\) (\(v_x = v_y = \sqrt2u\)): \(L_D = m|\sqrt2u + \sqrt2u| = 2\sqrt2\,mu\).</p>
+<p class="answer">L_C = 0 &lt; L_A &lt; L_B &lt; L_D</p></div>
+
+<h2 id="rot-conservation">Conservation of angular momentum</h2>
+<p>If the net external torque on a system is zero, its angular momentum is constant:</p>
+<div class="formula">\[ \sum\vec\tau_\text{ext} = 0 \;\Rightarrow\; \frac{d\vec L}{dt} = 0 \;\Rightarrow\; \vec L = \vec l_1 + \vec l_2 + \dots = \text{constant}, \qquad I_1\omega_1 = I_2\omega_2 \]</div>
+<p>This is the rotation copy of momentum conservation, and it is used the same way: for short events (a body grabs, sticks or lands) where internal forces are large but have no net torque. A bearing force acts through the axis, so it has no torque about the axis: angular momentum <b>about the axis</b> is conserved even though linear momentum is not (the bearing pushes).</p>
+<div class="example"><p class="h">Quiz: the spinning skater pulls in the arms (lecture 12)</p>
+<p>No external torque about the vertical axis (the ice is smooth), so \(L = I\omega\) is constant. Arms in: \(I\) decreases, \(\omega\) increases. Kinetic energy \(K = L^2/(2I)\) increases, because the skater does work pulling the arms in.</p>
+<p>Numbers: \(I_1 = 4.0\) kg·m², \(\omega_1 = 2.0\) rad/s, arms in to \(I_2 = 1.6\) kg·m²: \(\omega_2 = 4.0\cdot2.0/1.6 = 5.0\) rad/s. \(K_1 = \tfrac12\cdot4.0\cdot2.0^2 = 8.0\) J, \(K_2 = \tfrac12\cdot1.6\cdot5.0^2 = 20\) J.</p>
+<p class="answer">L constant, K increases (option B)</p></div>
+<div class="example"><p class="h">Example: disc dropped onto a spinning disc (lecture 12 card)</p>
+<p>\(I_1 = 0.40\) kg·m² spins at 12 rad/s; a non-spinning disc \(I_2 = 0.20\) kg·m² is dropped onto it, and friction between them makes them spin together. Friction is internal: \(I_1\omega_1 = (I_1 + I_2)\omega_2\).</p>
+<p>\(\omega_2 = \dfrac{I_1\omega_1}{I_1 + I_2} = \dfrac{0.40\cdot12}{0.60} = 8.0\) rad/s. Energy: \(K_1 = \tfrac12\cdot0.40\cdot12^2 = 28.8\) J, \(K_2 = \tfrac12\cdot0.60\cdot8.0^2 = 19.2\) J: a third is lost to heat.</p>
+<p class="answer">ω₂ = 8.0 rad/s</p></div>
+<div class="note"><p><b>This is a rotational completely inelastic collision.</b> Angular momentum is conserved, kinetic energy is <b>not</b>. Setting \(\tfrac12I_1\omega_1^2 = \tfrac12(I_1 + I_2)\omega_2^2\) gives the wrong answer \(\omega_1\sqrt{I_1/(I_1 + I_2)}\).</p></div>
+<div class="example"><p class="h">Exam type: find I₂ from ω₂ = 3ω₁/5 (Summer 2024, Q13; training exam Q12)</p>
+<p>\(I_1\omega_1 = (I_1 + I_2)\cdot\tfrac35\omega_1 \Rightarrow I_1 + I_2 = \tfrac53I_1\).</p>
+<p class="answer">I₂ = 2I₁/3 (option D)</p></div>
+<div class="example"><p class="h">Example: bullet into the edge of a disc (lecture 12, textbook Example 11.9)</p>
+<p>A 2.0 g bullet at 500 m/s hits the edge of a solid disc (\(M = 3.2\) kg, \(R = 0.50\) m, free to turn about its axis, at rest) tangentially and sticks. Angular momentum about the axis before: the bullet's, \(L = mvR = 0.0020\cdot500\cdot0.50 = 0.50\) kg·m²/s. After: \(I = \tfrac12MR^2 + mR^2 = 0.400 + 0.0005 = 0.4005\) kg·m².</p>
+<p>\(\omega = \dfrac{mvR}{\tfrac12MR^2 + mR^2} = \dfrac{0.50}{0.4005}\). Kinetic energy drops from 250 J to 0.31 J.</p>
+<p class="answer">ω = 1.25 rad/s</p></div>
+<div class="example"><p class="h">Exam type: bullet into a heavy cylinder (May 2017, Q10 and Q11)</p>
+<p>A 0.01 kg bullet hits the rim of a 1000 kg solid cylinder (\(R = 0.05\) m) tangentially and sticks; afterwards \(\omega_0 = 0.12\) rad/s. \(I = \tfrac12\cdot1000\cdot0.05^2 + 0.01\cdot0.05^2 = 1.250\) kg·m². \(mvR = I\omega_0 \Rightarrow v = \dfrac{1.250\cdot0.12}{0.01\cdot0.05} = 300\) m/s.</p>
+<p>After the collision, energy is conserved: \(\tfrac12I\omega_0^2 = 9.0\) mJ becomes the bullet's potential energy \(m_2gR(1 - \cos\theta)\) with \(m_2gR = 4.91\) mJ, so \(\cos\theta = -0.833\).</p>
+<p class="answer">v = 300 m/s (B); θ ≈ 146–147° (C)</p></div>
+<div class="tip"><p><b>Two-stage problems.</b> Collision first (angular momentum, energy lost), then the motion after it (energy conserved). Never use energy across the collision, and never use angular momentum across a motion where gravity gives a torque.</p></div>
+<div class="example long"><p class="h">Example: a person grabs a hanging rod (lecture 12)</p>
+<p>A person (mass \(m\), a particle) jumps horizontally with speed \(v_0\) from a ledge, falls a height \(H\), and grabs the lower end of a thin uniform rod (mass \(M\), length \(l\)) that hangs from a frictionless horizontal axis at its top. Then person and rod swing up together.</p>
+<p>a) Speed before grabbing (projectile motion / energy): \(v = \sqrt{v_0^2 + 2gH}\).</p>
+<p>b) Angular momentum about the rod's axis just before: \(\vec r\) points straight up–down (length \(l\)), so only the horizontal velocity has a lever arm: \(L = mv_0l\). The vertical velocity component points along \(\vec r\) and gives nothing.</p>
+<p>c) Grabbing is a short collision; the axis force gives no torque: \(mv_0l = \big(\tfrac13Ml^2 + ml^2\big)\omega_0\), so \(\omega_0 = \dfrac{3mv_0}{(M + 3m)\,l}\).</p>
+<p>d) Swinging up, energy is conserved. The person rises \(h\) and the rod's centre of mass (in its middle) rises \(h/2\): \(\tfrac12\big(\tfrac13M + m\big)l^2\omega_0^2 = mgh + Mg\tfrac h2\), so \(h = \dfrac{(\tfrac13M + m)\,l^2\omega_0^2}{(2m + M)\,g}\).</p>
+<p>Numbers: \(m = 60\) kg, \(v_0 = 3.0\) m/s, \(H = 2.0\) m, \(M = 30\) kg, \(l = 4.0\) m: \(v = 6.95\) m/s, \(L = 720\) kg·m²/s, \(I = 1120\) kg·m², \(\omega_0 = 0.643\) rad/s, \(h = 0.31\) m.</p>
+<p class="answer">ω₀ = 3mv₀/((M+3m)l) = 0.643 rad/s; h = 0.31 m</p></div>
+
+<h2 id="rot-summary">Summary: translation and rotation side by side</h2>
+<table>
+<tr><th></th><th>Translation</th><th>Rotation (fixed axis)</th></tr>
+<tr><td>Position, velocity, acceleration</td><td>\(x,\ v,\ a\)</td><td>\(\theta,\ \omega,\ \alpha\); \(v = r\omega\), \(a_\text{tan} = r\alpha\)</td></tr>
+<tr><td>Inertia</td><td>\(m\)</td><td>\(I = \sum mr^2\), \(I_\parallel = I_\text{cm} + Md^2\)</td></tr>
+<tr><td>Kinetic energy</td><td>\(\tfrac12mv^2\)</td><td>\(\tfrac12I\omega^2\)</td></tr>
+<tr><td>Cause of acceleration</td><td>\(F\)</td><td>\(\tau = rF\sin\phi\)</td></tr>
+<tr><td>Newton's 2nd law</td><td>\(\sum F = ma\)</td><td>\(\sum\tau = I\alpha\)</td></tr>
+<tr><td>Work, power</td><td>\(W = Fs\), \(P = Fv\)</td><td>\(W = \tau\Delta\theta\), \(P = \tau\omega\)</td></tr>
+<tr><td>Momentum</td><td>\(p = mv\)</td><td>\(L = I\omega\) (particle: \(L = mvr_\perp\))</td></tr>
+<tr><td>Conserved when</td><td>\(\sum F_\text{ext} = 0\)</td><td>\(\sum\tau_\text{ext} = 0\)</td></tr>
+</table>
+<table>
+<tr><th>The task asks for…</th><th>Use</th></tr>
+<tr><td>a speed after a height or a distance (no time)</td><td>energy with \(K_\text{trans} + K_\text{rot}\) and the rolling / no-slip condition</td></tr>
+<tr><td>an acceleration, a tension, a friction force, a time</td><td>\(\sum F = ma\) for each body and \(\sum\tau = I\alpha\) for each rotating body, plus \(a = R\alpha\)</td></tr>
+<tr><td>a body that grabs, sticks or changes its shape (skater, discs, bullet)</td><td>conservation of angular momentum about the axis</td></tr>
+<tr><td>a body held still</td><td>\(\sum F = 0\) and \(\sum\tau = 0\) about a clever point</td></tr>
+</table>

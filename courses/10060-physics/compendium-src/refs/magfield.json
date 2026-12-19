@@ -1,0 +1,18 @@
+{
+ "magfield1": "magfield-biot",
+ "magfield2": "magfield-wire",
+ "magfield3": "magfield-loop",
+ "magfield4": "magfield-solenoid",
+ "magfield5": "magfield-parallel",
+ "magfield6": "magfield-hall",
+ "magfield7": "magfield-selector",
+ "magfield8": "magfield-selector",
+ "magfield9": "magfield-selector",
+ "magfield10": "magfield-parallel",
+ "magfield11": "magfield-parallel",
+ "magfield12": "magfield-selector",
+ "magfield13": "magfield-wire",
+ "magfield14": "magfield-solenoid",
+ "magfield15": "magfield-parallel",
+ "magfield16": "magfield-parallel"
+}

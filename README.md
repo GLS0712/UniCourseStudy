@@ -5,6 +5,7 @@ Study tools for my university courses, in one page. Pick a course with **Change 
 | Course | Study tools |
 | --- | --- |
 | 02132 Computer systems | Flashcards: 323 cards from the 2026 lecture slides and past exams (2009 to 2025) |
+| 10060 Physics | Flashcards: 294 cards from the spring and fall lecture slides and past exams (2017 to 2025), 66 of them calculations. Compendium: a 231-page PDF with the theory, formulas and examples from the slides and all six past exams solved; every card links to the section that explains it |
 
 ## Use it
 
@@ -15,6 +16,12 @@ To run it from a local web server instead, run `npm start` (needs Node.js).
 - The address remembers where you are: `index.html#02132` opens Computer systems, and `#02132/flashcards` opens a specific tab. The page also reopens the course you used last.
 - Progress is saved in the browser's local storage, separately for each course and tool. It stays on that browser and device.
 
+## Compendium
+
+Physics has a **Compendium** tab with the PDF and its contents. On each flashcard, the buttons under the question open the compendium in a pop-up at the section that explains the card, and exam cards also get a button for the solved exam question. They work before and after answering, and closing the pop-up leaves the card where it was.
+
+The PDF is built from `courses/10060-physics/compendium-src/`: one HTML file per chapter in `chapters/`, and in `refs/` the section each card links to (`{"kin1": "kin-graphs", ...}`). To rebuild after editing, run `npm install` and then `npm run build` in that folder. It needs Chrome (set `CHROME` to its path), Python with `pypdf` (set `PYTHON` if it isn't `python3`) and `pdfinfo`. The build writes `compendium.pdf` and `compendium.js` (section numbers, titles and pages, and the card links) next to the deck. `npm run check` reports any card without a section.
+
 ## How it's organised
 
 ```
@@ -23,7 +30,7 @@ style.css               Shared look (colours, buttons, header, menu, tabs)
 app/app.js              Loads the chosen course and starts its study tools
 courses/courses.js      The list of courses and which tools each one has
 courses/<course>/       A course's own data: flashcard decks, images, ...
-features/<tool>/        One study tool: its .js and .css
+features/<tool>/        One study tool: its .js and .css (flashcards, compendium)
 scripts/check.mjs       Checks courses and decks for mistakes (npm run check)
 ```
 
@@ -69,11 +76,17 @@ DECKS['01001'] = {
 };
 ```
 
-- **Source**: `L5` for lecture 5, `E24 Q3` for exam 2024 question 3. Several sources are separated by `, `. The "From" menu filters on these.
+- **Source**: `L5` for lecture 5, `E24 Q3` for exam 2024 question 3. When a year has more than one exam, add the month: `E2412 Q3` is the December 2024 exam, and `E2412T Q3` a training exam. Several sources are separated by `, `. The "From" menu filters on these.
 - **Options**: always four, with the correct answer first. The page shuffles them.
 - **Extras** (optional): `{c: "code block"}` shows code under the question, `{i: "name"}` shows `<images>name.png`.
+- **Calculation cards**: add `{n: [value, "unit"]}`. The four options are then formulas, with the right one first. After picking a formula, a field asks for the result in that unit, which is checked against `value` within 2 % (set `tol: 0.05` for 5 %). The card counts as correct only when both the formula and the result are right. Write the given numbers and the unit in the question, and the worked solution in the explanation. Results can be typed as `3.87e6`, `3,87·10^6` or `3.87·10⁶`.
+  ```js
+  ["L1", "A car brakes from 25 m/s to rest at 5.0 m/s². Which formula gives the braking distance? Then calculate it in metres.", ["d = v₀²/(2a)", "d = v₀²/a", "d = v₀·a/2", "d = ½·a·v₀"], "d = 25²/(2·5.0) = 62.5 m.", {n: [62.5, "m"]}],
+  ```
+  When a deck has calculation cards, a Type menu (All cards, Calculations, Other questions) appears.
 - **Only add new cards at the end of a topic.** A card's id is its topic plus its position (`limits7`), and saved progress uses that id. Inserting or deleting cards in the middle moves saved progress onto the wrong cards.
 - A new topic is a new key. It shows up in the topic menu and the progress list by itself.
+- **Semester** (optional): a third item on a topic, `"spring"` or `"fall"`, as in `kin: ["Kinematics", [...], "spring"]`. When a deck has these, a Semester menu (Both, Spring, Fall) appears, and lecture sources show as "Spring lecture 3".
 
 ## Add a new study tool
 

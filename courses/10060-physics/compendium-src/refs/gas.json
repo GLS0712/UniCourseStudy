@@ -1,0 +1,17 @@
+{
+ "gas1": "gas-ideal",
+ "gas2": "gas-kinetic",
+ "gas3": "gas-speeds",
+ "gas4": "gas-speeds",
+ "gas5": "gas-real",
+ "gas6": "gas-real",
+ "gas7": "gas-equi-theorem",
+ "gas8": "gas-equipartition",
+ "gas9": "gas-ratios",
+ "gas10": "gas-ratios",
+ "gas11": "gas-ratios",
+ "gas12": "gas-ratios",
+ "gas13": "gas-speeds",
+ "gas14": "gas-ratios",
+ "gas15": "gas-equi-theorem"
+}

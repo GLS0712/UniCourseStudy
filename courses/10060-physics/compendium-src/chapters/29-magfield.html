@@ -1,0 +1,203 @@
+<h1 id="magfield">Magnetic fields from currents</h1>
+<p>This chapter covers fall lecture 10 (magnetic fields from electric currents, <i>magnetfelter fra elektriske strømme</i>) and the first half of lecture 11 (the field of a loop and a coil). The previous chapter took the field \(\vec B\) as given and asked what force it exerts. Here we turn it around: currents <b>create</b> magnetic fields. First two applications of the force from the last chapter (the Hall probe and the velocity selector / mass spectrometer), then the Biot–Savart law and the standard results: the long straight wire, two parallel wires, the circular loop, the solenoid and the toroid.</p>
+<p>The constant that appears everywhere is the permeability of free space (<i>vakuumpermeabiliteten</i>):</p>
+<div class="formula">\[ \mu_0 = 4\pi\cdot10^{-7}\ \text{T\,m/A}, \qquad \frac{\mu_0}{2\pi} = 2\cdot10^{-7}\ \text{T\,m/A}, \qquad \frac{\mu_0}{4\pi} = 10^{-7}\ \text{T\,m/A} \]</div>
+
+<h2 id="magfield-hall">The Hall probe and the Hall voltage</h2>
+<p>A Hall probe (<i>Hall-sonde</i>) is the standard instrument for measuring a magnetic field. It is a flat strip of conductor carrying a current \(I\), with the field \(\vec B\) perpendicular to the flat face.</p>
+<ol>
+<li>The charge carriers drift along the strip with drift velocity \(v_d\). The magnetic force \(q\vec v_d\times\vec B\) pushes them sideways, towards one edge of the strip.</li>
+<li>Charge piles up on that edge, and the opposite edge is left with the opposite charge. This creates an electric field \(E\) across the strip (the Hall field).</li>
+<li>The build-up stops when the electric force cancels the magnetic force: \(eE = ev_dB\), so \(v_d = E/B\). From then on the carriers again drift straight along the strip.</li>
+</ol>
+<p>The voltage between the two edges (width \(l\)) is the Hall voltage (<i>Hall-potentialet</i>) \(V = El = Blv_d\). Insert the drift velocity from the current, \(I = nev_dA\), where \(n\) is the number of carriers per m³ and \(A = lt\) is the cross-section (\(t\) is the thickness, measured along \(\vec B\)):</p>
+<div class="formula">\[ V = Blv_d = \frac{IBl}{neA} = \frac{IB}{n\,e\,t} \qquad\Longrightarrow\qquad B = \frac{neAV}{Il} = \frac{n\,e\,t\,V}{I} \]</div>
+<ul>
+<li>Measure \(V\) with a known \(I\) and \(n\): you get \(B\). That is how a Hall probe works.</li>
+<li>If \(B\) is known instead, the same formula gives the carrier density \(n\).</li>
+<li>The <b>sign</b> of \(V\) tells you the sign of the carriers: positive and negative carriers moving the "same way" as the current are pushed to the same edge, so the edge gets opposite charge in the two cases.</li>
+<li>The Hall voltage is small in metals (\(n\) is huge) and larger in semiconductors (small \(n\)), which is why real probes use semiconductors.</li>
+</ul>
+<div class="example"><p class="h">Example: Hall voltage in a silver ribbon (lecture 10)</p>
+<p>A silver ribbon with cross-section 1.0 cm × 0.20 cm carries 100 A from left to right. The field is perpendicular to the wide face, so the thickness along \(\vec B\) is \(t = 0.20\) cm and the voltage is measured across the 1.0 cm width. \(n = 5.9\cdot10^{28}\ \text{m}^{-3}\), and the Hall voltage is \(V = 7.9\cdot10^{-6}\) V. Find \(B\).</p>
+<p>\(B = \dfrac{n e t V}{I} = \dfrac{5.9\cdot10^{28}\cdot1.602\cdot10^{-19}\cdot0.0020\cdot7.9\cdot10^{-6}}{100} = 1.5\ \text{T}\).</p>
+<p>For comparison: the drift velocity is only \(v_d = I/(neA) = 100/(5.9\cdot10^{28}\cdot1.602\cdot10^{-19}\cdot2.0\cdot10^{-5}) = 5.3\cdot10^{-4}\) m/s, which is why the voltage is so small.</p>
+<p class="answer">B = 1.5 T</p></div>
+<div class="note"><p>Use the thickness \(t\) (along \(\vec B\)) in \(V = IB/(net)\), not the width across which you measure the voltage. If you use \(V = IBl/(neA)\), \(l\) is the width and \(A = lt\) the full cross-section: the width cancels and you get the same thing.</p></div>
+
+<h2 id="magfield-selector">Velocity selector and mass spectrometer</h2>
+<h3 id="magfield-crossed">Crossed E and B fields: the velocity selector</h3>
+<p>Let a charged particle move with velocity \(\vec v\) through a region where an electric field \(\vec E\) and a magnetic field \(\vec B\) are perpendicular to each other and to \(\vec v\) (crossed fields, <i>ortogonale E- og B-felter</i>). The total force is the full Lorentz force \(\vec F = q(\vec E + \vec v\times\vec B)\). Arrange the fields so that the two parts point in opposite directions. The particle goes straight through when they cancel:</p>
+<div class="formula">\[ qE = qvB \qquad\Longrightarrow\qquad v = \frac{E}{B} \]</div>
+<p>The charge \(q\) and the mass cancel out. So <b>every</b> particle with exactly this speed passes undeflected, whatever its charge or mass, and every other speed is bent away. Faster particles feel a larger magnetic force and bend towards the magnetic side; slower ones bend towards the electric side. Put a slit at the exit and you have a velocity selector (<i>fartudvælger</i>). It is the same force balance as in the Hall probe.</p>
+<div class="example"><p class="h">Example: proton in a velocity selector (December 2024, Q23)</p>
+<p>A proton is accelerated from rest through 200 V and then enters the space between two large plates with surface charge densities \(\pm1.00\cdot10^{-6}\ \text{C/m}^2\). What magnetic field lets it go straight?</p>
+<p>1. Speed from energy conservation, \(eV = \tfrac12mv^2\): \(v = \sqrt{\dfrac{2eV}{m}} = \sqrt{\dfrac{2\cdot1.602\cdot10^{-19}\cdot200}{1.673\cdot10^{-27}}} = 1.96\cdot10^5\) m/s.</p>
+<p>2. Field between two oppositely charged plates: \(E = \sigma/\varepsilon_0 = 1.00\cdot10^{-6}/8.854\cdot10^{-12} = 1.13\cdot10^5\) V/m.</p>
+<p>3. \(B = E/v = \dfrac{\sigma/\varepsilon_0}{\sqrt{2eV/m}} = \dfrac{1.13\cdot10^5}{1.96\cdot10^5} = 0.577\) T.</p>
+<p class="answer">B = (σ/ε₀)/√(2eV/m) = 0.577 T</p></div>
+<div class="note"><p>Between two oppositely charged plates the field is \(\sigma/\varepsilon_0\). A single plane gives only \(\sigma/(2\varepsilon_0)\), and using that gives the wrong answer 0.288 T. See <a href="#ex-e2412-q23">the full exam solution</a> for the force directions.</p></div>
+<h3 id="magfield-massspec">The mass spectrometer</h3>
+<p>A mass spectrometer (<i>massespektrometer</i>) sends ions from an unknown substance first through a velocity selector (fields \(E\) and \(B\)), so they all have the same speed \(v = E/B\). Then they enter a region with only a uniform magnetic field \(B_0\), where they move on a half circle with radius \(R = mv/(qB_0)\) (see <a href="#magforce-circle">circles in a uniform field</a>) and hit a detector. Solve for \(m/q\) and insert \(v = E/B\):</p>
+<div class="formula">\[ R = \frac{mv}{qB_0} \quad\Longrightarrow\quad \frac{m}{q} = \frac{B_0R}{v} = \frac{B\,B_0\,R}{E} \]</div>
+<p>Everything on the right is either set by the experimenter (\(B\), \(B_0\), \(E\)) or measured (\(R\), from where the ion lands). So the instrument determines the <b>ratio of mass to charge</b>, \(m/q\), not the mass and the charge separately. Heavier ions (for the same charge) land further out. The lecture's spectrum of water shows peaks at \(m/z\) = 16, 17, 18, 19, 20 for \(^{16}\)O⁺, \(^{16}\)O¹H⁺, \(^{16}\)O¹H₂⁺ and heavier isotope combinations.</p>
+<div class="example"><p class="h">Example: where does a water ion land? (illustration)</p>
+<p>A selector with \(E = 2.0\cdot10^4\) V/m and \(B = 0.10\) T passes \(v = E/B = 2.0\cdot10^5\) m/s. The ions then enter \(B_0 = 0.50\) T. For H₂O⁺ (\(m = 18\,\text{u} = 18\cdot1.661\cdot10^{-27} = 2.99\cdot10^{-26}\) kg, \(q = e\)):</p>
+<p>\(R = \dfrac{mv}{eB_0} = \dfrac{2.99\cdot10^{-26}\cdot2.0\cdot10^5}{1.602\cdot10^{-19}\cdot0.50} = 7.5\cdot10^{-2}\) m. It lands \(2R = 15\) cm from the entrance slit.</p>
+<p>Backwards: from \(R\) you get \(m/q = BB_0R/E = 0.10\cdot0.50\cdot0.0747/2.0\cdot10^4 = 1.87\cdot10^{-7}\) kg/C, which is 18 u per elementary charge.</p>
+<p class="answer">R = 7.5 cm; the measurement gives m/q, not m</p></div>
+<div class="tip"><p>Quiz question from the lecture: "What can be determined with this device?" Answer: the ratio between the particles' mass and charge. An ion with twice the mass and twice the charge lands in exactly the same place.</p></div>
+<h3 id="magfield-fusion">Other applications: fusion energy</h3>
+<p>Charged particles spiral (helix) around magnetic field lines, so a strong field can trap a hot plasma. A tokamak bends the field lines into closed rings with a toroidal coil (see <a href="#magfield-toroid">the toroid</a>), so the particles never hit the wall. DTU has Scandinavia's only tokamak, NORTH, in building 309.</p>
+
+<h2 id="magfield-biot">The Biot–Savart law and the right-hand rules</h2>
+<p>Ørsted found in 1820 that a current turns a compass needle: currents make magnetic fields. The Biot–Savart law (<i>Biot-Savarts lov</i>) gives the field \(d\vec B\) at a point from a short piece \(d\vec l\) of wire carrying current \(I\). \(\vec r\) points from the piece to the point, \(r\) is the distance and \(\hat r\) the unit vector:</p>
+<div class="formula">\[ d\vec B = \frac{\mu_0}{4\pi}\,\frac{I\,d\vec l\times\hat r}{r^2}, \qquad \vec B = \frac{\mu_0}{4\pi}\int_{\text{wire}}\frac{I\,d\vec l\times\hat r}{r^2}, \qquad dB = \frac{\mu_0}{4\pi}\,\frac{I\,dl\,\sin\theta}{r^2} \]</div>
+<ul>
+<li>Like Coulomb's law, the field falls off as \(1/r^2\) from each piece of current.</li>
+<li>Unlike Coulomb's law, the field is perpendicular to both the current and \(\vec r\), so it <b>circles around</b> the current. \(\theta\) is the angle between \(d\vec l\) and \(\hat r\): a piece of wire gives no field at points straight ahead of it along its own line.</li>
+<li>Fields from several pieces (or several wires) add as vectors (superposition).</li>
+</ul>
+<h3 id="magfield-strategy">Strategy (lecture 10)</h3>
+<ol>
+<li>Do <b>not</b> integrate the cross product as vectors directly.</li>
+<li>Find the <b>direction</b> of the field at the point with a right-hand rule (below).</li>
+<li>Find the <b>size</b> by integrating the magnitude, \(B = \dfrac{\mu_0}{4\pi}\displaystyle\int\frac{I\sin\theta}{r^2}\,dl\), writing \(r\) and \(\sin\theta\) in terms of one variable. Use symmetry: components that cancel between pieces on opposite sides can be dropped before integrating.</li>
+</ol>
+<h3 id="magfield-rhr">The right-hand rules (collected in the repetition lecture)</h3>
+<table>
+<tr><th>What you want</th><th>How to hold the right hand</th></tr>
+<tr><td>A cross product \(\vec C = \vec A\times\vec B\): \(\vec F = q\vec v\times\vec B\), \(\vec F = I\vec l\times\vec B\), \(\vec\tau = \vec r\times\vec F\), \(\vec\tau = \vec\mu\times\vec B\)</td><td>Thumb along \(\vec A\), index finger along \(\vec B\): the middle finger gives \(\vec C\).</td></tr>
+<tr><td>Field around a straight wire (Biot–Savart)</td><td>Thumb along the current: the curled fingers show how the field circles the wire. (Or: thumb along the current, index finger from the wire to the point, middle finger gives \(\vec B\).)</td></tr>
+<tr><td>Field in the centre of a loop or coil</td><td>Curl the fingers along the current: the thumb gives \(\vec B\) inside the loop.</td></tr>
+<tr><td>Magnetic dipole moment \(\vec\mu\) of a loop</td><td>Curl the fingers along the current: the thumb gives \(\vec\mu\) (same direction as the field inside).</td></tr>
+</table>
+<p>The two "curl" rules are the same rule seen from two sides: for a straight wire the current is the axis and the field circles; for a loop the current circles and the field is along the axis.</p>
+<figure><svg width="470" height="140" viewBox="0 0 470 140" xmlns="http://www.w3.org/2000/svg" font-family="sans-serif" font-size="11">
+<defs><marker id="mgA" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0 0 L8 4 L0 8 Z" fill="context-stroke"/></marker></defs>
+<line x1="20" y1="75" x2="215" y2="75" stroke="#d9534f" stroke-width="3" marker-end="url(#mgA)"/><text x="200" y="65" fill="#d9534f">I</text>
+<g fill="none" stroke="#3b7dd8" stroke-width="1.5"><ellipse cx="80" cy="75" rx="12" ry="40"/><ellipse cx="140" cy="75" rx="12" ry="40"/></g>
+<text x="62" y="28" fill="#3b7dd8">B circles the wire</text>
+<text x="20" y="133" fill="#555">thumb along I, fingers curl along B</text>
+<circle cx="330" cy="70" r="40" fill="none" stroke="#3b7dd8" stroke-width="1.5"/>
+<circle cx="330" cy="70" r="9" fill="none" stroke="#d9534f" stroke-width="1.5"/><circle cx="330" cy="70" r="2.5" fill="#d9534f"/>
+<path d="M370 72 L370 62" stroke="#3b7dd8" stroke-width="1.5" marker-end="url(#mgA)"/><path d="M290 68 L290 78" stroke="#3b7dd8" stroke-width="1.5" marker-end="url(#mgA)"/>
+<text x="285" y="130" fill="#d9534f">I out of page (⊙)</text><text x="385" y="66" fill="#3b7dd8">B counter-</text><text x="385" y="78" fill="#3b7dd8">clockwise</text>
+</svg><figcaption>Left: field lines of a straight wire are circles around it. Right: seen end-on with the current towards you, the field circles counterclockwise; with the current into the page (⊗), clockwise.</figcaption></figure>
+<div class="example"><p class="h">Example: which way does the field point at P? (lecture 10 quiz)</p>
+<p>A long wire lies horizontally on the board with the current to the right. P is above the wire. Thumb to the right, fingers curl: above the wire they come out of the board. (Check with the cross product: \(d\vec l = \hat x\), \(\hat r = \hat y\), \(\hat x\times\hat y = \hat z\).)</p>
+<p class="answer">Out of the board (⊙); below the wire it would point into the board</p></div>
+
+<h2 id="magfield-wire">The field of a long straight wire</h2>
+<p>Put the wire along the x-axis with current \(I\) to the right, and P at distance \(R\) from it, above the origin. A piece \(dx\) at position \(x\) has \(r^2 = x^2 + R^2\), and the angle between \(d\vec l\) and \(\hat r\) has \(\sin\theta = R/\sqrt{x^2+R^2}\). All pieces give a field in the same direction (out of the page at P), so the sizes simply add:</p>
+<div class="formula">\[ B = \frac{\mu_0 I}{4\pi}\int_{-\infty}^{\infty}\frac{\sin\theta}{r^2}\,dx = \frac{\mu_0 I R}{4\pi}\int_{-\infty}^{\infty}\frac{dx}{(x^2+R^2)^{3/2}} = \frac{\mu_0 I R}{4\pi}\left[\frac{x}{R^2\sqrt{x^2+R^2}}\right]_{-\infty}^{\infty} = \frac{\mu_0 I R}{4\pi}\cdot\frac{2}{R^2} \]</div>
+<div class="formula">\[ B = \frac{\mu_0 I}{2\pi R} \]</div>
+<ul>
+<li>The field lines are circles centred on the wire. Direction: thumb along the current, fingers curl along \(\vec B\).</li>
+<li>The field falls off as \(1/R\) (not \(1/R^2\) as for a point charge): double the distance, half the field.</li>
+<li>The formula needs a long (infinite) wire; for a finite segment the integral runs between the angles of the two ends.</li>
+</ul>
+<div class="example"><p class="h">Example: field near a wire (lecture 10)</p>
+<p>What is the field 5.0 cm from a long straight wire carrying 12 A?</p>
+<p>\(B = \dfrac{\mu_0 I}{2\pi R} = \dfrac{4\pi\cdot10^{-7}\cdot12}{2\pi\cdot0.050} = 2\cdot10^{-7}\cdot\dfrac{12}{0.050} = 4.8\cdot10^{-5}\) T.</p>
+<p class="answer">B = 48 μT (about the size of the Earth's field)</p></div>
+<h3 id="magfield-several">Several wires: add the vectors</h3>
+<p>Strategy from the lecture quiz, in this order: (1) find the <b>direction</b> of each wire's field at P, (2) find the <b>size</b> of each, (3) add the vectors component by component, (4) find the size of the total.</p>
+<div class="example"><p class="h">Example: three wires at the corners of a square (lecture 10, OpenStax Example 12.3)</p>
+<p>Three long wires sit at three corners of a square with side 1.0 cm, each carrying 2.0 A into the page: \(I_1\) bottom-left, \(I_2\) top-left, \(I_3\) top-right. Find the field at the fourth corner P (bottom-right).</p>
+<p>1. Directions. Current into the page: the field circles clockwise. Wire 1 is to the left of P: field at P points down (\(-y\)). Wire 3 is above P: field points left (\(-x\)). Wire 2 is up-left of P along the diagonal: field points down-left, at 45°.</p>
+<p>2. Sizes. \(B_1 = B_3 = \dfrac{\mu_0 I}{2\pi R} = 2\cdot10^{-7}\cdot\dfrac{2.0}{0.010} = 4.0\cdot10^{-5}\) T. Wire 2 is \(\sqrt2\cdot1.0\) cm away: \(B_2 = 2\cdot10^{-7}\cdot\dfrac{2.0}{0.01414} = 2.83\cdot10^{-5}\) T.</p>
+<p>3. Components. \(B_x = -4.0\cdot10^{-5} - 2.83\cdot10^{-5}\cos45° = -6.0\cdot10^{-5}\) T, \(B_y = -4.0\cdot10^{-5} - 2.83\cdot10^{-5}\sin45° = -6.0\cdot10^{-5}\) T.</p>
+<p>4. \(B = \sqrt{B_x^2 + B_y^2} = \sqrt2\cdot6.0\cdot10^{-5} = 8.5\cdot10^{-5}\) T, pointing down-left, 45° below the −x axis.</p>
+<p class="answer">B ≈ 8.5·10⁻⁵ T, down and to the left at 45° (the slide rounds to 8·10⁻⁵ T)</p></div>
+
+<h2 id="magfield-parallel">Force between parallel wires</h2>
+<p>Each current-carrying wire sits in the field of the other, so they exert forces on each other. Wire 1 makes the field \(B_1 = \mu_0I_1/(2\pi d)\) at wire 2, perpendicular to wire 2. The force on a length \(l\) of wire 2 is \(F_2 = I_2 l B_1\) (from \(\vec F = I\vec l\times\vec B\), see <a href="#magforce-wire">force on a wire</a>). So the force per length is</p>
+<div class="formula">\[ \frac{F}{l} = \frac{\mu_0 I_1 I_2}{2\pi d} \]</div>
+<ul>
+<li><b>Currents in the same direction attract</b>; currents in opposite directions repel. (Opposite of charges, where like repel!)</li>
+<li>Check with the right-hand rules: two currents up, wire 2 to the right of wire 1. Wire 1's field at wire 2 points into the page. Force on wire 2: \(\hat y\times(-\hat z) = -\hat x\), to the left, towards wire 1.</li>
+<li>The forces on the two wires are equal and opposite (Newton's third law), even when the currents differ.</li>
+<li>This was the old definition of the ampere: 1 A in two wires 1 m apart gives \(2\cdot10^{-7}\) N per metre.</li>
+</ul>
+<div class="example"><p class="h">Example: two parallel wires (lecture 10)</p>
+<p>Two parallel wires 2.0 cm apart carry 10 A and 15 A. Force per metre?</p>
+<p>\(\dfrac{F}{l} = \dfrac{\mu_0 I_1I_2}{2\pi d} = 2\cdot10^{-7}\cdot\dfrac{10\cdot15}{0.020} = 1.5\cdot10^{-3}\) N/m.</p>
+<p class="answer">F/l = 1.5 mN/m (attractive if the currents are in the same direction)</p></div>
+<div class="example"><p class="h">Example: square loop next to a long wire (training exam 2025, Q19)</p>
+<p>A long wire carries \(I = 7.00\) A. A square loop (side \(a = 30\) cm, current \(i = 3.00\) A) lies in the same plane with two sides parallel to the wire; the near side is \(h = 10\) cm from the wire. In the near side the loop current runs parallel to \(I\), so in the far side it runs antiparallel.</p>
+<p>1. The two sides perpendicular to the wire feel equal and opposite forces (same distances, opposite currents): they cancel.</p>
+<p>2. Near side (parallel, attracted): \(F_1 = \dfrac{\mu_0 I i a}{2\pi h} = 2\cdot10^{-7}\cdot\dfrac{7.00\cdot3.00\cdot0.30}{0.10} = 1.26\cdot10^{-5}\) N towards the wire.</p>
+<p>3. Far side at \(h + a = 40\) cm (antiparallel, repelled): \(F_2 = 2\cdot10^{-7}\cdot\dfrac{7.00\cdot3.00\cdot0.30}{0.40} = 3.15\cdot10^{-6}\) N away from the wire.</p>
+<p>4. Net: \(F = \dfrac{\mu_0 I i a}{2\pi}\left(\dfrac1h - \dfrac1{h+a}\right) = 1.26\cdot10^{-5} - 3.15\cdot10^{-6} = 9.45\cdot10^{-6}\) N, towards the wire.</p>
+<p class="answer">F = 9.45 μN, towards the wire</p></div>
+<div class="note"><p>A uniform field gives zero net force on a loop. Here the field of the wire is <b>not</b> uniform (it falls as \(1/r\)), so the near and far sides do not cancel. The distance to the far side is \(h + a\), not \(a\). See <a href="#ex-e2412t-q19">the exam solution</a>.</p></div>
+<div class="example"><p class="h">Example: electron moving next to a wire (June 2025, Q23)</p>
+<p>An electron moves parallel to a current-carrying wire, opposite to the current. How is it deflected?</p>
+<p>Shortcut: a negative charge moving against the current is a current <b>in the same direction</b> as the wire's current. Parallel currents attract.</p>
+<p>Check: wire along \(+x\), electron above it (field out of the page, \(+\hat z\)) moving along \(-x\). \(\vec F = -e\,\vec v\times\vec B \propto -(-\hat x\times\hat z) = -\hat y\): towards the wire. The force is perpendicular to \(\vec v\), so the speed does not change, only the direction.</p>
+<p class="answer">The electron is deflected towards the wire</p></div>
+
+<h2 id="magfield-loop">The field of a circular loop</h2>
+<p>A circular loop with radius \(R\) carries current \(I\). Find the field at a point on the axis, a distance \(y\) from the centre.</p>
+<ul>
+<li>Every piece \(d\vec l\) is perpendicular to the line \(\vec r\) to the point, so \(|d\vec l\times\hat r| = dl\), with \(r^2 = R^2 + y^2\).</li>
+<li>Each piece's \(d\vec B\) is tilted. The components perpendicular to the axis cancel between opposite pieces of the loop. Only the component along the axis survives, a fraction \(\cos\theta = R/\sqrt{R^2+y^2}\) of \(dB\).</li>
+<li>With \(dl = R\,d\phi\), integrate around the loop:</li>
+</ul>
+<div class="formula">\[ B = \frac{\mu_0 I}{4\pi}\int_0^{2\pi}\frac{R}{(R^2+y^2)^{3/2}}\,R\,d\phi = \frac{\mu_0 I R^2}{2\,(R^2+y^2)^{3/2}}, \qquad B_{\text{centre}} = \frac{\mu_0 I}{2R}\ \ (y = 0) \]</div>
+<ul>
+<li>The field is largest at the centre and falls off along the axis; far away (\(y\gg R\)) it falls as \(1/y^3\), like a dipole.</li>
+<li>Direction: curl the fingers along the current, the thumb gives \(\vec B\) through the loop. A counterclockwise current (seen from you) gives a field towards you, out of the board.</li>
+<li>Compare the wire, \(\mu_0I/(2\pi R)\): the loop's centre field \(\mu_0I/(2R)\) is \(\pi\) times larger, because all the wire is bent around the point.</li>
+<li>\(N\) turns on top of each other (a flat coil) give \(N\) times the field: \(B = N\mu_0I/(2R)\).</li>
+</ul>
+<div class="example"><p class="h">Example: which way at the centre? (lecture 11 quiz)</p>
+<p>A current enters a circular loop and runs around it counterclockwise as seen on the board. Curl the right fingers counterclockwise: the thumb points out of the board.</p>
+<p class="answer">Out of the board (⊙); a clockwise current would give into the board (⊗)</p></div>
+<div class="example"><p class="h">Example: loop field at the centre and on the axis (illustration)</p>
+<p>A loop with \(R = 5.0\) cm carries 2.0 A. Centre: \(B = \dfrac{\mu_0I}{2R} = \dfrac{4\pi\cdot10^{-7}\cdot2.0}{2\cdot0.050} = 2.5\cdot10^{-5}\) T. On the axis at \(y = 5.0\) cm: \(B = \dfrac{\mu_0IR^2}{2(R^2+y^2)^{3/2}} = \dfrac{4\pi\cdot10^{-7}\cdot2.0\cdot0.050^2}{2\,(2\cdot0.050^2)^{3/2}} = 8.9\cdot10^{-6}\) T.</p>
+<p class="answer">25 μT at the centre, 8.9 μT at y = R (a factor 1/(2√2) smaller)</p></div>
+<div class="note"><p>Two coaxial coils: on the axis each coil's field points along the axis. If the currents circulate the same way, the fields add; if opposite ways, they subtract and the direction depends on which current is larger. See <a href="#ex-e2412-q22">December 2024, Q22</a>.</p></div>
+
+<h2 id="magfield-solenoid">Solenoids and toroids</h2>
+<p>A solenoid (<i>spole</i>) is many circular loops (turns, <i>vindinger</i>) wound side by side along a length \(L\). Add the fields of all the loops (Biot–Savart again). For a point inside on the axis, with \(\theta_1\) and \(\theta_2\) the angles to the two ends (measured from the perpendicular to the axis, \(\theta_1\) negative for the end behind you):</p>
+<div class="formula">\[ B = \frac{\mu_0 I N}{2L}\,(\sin\theta_2 - \sin\theta_1) \]</div>
+<p>For a long, thin solenoid (\(R\ll L\)) and a point well inside, \(\theta_2\to90°\) and \(\theta_1\to-90°\), so the bracket is 2:</p>
+<div class="formula">\[ B = \mu_0\frac{N}{L}I = \mu_0 n I, \qquad n = \frac{N}{L}\ \text{(turns per metre, \textit{vindingstæthed})} \]</div>
+<ul>
+<li>Inside a long solenoid the field is <b>uniform</b> (same size and direction everywhere, not only on the axis). Outside it is nearly <b>zero</b>.</li>
+<li>Direction: curl the fingers along the current in the turns; the thumb points along \(\vec B\) inside. That end of the solenoid acts as the north pole. Outside, the field lines go back from N to S, just like a bar magnet.</li>
+<li>The radius of the solenoid does not appear. To make the field stronger: more turns \(N\), a shorter coil \(L\) (more turns per metre), a larger current \(I\), or an iron core (see <a href="#induct-materials">magnetic materials</a>). A larger radius does not help (lecture 11 quiz).</li>
+<li>At the very end of a long solenoid, \(\theta_1 = 0\), \(\theta_2 = 90°\): the field is half the inside value, \(\tfrac12\mu_0nI\).</li>
+</ul>
+<div class="example"><p class="h">Example: field inside a solenoid (lecture 11, OpenStax Example 12.9)</p>
+<p>A solenoid has 300 turns wound on a cylinder with diameter 1.20 cm and length 14.0 cm, carrying 0.410 A.</p>
+<p>\(n = 300/0.140 = 2.14\cdot10^3\) turns/m, so \(B = \mu_0nI = 4\pi\cdot10^{-7}\cdot2.14\cdot10^3\cdot0.410 = 1.10\cdot10^{-3}\) T.</p>
+<p>The long-solenoid formula is fine here since the length (14 cm) is much larger than the diameter (1.2 cm).</p>
+<p class="answer">B = 1.10 mT inside, near the middle</p></div>
+<div class="example"><p class="h">Example: 800-turn solenoid (lecture 10/11)</p>
+<p>A 0.40 m solenoid with 800 turns carries 1.5 A. \(n = 800/0.40 = 2000\) turns/m, so \(B = \mu_0(N/L)I = 4\pi\cdot10^{-7}\cdot2000\cdot1.5 = 3.77\cdot10^{-3}\) T.</p>
+<p class="answer">B = 3.77 mT</p></div>
+<div class="note"><p>\(B = \mu_0 NI\) (forgetting to divide by \(L\)) is a classic wrong option. The field depends on turns <b>per length</b>, \(n = N/L\), not on the total number of turns.</p></div>
+<h3 id="magfield-toroid">The toroid</h3>
+<p>Bend a solenoid around into a ring (a doughnut, <i>toroide</i>). The length of the coil along its middle at radius \(r\) is \(L = 2\pi r\), so</p>
+<div class="formula">\[ B = \frac{\mu_0 N I}{2\pi r} \]</div>
+<p>The field lines are circles inside the doughnut, and the field is zero outside (both in the hole and outside the ring). Since \(r\) varies across the doughnut, the field is slightly stronger at the inner edge. Tokamaks (fusion reactors) use this geometry to make closed field lines that trap the plasma.</p>
+<div class="example"><p class="h">Example: toroid (illustration)</p>
+<p>A toroid with 500 turns carries 2.0 A. At \(r = 10\) cm: \(B = \dfrac{\mu_0NI}{2\pi r} = 2\cdot10^{-7}\cdot\dfrac{500\cdot2.0}{0.10} = 2.0\cdot10^{-3}\) T.</p>
+<p class="answer">B = 2.0 mT</p></div>
+
+<h2 id="magfield-summary">Summary</h2>
+<table>
+<tr><th>Situation</th><th>Formula</th><th>Direction / remark</th></tr>
+<tr><td>Hall voltage</td><td>\(V = Blv_d = \dfrac{IB}{net}\)</td><td>gives B (or n); sign gives carrier sign</td></tr>
+<tr><td>Velocity selector</td><td>\(v = E/B\)</td><td>independent of q and m</td></tr>
+<tr><td>Mass spectrometer</td><td>\(m/q = BB_0R/E\)</td><td>measures m/q only</td></tr>
+<tr><td>Biot–Savart</td><td>\(d\vec B = \dfrac{\mu_0}{4\pi}\dfrac{I\,d\vec l\times\hat r}{r^2}\)</td><td>direction by RHR, size from \(dl\sin\theta\)</td></tr>
+<tr><td>Long straight wire</td><td>\(B = \dfrac{\mu_0I}{2\pi R}\)</td><td>circles; thumb along I</td></tr>
+<tr><td>Parallel wires</td><td>\(F/l = \dfrac{\mu_0I_1I_2}{2\pi d}\)</td><td>same direction attract</td></tr>
+<tr><td>Loop, on axis</td><td>\(B = \dfrac{\mu_0IR^2}{2(R^2+y^2)^{3/2}}\), centre \(\dfrac{\mu_0I}{2R}\)</td><td>fingers along I, thumb = B</td></tr>
+<tr><td>Long solenoid</td><td>\(B = \mu_0nI\), \(n = N/L\)</td><td>uniform inside, ≈ 0 outside</td></tr>
+<tr><td>Toroid</td><td>\(B = \dfrac{\mu_0NI}{2\pi r}\)</td><td>zero outside the ring</td></tr>
+</table>

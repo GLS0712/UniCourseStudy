@@ -1,0 +1,152 @@
+<h1 id="magforce">Magnetic forces</h1>
+<p>This chapter covers fall lecture 9 (magnetic forces and fields, <i>magnetiske kræfter og felter</i>). You learn to read magnetic field lines, to compute the magnetic force on a moving charge and describe its path in a uniform field, to find size and direction of the force on a current-carrying wire, and to compute the force and torque on a current loop (a magnetic dipole). Every direction in this chapter comes from a cross product, so that comes first.</p>
+
+<h2 id="magforce-cross">The cross product and the right-hand rule</h2>
+<p>The cross product \(\vec C = \vec A\times\vec B\) is a vector</p>
+<ul>
+<li>with size \(C = AB\sin\theta\), where \(\theta\) is the angle between \(\vec A\) and \(\vec B\) (zero if they are parallel, largest if perpendicular),</li>
+<li>perpendicular to both \(\vec A\) and \(\vec B\),</li>
+<li>with direction given by the <b>right-hand rule</b>: thumb along \(\vec A\), index finger along \(\vec B\), then the middle finger points along \(\vec C\).</li>
+</ul>
+<p>The order matters: \(\vec B\times\vec A = -\vec A\times\vec B\). For the unit vectors: \(\hat x\times\hat y = \hat z\), \(\hat y\times\hat z = \hat x\), \(\hat z\times\hat x = \hat y\), and reversing the order flips the sign.</p>
+<figure><svg width="470" height="150" viewBox="0 0 470 150" xmlns="http://www.w3.org/2000/svg" font-family="sans-serif" font-size="11">
+<defs><marker id="mfa" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0 0 L8 4 L0 8 Z" fill="context-stroke"/></marker></defs>
+<g stroke-width="2" marker-end="url(#mfa)">
+<line x1="60" y1="95" x2="140" y2="95" stroke="#d9534f"/>
+<line x1="60" y1="95" x2="60" y2="20" stroke="#3b7dd8"/>
+<line x1="60" y1="95" x2="20" y2="135" stroke="#2e8b57"/>
+</g>
+<text x="95" y="112" fill="#d9534f">A (thumb)</text>
+<text x="66" y="22" fill="#3b7dd8">B (index finger)</text>
+<text x="25" y="148" fill="#2e8b57">C = A×B (middle finger)</text>
+<text x="10" y="12" fill="#555">right-hand rule</text>
+<circle cx="200" cy="50" r="13" fill="none" stroke="#333" stroke-width="1.5"/><circle cx="200" cy="50" r="3" fill="#333"/>
+<text x="220" y="47">⊙ out of the page</text><text x="220" y="60" fill="#666">(arrow tip coming at you)</text>
+<circle cx="200" cy="100" r="13" fill="none" stroke="#333" stroke-width="1.5"/><line x1="191" y1="91" x2="209" y2="109" stroke="#333" stroke-width="1.5"/><line x1="209" y1="91" x2="191" y2="109" stroke="#333" stroke-width="1.5"/>
+<text x="220" y="97">⊗ into the page</text><text x="220" y="110" fill="#666">(feathers of an arrow going away)</text>
+<g fill="#777" font-size="12"><text x="370" y="35">×</text><text x="410" y="35">×</text><text x="450" y="35">×</text><text x="370" y="135">×</text><text x="410" y="135">×</text><text x="450" y="135">×</text><text x="450" y="90">×</text><text x="370" y="90">×</text></g>
+<circle cx="410" cy="90" r="7" fill="#d9534f"/><text x="406" y="94" fill="#fff">+</text>
+<line x1="417" y1="90" x2="445" y2="90" stroke="#d9534f" stroke-width="2" marker-end="url(#mfa)"/><text x="432" y="104" fill="#d9534f">v</text>
+<line x1="410" y1="83" x2="410" y2="52" stroke="#2e8b57" stroke-width="2" marker-end="url(#mfa)"/><text x="415" y="62" fill="#2e8b57">F</text>
+<text x="352" y="12" fill="#555">B into page (×)</text>
+</svg><figcaption>Left: the right-hand rule for \(\vec C=\vec A\times\vec B\). Middle: symbols for vectors perpendicular to the page. Right: a positive charge moving right in a field into the page is pushed up: \(\hat x\times(-\hat z) = +\hat y\).</figcaption></figure>
+<div class="example"><p class="h">Example: right × up (lecture 9 quiz)</p>
+<p>\(\vec A\) points right (\(\hat x\)), \(\vec B\) points up (\(\hat y\)). Thumb right, index finger up: the middle finger points towards you.</p>
+<p class="answer">C = A × B points out of the board (⊙)</p></div>
+
+<h2 id="magforce-field">Magnets and magnetic field lines</h2>
+<p>Magnetism has been known since ancient Greece. The Earth is itself a magnet: a compass needle's north pole points towards the Earth's magnetic <b>south</b> pole, which lies near the geographic North Pole. In 1820 H.C. Ørsted (the founder of DTU) found that a current-carrying wire turns a compass needle, which showed that electric currents create magnetism. The unit of the magnetic field \(\vec B\) is the tesla (T).</p>
+<p>Rules for magnetic field lines:</p>
+<ol>
+<li>The field is tangent to the field line at every point (a small compass points along the line).</li>
+<li>The field strength is proportional to how close the lines are.</li>
+<li>Field lines never cross.</li>
+<li>Field lines are continuous <b>closed loops</b> with no beginning or end. Outside a magnet they go from the north pole to the south pole, and inside the magnet back from S to N.</li>
+</ol>
+<p>Rules 1–3 also hold for electric field lines. Rule 4 does not: electric field lines start on positive and end on negative charges. Magnetic field lines cannot start or end anywhere because there are no magnetic monopoles (single magnetic "charges"). Cutting a magnet in two gives two smaller magnets, each with N and S.</p>
+
+<h2 id="magforce-charge">Magnetic force on a moving charge</h2>
+<p>A charge \(q\) moving with velocity \(\vec v\) in a magnetic field \(\vec B\) feels the magnetic force (Lorentz force, <i>Lorentzkraften</i>):</p>
+<div class="formula">\[ \vec F = q\,\vec v\times\vec B, \qquad F = |q|\,vB\sin\theta \]</div>
+<ul>
+<li>\(\theta\) is the angle between \(\vec v\) and \(\vec B\). A charge moving along the field feels no force; a charge at rest feels no force either.</li>
+<li>The force is perpendicular to both \(\vec v\) and \(\vec B\). Use the right-hand rule with thumb along \(\vec v\), index finger along \(\vec B\): the middle finger gives \(\vec F\) for a <b>positive</b> charge.</li>
+<li>For a <b>negative</b> charge (electron), reverse the direction. Do not write \(\vec B\times\vec v\), which also flips the sign and makes the bookkeeping confusing.</li>
+</ul>
+<h3 id="magforce-nowork">The magnetic force does no work</h3>
+<p>Because \(\vec F\perp\vec v\) at every instant, the power \(\vec F\cdot\vec v = 0\). So the magnetic force never changes the speed or the kinetic energy. It only bends the path.</p>
+<div class="example"><p class="h">Example: an alpha particle in a magnetic field (lecture 9)</p>
+<p>\(q = 3.2\cdot10^{-19}\) C, \(\vec B = 1.5\) T along \(+z\), speed \(5.0\cdot10^{4}\) m/s. Force when moving (a) along \(+x\), (b) along \(-y\), (c) along \(+z\)?</p>
+<p>Size in (a) and (b), where \(\theta = 90°\): \(F = qvB = 3.2\cdot10^{-19}\cdot5.0\cdot10^{4}\cdot1.5 = 2.4\cdot10^{-14}\) N.</p>
+<p>(a) \(\hat x\times\hat z = -\hat y\): force along \(-y\). (b) \((-\hat y)\times\hat z = -\hat x\): force along \(-x\). (c) \(\vec v\parallel\vec B\): \(F = 0\).</p>
+<p class="answer">(a) 2.4·10⁻¹⁴ N along −y, (b) 2.4·10⁻¹⁴ N along −x, (c) zero</p></div>
+<div class="example"><p class="h">Example: which way is the electron pushed? (lecture 10 quiz)</p>
+<p>An electron moves to the right in a field pointing into the board. For a positive charge: \(\hat x\times(-\hat z) = +\hat y\), up. The electron is negative.</p>
+<p class="answer">The force on the electron points down.</p></div>
+
+<h2 id="magforce-circle">Circles and helices in a uniform field</h2>
+<p>In a uniform field the force has constant size and is always perpendicular to the velocity. That is exactly the condition for uniform circular motion: the magnetic force is the centripetal force.</p>
+<div class="formula">\[ |q|v_\perp B = \frac{m v_\perp^2}{r} \quad\Longrightarrow\quad r = \frac{m v_\perp}{|q|B}, \qquad T = \frac{2\pi r}{v_\perp} = \frac{2\pi m}{|q|B}, \qquad \omega = \frac{|q|B}{m} \]</div>
+<ul>
+<li>\(v_\perp = v\sin\theta\) is the velocity component perpendicular to \(\vec B\).</li>
+<li>The period \(T\) does <b>not</b> depend on the speed: faster particles move in larger circles and need the same time per turn.</li>
+<li>The component \(v_\parallel\) along \(\vec B\) feels no force and stays constant. So in general the path is a <b>helix</b> (spiral) along the field lines; it is a circle only when \(\vec v\perp\vec B\).</li>
+<li>Positive and negative charges circle in opposite senses.</li>
+</ul>
+<div class="example"><p class="h">Example: beam deflector for alpha particles (lecture 9)</p>
+<p>A beam of alpha particles (\(m = 6.64\cdot10^{-27}\) kg, \(q = 3.2\cdot10^{-19}\) C) travels up a pipe and must turn 90° to the left in a region with a uniform field of 0.050 T. (a) Field direction? (b) Time in the field region?</p>
+<p>(a) The force must point to the left, towards the centre of the bend. With \(\vec v\) up (\(\hat y\)) and \(q>0\): \(\hat y\times\vec B = -\hat x\) needs \(\vec B = -\hat z\), into the page (perpendicular to the plane of the bend).</p>
+<p>(b) \(T = \dfrac{2\pi m}{qB} = \dfrac{2\pi\cdot6.64\cdot10^{-27}}{3.2\cdot10^{-19}\cdot0.050} = 2.6\cdot10^{-6}\) s. A 90° turn is a quarter circle: \(t = T/4 = 6.5\cdot10^{-7}\) s.</p>
+<p class="answer">B into the page; t = 6.5·10⁻⁷ s (the speed is not needed)</p></div>
+<div class="example"><p class="h">Example: where does the chloride ion leave? (training exam 2025, Q20)</p>
+<p>A Cl⁻ ion (35 u, \(m = 35\cdot1.661\cdot10^{-27} = 5.81\cdot10^{-26}\) kg, \(q = -e\)) enters a 5 cm × 10 cm region at \(v = 2.76\cdot10^{4}\) m/s, moving right, perpendicular to a 1 T field into the page.</p>
+<p>1. Radius: \(r = \dfrac{mv}{|q|B} = \dfrac{5.81\cdot10^{-26}\cdot2.76\cdot10^{4}}{1.602\cdot10^{-19}\cdot1} = 1.0\cdot10^{-2}\) m.</p>
+<p>2. Direction: for a positive charge \(\hat x\times(-\hat z) = +\hat y\) (up); the ion is negative, so it curves <b>down</b>.</p>
+<p>3. It makes a half circle and leaves through the entry edge one diameter (2.0 cm) below the entry point.</p>
+<p class="answer">r = 1.0 cm; it exits on the left edge 2.0 cm below where it entered</p></div>
+<div class="example"><p class="h">Example: what makes an electron circle? (December 2024, Q21)</p>
+<p>An electron moves counterclockwise in a uniform circle around C. Which fields could do it?</p>
+<p>A circle needs a force towards C at all times. <b>Magnetic:</b> a uniform \(\vec B\) perpendicular to the plane. At the rightmost point the electron moves up (\(\hat y\)) and the force must point left (\(-\hat x\)). For a negative charge \(\vec F = -e\,\vec v\times\vec B\), so \(\hat y\times\vec B\) must be \(+\hat x\), which gives \(\vec B = +\hat z\), out of the plane. <b>Electric:</b> a positive point charge in C attracts the electron with a central force. A negative one repels, and uniform fields give a constant force, not a central one.</p>
+<p class="answer">A uniform magnetic field out of the plane, or a fixed positive point charge in C</p></div>
+
+<h2 id="magforce-wire">Force on a current-carrying wire</h2>
+<p>A current is many charges drifting with \(\vec v_d\). Each feels \(q\vec v_d\times\vec B\). A wire of length \(L\) and cross-section \(A\) holds \(N = nAL\) carriers, so the total force is \(nAL\,q\,\vec v_d\times\vec B\). Since \(I = nqv_dA\):</p>
+<div class="formula">\[ \vec F = I\,\vec L\times\vec B, \qquad F = ILB\sin\theta \]</div>
+<p>\(\vec L\) has the length of the wire in the field and points along the <b>current</b>. Use the right-hand rule with the thumb along the current. You never need to think about the sign of the electrons: the current direction already takes care of it.</p>
+<div class="example"><p class="h">Example: floating a wire (lecture 9)</p>
+<p>A wire of length 50 cm and mass 10 g hangs horizontally from two flexible leads in a 0.50 T field pointing into the page. What current removes the tension in the leads?</p>
+<p>1. The magnetic force must point up and balance gravity: \(ILB = mg\).</p>
+<p>2. \(I = \dfrac{mg}{LB} = \dfrac{0.010\cdot9.8}{0.50\cdot0.50} = 0.39\) A.</p>
+<p>3. Direction: \(\hat L\times(-\hat z) = +\hat y\) requires \(\hat L = +\hat x\).</p>
+<p class="answer">I = 0.39 A, flowing to the right</p></div>
+<div class="example"><p class="h">Example: wire at an angle to the field</p>
+<p>A 0.50 m wire with 3.0 A crosses a 0.20 T field at 60°.</p>
+<p>\(F = ILB\sin\theta = 3.0\cdot0.50\cdot0.20\cdot\sin60° = 0.26\) N, perpendicular to both the wire and the field.</p>
+<p class="answer">F = 0.26 N</p></div>
+
+<h2 id="magforce-dipole">Current loops: torque and magnetic dipole moment</h2>
+<p>Take a rectangular loop with sides \(a\) and \(b\) and current \(I\) in a uniform field. Its normal \(\hat n\) (by the right-hand rule, below) makes the angle \(\theta\) with \(\vec B\). Apply \(\vec F = I\vec L\times\vec B\) to each side:</p>
+<ul>
+<li>The two sides of length \(a\) get forces \(\pm IaB\cos\theta\), equal and opposite along the same line: they cancel and give no torque.</li>
+<li>The two sides of length \(b\) get forces \(\pm IbB\), equal and opposite, but <b>not on the same line</b>. They cancel as forces but form a couple.</li>
+</ul>
+<p>So the <b>net force is zero</b> in a uniform field, but there is a <b>torque</b>. The couple has lever arm \(a\sin\theta\) in total, so \(\tau = IbB\cdot a\sin\theta = IAB\sin\theta\) with \(A = ab\). This holds for any flat loop shape.</p>
+<p>A current loop is a magnetic dipole. Its magnetic dipole moment (<i>magnetisk dipolmoment</i>) for \(N\) turns (<i>vindinger</i>) is</p>
+<div class="formula">\[ \vec\mu = NIA\,\hat n, \qquad \vec\tau = \vec\mu\times\vec B, \qquad U = -\vec\mu\cdot\vec B = -\mu B\cos\phi \]</div>
+<figure><svg width="300" height="120" viewBox="0 0 300 120" xmlns="http://www.w3.org/2000/svg" font-family="sans-serif" font-size="11">
+<defs><marker id="mfb" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0 0 L8 4 L0 8 Z" fill="context-stroke"/></marker></defs>
+<circle cx="70" cy="60" r="42" fill="none" stroke="#d9534f" stroke-width="2"/>
+<path d="M112 62 L112 52" stroke="#d9534f" stroke-width="2" marker-end="url(#mfb)"/>
+<path d="M28 58 L28 68" stroke="#d9534f" stroke-width="2" marker-end="url(#mfb)"/>
+<text x="118" y="58" fill="#d9534f">I</text>
+<circle cx="70" cy="60" r="10" fill="none" stroke="#2e8b57" stroke-width="1.5"/><circle cx="70" cy="60" r="2.5" fill="#2e8b57"/>
+<text x="56" y="88" fill="#2e8b57">μ, n̂ (⊙)</text>
+<text x="160" y="40">Curl the fingers of the right</text><text x="160" y="54">hand along the current:</text><text x="160" y="68">the thumb gives n̂ and μ.</text><text x="160" y="90" fill="#666">Counterclockwise seen from</text><text x="160" y="103" fill="#666">you → μ points towards you.</text>
+</svg><figcaption>The normal of a current loop, and so its dipole moment, follows the right-hand rule.</figcaption></figure>
+<ul>
+<li>\(\phi\) is the angle between \(\vec\mu\) and \(\vec B\). The torque has size \(\tau = \mu B\sin\phi = NIAB\sin\phi\).</li>
+<li>The torque turns \(\vec\mu\) towards \(\vec B\). The energy is lowest, \(U = -\mu B\), when \(\vec\mu\parallel\vec B\) (stable), and highest, \(U = +\mu B\), when they are antiparallel.</li>
+<li>A compass needle is a small magnetic dipole and turns the same way: that is why it points along \(\vec B\).</li>
+</ul>
+<div class="example"><p class="h">Example: torque on a small loop (lecture 9)</p>
+<p>A circular loop with radius 2.0 cm carries 2.0 mA. (a) Dipole moment? (b) Torque and potential energy at 30° to a 0.50 T field?</p>
+<p>(a) \(\mu = IA = 2.0\cdot10^{-3}\cdot\pi(0.020)^2 = 2.5\cdot10^{-6}\ \text{A\,m}^2\).</p>
+<p>(b) \(\tau = \mu B\sin30° = 2.5\cdot10^{-6}\cdot0.50\cdot0.5 = 6.3\cdot10^{-7}\) N m; \(U = -\mu B\cos30° = -1.1\cdot10^{-6}\) J.</p>
+<p class="answer">μ = 2.5·10⁻⁶ A m², τ = 6.3·10⁻⁷ N m, U = −1.1·10⁻⁶ J</p></div>
+<div class="example"><p class="h">Example: torque on a coil</p>
+<p>A 50-turn coil with area 4.0 cm² carries 0.20 A in a 0.10 T field; its normal is at 30° to the field.</p>
+<p>\(\mu = NIA = 50\cdot0.20\cdot4.0\cdot10^{-4} = 4.0\cdot10^{-3}\ \text{A\,m}^2\), \(\tau = \mu B\sin30° = 4.0\cdot10^{-3}\cdot0.10\cdot0.5 = 2.0\cdot10^{-4}\) N m.</p>
+<p class="answer">τ = 2.0·10⁻⁴ N m</p></div>
+<div class="note"><p>The angle in \(\tau = NIAB\sin\phi\) is between the <b>normal</b> and the field, not between the plane of the loop and the field. A loop whose plane is parallel to \(\vec B\) has \(\phi = 90°\) and the largest torque. Electric motors use this torque; see <a href="#induct-motors">electric motors</a>.</p></div>
+
+<h2 id="magforce-summary">Summary</h2>
+<table>
+<tr><th>Situation</th><th>Formula</th><th>Direction</th></tr>
+<tr><td>Charge in a field</td><td>\(\vec F = q\vec v\times\vec B\), \(F = |q|vB\sin\theta\)</td><td>RHR, flip for negative q</td></tr>
+<tr><td>Circular path</td><td>\(r = mv_\perp/(|q|B)\), \(T = 2\pi m/(|q|B)\)</td><td>helix along B in general</td></tr>
+<tr><td>Wire in a field</td><td>\(\vec F = I\vec L\times\vec B\), \(F = ILB\sin\theta\)</td><td>thumb along current</td></tr>
+<tr><td>Dipole moment</td><td>\(\vec\mu = NIA\hat n\)</td><td>fingers along current, thumb = μ</td></tr>
+<tr><td>Torque on a loop</td><td>\(\vec\tau = \vec\mu\times\vec B\), net force 0</td><td>turns μ towards B</td></tr>
+<tr><td>Dipole energy</td><td>\(U = -\vec\mu\cdot\vec B\)</td><td>lowest when μ ∥ B</td></tr>
+</table>
+<p>Details: <a href="#magforce-nowork">why no work is done</a>.</p>

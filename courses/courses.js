@@ -26,4 +26,24 @@ const COURSES = [
       },
     ],
   },
+  {
+    id: '10060',
+    code: '10060',
+    name: 'Physics',
+    color: ['#d9d2f3', '#1f1a38'],
+    features: [
+      {
+        type: 'flashcards',
+        scripts: ['courses/10060-physics/cards.js', 'courses/10060-physics/compendium.js'],
+        deck: '10060',
+        compendium: '10060',
+      },
+      {
+        type: 'compendium',
+        id: 'compendium',
+        scripts: ['courses/10060-physics/compendium.js'],
+        compendium: '10060',
+      },
+    ],
+  },
 ];

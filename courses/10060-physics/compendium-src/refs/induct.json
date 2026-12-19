@@ -1,0 +1,19 @@
+{
+ "induct1": "induct-faraday",
+ "induct2": "induct-faraday",
+ "induct3": "induct-lenz",
+ "induct4": "induct-lenz",
+ "induct5": "induct-materials",
+ "induct6": "induct-materials",
+ "induct7": "induct-emf",
+ "induct8": "induct-motional",
+ "induct9": "induct-generator",
+ "induct10": "induct-motors",
+ "induct11": "induct-motors",
+ "induct12": "induct-maxwell",
+ "induct13": "induct-maxwell",
+ "induct14": "induct-lenz",
+ "induct15": "induct-motional",
+ "induct16": "induct-faraday",
+ "induct17": "induct-generator"
+}

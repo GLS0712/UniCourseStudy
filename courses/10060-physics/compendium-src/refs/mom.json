@@ -1,0 +1,16 @@
+{
+ "mom1": "mom-impulse",
+ "mom2": "mom-conservation",
+ "mom3": "mom-collisions",
+ "mom4": "mom-inelastic",
+ "mom5": "mom-inelastic",
+ "mom6": "mom-elastic-cm",
+ "mom7": "mom-inelastic",
+ "mom8": "mom-explosion",
+ "mom9": "mom-explosion",
+ "mom10": "mom-explosion",
+ "mom11": "mom-cm",
+ "mom12": "mom-inelastic",
+ "mom13": "mom-impulse",
+ "mom14": "mom-inelastic"
+}

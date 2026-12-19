@@ -1,0 +1,163 @@
+<h1 id="unc">Uncertainty</h1>
+<p>Every measured number comes with an uncertainty (usikkerhed). This chapter covers spring lecture 3: how to write and round an uncertainty, how uncertainties carry through a calculation (error propagation, fejlophobning), how to get the uncertainty from a series of measurements, and the difference between random and systematic errors. The exam usually has one or two error-propagation questions; the rules here are also used in every lab report.</p>
+<p>Why bother? Without an uncertainty you cannot say whether 3.71 m and 3.69 m are "the same" length, whether data are trustworthy, whether a measurement agrees with a prediction, or which part of an experiment to improve.</p>
+
+<h2 id="unc-notation">Writing and rounding uncertainties</h2>
+<p>A result is written as best estimate ± uncertainty:</p>
+<div class="formula">\[ x \pm \delta x \qquad\text{relative uncertainty } \frac{\delta x}{|x|} \qquad\text{percentage uncertainty } \frac{\delta x}{|x|}\cdot100\,\% \]</div>
+<p>Here \(x\) is the best estimate (bedste bud) and \(\delta x\) the absolute uncertainty, always a positive number with the same unit as \(x\). Examples from the slides: \(L = 10.0 \pm 0.5\) m, \(A = 24.43 \pm 0.13\ \text{m}^2\), \(L = 10.0\ \text{m} \pm 1\,\%\).</p>
+
+<h3 id="unc-rounding">Rounding the uncertainty</h3>
+<p>An uncertainty is itself only roughly known, so it is rounded to <strong>one significant digit</strong>. <strong>Exception:</strong> if that first digit is 1, 2 or 3, keep <strong>two</strong> digits.</p>
+<p>Why the exception? Rounding throws away a part of the uncertainty, and the relative size of that error depends on the first digit:</p>
+<div class="example"><p class="h">Example: rounding error (lecture 3 quiz)</p>
+<p>\(\delta x_1 = 0.44566 \to 0.4\): the change is \((0.446 - 0.4)/0.446 = 10\,\%\).</p>
+<p>\(\delta x_2 = 0.14327 \to 0.1\): the change is \((0.143 - 0.1)/0.143 = 30\,\%\). That is too much, so keep two digits: \(0.14\).</p>
+<p class="answer">0.44566 → 0.4 (10 % error), but 0.14327 → 0.14 (0.1 would be 30 % off)</p></div>
+
+<h3 id="unc-digits">How many digits in the result</h3>
+<p>The last digit of the result must be in the <strong>same decimal place</strong> as the last digit of the rounded uncertainty. The uncertainty decides which digits mean something. Write \(24.43 \pm 0.13\ \text{m}^2\), not \(24.4321 \pm 0.13\ \text{m}^2\) (too many digits) and not \(24 \pm 0.13\) (too few). Use the same power of ten for both: \((1.70 \pm 0.10)\cdot10^3\) kg.</p>
+<div class="tip"><p>Round only at the end. Keep full precision in the intermediate steps, then round \(\delta z\) first, and then round \(z\) to match.</p></div>
+
+<h2 id="unc-sum">Sums and differences</h2>
+<p>For \(z = x + y\) or \(z = x - y\) the rule depends on whether the uncertainties are independent:</p>
+<div class="formula">\[ \text{independent:}\quad \delta z = \sqrt{\delta x^2 + \delta y^2} \qquad\qquad \text{dependent:}\quad \delta z = \delta x + \delta y \]</div>
+<p>Note that the rule is the same for plus and minus: uncertainties never subtract.</p>
+
+<h3 id="unc-indep-dep">Independent versus dependent uncertainties</h3>
+<p>Uncertainties are <strong>independent</strong> (uafhængige) when the errors come from separate sources, e.g. two different measurements. Then an error in \(x\) that is too large is just as likely to be paired with an error in \(y\) that is too small, and the errors partly cancel. That is why they add in <strong>quadrature</strong> (Pythagoras), which gives less than the plain sum.</p>
+<p>Uncertainties are <strong>dependent</strong> (afhængige) when they share a source of error, for example the same measured length used twice, or the same miscalibrated instrument. Then the errors move together and cannot cancel, so they add <strong>linearly</strong>. The linear sum is also the worst case, the largest the error can be.</p>
+<div class="example"><p class="h">Example: adding the same number twice (lecture 3, python)</p>
+<p>\(x = 10.3 \pm 0.4\). If \(y\) is a <em>separate</em> measurement \(10.3 \pm 0.4\), then \(x + y = 20.6 \pm \sqrt{0.4^2 + 0.4^2} = 20.6 \pm 0.57 \to 20.6 \pm 0.6\). If \(y\) is the <em>same</em> number (\(y = x\), so \(x + y = 2x\)), the errors are fully dependent: \(20.6 \pm (0.4 + 0.4) = 20.6 \pm 0.8\).</p>
+<p class="answer">independent: 20.6 ± 0.6; dependent: 20.6 ± 0.8</p></div>
+<p>The python package <code>uncertainties</code> (<code>unc.ufloat(10.3, 0.4)</code>) tracks this automatically: two separate <code>ufloat</code>s are treated as independent, while reusing the same variable is recognised as dependent.</p>
+<div class="example"><p class="h">Example: length of B from A and A+B (lecture 3)</p>
+<p>The lengths of A and of A+B are measured independently, each with uncertainty \(\delta x\). B is found as the difference \((A+B) - A\). The two measurements are independent, so \(\delta B = \sqrt{\delta x^2 + \delta x^2}\).</p>
+<p class="answer">δB = √2·δx ≈ 1.4 δx — larger than either measurement</p></div>
+<div class="note"><p>Subtracting two nearly equal numbers keeps the full absolute uncertainty but makes the result small, so the <em>relative</em> uncertainty can explode. Measure a small quantity directly if you can.</p></div>
+
+<h2 id="unc-product">Products, quotients and powers</h2>
+<p>For \(z = x\cdot y\) or \(z = x/y\), work with the <strong>relative</strong> uncertainties:</p>
+<div class="formula">\[ \text{independent:}\quad \frac{\delta z}{|z|} = \sqrt{\left(\frac{\delta x}{x}\right)^2 + \left(\frac{\delta y}{y}\right)^2} \qquad \text{dependent:}\quad \frac{\delta z}{|z|} = \frac{\delta x}{|x|} + \frac{\delta y}{|y|} \]</div>
+<p>The same rule holds for division and for any number of factors multiplied or divided. For a power \(z = x^n\) the relative uncertainty is \(\delta z/|z| = |n|\,\delta x/|x|\) (one quantity times itself is fully dependent). So \(\delta z = |z|\cdot(\text{relative uncertainty})\).</p>
+<div class="example"><p class="h">Example: area of a rectangle (lecture 3 quiz)</p>
+<p>\(b = 51 \pm 1\) cm and \(d = 52 \pm 5\) cm, independent. \(A = bd = 0.51\cdot0.52 = 0.2652\ \text{m}^2\). Relative uncertainties: \(1/51 = 2.0\,\%\) and \(5/52 = 9.6\,\%\). In quadrature: \(\sqrt{2.0^2 + 9.6^2}\,\% = 9.8\,\%\), so \(\delta A = 0.098\cdot0.2652 = 0.026\ \text{m}^2\). First digit 2, so keep two digits, and round \(A\) to the same place.</p>
+<p class="answer">A = 0.265 ± 0.026 m²</p></div>
+<p>The other quiz options show the typical mistakes: \(0.27 \pm 0.03\) rounds \(\delta A\) to one digit although it starts with 2; \(0.265 \pm 0.03\) has mismatched digits (and 0.03 is the dependent sum, 11.6 %); \(0.2652 \pm 0.026\) has one digit too many.</p>
+<div class="example"><p class="h">Example: force from mass and acceleration (training exam 2025, Q1)</p>
+<p>\(m = (1.7 \pm 0.1)\cdot10^3\) kg and \(a = 12 \pm 1\ \text{m/s}^2\), independent. \(F = ma = 20.4\) kN. Relative: \(0.1/1.7 = 5.9\,\%\) and \(1/12 = 8.3\,\%\), in quadrature \(10.2\,\%\). \(\delta F = 0.102\cdot20.4 = 2.08\) kN, first digit 2, so two digits.</p>
+<p class="answer">F = 20.4 ± 2.1 kN</p></div>
+<div class="note"><p>Adding \(m\,\delta a + a\,\delta m = 1.7\cdot1 + 12\cdot0.1 = 2.9\) kN is the <em>dependent</em> rule. It gives too much when the inputs are independent, and is a planted wrong answer on the exam.</p></div>
+
+<h2 id="unc-general">The general error propagation law</h2>
+<p>For any function \(z = f(x, y)\), a small error \(\delta x\) changes \(z\) by about \(\frac{\partial f}{\partial x}\delta x\) (the first term of a Taylor expansion). Each input contributes its partial derivative times its uncertainty:</p>
+<div class="formula">\[ \text{independent:}\quad \delta z = \sqrt{\left(\frac{\partial f}{\partial x}\delta x\right)^2 + \left(\frac{\partial f}{\partial y}\delta y\right)^2} \]
+\[ \text{dependent:}\quad \delta z = \left|\frac{\partial f}{\partial x}\right|\delta x + \left|\frac{\partial f}{\partial y}\right|\delta y \]</div>
+<p>It extends to any number of variables: one term per variable. The sum and product rules above are special cases: for \(f = x+y\) both derivatives are 1; for \(f = xy\), \(\partial f/\partial x = y\), and dividing by \(z = xy\) gives the relative form.</p>
+<p>The individual terms \(\left|\frac{\partial f}{\partial x}\right|\delta x\) are the <strong>uncertainty contributions</strong> (usikkerhedsbidrag). Comparing them tells you which measurement limits the result, and therefore which one to improve.</p>
+<div class="example"><p class="h">Example: car on a slope (lecture 3)</p>
+<p>A car rolls down a frictionless slope with \(\theta = 30.5 \pm 0.5°\), and \(g = 9.82 \pm 0.01\ \text{m/s}^2\). What is calculated? The acceleration along the slope, \(a = g\sin\theta = 9.82\sin30.5° = 4.984\ \text{m/s}^2\).</p>
+<p>Contributions (angles in radians: \(0.5° = 0.00873\) rad):</p>
+<p>\(\frac{\partial a}{\partial\theta}\delta\theta = g\cos\theta\cdot\delta\theta = 9.82\cdot0.862\cdot0.00873 = 0.074\ \text{m/s}^2\)</p>
+<p>\(\frac{\partial a}{\partial g}\delta g = \sin\theta\cdot\delta g = 0.508\cdot0.01 = 0.005\ \text{m/s}^2\)</p>
+<p>Total: \(\sqrt{0.074^2 + 0.005^2} = 0.074\). The angle dominates completely, so to improve the result, measure the angle better; a better \(g\) would change nothing.</p>
+<p class="answer">a = 4.98 ± 0.07 m/s²</p></div>
+<div class="note"><p>Derivatives of trig functions need the angle uncertainty in <strong>radians</strong>. Using 0.5 instead of 0.00873 gives an answer 57 times too big.</p></div>
+<div class="example long"><p class="h">Example: stone thrown up from a height (exam Summer 2024, Q1–Q2)</p>
+<p>A stone is thrown straight up from \(h = 1.60 \pm 0.05\) m with \(v_0 = 4.20 \pm 0.05\) m/s; \(g = 9.82 \pm 0.01\ \text{m/s}^2\), all independent. When does it hit the ground, and which input matters least?</p>
+<p>Solve \(h + v_0t - \tfrac12gt^2 = 0\) for the positive root: \(t = \dfrac{v_0 + \sqrt{v_0^2 + 2gh}}{g} = 1.141\) s.</p>
+<p>Contributions (partial derivatives, found numerically or with the <code>uncertainties</code> package): from \(h\): 0.0071 s; from \(v_0\): 0.0081 s; from \(g\): 0.0009 s. Total \(\delta t = \sqrt{0.0071^2 + 0.0081^2 + 0.0009^2} = 0.011\) s.</p>
+<p>\(g\) contributes least: it is known to 0.1 %, whereas \(h\) is known to 3 % and \(v_0\) to 1.2 %.</p>
+<p class="answer">t = 1.141 ± 0.011 s; g contributes least</p></div>
+<div class="tip"><p>At the exam (computer allowed): <code>from uncertainties import ufloat</code>, define each input as a <code>ufloat</code>, compute the formula with <code>uncertainties.umath</code> functions (<code>sin</code>, <code>sqrt</code>), and print the result. <code>result.error_components()</code> lists the contribution of each input.</p></div>
+
+<h3 id="unc-dependent-example">A dependent case from the exam</h3>
+<div class="example"><p class="h">Example: average of two speeds over the same length (exam December 2024, Q2)</p>
+<p>Two objects each cover the same measured distance \(L = 10.00 \pm 0.10\) m, in exactly 2 s and 5 s. The average of their speeds is \(\bar v = \tfrac12(L/2 + L/5) = 0.35\ \text{s}^{-1}\cdot L = 3.5\) m/s. Both speeds use the <em>same</em> \(L\), so their errors are dependent. Write \(\bar v\) as a function of the one variable \(L\): \(\delta\bar v = 0.35\cdot\delta L = 0.35\cdot0.10\).</p>
+<p class="answer">δv̄ = 0.035 m/s (a quadrature sum would wrongly give 0.027 m/s)</p></div>
+<div class="tip"><p>The safest way to handle dependence: write the result as a function of the truly independent measured quantities only (here just \(L\)), then propagate. Shared inputs then take care of themselves.</p></div>
+
+<h2 id="unc-series">Analysing a series of measurements</h2>
+<p>Repeating a measurement gives different values, which form a distribution. A model of a measurement is: draw a random number from that distribution. From \(N\) values \(x_1, \dots, x_N\):</p>
+<div class="formula">\[ \bar x = \frac1N\sum_{i=1}^N x_i \qquad s_x = \sqrt{\frac{1}{N-1}\sum_{i=1}^N (x_i - \bar x)^2} \qquad \delta\bar x = \frac{s_x}{\sqrt N} \]</div>
+<table>
+<tr><th>Quantity</th><th>Meaning</th><th>Use as uncertainty of…</th></tr>
+<tr><td>\(\bar x\), mean (middelværdi)</td><td>Best estimate</td><td></td></tr>
+<tr><td>\(s_x\), standard deviation (standardafvigelse)</td><td>Spread of single measurements</td><td>One single measurement: \(\delta x = s_x\)</td></tr>
+<tr><td>\(s_x/\sqrt N\), SDOM</td><td>Standard deviation of the mean</td><td>The mean: \(\delta\bar x = s_x/\sqrt N\)</td></tr>
+</table>
+
+<h3 id="unc-n-minus-1">Why N − 1?</h3>
+<p>The deviations are measured from \(\bar x\), which was calculated from the same data. The mean sits, by construction, in the middle of the sample, so the sum \(\sum(x_i - \bar x)^2\) is smaller than the sum of deviations from the (unknown) true mean. Dividing by \(N - 1\) instead of \(N\) corrects this bias. In general you divide by \(N\) minus the number of parameters computed from the data; one parameter (the mean) here, two for a straight-line fit (see <a href="#exp-regression">regression</a>). In numpy this is the <code>ddof</code> argument: <code>np.std(x, ddof=1)</code>. The default <code>ddof=0</code> divides by \(N\) and is wrong for a sample.</p>
+
+<h3 id="unc-sdom">Uncertainty of the mean</h3>
+<p>Averaging \(N\) independent measurements, each with uncertainty \(s_x\): the sum has uncertainty \(\sqrt N\,s_x\) (quadrature), and dividing by \(N\) gives \(s_x/\sqrt N\). More measurements make the <em>mean</em> more precise, but only slowly: four times as many measurements halve the uncertainty. The spread of single measurements \(s_x\) does not shrink with \(N\).</p>
+<div class="example"><p class="h">Example: measurement series in python (lecture 3)</p>
+<p>\(x = [1.2, 1.3, 1.4, 1.15, 1.3]\). Mean \(\bar x = 1.27\), standard deviation (ddof=1) \(s_x = 0.097\), SDOM \(= 0.097/\sqrt5 = 0.044\).</p>
+<p class="answer">single measurement: 1.20 ± 0.10; mean: 1.27 ± 0.04</p></div>
+<div class="example"><p class="h">Example: five time measurements</p>
+<p>Five measurements of a time have standard deviation 0.40 s. The uncertainty of their mean is \(\delta\bar t = 0.40/\sqrt5\).</p>
+<p class="answer">δt̄ = 0.18 s</p></div>
+<p>The lecture's matching exercise sums it up: A = the series \(x_1,\dots,x_N\); B = the mean; C = the standard deviation, used as the uncertainty of one measurement; D = \(s_x/\sqrt N\), the uncertainty of the mean. In a plot of measurements with error bars, the band \(\bar x \pm s_x\) contains about two-thirds of the points.</p>
+
+<h2 id="unc-distributions">Distributions as models for measurements</h2>
+<h3 id="unc-normal">The normal distribution</h3>
+<p>Random errors that come from many small, independent causes follow the <strong>normal distribution</strong> (normalfordeling, Gaussian):</p>
+<div class="formula">\[ f(x) = \frac{1}{\sqrt{2\pi}\,\sigma}\, e^{-\frac{(x-\mu)^2}{2\sigma^2}} \]</div>
+<p>with mean \(\mu\) and standard deviation \(\sigma\). The share of measurements inside a band around the mean:</p>
+<table>
+<tr><th>Interval</th><th>\(\mu \pm 1\sigma\)</th><th>\(\mu \pm 2\sigma\)</th><th>\(\mu \pm 3\sigma\)</th></tr>
+<tr><td>Probability</td><td>68 %</td><td>95 %</td><td>99.7 % (slides: 0.99)</td></tr>
+</table>
+<p>So about one measurement in three lies outside \(\pm1\sigma\), but only one in twenty outside \(\pm2\sigma\). That is the basis of the "standard score below 2" rule in the <a href="#exp-compare">next chapter</a>. The lecture's temperature example (10 000 points at 50 Hz) gives a histogram that fits a normal curve well; in python you fit \(f(x)\) to the histogram using the bin midpoints.</p>
+<div class="example"><p class="h">Example: is a new value normal? (lecture 3)</p>
+<p>Series \(x = [250, 200, 150, 100, 50]\): \(\bar x = 150\), \(s_x = 79\). A new measurement gives 270. It lies \((270 - 150)/79 = 1.5\) standard deviations from the mean, inside \(\pm2\sigma\), where 95 % of measurements lie.</p>
+<p class="answer">1.5σ from the mean — a normal value</p></div>
+
+<h3 id="unc-instrument">Instrument resolution: rectangular and triangular distributions</h3>
+<p>A single reading also has an uncertainty from the instrument scale.</p>
+<ul>
+<li><strong>Digital</strong> instrument (e.g. thermometer showing 36.5 °C): the true value lies somewhere in the last-digit interval of width \(w\), and every value there is equally likely (rectangular, "firkant" distribution). Its standard deviation is \(\delta x = w/\sqrt{12}\). For \(w = 0.1\) °C: \(\delta x = 0.029\) °C.</li>
+<li><strong>Analog</strong> scale (ruler): the value cannot be outside the interval, and values near the middle are most likely (triangular distribution). With interval width \(w\): \(\delta x = w/\sqrt{24}\). Read carefully straight on, to avoid parallax error (parallaksefejl).</li>
+</ul>
+<table>
+<tr><th>Distribution</th><th>\(P(\pm1\delta x)\)</th><th>95 % interval</th><th>100 % interval</th></tr>
+<tr><td>Normal</td><td>0.68</td><td>\(\pm2\delta x\)</td><td>—</td></tr>
+<tr><td>Rectangular</td><td>0.58</td><td>\(\pm1.65\delta x\)</td><td>\(\pm1.73\delta x\)</td></tr>
+<tr><td>Triangular</td><td>0.65</td><td>\(\pm1.81\delta x\)</td><td>\(\pm2.45\delta x\)</td></tr>
+</table>
+
+<h2 id="unc-random-systematic">Random and systematic uncertainties</h2>
+<p><strong>Random</strong> uncertainties (tilfældige) scatter the measurements on both sides of the true value. They show up as spread in a series, and averaging reduces them (SDOM). <strong>Systematic</strong> uncertainties (systematiske) shift every measurement the same way, e.g. a miscalibrated scale, a ruler that is too short, a reaction time always added. They do not show up as spread, and averaging cannot remove them; you must find them by calibration or by comparing with a different method.</p>
+<p>Two words go with them:</p>
+<ul>
+<li><strong>Precision</strong> (præcision): measurements lie close to each other; reproducibility. Limited by random errors.</li>
+<li><strong>Accuracy</strong> (nøjagtighed): measurements lie close to the correct value. Limited by systematic errors.</li>
+</ul>
+<p>An accurate but imprecise method can be improved by repeating the measurement many times. A precise but inaccurate one cannot. Think of a dartboard: a tight cluster off-centre is precise but inaccurate.</p>
+<p>When both are present, and independent, combine them in quadrature:</p>
+<div class="formula">\[ \delta x = \sqrt{\delta x_\text{random}^2 + \delta x_\text{systematic}^2} \]</div>
+<div class="example"><p class="h">Example: two scientists measure a meteor's speed (lecture 3 quiz)</p>
+<p>A's values scatter widely; B's form a tight cluster; both clusters have about the same centre. Then A has the larger random uncertainty, the systematic uncertainties look the same (same centre), and the means are about equal.</p>
+<p class="answer">A: larger random uncertainty; same systematic; same mean</p></div>
+<div class="example long"><p class="h">Example: determining a resistance (lecture 3)</p>
+<p>Four measurements of voltage and current: \(U = 11.2, 13.4, 15.1, 17.7\) V and \(I = 4.67, 5.46, 6.28, 7.22\) A. The voltmeter and ammeter each have a systematic error of 2 %.</p>
+<p>\(R = U/I\) gives 2.398, 2.454, 2.404, 2.452 Ω. Mean 2.427 Ω, SDOM 0.015 Ω (random part).</p>
+<p>Systematic part: \(R = U/I\), and the two meters' 2 % errors are independent of each other, so the relative systematic uncertainty is \(\sqrt{2^2 + 2^2}\,\% = 2.8\,\%\), i.e. \(0.028\cdot2.427 = 0.069\) Ω. This does not shrink by averaging, since every point has the same calibration error.</p>
+<p>Total: \(\sqrt{0.015^2 + 0.069^2} = 0.070\) Ω. The systematic part dominates, so more measurements would not help; better meters would.</p>
+<p class="answer">R = 2.43 ± 0.07 Ω (random 0.015 Ω, systematic 0.069 Ω)</p></div>
+
+<h2 id="unc-summary">Summary: which rule when</h2>
+<table>
+<tr><th>Situation</th><th>Rule</th></tr>
+<tr><td>\(z = x \pm y\), independent</td><td>\(\delta z = \sqrt{\delta x^2+\delta y^2}\)</td></tr>
+<tr><td>\(z = x \pm y\), dependent</td><td>\(\delta z = \delta x+\delta y\)</td></tr>
+<tr><td>\(z = xy\) or \(x/y\), independent</td><td>\(\delta z/|z| = \sqrt{(\delta x/x)^2+(\delta y/y)^2}\)</td></tr>
+<tr><td>\(z = xy\) or \(x/y\), dependent</td><td>\(\delta z/|z| = \delta x/|x|+\delta y/|y|\)</td></tr>
+<tr><td>\(z = x^n\)</td><td>\(\delta z/|z| = |n|\,\delta x/|x|\)</td></tr>
+<tr><td>General \(z = f(x,y,\dots)\)</td><td>\(\delta z = \sqrt{\sum (\partial f/\partial x_i\cdot\delta x_i)^2}\) (indep.), \(\sum|\partial f/\partial x_i|\delta x_i\) (dep.)</td></tr>
+<tr><td>One measurement from a series</td><td>\(\delta x = s_x = \sqrt{\sum(x_i-\bar x)^2/(N-1)}\)</td></tr>
+<tr><td>Mean of a series</td><td>\(\delta\bar x = s_x/\sqrt N\)</td></tr>
+<tr><td>Random + systematic</td><td>\(\delta x = \sqrt{\delta x_\text{r}^2+\delta x_\text{s}^2}\)</td></tr>
+<tr><td>Rounding</td><td>1 significant digit, 2 if it starts with 1, 2 or 3; result to the same decimal place</td></tr>
+</table>

@@ -1,0 +1,19 @@
+{
+ "grav1": "grav-law",
+ "grav2": "grav-potential",
+ "grav3": "grav-orbit",
+ "grav4": "grav-escape",
+ "grav5": "grav-orbit",
+ "grav6": "grav-kepler2",
+ "grav7": "grav-kepler2",
+ "grav8": "grav-kepler1",
+ "grav9": "grav-g",
+ "grav10": "grav-einstein",
+ "grav11": "grav-g",
+ "grav12": "grav-period",
+ "grav13": "grav-kepler3",
+ "grav14": "grav-g",
+ "grav15": "grav-period",
+ "grav16": "grav-orbit",
+ "grav17": "grav-escape"
+}

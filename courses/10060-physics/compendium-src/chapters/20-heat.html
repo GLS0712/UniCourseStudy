@@ -1,0 +1,183 @@
+<h1 id="heat">Temperature and heat</h1>
+<p>This chapter covers fall lecture 1 (<i>temperatur og varme</i>) and the matching parts of the thermodynamics repetition (lecture 5a and lecture 13). It gives the macroscopic picture: what temperature and heat are, how materials expand, how much heat it takes to warm or melt something, and how fast heat flows by conduction and radiation. The microscopic picture follows in the next chapter.</p>
+
+<h2 id="heat-temp">Temperature, thermal equilibrium and the zeroth law</h2>
+<p><b>Temperature</b> (<i>temperatur</i>) is a thermodynamic <b>state variable</b> (<i>tilstandsvariabel</i>). It is defined operationally: temperature is what a thermometer measures. It tells you whether a body will take in or give off heat when it touches another body.</p>
+<p>Microscopically, temperature is proportional to the average kinetic energy of the atoms and molecules (see <a href="#gas-kinetic">the kinetic model</a>).</p>
+<p><b>Heat</b> (<i>varme</i>) \(Q\) is something else: it is <b>energy transferred</b> between two systems <b>because of their temperature difference</b>. A body does not "contain" heat. It contains internal energy, and heat is energy on its way in or out. Heat is measured in joules, temperature in kelvin.</p>
+<h3 id="heat-equilibrium">Thermal contact and equilibrium</h3>
+<p>Two bodies are in <b>thermal contact</b> when they can exchange energy freely. They are in <b>thermal equilibrium</b> (<i>termisk ligevægt</i>) when the net exchange has stopped, which means they have the <b>same temperature</b>.</p>
+<h3 id="heat-zeroth">The zeroth law of thermodynamics</h3>
+<div class="formula"><p>If A and B are each in thermal equilibrium with a third system C, then A and B are in thermal equilibrium with each other.</p></div>
+<p>This is what makes a thermometer work: the thermometer plays the role of C. If it shows the same reading in A and in B, then A and B have the same temperature, even if they never touched.</p>
+<div class="tip"><p>Do not mix up the laws: zeroth law = thermal equilibrium is transitive. First law = energy conservation, \(\Delta E = Q - W\). Second law = entropy never decreases. "Absolute zero cannot be reached" is the third law, which the course does not use.</p></div>
+
+<h2 id="heat-scales">Thermometers and temperature scales</h2>
+<p>A <b>thermometer</b> measures a physical property of a material that changes with temperature: the length of a liquid column (thermal expansion), the electrical resistance of a wire, the pressure of a gas at constant volume, the colour of emitted light, and so on. Not every thermometer contains a material that expands.</p>
+<p>On the <b>absolute temperature scale</b> the temperature \(T_K\) is measured in kelvin (K). It is related to the Celsius temperature \(T_C\) by</p>
+<div class="formula">\[ T_K = T_C + 273.15 \]</div>
+<p>The absolute zero is \(T = 0\,\text{K} = -273.15\,^\circ\text{C}\). One degree Celsius is exactly as large as one kelvin.</p>
+<div class="note"><p><b>When do °C and K give the same answer?</b> A <i>temperature difference</i> \(\Delta T\) is the same in both units: 20 °C → 30 °C is \(\Delta T = 10\,\text{K}\). So \(Q = mc\Delta T\), \(\Delta L = \alpha L\Delta T\) and \(P = kA\Delta T/d\) work with either. A <i>temperature itself</i> must be in kelvin whenever it is multiplied or divided: the gas law \(pV = nRT\), radiation \(T^4\), Carnot \(1 - T_c/T_h\), entropy \(Q/T\), adiabats \(TV^{\gamma-1}\).</p></div>
+
+<h2 id="heat-expansion">Thermal expansion</h2>
+<p>When the temperature changes, most materials expand or contract (<i>termisk ekspansion</i>). For a change \(\Delta T\) that is not too large, the change is proportional to the original size and to \(\Delta T\):</p>
+<div class="formula">\[ \Delta L = \alpha L \Delta T \qquad \Delta A = 2\alpha A \Delta T \qquad \Delta V = \beta V \Delta T,\quad \beta = 3\alpha \]</div>
+<p>\(\alpha\) is the <b>coefficient of linear expansion</b> (unit 1/K or 1/°C) and \(\beta\) the <b>coefficient of volume expansion</b>. \(L\), \(A\) and \(V\) are the original length, area and volume.</p>
+<p><b>Why 2α and 3α?</b> A square of side \(L\) becomes \(L(1+\alpha\Delta T)\) on each side, so its area becomes \(L^2(1+\alpha\Delta T)^2 \approx L^2(1 + 2\alpha\Delta T)\), because \(\alpha\Delta T\) is tiny (about \(10^{-4}\)) and its square can be dropped. A cube in the same way gives \((1+\alpha\Delta T)^3 \approx 1 + 3\alpha\Delta T\). For liquids only \(\beta\) is used, since a liquid has no fixed length.</p>
+<table>
+<tr><th>Material</th><th>\(\alpha\) (1/°C)</th><th>\(\beta\) (1/°C)</th></tr>
+<tr><td>Aluminium</td><td>\(25\cdot10^{-6}\)</td><td>\(75\cdot10^{-6}\)</td></tr>
+<tr><td>Brass</td><td>\(19\cdot10^{-6}\)</td><td>\(56\cdot10^{-6}\)</td></tr>
+<tr><td>Copper</td><td>\(17\cdot10^{-6}\)</td><td>\(51\cdot10^{-6}\)</td></tr>
+<tr><td>Iron or steel</td><td>\(12\cdot10^{-6}\)</td><td>\(35\cdot10^{-6}\)</td></tr>
+<tr><td>Glass (ordinary)</td><td>\(9\cdot10^{-6}\)</td><td>\(27\cdot10^{-6}\)</td></tr>
+<tr><td>Glass (Pyrex)</td><td>\(3\cdot10^{-6}\)</td><td>\(9\cdot10^{-6}\)</td></tr>
+<tr><td>Quartz</td><td>\(0.4\cdot10^{-6}\)</td><td>\(1\cdot10^{-6}\)</td></tr>
+</table>
+<p class="src">Values from the lecture slide (OpenStax table).</p>
+<div class="example"><p class="h">Example: expansion gap between rails (lecture 1)</p>
+<p>How large a gap should be left between steel rails of length 10.0 m if they may get 35.0 °C warmer than when they were laid?</p>
+<p>What you need: \(\alpha\) for steel, \(\Delta T\) and \(L\) (not \(\beta\), since only the length matters).</p>
+<p>\(\Delta L = \alpha L \Delta T = 12\cdot10^{-6}\,\text{K}^{-1}\cdot 10.0\,\text{m}\cdot 35.0\,\text{K} = 4.2\cdot10^{-3}\,\text{m}\)</p>
+<p class="answer">ΔL = 4.2 mm</p></div>
+<div class="example"><p class="h">Example: a 1.5 m steel rail from −10 °C to 30 °C</p>
+<p>\(\Delta T = 30 - (-10) = 40\,\text{K}\). \(\Delta L = 1.2\cdot10^{-5}\cdot 1.5\,\text{m}\cdot 40\,\text{K} = 7.2\cdot10^{-4}\,\text{m}\).</p>
+<p class="answer">ΔL = 0.72 mm</p></div>
+<div class="note"><p>For a volume change use \(3\alpha\), not \(\alpha\). The answer options often include \(\alpha V\Delta T\) and \(2\alpha V\Delta T\) as traps.</p></div>
+
+<h2 id="heat-heat">Heat and heat capacity</h2>
+<p>When heat \(Q\) is added to a body of mass \(m\) and it does <b>not</b> change phase, its temperature rises by \(\Delta T\):</p>
+<div class="formula">\[ Q = mc\Delta T = nC\Delta T \]</div>
+<p>\(c\) is the <b>specific heat capacity</b> (<i>specifik varmekapacitet</i>), in J/(kg·K): the heat needed to warm 1 kg by 1 K. \(C\) is the <b>molar heat capacity</b> in J/(mol·K), used with the amount of substance \(n\) in mol. \(Q > 0\) means heat is added, \(Q &lt; 0\) heat is removed.</p>
+<p>In a \(T\)–\(Q\) graph the line has slope \(\Delta T/Q = 1/(mc)\): a body with a large \(mc\) warms slowly.</p>
+<table>
+<tr><th>Substance</th><th>\(c\) (J/(kg·K))</th></tr>
+<tr><td>Water (15 °C)</td><td>4186 (the exams use 4190)</td></tr>
+<tr><td>Ethanol</td><td>2450</td></tr>
+<tr><td>Glycerin</td><td>2410</td></tr>
+<tr><td>Benzene</td><td>1740</td></tr>
+<tr><td>Aluminium</td><td>897</td></tr>
+<tr><td>Mercury</td><td>139</td></tr>
+</table>
+<div class="example"><p class="h">Example: time to boil water (exam June 2025, Q14)</p>
+<p>2.3 L of water at 15 °C is heated to boiling on a 1.5 kW burner. How long does it take? \(c = 4190\,\text{J/(kg·K)}\).</p>
+<p>2.3 L of water is 2.3 kg. The heat is \(Q = mc\Delta T = 2.3\cdot4190\cdot85 = 8.19\cdot10^5\,\text{J}\). Power is energy per time, \(P = Q/t\), so</p>
+<p>\(t = \dfrac{mc\Delta T}{P} = \dfrac{8.19\cdot10^5\,\text{J}}{1500\,\text{W}} = 546\,\text{s}\)</p>
+<p class="answer">t = 546 s = 9.1 min</p></div>
+
+<h2 id="heat-calorimetry">Calorimetry: mixing hot and cold</h2>
+<p>In a thermally insulated system, a <b>calorimeter</b>, no heat leaves. All heat given off by the hot part is taken up by the cold part, so the heats add to zero:</p>
+<div class="formula">\[ Q_\text{hot} + Q_\text{cold} = 0 \]</div>
+<p>\(Q_\text{hot}\) is negative (the hot part cools) and \(Q_\text{cold}\) positive. With \(Q = mc(T - T_\text{start})\) for each part and a common final temperature \(T\):</p>
+<p>\(m_1c_1(T - T_1) + m_2c_2(T - T_2) = 0\), which gives</p>
+<div class="formula">\[ T = \frac{m_1c_1T_1 + m_2c_2T_2}{m_1c_1 + m_2c_2} \]</div>
+<p>The final temperature is an average weighted by the heat capacities \(mc\). It is the plain average \((T_1+T_2)/2\) only if \(m_1c_1 = m_2c_2\).</p>
+<div class="example"><p class="h">Example: water in a hot aluminium pan (lecture 1)</p>
+<p>0.250 kg of water at 20.0 °C is poured into a 0.500 kg aluminium pan at 150 °C. No heat is lost and no water boils off. Final temperature? (\(c_\text{w} = 4186\), \(c_\text{Al} = 897\,\text{J/(kg·K)}\).)</p>
+<p>\(m_\text{w}c_\text{w} = 1046.5\,\text{J/K}\) and \(m_\text{Al}c_\text{Al} = 448.5\,\text{J/K}\).</p>
+<p>\(T = \dfrac{1046.5\cdot20 + 448.5\cdot150}{1046.5 + 448.5} = 59.0\,^\circ\text{C}\)</p>
+<p>Check: the water takes in \(1046.5\cdot39.0 = 40.8\,\text{kJ}\), the pan gives off \(448.5\cdot(-91.0) = -40.8\,\text{kJ}\).</p>
+<p class="answer">T = 59.0 °C</p></div>
+<div class="example"><p class="h">Example: aluminium pot in water (flashcard)</p>
+<p>A 0.30 kg aluminium pot at 90 °C is put into 1.0 kg of water at 20 °C. \(m_1c_1 = 0.30\cdot897 = 269\,\text{J/K}\) and \(m_2c_2 = 1.0\cdot4190 = 4190\,\text{J/K}\).</p>
+<p>\(T = \dfrac{269\cdot90 + 4190\cdot20}{269 + 4190} = 24.2\,^\circ\text{C}\). The water, with by far the larger \(mc\), barely changes.</p>
+<p class="answer">T = 24.2 °C</p></div>
+<div class="tip"><p>Since only differences \(T - T_\text{start}\) appear, you may use °C throughout in calorimetry.</p></div>
+
+<h2 id="heat-phase">Phase changes and latent heat</h2>
+<p>During a <b>phase change</b> (<i>faseovergang</i>), such as melting or boiling, \(Q = mc\Delta T\) stops working: the added heat breaks the bonds between the molecules instead of making them move faster, so the temperature stays <b>constant</b> until all of the material has changed phase. The heat is</p>
+<div class="formula">\[ Q = \pm mL \]</div>
+<p>\(L\) is the <b>latent heat</b> (<i>specifik smeltevarme</i> \(L_f\) for melting, <i>fordampningsvarme/kogevarme</i> \(L_v\) for boiling), in J/kg. Use \(+\) when melting or boiling (heat added) and \(-\) when freezing or condensing (heat given off).</p>
+<table>
+<tr><th>Material</th><th>\(L_f\) (kJ/kg)</th><th>Melting point (°C)</th><th>\(L_v\) (kJ/kg)</th><th>Boiling point (°C)</th></tr>
+<tr><td>Water</td><td>334</td><td>0</td><td>2260</td><td>100</td></tr>
+<tr><td>Aluminium</td><td>399</td><td>659</td><td>10 500</td><td>2327</td></tr>
+<tr><td>Lead</td><td>25</td><td>327</td><td>871</td><td>1750</td></tr>
+<tr><td>Hydrogen</td><td>58</td><td>−259</td><td>455</td><td>−253</td></tr>
+<tr><td>Helium</td><td>–</td><td>–</td><td>21</td><td>−269</td></tr>
+</table>
+<h3 id="heat-curve">The heating curve</h3>
+<p>If heat is added at a constant rate, a \(T(t)\) or \(T(Q)\) graph has sloped parts (one phase warms up, \(Q = mc\Delta T\)) and flat parts (phase change, \(Q = mL\)). For 1 kg of water starting as ice at −20 °C:</p>
+<figure><svg width="400" height="200" viewBox="0 0 400 200" font-family="sans-serif" font-size="10">
+<line x1="40" y1="170" x2="390" y2="170" stroke="#333"/><line x1="40" y1="170" x2="40" y2="10" stroke="#333"/>
+<text x="330" y="186">Q per kg</text><text x="5" y="15">T (°C)</text>
+<text x="20" y="155">0</text><text x="12" y="60">100</text>
+<line x1="36" y1="151" x2="40" y2="151" stroke="#333"/><line x1="36" y1="57" x2="40" y2="57" stroke="#333"/>
+<polyline points="40,170 43,151 81,151 120,57 330,57 345,30" fill="none" stroke="#c0392b" stroke-width="2"/>
+<text x="44" y="166">A</text><text x="41" y="145">B</text><text x="80" y="145">C</text><text x="112" y="52">D</text><text x="325" y="52">E</text><text x="348" y="30">F</text>
+<text x="48" y="138" fill="#555">ice+water</text><text x="98" y="110" fill="#555">water</text><text x="180" y="72" fill="#555">water + steam (boiling)</text><text x="352" y="44" fill="#555">steam</text>
+</svg><figcaption>Heating curve of water (not to scale near A–B). AB: ice warms. BC: ice melts (334 kJ). CD: water warms (419 kJ). DE: water boils (2260 kJ, the longest part). EF: steam warms.</figcaption></figure>
+<div class="note"><p>The lecture's graph labels its horizontal axis ΔQ/m in kJ/kg running to about 3; the boiling plateau alone is 2260 kJ/kg, so the axis is really in MJ/kg. The shape is what matters: the boiling plateau is about 7 times longer than the melting plateau because \(L_v \approx 6.8\,L_f\).</p></div>
+<div class="example"><p class="h">Example: reading a heating curve (exam December 2024, Q11)</p>
+<p>Heat is added at a constant rate to a solid. The \(T(t)\) graph has parts AB rising, BC flat, CD rising, DE flat and EF rising. When is the substance pure liquid?</p>
+<p>AB: solid warms. BC: first plateau = melting (solid + liquid). CD: the liquid warms. DE: second plateau = boiling (liquid + gas). EF: gas warms.</p>
+<p class="answer">Pure liquid during CD</p></div>
+<div class="example"><p class="h">Example: melt ice and warm the water (flashcard)</p>
+<p>How much heat melts 0.50 kg of ice at 0 °C and then warms the water to 20 °C? Two steps, add them:</p>
+<p>Melting: \(Q_1 = mL_f = 0.50\cdot334\,\text{kJ} = 167\,\text{kJ}\). Warming: \(Q_2 = mc\Delta T = 0.50\cdot4190\cdot20 = 41.9\,\text{kJ}\).</p>
+<p class="answer">Q = 167 + 41.9 = 209 kJ</p></div>
+<div class="example"><p class="h">Example: the steam cleaner (lecture 1)</p>
+<p>A lecturer has exactly 10 minutes to turn all the water in a steam cleaner, starting at 15 °C, into steam. The slide gives no data, so <b>assume</b> a 0.30 L tank and a 1500 W heater.</p>
+<p>Warm to 100 °C: \(Q_1 = 0.30\cdot4190\cdot85 = 1.07\cdot10^5\,\text{J}\). Boil: \(Q_2 = 0.30\cdot2.26\cdot10^6 = 6.78\cdot10^5\,\text{J}\). Total \(7.85\cdot10^5\,\text{J}\).</p>
+<p>\(t = Q/P = 7.85\cdot10^5/1500 = 523\,\text{s} = 8.7\,\text{min}\), so with these numbers he just makes it. Note that boiling takes over 6 times as long as warming.</p>
+<p class="answer">t ≈ 8.7 min (with the assumed data)</p></div>
+<h3 id="heat-phase-diagram">Phase diagram</h3>
+<p>The phase diagram of water (pressure against temperature) shows where solid, liquid and vapour are stable. The lines are where two phases coexist (melting, boiling, sublimation). At the <b>triple point</b> (0.01 °C, 0.006 atm) all three coexist; above the <b>critical point</b> (374 °C, 218 atm) liquid and vapour can no longer be told apart. Boiling at 100 °C holds only at 1 atm: at lower pressure water boils at a lower temperature. Heat pumps use exactly this (see <a href="#pump-real">real heat pumps</a>).</p>
+
+<h2 id="heat-transfer">Heat transfer: conduction, convection, radiation</h2>
+<p>Heat is transferred in three ways. The rate of heat flow is the power</p>
+<div class="formula">\[ P = \frac{dQ}{dt}\quad (\text{W} = \text{J/s}) \]</div>
+<table>
+<tr><th>Mechanism</th><th>How</th><th>Example</th><th>Rate</th></tr>
+<tr><td>Conduction (<i>varmeledning</i>)</td><td>through matter, molecule to molecule, the matter stays put</td><td>a pot base, a wall, a metal rod</td><td>\(P = kA(T_h - T_c)/d\)</td></tr>
+<tr><td>Convection (<i>varmekonvektion</i>)</td><td>the warm fluid itself moves and carries the energy</td><td>warm air rising from a radiator, boiling water circulating</td><td>complicated (fluid dynamics), not calculated</td></tr>
+<tr><td>Radiation (<i>varmestråling</i>)</td><td>electromagnetic (infrared) radiation; needs no medium</td><td>the Sun, a person in a cold room</td><td>\(P = \sigma A e T^4\)</td></tr>
+</table>
+
+<h3 id="heat-conduction">Conduction</h3>
+<p>Through a slab of area \(A\) and thickness \(d\) with temperatures \(T_h\) and \(T_c\) on the two faces, the heat current is</p>
+<div class="formula">\[ P = \frac{kA(T_h - T_c)}{d} \]</div>
+<p>\(k\) is the <b>thermal conductivity</b> in W/(m·K) (copper 386, aluminium 220, steel about 50). A larger area conducts more, a thicker slab less, just as a wider and shorter wire carries more current.</p>
+<div class="example"><p class="h">Example: heat through a pot base (exam June 2025, Q15)</p>
+<p>A steel pot base, \(k = 50.2\,\text{W/(m·K)}\), 2.00 cm thick and 10 cm in diameter, sits on a 150 °C hob with water at 25.0 °C inside.</p>
+<p>\(A = \pi r^2 = \pi\,(0.050\,\text{m})^2 = 7.85\cdot10^{-3}\,\text{m}^2\), \(\Delta T = 125\,\text{K}\).</p>
+<p>\(P = \dfrac{50.2\cdot7.85\cdot10^{-3}\cdot125}{0.0200} = 2464\,\text{W}\)</p>
+<p class="answer">P ≈ 2.46 kW</p></div>
+<div class="note"><p>Use the radius, not the diameter, in \(A = \pi r^2\). Using \(d = 10\,\text{cm}\) as radius gives the wrong option 9857 W.</p></div>
+
+<h3 id="heat-series">Rods in series: thermal resistance</h3>
+<p>Write the conduction law as \(P = \Delta T / R_\text{th}\) with the <b>thermal resistance</b> \(R_\text{th} = d/(kA)\) (unit K/W). In steady state the same heat current \(P\) passes through every layer of a series stack (no heat piles up at the joints), so the temperature drops add and the resistances add, like resistors in series:</p>
+<div class="formula">\[ P = \frac{T_h - T_c}{\dfrac{L_1}{k_1A} + \dfrac{L_2}{k_2A}} \]</div>
+<div class="example"><p class="h">Example: copper and aluminium rod into liquid nitrogen (exam May 2017, Q13)</p>
+<p>A copper rod (0.40 m, \(k = 386\)) and an aluminium rod (0.50 m, \(k = 220\,\text{W/(m·K)}\)), cross-section 5.0 cm², are joined end to end and link liquid nitrogen (77 K) to air at 25 °C (298 K). How much nitrogen boils off in 60 s? \(L_v = 200\,\text{kJ/kg}\).</p>
+<p>\(R_\text{Cu} = 0.40/(386\cdot5.0\cdot10^{-4}) = 2.07\,\text{K/W}\), \(R_\text{Al} = 0.50/(220\cdot5.0\cdot10^{-4}) = 4.55\,\text{K/W}\), total 6.62 K/W.</p>
+<p>\(P = 221\,\text{K}/6.62\,\text{K/W} = 33.4\,\text{W}\). In 60 s: \(Q = 33.4\cdot60 = 2.00\,\text{kJ}\).</p>
+<p>Boiled-off mass: \(m = Q/L_v = 2.00\cdot10^3/2.00\cdot10^5 = 0.010\,\text{kg}\).</p>
+<p class="answer">P = 33.4 W, m = 10 g</p></div>
+<div class="note"><p>Do not add the conductivities, \((k_1+k_2)AΔT/(L_1+L_2)\): that formula is wrong. In series it is the resistances \(L/(kA)\) that add.</p></div>
+
+<h3 id="heat-radiation">Radiation</h3>
+<p>Every body emits electromagnetic radiation with power \(P = \sigma A e T^4\) (Stefan–Boltzmann law), where \(A\) is the surface area, \(e\) the <b>emissivity</b> (0 to 1; 1 for a perfect black body) and</p>
+<p>\(\sigma = 5.67\cdot10^{-8}\,\text{W/(m}^2\text{K}^4)\) (Stefan–Boltzmann's constant).</p>
+<p>A body at \(T_1\) in surroundings at \(T_2\) also absorbs radiation from them, so the <b>net</b> heat flow into the body is</p>
+<div class="formula">\[ P_\text{net} = \sigma A e\,(T_2^4 - T_1^4) \]</div>
+<p>Temperatures must be in kelvin, and it is the difference of the fourth powers, not the fourth power of the difference.</p>
+<div class="example"><p class="h">Example: net radiation from a person (lecture 1)</p>
+<p>An unclothed person with skin at 33.0 °C, area 1.50 m², emissivity 0.97, stands in a dark room at 22.0 °C.</p>
+<p>\(T_1 = 306.15\,\text{K}\), \(T_2 = 295.15\,\text{K}\).</p>
+<p>\(P_\text{net} = 5.67\cdot10^{-8}\cdot1.50\cdot0.97\cdot(295.15^4 - 306.15^4) = -98.7\,\text{W}\)</p>
+<p>The minus sign means the person loses about 99 W, comparable to the body's resting metabolic power, which is why a cold room feels cold even without wind.</p>
+<p class="answer">P_net ≈ −99 W (about 99 W lost)</p></div>
+
+<h2 id="heat-summary">Summary of formulas</h2>
+<table>
+<tr><th>Quantity</th><th>Formula</th></tr>
+<tr><td>Kelvin from Celsius</td><td>\(T_K = T_C + 273.15\)</td></tr>
+<tr><td>Thermal expansion</td><td>\(\Delta L = \alpha L\Delta T,\ \Delta A = 2\alpha A\Delta T,\ \Delta V = 3\alpha V\Delta T\)</td></tr>
+<tr><td>Heat without phase change</td><td>\(Q = mc\Delta T = nC\Delta T\)</td></tr>
+<tr><td>Heat at a phase change</td><td>\(Q = \pm mL_f\) or \(\pm mL_v\)</td></tr>
+<tr><td>Calorimeter</td><td>\(Q_\text{hot} + Q_\text{cold} = 0\)</td></tr>
+<tr><td>Heat flow</td><td>\(P = dQ/dt\)</td></tr>
+<tr><td>Conduction</td><td>\(P = kA(T_h - T_c)/d\)</td></tr>
+<tr><td>Net radiation</td><td>\(P_\text{net} = \sigma Ae(T_2^4 - T_1^4)\)</td></tr>
+</table>

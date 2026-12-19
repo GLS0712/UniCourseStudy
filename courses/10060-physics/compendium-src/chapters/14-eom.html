@@ -1,0 +1,171 @@
+<h1 id="eom">Equations of motion</h1>
+<p>This chapter covers spring lecture 7, "Bevægelsesligninger" (equations of motion, textbook ch. 15). The idea is simple: Newton's second law gives a differential equation for the motion. When the force is simple (constant, or a linear spring) we can solve it by hand. When it is not (air drag, a pendulum at large angles, a stiffening spring) we let Python step the solution forward in time. In the exam you are expected to have a working Python installation and to be able to do exactly this.</p>
+
+<h2 id="eom-why">Why simulate, and how to write the equations</h2>
+<p>The lecture gives four reasons to simulate instead of solving by hand:</p>
+<ul>
+<li><b>"Laziness":</b> a numerical solution is often faster to write than an analytical one.</li>
+<li><b>The analytical solution is too complicated</b>, or there is none in closed form.</li>
+<li><b>Non-linear problems</b>: forces like air drag \(Dv^2\) or a pendulum's \(\sin\theta\) make the equation non-linear. Most non-linear equations have no simple solution.</li>
+<li><b>"Cheap" optimisation</b>: once the simulation runs, you can vary a parameter (angle, speed, height) in a loop and see what happens.</li>
+</ul>
+<p>Newton's second law \(m\ddot x = F(x, v, t)\) is a <b>second-order</b> differential equation (differentialligning): it contains the second derivative \(\ddot x = d^2x/dt^2\). For the spring in the lecture, \(F = -kx\), so</p>
+<div class="formula">\[ m\ddot x + kx = 0 \]</div>
+<p>This is a homogeneous, linear, second-order differential equation (the lecture's quiz: "it is a differential equation", "homogeneous", "second order"). Without initial conditions it has infinitely many solutions; with \(x(0)\) and \(v(0)\) given, exactly one.</p>
+
+<h3 id="eom-first-order">Rewriting as first-order equations</h3>
+<p>Numerical solvers (Euler's method, <code>solve_ivp</code>) only handle <b>first-order</b> equations: \(dy/dt = f(t, y)\), where \(y\) may be a list of numbers. So we introduce the velocity as a variable of its own. The state of the system is the pair \((x, v)\), and the one second-order equation becomes two first-order ones:</p>
+<div class="formula">\[ \frac{dx}{dt} = v, \qquad \frac{dv}{dt} = \frac{F(x, v, t)}{m} \]</div>
+<p>For the spring: \(\dot x = v\) and \(\dot v = -\frac{k}{m}x\). Every problem in this chapter is written this way. In 2D the state is \((x, y, v_x, v_y)\) with four first-order equations; for rotation it is \((\theta, \omega)\) with \(\dot\theta = \omega\), \(\dot\omega = \tau/I\).</p>
+<div class="tip"><p><b>Recipe.</b> (1) Draw the forces. (2) Write \(m\vec a = \sum \vec F\). (3) Choose the state vector: positions and velocities. (4) Write one first-order equation per state variable. (5) Code the right-hand side as a Python function <code>f(t, z)</code> that returns the list of derivatives in the same order as <code>z</code>.</p></div>
+
+<h2 id="eom-euler">Euler's method</h2>
+<p>The derivative is the slope: \(dx/dt \approx \Delta x/\Delta t\). If we know \(x\) and \(v\) at time \(t\), we can guess them a short time \(\Delta t\) later by assuming the slope stays constant over the step:</p>
+<div class="formula">\[ x(t+\Delta t) \approx x(t) + v(t)\,\Delta t, \qquad v(t+\Delta t) \approx v(t) + a(t)\,\Delta t \]</div>
+<p>Repeating this step N times walks the solution forward from \(t_1\) to \(t_2\) with \(\Delta t = (t_2 - t_1)/N\). Euler's method uses the slope at the <b>start</b> of each step. The error per step is of order \(\Delta t^2\), so the total error shrinks in proportion to \(\Delta t\): halve the step, halve the error.</p>
+<pre style="background:#f4f5f7;padding:6pt 10pt;font-size:8.6pt;border-radius:3pt;line-height:1.35"><code>t1, t2, N = 0.0, 10.0, 1000
+h = (t2 - t1)/N                  # time step
+x = np.zeros(N+1); v = np.zeros(N+1)
+m, k = 1.0, 10.0
+x[0], v[0] = 0.1, 0.0            # start 10 cm out, at rest
+def a(x): return -k*x/m
+for i in range(N):
+    v[i+1] = v[i] + a(x[i]) * h  # both updates use the OLD values
+    x[i+1] = x[i] + v[i] * h</code></pre>
+
+<h3 id="eom-euler-energy">Why Euler's method fails for oscillations</h3>
+<p>Run the code above and the amplitude <b>grows</b>: it starts at 0.10 m and ends near 0.16 m after 10 s (the lecture's plot). The exact solution is \(x = 0.1\cos(\sqrt{k/m}\,t)\) with constant amplitude, so the energy \(\tfrac12 kx^2 + \tfrac12 mv^2\) should be constant. Plain Euler adds energy every step. For this spring you can show that each step multiplies the energy by \(1 + (\omega\Delta t)^2\), with \(\omega = \sqrt{k/m}\).</p>
+<div class="example"><p class="h">Example: how much does Euler's amplitude grow? (lecture 7)</p>
+<p>\(\omega = \sqrt{10/1} = 3.162\) rad/s and \(\Delta t = 0.01\) s, so \(\omega\Delta t = 0.0316\). The amplitude grows by \(\sqrt{1 + 0.0316^2} = 1.0005\) per step. After 1000 steps: \(1.0005^{1000} = (1 + 0.001)^{500} \approx 1.65\).</p>
+<p class="answer">Amplitude 0.10 m → about 0.16 m after 10 s (simulation gives 0.162 m)</p></div>
+<div class="note"><p><b>Exam trap.</b> A simulated oscillation whose amplitude grows (without any driving force) is a sign of a too-large time step with plain Euler, not of physics. Fix it with a smaller \(\Delta t\), with Euler–Cromer, or with <code>solve_ivp</code>.</p></div>
+
+<h3 id="eom-cromer">Modified Euler (Euler–Cromer)</h3>
+<p>A one-word change fixes the energy drift: first update the velocity, then use the <b>new</b> velocity to update the position.</p>
+<div class="formula">\[ v(t+\Delta t) \approx v(t) + a(t)\,\Delta t, \qquad x(t+\Delta t) \approx x(t) + v(t+\Delta t)\,\Delta t \]</div>
+<p>In the code only the last line changes: <code>x[i+1] = x[i] + v[i+1] * h</code>. The amplitude now stays at 0.10 m for the whole run (the lecture's second plot). Euler–Cromer is still only first-order accurate, but its energy error stays bounded instead of growing.</p>
+
+<h2 id="eom-solve-ivp">scipy's solve_ivp</h2>
+<p>In practice we use <code>scipy.integrate.solve_ivp</code>, which solves "initial value problems" \(dy/dt = f(t, y)\), \(y(t_1) = y_0\). It uses an adaptive Runge–Kutta method (RK45 by default): it picks the step size itself so the error stays below a tolerance.</p>
+<pre style="background:#f4f5f7;padding:6pt 10pt;font-size:8.6pt;border-radius:3pt;line-height:1.35"><code>from scipy.integrate import solve_ivp
+m, k = 1.0, 10.0
+def f(t, y):
+    x, v = y                 # unpack the state
+    return [v, -k*x/m]       # [dx/dt, dv/dt]
+t = np.linspace(0, 10, 1001)   # times where we want the answer
+sol = solve_ivp(f, [0, 10], y0=[0.1, 0.0], t_eval=t, rtol=1e-8, atol=1e-8)
+t = sol.t;  x = sol.y[0];  v = sol.y[1]</code></pre>
+<table>
+<tr><th>Argument / attribute</th><th>Meaning</th></tr>
+<tr><td><code>f(t, y)</code></td><td>Right-hand side. Takes <code>t</code> first, then the state, and returns the derivatives in the same order.</td></tr>
+<tr><td><code>[t1, t2]</code> (t_span)</td><td>Start and end time.</td></tr>
+<tr><td><code>y0</code></td><td>Initial state, e.g. <code>[x0, v0]</code>.</td></tr>
+<tr><td><code>t_eval</code></td><td>Time points where the solution is stored. Without it you only get the solver's own (few, uneven) points.</td></tr>
+<tr><td><code>rtol</code>, <code>atol</code></td><td>Relative and absolute tolerance. The defaults (1e-3, 1e-6) are coarse; the lecture uses 1e-8 to get smooth, accurate curves.</td></tr>
+<tr><td><code>events=[...]</code></td><td>Functions that mark special moments (next section).</td></tr>
+<tr><td><code>sol.t</code>, <code>sol.y</code></td><td>The times, and the states: <code>sol.y[0]</code> is \(x(t)\), <code>sol.y[1]</code> is \(v(t)\).</td></tr>
+<tr><td><code>sol.t_events</code>, <code>sol.y_events</code></td><td>Times and states at which each event happened.</td></tr>
+<tr><td><code>sol.sol</code>, <code>sol.nfev</code>, <code>sol.success</code>, <code>sol.message</code>, <code>sol.status</code></td><td>Dense-output function (if requested), number of evaluations of f, whether it worked, and why it stopped (status 1 = a terminal event).</td></tr>
+</table>
+<p>So the answer to the lecture quiz "What does solve_ivp return?" is: <code>t, y</code>, <code>t_events, y_events</code>, <code>sol, nfev</code> (and <code>success</code>, <code>message</code>, <code>status</code>), not fft or "derivative, model".</p>
+<div class="note"><p><b>Pitfall.</b> With the default tolerances the solver takes big steps; plotted against \((x, v)\) the ellipse of a spring visibly drifts. Always pass small <code>rtol</code>/<code>atol</code> and a <code>t_eval</code> when you want a nice curve or an accurate number.</p></div>
+
+<h2 id="eom-events">Events: stopping or marking the simulation</h2>
+<p>An <b>event</b> is a function <code>event(t, y)</code> that returns a number which <b>crosses zero</b> at the moment of interest. The solver finds the exact time of each zero crossing and stores it in <code>sol.t_events</code>.</p>
+<ul>
+<li>A ball hits the ground: return <code>y</code> (the height). It is zero at impact.</li>
+<li>An oscillation reaches a maximum: return <code>v</code>. At a turning point the velocity is zero.</li>
+<li>A projectile is at its top: return <code>vy</code>.</li>
+</ul>
+<p>Two attributes control the event:</p>
+<table>
+<tr><th>Attribute</th><th>Values</th><th>Effect</th></tr>
+<tr><td><code>event.terminal</code></td><td><code>True</code> / <code>False</code></td><td><code>True</code> stops the integration at the event (hitting the ground). <code>False</code> (default) only records it (every maximum).</td></tr>
+<tr><td><code>event.direction</code></td><td><code>-1</code>, <code>0</code>, <code>+1</code></td><td>Only count crossings from positive to negative (−1), negative to positive (+1), or both (0, default).</td></tr>
+</table>
+<pre style="background:#f4f5f7;padding:6pt 10pt;font-size:8.6pt;border-radius:3pt;line-height:1.35"><code>def hit_ground(t, z):
+    y, v = z
+    return y
+hit_ground.terminal = True     # stop here
+hit_ground.direction = -1      # y goes from + to -
+
+def maximum(t, z):
+    x, v = z
+    return v
+maximum.direction = -1         # v goes + to -: a maximum of x (not a minimum)
+sol = solve_ivp(f, [0, 20], y0=[0, 0.5], events=[maximum], rtol=1e-8, atol=1e-8)
+print(sol.t_events[0])         # all times where x has a maximum</code></pre>
+<p>The correct answers to the lecture quiz are therefore <code>maximum.terminal=False</code>, <code>hit_ground.terminal=True</code> and <code>hit_ground.direction=-1</code>. At a maximum of \(x\), \(v\) goes from positive to negative, so <code>direction=-1</code> picks maxima only.</p>
+
+<div class="example"><p class="h">Example: period of a stiffening spring (lecture 7)</p>
+<p>A mass \(m = 0.25\) kg sits on a non-linear spring with force \(F = -k_1x - k_3x^3\), \(k_1 = 0.4\) N/m, \(k_3 = 0.1\) N/m³. It starts at \(x = 0\) with \(v = 0.5\) m/s. Find the period.</p>
+<p>Equations: \(\dot x = v\), \(\dot v = -(k_1x + k_3x^3)/m\). Use the event <code>maximum</code> above (return <code>v</code>, direction −1). The solver finds maxima at \(t = 1.224,\ 6.122,\ 11.019,\ 15.917\) s, each at \(x = 0.392\) m. The period is the difference between neighbours: <code>np.diff(sol.t_events[0])</code>.</p>
+<p>For comparison, a linear spring (\(k_3 = 0\)) has \(T = 2\pi\sqrt{m/k_1} = 4.97\) s. The cubic term makes the spring stiffer at large \(x\), so the period is a bit shorter.</p>
+<p class="answer">T = 4.897 s (amplitude 0.392 m)</p></div>
+
+<h2 id="eom-osc">Oscillations: damping, forcing and resonance</h2>
+<p>The general oscillator in the lecture is a mass on a spring, with a damping force \(-b\dot x\) and a driving (forcing) force \(A\sin(\omega t)\):</p>
+<div class="formula">\[ m\ddot x + b\dot x + kx = A\sin(\omega t) \quad\Longrightarrow\quad \dot x = v,\quad \dot v = \frac{A\sin(\omega t) - kx - bv}{m} \]</div>
+<table>
+<tr><th>Case</th><th>Equation</th><th>Behaviour</th></tr>
+<tr><td>No damping, no forcing</td><td>\(m\ddot x + kx = 0\)</td><td>Harmonic oscillation with constant amplitude and angular frequency \(\omega_0 = \sqrt{k/m}\), period \(T = 2\pi\sqrt{m/k}\).</td></tr>
+<tr><td>Damping, no forcing</td><td>\(m\ddot x + b\dot x + kx = 0\)</td><td>Oscillation whose amplitude dies out (decays exponentially).</td></tr>
+<tr><td>Damping and forcing</td><td>full equation</td><td>First a messy <b>transient</b>, then a <b>steady state</b> where \(x\) oscillates at the driving frequency \(\omega\) with constant amplitude.</td></tr>
+</table>
+<p>The <b>phase plane</b> is a plot of \(v\) against \(x\). An undamped oscillation is a closed ellipse; a damped one spirals inwards; a forced one wanders during the transient and settles on a closed curve (the steady state).</p>
+<h3 id="eom-resonance">Resonance</h3>
+<p>How does the steady-state amplitude depend on the driving frequency? The lecture answers it with a loop: for 200 values of \(\omega\) from 3 to 6 rad/s, solve the equation, throw away the transient (start <code>t_eval</code> at \(t = 100\) s), and store <code>np.max(x)</code>.</p>
+<pre style="background:#f4f5f7;padding:6pt 10pt;font-size:8.6pt;border-radius:3pt;line-height:1.35"><code>m, k, b, A = 0.50, 10.0, 0.1, 0.1
+transient, duration = 100.0, 20.0
+t_eval = np.linspace(transient, transient + duration, 500)   # skip the transient
+omegas, amps = [], []
+for omega in np.linspace(3.0, 6.0, 200):
+    def f(t, z):
+        x, v = z
+        return [v, (A*np.sin(omega*t) - k*x - b*v)/m]
+    sol = solve_ivp(f, [0, transient + duration], [0, 0], t_eval=t_eval, rtol=1e-8, atol=1e-8)
+    omegas.append(omega); amps.append(np.max(sol.y[0]))</code></pre>
+<div class="example"><p class="h">Example: where is the resonance peak? (lecture 7)</p>
+<p>The amplitude is largest when the driving frequency matches the natural frequency: \(\omega_0 = \sqrt{k/m} = \sqrt{10/0.5} = 4.47\) rad/s. At resonance the spring and inertia terms cancel and the damping alone balances the drive: amplitude \(\approx A/(b\,\omega_0) = 0.1/(0.1\cdot 4.47) = 0.22\) m. Smaller \(b\) gives a taller, narrower peak.</p>
+<p class="answer">Peak at ω ≈ 4.47 rad/s, amplitude ≈ 0.22 m</p></div>
+
+<h2 id="eom-drag">Projectile and fall with air resistance</h2>
+<p>The quadratic drag force (luftmodstand) from lecture 6 points opposite to the velocity and has size \(f = Dv^2\), with \(D = \tfrac12\rho_\text{luft} C A\). Its components are \(-Dv\,v_x\) and \(-Dv\,v_y\), where \(v = \sqrt{v_x^2 + v_y^2}\). With \(k = D\):</p>
+<div class="formula">\[ \dot x = v_x,\quad \dot y = v_y,\quad \dot v_x = -\frac{k v v_x}{m},\quad \dot v_y = -g - \frac{k v v_y}{m} \]</div>
+<p>The two directions are now coupled through \(v\), so there is no closed-form solution: a typical case for simulation.</p>
+<pre style="background:#f4f5f7;padding:6pt 10pt;font-size:8.6pt;border-radius:3pt;line-height:1.35"><code>g, m, k, v0 = 9.82, 0.2, 0.002, 15.0
+theta = 57.0*np.pi/180.0
+def f(t, z):
+    x, y, vx, vy = z
+    v = np.sqrt(vx**2 + vy**2)
+    return [vx, vy, -k*v*vx/m, (-m*g - k*v*vy)/m]
+def top(t, z):    return z[3]                # vy = 0 at the apex
+def ground(t, z): return z[1]                # y = 0 at landing
+ground.terminal = True;  ground.direction = -1
+sol = solve_ivp(f, [0, 5], [0, 0, v0*np.cos(theta), v0*np.sin(theta)],
+                events=[top, ground], rtol=1e-9, atol=1e-9)</code></pre>
+<p>For the lecture quiz "how is the apex found, and when does it hit the ground": the apex event returns \(v_y\) (not \(y\)), and the ground event returns \(y\) with <code>terminal=True</code> and <code>direction=-1</code>.</p>
+<div class="example"><p class="h">Example: how much does drag shorten the throw? (lecture 7)</p>
+<p>\(m = 0.2\) kg, \(k = 0.002\) kg/m, \(v_0 = 15\) m/s at 57°, \(g = 9.82\) m/s².</p>
+<p>Without drag: range \(R = v_0^2\sin(2\theta)/g = 225\cdot\sin 114°/9.82 = 20.9\) m, top height \((v_0\sin\theta)^2/(2g) = 8.06\) m.</p>
+<p>With drag (simulation): apex at \(t = 1.195\) s, \(x = 9.12\) m, \(y = 7.30\) m; lands at \(t = 2.438\) s, \(x = 17.66\) m. The path is no longer symmetric: it comes down more steeply than it went up.</p>
+<p class="answer">Range 17.7 m with drag vs 20.9 m without; top 7.3 m vs 8.1 m</p></div>
+<p>To compare with the vacuum parabola in the same plot, the lecture computes \(x(t) = v_0\cos\theta\,t\), \(y(t) = v_0\sin\theta\,t - \tfrac12gt^2\) and keeps only the points with \(y \ge 0\). The lecture's quiz with families of curves trains you to recognise what was varied: curves all starting at one point fanning out by direction = angle varied; nested similar arcs = initial speed varied; arcs leaning one way = wind; shortened, asymmetric arcs = air resistance.</p>
+
+<h3 id="eom-fall-fit">Falling from different heights, with a fit</h3>
+<p>The lecture drops a ball (\(m = 0.25\) kg) from heights 1 to 20 m with a linear drag \(-kv\), records the fall time with a terminal <code>hit_ground</code> event (<code>sol.t_events[0][0]</code>), and fits \(t = A h^B\) with <code>scipy.optimize.curve_fit</code>.</p>
+<div class="example"><p class="h">Example: fit of fall time vs height (lecture 7)</p>
+<p><b>No drag</b> (\(k = 0\)): the fit gives \(A = 0.4513\), \(B = 0.5000\) with tiny uncertainties. This matches \(t = \sqrt{2h/g}\): \(A = \sqrt{2/9.82} = 0.4513\) s/m<sup>½</sup>, \(B = \tfrac12\).</p>
+<p><b>With drag</b> (\(k = 0.4\) kg/s, \(\dot v = -g - kv/m\)): from 10 m the ball lands after 2.237 s (instead of 1.427 s). The fit gives \(A = 0.411 \pm 0.011\), \(B = 0.744 \pm 0.010\), and the residuals show systematic deviations: the power law is no longer the right model, because the ball approaches terminal velocity \(mg/k = 6.1\) m/s and then \(t\) grows almost linearly with \(h\).</p>
+<p class="answer">No drag: t = 0.451·h^0.5; with drag the power law fits only approximately</p></div>
+
+<h2 id="eom-pendulum">Exam type: period of a non-linear pendulum (December 2024, Q4)</h2>
+<p>A ruler of length \(l = 1.00\) m swings about a horizontal axis through one end with amplitude 45.0°, and \(g = 9.82\) m/s². The task gives the equations</p>
+<div class="formula">\[ \frac{d\theta}{dt} = \omega, \qquad \frac{d\omega}{dt} = -\frac{3g}{2l}\sin\theta \]</div>
+<p>They come from \(\tau = I\alpha\) (chapter on rotation): gravity acts at the centre, \(l/2\) from the axis, so \(\tau = -mg\tfrac{l}{2}\sin\theta\), and \(I = \tfrac13 ml^2\) for a rod about its end. Then \(\alpha = \tau/I = -\tfrac{3g}{2l}\sin\theta\).</p>
+<p><b>Why simulate?</b> Because of \(\sin\theta\) the equation is non-linear. For small angles \(\sin\theta \approx \theta\) and it becomes a harmonic oscillator with \(\omega_0^2 = 3g/(2l)\), so \(T = 2\pi\sqrt{2l/(3g)}\). At 45° this small-angle formula is only approximate: the restoring torque grows more slowly than \(\theta\), so the true period is longer.</p>
+<div class="example"><p class="h">Example: ruler pendulum at 45° (December 2024, Q4)</p>
+<p>Start at \(\theta = \pi/4\), \(\omega = 0\). Use an event that returns \(\omega\) (the ruler turns around when \(\omega = 0\)); with <code>direction=1</code> it fires once per period. Events at \(t = 0.851\) s, \(2.554\) s, \(4.256\) s, so \(T = 2.554 - 0.851 = 1.703\) s.</p>
+<p>Small-angle formula: \(T = 2\pi\sqrt{2\cdot 1.00/(3\cdot 9.82)} = 1.64\) s. That is option E, a trap.</p>
+<p class="answer">T = 1.70 s (option G)</p></div>
+<div class="tip"><p><b>Which tool when.</b> Constant force: use the kinematics formulas. Linear spring or small-angle pendulum: \(\omega_0 = \sqrt{k/m}\) or \(\sqrt{3g/2l}\) by hand. Drag, \(\sin\theta\), non-linear springs, or "find the time when …": write first-order equations, <code>solve_ivp</code> with small tolerances, and an event for the moment you need.</p></div>

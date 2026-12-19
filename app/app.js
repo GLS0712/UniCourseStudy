@@ -2,6 +2,7 @@
 // Each tool lives in features/<name>/ and registers itself in FEATURES (see features/README.md).
 const FEATURES = {};
 const DECKS = {};
+const COMPENDIA = {};
 
 (() => {
   const $ = id => document.getElementById(id);

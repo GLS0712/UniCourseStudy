@@ -1,0 +1,22 @@
+{
+ "heat1": "heat-zeroth",
+ "heat2": "heat-temp",
+ "heat3": "heat-scales",
+ "heat4": "heat-expansion",
+ "heat5": "heat-heat",
+ "heat6": "heat-phase",
+ "heat7": "heat-calorimetry",
+ "heat8": "heat-conduction",
+ "heat9": "heat-radiation",
+ "heat10": "heat-series",
+ "heat11": "heat-curve",
+ "heat12": "heat-heat",
+ "heat13": "heat-conduction",
+ "heat14": "heat-transfer",
+ "heat15": "heat-heat",
+ "heat16": "heat-conduction",
+ "heat17": "heat-series",
+ "heat18": "heat-calorimetry",
+ "heat19": "heat-expansion",
+ "heat20": "heat-curve"
+}

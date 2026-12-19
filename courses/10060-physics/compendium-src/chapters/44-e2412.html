@@ -1,0 +1,313 @@
+<h1 id="ex-e2412">Exam December 2024</h1>
+<p>The written exam of Saturday 14 December 2024: 26 multiple-choice questions, 4 hours, all aids allowed except the internet. Some questions have one correct option, others need a combination of options, and wrong answers do not count negatively. Try each question yourself before you read the solution. Every number below was checked in Python. Constants: \(g = 9.82\,\text{m/s}^2\), \(R = 8.314\,\text{J/(mol K)}\), \(\varepsilon_0 = 8.854\cdot10^{-12}\,\text{F/m}\), \(e = 1.602\cdot10^{-19}\,\text{C}\).</p>
+
+<table>
+<tr><th>Q</th><th>Topic</th><th>Answer</th><th>Q</th><th>Topic</th><th>Answer</th></tr>
+<tr><td>1</td><td>a–t graph</td><td>H</td><td>14</td><td>pV cycle signs</td><td>A, D, F, G</td></tr>
+<tr><td>2</td><td>Dependent uncertainty</td><td>F</td><td>15</td><td>Isobaric heat</td><td>D</td></tr>
+<tr><td>3</td><td>Natural scales</td><td>D, H</td><td>16</td><td>Two engines in series</td><td>D</td></tr>
+<tr><td>4</td><td>Ruler pendulum</td><td>G</td><td>17</td><td>Heat pump as fridge</td><td>E</td></tr>
+<tr><td>5</td><td>Block with friction</td><td>D</td><td>18</td><td>Entropy, isothermal</td><td>C, E</td></tr>
+<tr><td>6</td><td>Elevator tension</td><td>G</td><td>19</td><td>Resistance ratio</td><td>E</td></tr>
+<tr><td>7</td><td>Spring held by two</td><td>E, F</td><td>20</td><td>Charged block on string</td><td>C</td></tr>
+<tr><td>8</td><td>Docking</td><td>E</td><td>21</td><td>Circular motion fields</td><td>B, F</td></tr>
+<tr><td>9</td><td>Elliptic orbit</td><td>D</td><td>22</td><td>Two coils</td><td>E</td></tr>
+<tr><td>10</td><td>Angular momentum</td><td>B, C, F, G, J, L</td><td>23</td><td>Velocity selector</td><td>D</td></tr>
+<tr><td>11</td><td>Heating curve</td><td>C</td><td>24</td><td>Loop on pulleys</td><td>B</td></tr>
+<tr><td>12</td><td>Ideal gas law</td><td>A</td><td>25</td><td>Spiral in B-field</td><td>D, G</td></tr>
+<tr><td>13</td><td>Freezer vs Carnot</td><td>G</td><td>26</td><td>Induced current</td><td>C, E, G</td></tr>
+</table>
+
+<!-- ───────────────────────── Q1 ───────────────────────── -->
+<h2 id="ex-e2412-q1">Question 1: Velocity from an a–t graph</h2>
+<p><b>Asked:</b> A car drives at velocity \(v\) and brakes from \(t = 2\) s until it stops at \(t = 8\) s. The graph shows \(a(t)\): zero until 2 s, then a straight line down to \(-3\,\text{m/s}^2\) at 5 s, back up to 0 at 8 s, and zero after. Find \(v\) at \(t = 0\).</p>
+<figure><svg width="300" height="140" viewBox="0 0 300 140" font-family="Inter,sans-serif" font-size="10">
+<line x1="30" y1="20" x2="290" y2="20" stroke="#000"/><line x1="30" y1="10" x2="30" y2="130" stroke="#000"/>
+<polyline points="30,20 82,20 160,120 238,20 290,20" fill="#dbe6f3" stroke="#1d4f91" stroke-width="2"/>
+<text x="4" y="24">0</text><text x="2" y="124">−3</text><line x1="27" y1="120" x2="160" y2="120" stroke="#999" stroke-dasharray="3,3"/>
+<text x="78" y="14">2</text><text x="156" y="134">5</text><text x="234" y="14">8</text><text x="275" y="14">t (s)</text>
+<text x="34" y="60">a (m/s²)</text></svg>
+<figcaption>The acceleration of question 1. The shaded triangle is the change in velocity.</figcaption></figure>
+<p><b>Idea:</b> the area under an a–t graph is the change in velocity, \(\Delta v = \int a\,dt\). The car ends at rest, so \(0 = v + \Delta v\).</p>
+<div class="example"><p class="h">Solution</p>
+<p>The braking part is a triangle with base \(8 - 2 = 6\) s and height \(-3\,\text{m/s}^2\):</p>
+<p>\(\Delta v = \tfrac12\cdot 6\,\text{s}\cdot(-3\,\text{m/s}^2) = -9\,\text{m/s}\). Then \(0 = v - 9\,\text{m/s}\), so \(v = 9\,\text{m/s}\).</p>
+<p class="answer">Answer H: v = 9 m/s</p></div>
+<div class="note"><p>The acceleration is negative, but the velocity is positive: the car moves forward and slows down. Choosing −9 m/s (C) confuses the sign of \(\Delta v\) with the sign of \(v\).</p></div>
+
+<!-- ───────────────────────── Q2 ───────────────────────── -->
+<h2 id="ex-e2412-q2">Question 2: Uncertainty of an average velocity</h2>
+<p><b>Asked:</b> Two objects each cover the same measured distance \(L = 10.00 \pm 0.10\) m, in exactly 2 s and 5 s. Find the uncertainty of their average velocity \(\bar v\). (The options are written in "s", a misprint for m/s.)</p>
+<p><b>Idea:</b> write \(\bar v\) as one function of \(L\). Both speeds use the <em>same</em> measured \(L\), so their errors are dependent: if \(L\) is too large, both speeds are too large. You may not add them in quadrature.</p>
+<div class="example"><p class="h">Solution</p>
+<p>\(\bar v = \tfrac12\left(\dfrac{L}{t_1} + \dfrac{L}{t_2}\right) = \tfrac12\left(\tfrac12 + \tfrac15\right)\text{s}^{-1}\cdot L = 0.35\,\text{s}^{-1}\cdot L = 3.5\,\text{m/s}\).</p>
+<p>Only \(L\) is uncertain: \(\delta\bar v = \left|\dfrac{\partial \bar v}{\partial L}\right|\delta L = 0.35\,\text{s}^{-1}\cdot 0.10\,\text{m} = 0.035\,\text{m/s}\).</p>
+<p class="answer">Answer F: δv̄ = 0.035 m/s</p></div>
+<div class="note"><p>The trap is D (0.027). It comes from \(\delta v_1 = 0.05\), \(\delta v_2 = 0.02\) and \(\tfrac12\sqrt{0.05^2 + 0.02^2} = 0.027\), which treats the two speeds as independent. They share \(L\), so the errors add linearly: \(\tfrac12(0.05 + 0.02) = 0.035\).</p></div>
+
+<!-- ───────────────────────── Q3 ───────────────────────── -->
+<h2 id="ex-e2412-q3">Question 3: Natural time and length scales</h2>
+<p><b>Asked:</b> A model contains a speed \(v\) and the gravitational acceleration \(g\). Which of \(\frac{1}{vg}\), \(\frac gv\), \(\frac{g^2}{v}\), \(\frac vg\), \(gv\), \(vg^2\), \(gv^2\), \(\frac{v^2}{g}\) are natural scales for time or length?</p>
+<p><b>Idea:</b> a natural scale is a combination of the variables with the unit of time (s) or length (m). Check units: \([v] = \text{m/s}\), \([g] = \text{m/s}^2\).</p>
+<div class="example"><p class="h">Solution</p>
+<p>\(\dfrac vg\): \(\dfrac{\text{m/s}}{\text{m/s}^2} = \text{s}\), a time. \(\dfrac{v^2}{g}\): \(\dfrac{\text{m}^2/\text{s}^2}{\text{m/s}^2} = \text{m}\), a length.</p>
+<p>The rest fail: \(\frac gv\) is 1/s, \(\frac{1}{vg}\) is s³/m², \(\frac{g^2}{v}\) is m/s³, \(gv\) is m²/s³, \(vg^2\) is m³/s⁵ and \(gv^2\) is m³/s⁴.</p>
+<p class="answer">Answer D and H: v/g (time) and v²/g (length)</p></div>
+<div class="tip"><p>Sanity check from physics you know: a ball thrown up at \(v\) stops after \(t = v/g\) and rises \(h = v^2/(2g)\). Real formulas are the natural scales times pure numbers.</p></div>
+
+<!-- ───────────────────────── Q4 ───────────────────────── -->
+<h2 id="ex-e2412-q4">Question 4: Period of a ruler pendulum</h2>
+<p><b>Asked:</b> A 1.00 m ruler hangs from an axis at one end and swings with amplitude 45.0°. It follows \(\frac{d\theta}{dt} = \omega\), \(\frac{d\omega}{dt} = -\frac{3g}{2l}\sin\theta\). Find the period.</p>
+<p><b>Idea:</b> because of \(\sin\theta\) the equation is non-linear, and at 45° the small-angle formula is not accurate enough. Solve it numerically: start at \(\theta = 45°\), \(\omega = 0\), and find the time until \(\omega = 0\) again (half a period).</p>
+<div class="example"><p class="h">Solution</p>
+<p>Small-angle estimate: \(\sin\theta\approx\theta\) gives \(\omega_0^2 = \frac{3g}{2l}\) and \(T_0 = 2\pi\sqrt{\dfrac{2l}{3g}} = 2\pi\sqrt{\dfrac{2}{29.46}} = 1.64\,\text{s}\).</p>
+<p>Numerical solution (for example <code>solve_ivp</code> with an event on \(\omega = 0\)): the ruler is back at rest on the other side after 0.851 s, so \(T = 1.70\,\text{s}\). (The exact elliptic-integral result is the same, 1.7026 s.)</p>
+<p class="answer">Answer G: T = 1.70 s</p></div>
+<div class="note"><p>E (1.64 s) is the small-angle period. Large amplitudes always make a pendulum slower, so the true period must be a bit longer than 1.64 s.</p></div>
+
+<!-- ───────────────────────── Q5 ───────────────────────── -->
+<h2 id="ex-e2412-q5">Question 5: Block with friction pulled by a hanging mass</h2>
+<p><b>Asked:</b> Block \(m_1\) is on a rough table. A string runs from it to the left, over a pulley at the table's left edge, to a hanging mass \(m_2\). The block first moves right, then turns and moves left. Positive is to the right. Which of six a–t graphs fits? (A: +1 then −1; B: +2 then +1; C: +1 then +2; D: −2 then −1; E: −1 then −2; F: −1 then +1.)</p>
+<p><b>Idea:</b> draw the horizontal forces in both phases. The string always pulls left. Kinetic friction always opposes the motion.</p>
+<div class="example"><p class="h">Solution</p>
+<p>Moving right: the string pulls left and friction points left. Both act against the motion, so the acceleration is negative and large.</p>
+<p>Moving left: the string still pulls left, but friction now points right. The acceleration is still negative, but smaller in size.</p>
+<p>So \(a\) is negative throughout and jumps from a large negative value to a smaller negative value when the block turns.</p>
+<p class="answer">Answer D</p></div>
+<div class="note"><p>The block turning around does not mean the acceleration changes sign. The velocity changes sign; the acceleration only changes size because friction flips direction.</p></div>
+
+<!-- ───────────────────────── Q6 ───────────────────────── -->
+<h2 id="ex-e2412-q6">Question 6: Elevator cable tension</h2>
+<p><b>Asked:</b> An elevator of mass \(M\) accelerates upwards with \(a\). With two people (mass \(m\) each) inside the cable tension is \(T_2\); with one person it is \(T_1\) (same \(a\)). Find \(T_2 - T_1\).</p>
+<p><b>Idea:</b> take the elevator and its passengers as one body and use Newton's 2nd law upwards.</p>
+<div class="example"><p class="h">Solution</p>
+<p>With \(n\) people: \(T - (M + nm)g = (M + nm)a\), so \(T = (M + nm)(g + a)\).</p>
+<p>\(T_2 - T_1 = (M + 2m)(g + a) - (M + m)(g + a) = m(a + g)\).</p>
+<p class="answer">Answer G: T₂ − T₁ = m(a + g)</p></div>
+<div class="note"><p>Each extra person needs both their weight carried (\(mg\)) and their own acceleration (\(ma\)). A (\(mg\)) forgets the acceleration; J counts two people instead of one.</p></div>
+
+<!-- ───────────────────────── Q7 ───────────────────────── -->
+<h2 id="ex-e2412-q7">Question 7: Spring held by two people</h2>
+<p><b>Asked:</b> A and B hold the ends of a relaxed spring (constant \(k\)). A moves \(\Delta x_A\) to the left and B moves \(\Delta x_B\) to the right; then both stand still. What force acts on each?</p>
+<p><b>Idea:</b> Hooke's law uses the total change of length of the spring, \(F = k\cdot\Delta\ell\). A massless spring pulls equally hard on both ends (Newton's 3rd law through the spring).</p>
+<div class="example"><p class="h">Solution</p>
+<p>The spring is stretched by \(\Delta\ell = \Delta x_A + \Delta x_B\), so it pulls on each end with \(k(\Delta x_A + \Delta x_B)\): A is pulled to the right, B to the left.</p>
+<p class="answer">Answer E and F: both feel k(Δx_A + Δx_B)</p></div>
+<div class="note"><p>It is tempting to give A the force \(k\Delta x_A\) because "A moved \(\Delta x_A\)". But the spring does not know who moved. Only its total stretch matters, and the force is the same at both ends.</p></div>
+
+<!-- ───────────────────────── Q8 ───────────────────────── -->
+<h2 id="ex-e2412-q8">Question 8: Spaceship docking</h2>
+<p><b>Asked:</b> A 7500 kg spaceship at 10 km/h docks with a resting 30000 kg space station. Find their common speed.</p>
+<p><b>Idea:</b> docking is a completely inelastic collision. No external forces act, so momentum is conserved; kinetic energy is not.</p>
+<div class="example"><p class="h">Solution</p>
+<p>\(m v_1 = (m + M)v\) gives \(v = \dfrac{7500\cdot 10\,\text{km/h}}{7500 + 30000} = \dfrac{75000}{37500}\,\text{km/h} = 2.0\,\text{km/h}\).</p>
+<p class="answer">Answer E: 2 km/h</p></div>
+<div class="note"><p>F (2.5 km/h) divides by \(M\) only and forgets that the spaceship moves along. Units need no conversion here: km/h in, km/h out.</p></div>
+
+<!-- ───────────────────────── Q9 ───────────────────────── -->
+<h2 id="ex-e2412-q9">Question 9: Where is the Earth in an elliptic orbit?</h2>
+<p><b>Asked:</b> The figure shows an elliptic orbit with six velocity arrows. The candidate points are A (above the centre), C (the centre), E (below the centre), and B and D on the major axis, left and right of the centre. The arrows on the right side of the ellipse are much longer than those on the left.</p>
+<p><b>Idea:</b> Kepler's 1st law: the Earth sits in one focus, and the foci lie on the major axis (the long axis), so only B or D are possible. Kepler's 2nd law (conservation of angular momentum): the satellite moves fastest where it is closest to the Earth.</p>
+<div class="example"><p class="h">Solution</p>
+<p>The ellipse is wider than it is tall, so the foci are B and D. The speed is largest on the right side of the orbit, so the Earth is in the right focus.</p>
+<p class="answer">Answer D</p></div>
+<div class="note"><p>G (B or D) is what you get from Kepler's 1st law alone. The arrow lengths pick one focus. The centre C is never the answer for an ellipse.</p></div>
+
+<!-- ───────────────────────── Q10 ───────────────────────── -->
+<h2 id="ex-e2412-q10">Question 10: Angular momentum of four particles</h2>
+<p><b>Asked:</b> Four identical particles at the corners of a square around the origin. A at \((-1, 1)\) moves straight up with speed \(u\). B at \((1, 1)\) moves to the right with \(2u\). C at \((-1,-1)\) moves diagonally down-left (away from the origin) with \(2u\). D at \((1,-1)\) moves diagonally up-right with \(2u\). Which inequalities between \(L_A, L_B, L_C, L_D\) hold?</p>
+<figure><svg width="220" height="200" viewBox="0 0 220 200" font-family="Inter,sans-serif" font-size="11">
+<defs><marker id="e2412a" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 z" fill="#1d4f91"/></marker></defs>
+<line x1="10" y1="100" x2="210" y2="100" stroke="#bbb"/><line x1="110" y1="5" x2="110" y2="195" stroke="#bbb"/>
+<text x="113" y="96">+</text>
+<circle cx="60" cy="50" r="4" fill="#000"/><line x1="60" y1="50" x2="60" y2="22" stroke="#1d4f91" stroke-width="2" marker-end="url(#e2412a)"/><text x="44" y="54">A</text>
+<circle cx="160" cy="50" r="4" fill="#000"/><line x1="160" y1="50" x2="210" y2="50" stroke="#1d4f91" stroke-width="2" marker-end="url(#e2412a)"/><text x="150" y="42">B</text>
+<circle cx="60" cy="150" r="4" fill="#000"/><line x1="60" y1="150" x2="26" y2="184" stroke="#1d4f91" stroke-width="2" marker-end="url(#e2412a)"/><text x="68" y="154">C</text>
+<circle cx="160" cy="150" r="4" fill="#000"/><line x1="160" y1="150" x2="194" y2="116" stroke="#1d4f91" stroke-width="2" marker-end="url(#e2412a)"/><text x="146" y="166">D</text>
+</svg><figcaption>Question 10: positions and velocities (B, C and D move twice as fast as A).</figcaption></figure>
+<p><b>Idea:</b> for a point particle \(\vec L = \vec r\times m\vec v\). In the plane its size is \(L = m\,|x v_y - y v_x|\), or equivalently \(m v\) times the perpendicular distance from the origin to the line of motion.</p>
+<div class="example"><p class="h">Solution</p>
+<p>A: \(m|(-1)(u) - 1\cdot 0| = mu\).</p>
+<p>B: \(m|1\cdot 0 - 1\cdot 2u| = 2mu\).</p>
+<p>C: the velocity points straight away from the origin (parallel to \(\vec r\)), so \(L_C = 0\).</p>
+<p>D: \(v_x = v_y = 2u/\sqrt2 = \sqrt2 u\), so \(L_D = m|1\cdot\sqrt2u - (-1)\sqrt2u| = 2\sqrt2\,mu \approx 2.83\,mu\).</p>
+<p>Order: \(L_C = 0 \lt L_A = mu \lt L_B = 2mu \lt L_D = 2.83\,mu\).</p>
+<p class="answer">Answer B, C, F, G, J, L: L_A &lt; L_B, L_A &gt; L_C, L_A &lt; L_D, L_B &gt; L_C, L_B &lt; L_D, L_C &lt; L_D</p></div>
+<div class="note"><p>Same speed does not mean same angular momentum. C moves fast, but radially, so its lever arm is zero.</p></div>
+
+<!-- ───────────────────────── Q11 ───────────────────────── -->
+<h2 id="ex-e2412-q11">Question 11: Heating curve</h2>
+<p><b>Asked:</b> Heat is supplied at a constant rate to a solid. T(t) rises A→B, is flat B→C, rises C→D, is flat D→E and rises E→F. When is the substance pure liquid?</p>
+<p><b>Idea:</b> on a flat part the heat goes into a phase change (latent heat) and the temperature stays constant. On a sloped part one phase is heated.</p>
+<div class="example"><p class="h">Solution</p>
+<p>AB: solid is heated. BC: melting (solid + liquid). CD: liquid is heated. DE: boiling (liquid + gas). EF: gas is heated.</p>
+<p class="answer">Answer C: CD</p></div>
+<div class="tip"><p>The slopes also tell you the heat capacities: with constant power \(P\), \(dT/dt = P/(mc)\), so the steepest part belongs to the phase with the smallest \(c\). The length of a flat part is \(mL/P\).</p></div>
+
+<!-- ───────────────────────── Q12 ───────────────────────── -->
+<h2 id="ex-e2412-q12">Question 12: Temperature from the ideal gas law</h2>
+<p><b>Asked:</b> 0.0200 mol of an ideal gas at 1.35 atm fills 3.20 L. Find T.</p>
+<p><b>Idea:</b> \(pV = nRT\) with everything in SI units.</p>
+<div class="example"><p class="h">Solution</p>
+<p>\(p = 1.35\cdot 101325\,\text{Pa} = 1.368\cdot10^5\,\text{Pa}\), \(V = 3.20\cdot10^{-3}\,\text{m}^3\).</p>
+<p>\(T = \dfrac{pV}{nR} = \dfrac{1.368\cdot10^5\cdot 3.20\cdot10^{-3}}{0.0200\cdot 8.314} = \dfrac{437.7}{0.1663} = 2.63\cdot10^3\,\text{K}\).</p>
+<p class="answer">Answer A: T = 2633 K</p></div>
+<div class="note"><p>Forgetting the conversions gives nonsense values like 26.0 K (B, atm and L used directly with R). Always convert atm → Pa and L → m³ before using \(R = 8.314\).</p></div>
+
+<!-- ───────────────────────── Q13 ───────────────────────── -->
+<h2 id="ex-e2412-q13">Question 13: Freezer compared with a Carnot refrigerator</h2>
+<p><b>Asked:</b> A freezer cools to −18 °C in a 23 °C room. It uses 60 W of electric power and removes 192 W of heat from the inside. How good is it compared with a Carnot refrigerator?</p>
+<p><b>Idea:</b> compare the real coefficient of performance \(K = Q_C/W\) with the best possible one \(K_\text{Carnot} = T_C/(T_H - T_C)\), with temperatures in kelvin.</p>
+<div class="example"><p class="h">Solution</p>
+<p>Real: \(K = 192/60 = 3.2\).</p>
+<p>Carnot: \(T_C = 255.15\) K, \(T_H = 296.15\) K, \(K_\text{Carnot} = \dfrac{255.15}{41} = 6.22\).</p>
+<p>Ratio: \(3.2/6.22 = 0.51\).</p>
+<p class="answer">Answer G: 51 %</p></div>
+<div class="note"><p>Use kelvin. A temperature difference is the same in °C and K (41), but \(T_C\) in the numerator must be 255.15 K, not −18.</p></div>
+
+<!-- ───────────────────────── Q14 ───────────────────────── -->
+<h2 id="ex-e2412-q14">Question 14: Signs of work and heat in a pV cycle</h2>
+<p><b>Asked:</b> A cycle A→B→C→D→A: A (2 m³, 4 Pa) to B (6 m³, 5 Pa) along a straight rising line; B to C (6 m³, 3 Pa) straight down; C to D (2 m³, 2 Pa) along a straight line to the left; D to A straight up. Give the signs of \(W_{AB}\), \(Q_{BC}\), \(W_{CD}\), \(Q_{DA}\).</p>
+<figure><svg width="230" height="150" viewBox="0 0 230 150" font-family="Inter,sans-serif" font-size="11">
+<defs><marker id="e2412b" markerWidth="8" markerHeight="8" refX="4" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 z" fill="#1d4f91"/></marker></defs>
+<line x1="20" y1="135" x2="220" y2="135" stroke="#000"/><line x1="20" y1="135" x2="20" y2="5" stroke="#000"/>
+<text x="200" y="148">V</text><text x="5" y="12">p</text>
+<polygon points="60,55 180,35 180,75 60,95" fill="#eef4fa" stroke="#1d4f91" stroke-width="2"/>
+<line x1="110" y1="47" x2="122" y2="45" stroke="#1d4f91" marker-end="url(#e2412b)"/>
+<line x1="180" y1="50" x2="180" y2="60" stroke="#1d4f91" marker-end="url(#e2412b)"/>
+<line x1="130" y1="83" x2="118" y2="85" stroke="#1d4f91" marker-end="url(#e2412b)"/>
+<line x1="60" y1="80" x2="60" y2="70" stroke="#1d4f91" marker-end="url(#e2412b)"/>
+<text x="50" y="52">A</text><text x="184" y="34">B</text><text x="184" y="80">C</text><text x="50" y="106">D</text>
+</svg><figcaption>Question 14: the cycle runs clockwise, so it is a heat engine.</figcaption></figure>
+<p><b>Idea:</b> \(W = \int p\,dV\): positive when V grows, negative when V shrinks, zero at constant V. At constant V, \(Q = \Delta U = nC_V\Delta T\), and \(T \propto pV\), so Q has the sign of \(\Delta p\).</p>
+<div class="example"><p class="h">Solution</p>
+<p>AB: V grows, so the gas does work, \(W_{AB} > 0\) (A).</p>
+<p>BC: constant V, p falls, so T falls and \(Q_{BC} \lt 0\): the gas gives off heat (D).</p>
+<p>CD: V shrinks, so \(W_{CD} \lt 0\): work is done on the gas (F).</p>
+<p>DA: constant V, p rises, so \(Q_{DA} > 0\) (G).</p>
+<p class="answer">Answer A, D, F, G</p></div>
+<div class="note"><p>In this course \(W\) is the work done <em>by</em> the gas, so \(\Delta U = Q - W\). Read each option's wording carefully: "work \(W \lt 0\) is done on the gas" is the same statement as "the gas does negative work".</p></div>
+
+<!-- ───────────────────────── Q15 ───────────────────────── -->
+<h2 id="ex-e2412-q15">Question 15: Heat in an isobaric cooling</h2>
+<p><b>Asked:</b> 0.78 mol of a diatomic ideal gas at \(1.5\cdot10^3\) Pa is cooled at constant pressure from 74 °C until its volume is 0.85 m³. How much heat is added?</p>
+<p><b>Idea:</b> at constant pressure \(Q = nC_p\Delta T\), with \(C_p = C_V + R = \tfrac72 R\) for a diatomic gas. The end temperature comes from \(pV = nRT\).</p>
+<div class="example"><p class="h">Solution</p>
+<p>\(T_2 = \dfrac{pV_2}{nR} = \dfrac{1.5\cdot10^3\cdot 0.85}{0.78\cdot 8.314} = 196.6\,\text{K}\), and \(T_1 = 347.15\,\text{K}\).</p>
+<p>\(Q = nC_p(T_2 - T_1) = 0.78\cdot\tfrac72\cdot 8.314\cdot(196.6 - 347.15) = -3.4\cdot10^3\,\text{J}\).</p>
+<p class="answer">Answer D: Q = −3.4 kJ</p></div>
+<div class="note"><p>Using \(C_V = \tfrac52R\) gives −2.4 kJ, which is \(\Delta U\), not \(Q\). At constant pressure the gas is also compressed, and that work leaves as heat too. A positive answer is impossible: the gas is cooled.</p></div>
+
+<!-- ───────────────────────── Q16 ───────────────────────── -->
+<h2 id="ex-e2412-q16">Question 16: Two heat engines in series</h2>
+<p><b>Asked:</b> Engine 1 takes in \(|Q_h| = 1000\) J, delivers \(W_1\) and passes \(|Q_c| = 500\) J to engine 2, which delivers \(W_2\) and rejects \(|Q_{c2}| = 300\) J. Find the total efficiency.</p>
+<p><b>Idea:</b> energy conservation for each engine (\(W = Q_\text{in} - Q_\text{out}\)) and \(e = W_\text{total}/Q_h\).</p>
+<div class="example"><p class="h">Solution</p>
+<p>\(W_1 = 1000 - 500 = 500\) J and \(W_2 = 500 - 300 = 200\) J.</p>
+<p>\(e = \dfrac{500 + 200}{1000} = \dfrac{7}{10}\). Equivalently, \(e = 1 - |Q_{c2}|/|Q_h| = 1 - 0.3\).</p>
+<p class="answer">Answer D: e = 7/10</p></div>
+<div class="note"><p>Do not multiply or add the two separate efficiencies (1/2 and 2/5). The combined engine takes in heat only once, at the top.</p></div>
+
+<!-- ───────────────────────── Q17 ───────────────────────── -->
+<h2 id="ex-e2412-q17">Question 17: Heat pump used as a refrigerator</h2>
+<p><b>Asked:</b> A heat pump has \(K_P = 4.3\). What \(K_R\) does it have as a refrigerator?</p>
+<p><b>Idea:</b> the device is the same; only what counts as "useful" changes. A heat pump delivers \(Q_H\) per work \(W\); a refrigerator removes \(Q_C\) per \(W\); and \(Q_H = Q_C + W\).</p>
+<div class="example"><p class="h">Solution</p>
+<p>\(K_P = \dfrac{Q_H}{W} = \dfrac{Q_C + W}{W} = K_R + 1\), so \(K_R = 4.3 - 1 = 3.3\).</p>
+<p class="answer">Answer E: K_R = 3.3</p></div>
+
+<!-- ───────────────────────── Q18 ───────────────────────── -->
+<h2 id="ex-e2412-q18">Question 18: Entropy in a slow isothermal compression</h2>
+<p><b>Asked:</b> An ideal gas is slowly compressed at constant temperature; the surroundings are a reservoir at the same temperature. How do the entropies of the gas and of the universe change?</p>
+<p><b>Idea:</b> isothermal: \(\Delta U = 0\), so \(Q = W\). Compression means \(W \lt 0\), so the gas gives off heat. Entropy changes are \(\Delta S = Q/T\) for each part. "Slowly" means reversible.</p>
+<div class="example"><p class="h">Solution</p>
+<p>Gas: \(Q \lt 0\), so \(\Delta S_\text{gas} = Q/T \lt 0\): it decreases.</p>
+<p>Reservoir: receives \(|Q|\) at the same \(T\), \(\Delta S_\text{res} = +|Q|/T\).</p>
+<p>Universe: \(\Delta S = -|Q|/T + |Q|/T = 0\). A reversible process does not change the entropy of the universe.</p>
+<p class="answer">Answer C and E: the gas's entropy decreases; the universe's is constant</p></div>
+<div class="note"><p>The 2nd law says the entropy of the universe never decreases. It does not forbid a decrease for one part (the gas), as long as something else gains at least as much.</p></div>
+
+<!-- ───────────────────────── Q19 ───────────────────────── -->
+<h2 id="ex-e2412-q19">Question 19: Resistance ratio of two wires</h2>
+<p><b>Asked:</b> Same material. A: 10 km long, 1 cm diameter. B: 50 km long, 2 cm diameter. Find \(R_A/R_B\).</p>
+<p><b>Idea:</b> \(R = \rho L/A\) with \(A = \pi d^2/4\), so \(R \propto L/d^2\).</p>
+<div class="example"><p class="h">Solution</p>
+<p>\(\dfrac{R_A}{R_B} = \dfrac{L_A/d_A^2}{L_B/d_B^2} = \dfrac{10/1^2}{50/2^2} = \dfrac{10}{12.5} = \dfrac45\).</p>
+<p class="answer">Answer E: R_A/R_B = 4/5</p></div>
+<div class="note"><p>Doubling the diameter quadruples the area. Using \(d\) instead of \(d^2\) gives 2/5 (D).</p></div>
+
+<!-- ───────────────────────── Q20 ───────────────────────── -->
+<h2 id="ex-e2412-q20">Question 20: Charged block on a string in an electric field</h2>
+<p><b>Asked:</b> Seen from above: a block (mass \(m\), charge \(q > 0\)) on a frictionless table is tied with a string of length \(l\) to a point O. It starts at rest to the left of O with the string horizontal (perpendicular to the field). A uniform field \(\vec E\) points "up" in the figure (from O towards the top). The block swings a quarter circle until the string is parallel to \(\vec E\), with the block straight "above" O. Find the string tension there.</p>
+<p><b>Idea:</b> two steps. (1) Energy: the electric force does work \(qE\cdot l\), because the block moves the distance \(l\) along the field. (2) Newton's 2nd law towards the centre at the final point.</p>
+<div class="example"><p class="h">Solution</p>
+<p>Energy: \(\tfrac12mv^2 = qEl\), so \(mv^2/l = 2qE\).</p>
+<p>At the end the block is on the far side of O in the field direction. The tension pulls towards O (against \(\vec E\)) and the electric force \(qE\) points away from O. Towards the centre:</p>
+<p>\(T - qE = \dfrac{mv^2}{l} = 2qE\), so \(T = 3qE\).</p>
+<p class="answer">Answer C: T = 3qE</p></div>
+<div class="tip"><p>This is the pendulum "released from horizontal" problem in disguise: replace \(mg\) by \(qE\). A pendulum released from horizontal has tension \(3mg\) at the bottom.</p></div>
+
+<!-- ───────────────────────── Q21 ───────────────────────── -->
+<h2 id="ex-e2412-q21">Question 21: Which field gives this circular motion?</h2>
+<p><b>Asked:</b> An electron moves in a uniform circle around C, counter-clockwise (the arrow at the top of the circle points left). It is shown at the right of the circle. Which fields could cause the motion?</p>
+<p><b>Idea:</b> uniform circular motion needs a force of constant size that always points towards C. Check each option.</p>
+<div class="example"><p class="h">Solution</p>
+<p>A positive point charge at C attracts the electron with a force towards C of constant size \(ke^2/r^2\). This works (B). A negative charge would repel it (A is wrong).</p>
+<p>A uniform electric field (C, D, E) gives a constant force in one direction, never a central force.</p>
+<p>A uniform magnetic field perpendicular to the plane gives circular motion. Which way? At the right of the circle the electron moves up (\(+\hat y\)) and the force must point left (\(-\hat x\)). \(\vec F = -e\,\vec v\times\vec B\). With \(\vec B = B\hat z\) (out of the plane): \(\hat y\times\hat z = \hat x\), so \(\vec F = -evB\,\hat x\), to the left. Correct (F). Into the plane gives the opposite rotation (G wrong).</p>
+<p>A field in the plane (H, I) gives a force out of the plane.</p>
+<p class="answer">Answer B and F</p></div>
+<div class="note"><p>The electron's negative charge flips the right-hand rule. A proton in the same field would circle clockwise.</p></div>
+
+<!-- ───────────────────────── Q22 ───────────────────────── -->
+<h2 id="ex-e2412-q22">Question 22: Field between two coils</h2>
+<p><b>Asked:</b> Two coils (same radius) share the x-axis as centre line and carry currents \(I_1\) and \(I_2\). In the figure, the arrow at the top of coil 1 points one way and the arrow at the top of coil 2 points the opposite way, so the currents circulate in opposite directions. What is the field on the axis exactly midway between them?</p>
+<p><b>Idea:</b> on the axis each coil gives a field along the axis, with direction from the right-hand rule. Opposite circulations give opposite field directions. At the midpoint the distances are equal, so the sizes are proportional to the currents.</p>
+<div class="example"><p class="h">Solution</p>
+<p>Both fields lie along the x-axis (C is wrong), and they point opposite ways. The total is \(\propto I_1 - I_2\) along one axis direction. If \(I_1 > I_2\) coil 1 wins, if \(I_2 > I_1\) coil 2 wins, and only for \(I_1 = I_2\) is it zero. The currents are not given as equal.</p>
+<p class="answer">Answer E: the direction depends on the ratio I₁/I₂</p></div>
+<div class="note"><p>If the arrows had shown the same circulation, the fields would add and point the same way along the axis whatever the currents. Always check the circulation directions first.</p></div>
+
+<!-- ───────────────────────── Q23 ───────────────────────── -->
+<h2 id="ex-e2412-q23">Question 23: Velocity selector</h2>
+<p><b>Asked:</b> A proton is accelerated from rest through 200 V and then enters the space between two large plates with \(+\sigma\) (top) and \(-\sigma\) (bottom), \(\sigma = 1.00\cdot10^{-6}\,\text{C/m}^2\). A magnetic field \(B\) into the page also fills the space. What \(B\) lets the proton go straight?</p>
+<p><b>Idea:</b> straight line means the electric and magnetic forces cancel: \(qE = qvB\), so \(B = E/v\). The speed comes from energy, the field from the two charged planes.</p>
+<div class="example"><p class="h">Solution</p>
+<p>Speed: \(eV = \tfrac12mv^2\) gives \(v = \sqrt{2eV/m} = \sqrt{\dfrac{2\cdot1.602\cdot10^{-19}\cdot200}{1.67\cdot10^{-27}}} = 1.96\cdot10^5\,\text{m/s}\).</p>
+<p>Field between two oppositely charged planes: \(E = \sigma/\varepsilon_0 = 1.00\cdot10^{-6}/8.854\cdot10^{-12} = 1.13\cdot10^5\,\text{V/m}\), pointing down.</p>
+<p>Directions: electric force on the proton is down; magnetic force \(e\vec v\times\vec B\) with \(\vec v\) to the right and \(\vec B\) into the page points up. They can cancel.</p>
+<p>\(B = E/v = 1.13\cdot10^5/1.96\cdot10^5 = 0.577\,\text{T}\).</p>
+<p class="answer">Answer D: B = 0.577 T</p></div>
+<div class="note"><p>One plane alone gives \(\sigma/(2\varepsilon_0)\). Between two opposite planes the fields add to \(\sigma/\varepsilon_0\). Using the single-plane field gives 0.288 T (B).</p></div>
+
+<!-- ───────────────────────── Q24 ───────────────────────── -->
+<h2 id="ex-e2412-q24">Question 24: Current loop hanging from pulleys</h2>
+<p><b>Asked:</b> A block \(m\) hangs on one end of a string. The string goes over two fixed pulleys, down around a lower (movable) pulley and up to the ceiling. A square loop (side \(l\), current \(I\), up the left side) hangs from the lower pulley. Its lower part is in a field \(B\) into the page. Find \(I\) for equilibrium (pulleys, string and loop massless).</p>
+<p><b>Idea:</b> the string tension is the same everywhere, \(T = mg\) from the block. The movable pulley is held up by two string segments, so it pulls the loop up with \(2T\). The magnetic force must pull the loop down with the same size.</p>
+<div class="example"><p class="h">Solution</p>
+<p>Magnetic forces: on the two vertical sides they are equal and opposite (sideways) and cancel. The top side is outside the field. Only the bottom side counts, with \(F = IlB\).</p>
+<p>Direction: the current goes up the left side, so along the bottom it runs to the left. \(\vec F = I\vec l\times\vec B\) with \(\vec l\) to the left and \(\vec B\) into the page gives a force down. Good.</p>
+<p>\(IlB = 2mg\), so \(I = \dfrac{2mg}{Bl}\).</p>
+<p class="answer">Answer B: I = 2mg/(Bl)</p></div>
+<div class="note"><p>A (\(mg/Bl\)) forgets that the movable pulley hangs in two string segments. Count the segments that hold up the pulley.</p></div>
+
+<!-- ───────────────────────── Q25 ───────────────────────── -->
+<h2 id="ex-e2412-q25">Question 25: Electron spiralling in a time-varying field</h2>
+<p><b>Asked:</b> An electron moves upwards into a shaded region with a magnetic field of fixed direction but changing size. In the region it first bends to the right and then winds into a clockwise spiral that gets tighter. What is the field's direction, and is it growing or shrinking?</p>
+<p><b>Idea:</b> the direction follows from the force on the electron when it enters. The radius follows from \(r = mv/(|q|B)\): a tighter spiral means a larger \(B\).</p>
+<div class="example"><p class="h">Solution</p>
+<p>Direction: \(\vec v\) is up (\(+\hat y\)), the force is to the right (\(+\hat x\)). \(\vec F = -e\,\vec v\times\vec B\). Try \(\vec B = -B\hat z\) (into the screen): \(\hat y\times(-\hat z) = -\hat x\), times \(-e\) gives \(+\hat x\). Correct: into the screen.</p>
+<p>Size: the radius shrinks, so \(B\) grows with time.</p>
+<p class="answer">Answer D and G: into the screen, increasing</p></div>
+<div class="note"><p>Field directions in the plane (A, B, E, F) can't give circular motion in the plane: the force would point out of the screen.</p></div>
+
+<!-- ───────────────────────── Q26 ───────────────────────── -->
+<h2 id="ex-e2412-q26">Question 26: Induced current at three moments</h2>
+<p><b>Asked:</b> A circular loop sits in a uniform field \(B(t)\) perpendicular to the screen, positive out of the screen. \(B(t)\) is first constant, rises to a maximum (A), falls through zero (B, falling), reaches a minimum and rises again (C is on the rising part after the minimum, where \(B \lt 0\)). Which way does the induced current run at A, B and C?</p>
+<p><b>Idea:</b> Faraday: \(\varepsilon = -d\Phi/dt\), so only the slope of \(B(t)\) matters. Lenz: the induced current makes a field that opposes the change. A counter-clockwise current gives a field out of the screen.</p>
+<div class="example"><p class="h">Solution</p>
+<p>A: maximum, slope 0, so no emf: the current is zero (C).</p>
+<p>B: \(B\) falls, so the outward flux decreases. The induced field points out to oppose this, so the current is counter-clockwise (E).</p>
+<p>C: \(B\) rises (from negative towards zero), so the outward flux increases. The induced field points in, so the current is clockwise (G).</p>
+<p class="answer">Answer C, E, G</p></div>
+<div class="note"><p>At B the field itself is zero, but the current is at its largest there, because the slope is steepest. Don't confuse \(B\) with \(dB/dt\).</p></div>

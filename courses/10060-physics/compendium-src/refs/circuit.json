@@ -1,0 +1,17 @@
+{
+ "circuit1": "circuit-potential",
+ "circuit2": "circuit-field",
+ "circuit3": "circuit-voltage",
+ "circuit4": "circuit-current",
+ "circuit5": "circuit-drift",
+ "circuit6": "circuit-resistance",
+ "circuit7": "circuit-resistance",
+ "circuit8": "circuit-ohm",
+ "circuit9": "circuit-power",
+ "circuit10": "circuit-resistance",
+ "circuit11": "circuit-resistance",
+ "circuit12": "circuit-power",
+ "circuit13": "circuit-resistance",
+ "circuit14": "circuit-drift",
+ "circuit15": "circuit-resistance"
+}

@@ -1,0 +1,236 @@
+<h1 id="ex-e1705">Exam May 2017</h1>
+<p>Written exam in Physics 1 (course 10018), 20 May 2017: 15 multiple-choice questions, all aids allowed. Some questions have one correct option, others a combination; wrong answers count against you. This exam is older than course 10060, but the mechanics and thermodynamics are the same, and many flashcards cite it as <span class="src">E1705</span>.</p>
+<p>Try each question yourself before you read the solution. Every number below was checked in Python, with \(g = 9.82\,\text{m/s}^2\) and \(G = 6.674\cdot10^{-11}\,\text{N\,m}^2/\text{kg}^2\).</p>
+
+<table>
+<tr><th>Q</th><th>Topic</th><th>Answer</th><th>Q</th><th>Topic</th><th>Answer</th></tr>
+<tr><td>1</td><td>v–t graph to a–t graph</td><td>B</td><td>9</td><td>Period of physical pendulum</td><td>B</td></tr>
+<tr><td>2</td><td>Average velocity</td><td>B</td><td>10</td><td>Bullet into cylinder</td><td>B</td></tr>
+<tr><td>3</td><td>Radius of a planet</td><td>B</td><td>11</td><td>Max angle after collision</td><td>C</td></tr>
+<tr><td>4</td><td>Pulling boxes with friction</td><td>D</td><td>12</td><td>Angular acceleration at top</td><td>A</td></tr>
+<tr><td>5</td><td>Conical pendulum</td><td>C</td><td>13</td><td>Heat conduction, two rods</td><td>D</td></tr>
+<tr><td>6</td><td>Spring between two masses</td><td>A, E</td><td>14</td><td>Two gas processes</td><td>A, B, D, G, H</td></tr>
+<tr><td>7</td><td>Inelastic collision, K ratio</td><td>B</td><td>15</td><td>Cycle in a T–S diagram</td><td>A, B, E, H</td></tr>
+<tr><td>8</td><td>Moment of inertia, T-shape</td><td>C</td><td></td><td></td><td></td></tr>
+</table>
+
+<!-- ============================================================ -->
+<h2 id="ex-e1705-q1">Question 1: Acceleration from a velocity graph</h2>
+<p><b>Asked:</b> a graph shows \(v(t)\) for \(0\le t\le 6.3\) s. Which of four \(a(t)\) graphs (A–D) belongs to it?</p>
+<p><b>Idea:</b> \(a = dv/dt\) is the <i>slope</i> of the velocity graph. So \(a = 0\) where \(v\) has a top or bottom, \(a &gt; 0\) where \(v\) rises, and \(|a|\) is largest where the \(v\)-graph is steepest.</p>
+<div class="example"><p class="h">Solution</p>
+<p>Read the velocity graph: \(v(0)\approx 1.0\) m/s rising to a top 1.1 m/s at \(t\approx0.25\) s, a bottom 0 m/s at \(t\approx1.6\) s, a top 1.1 m/s at \(t\approx2.9\) s, a deep bottom \(-2\) m/s at \(t\approx4.7\) s, then rising to 1 m/s at 6.3 s.</p>
+<ul>
+<li>Zeros of \(a\): at about 0.25, 1.6, 2.9 and 4.7 s.</li>
+<li>Sign at the start: \(v\) is rising at \(t=0\), so \(a(0) &gt; 0\).</li>
+<li>Steepest part: the fall from 1.1 to \(-2\) m/s between 2.9 and 4.7 s, slope about \(-2.7\,\text{m/s}^2\) near \(t = 3.8\) s.</li>
+</ul>
+<p>Figure B starts at \(+1\), crosses zero near 0.25 s, has a small minimum (\(-1.3\)) near 0.8 s, a maximum (\(+1.3\)) near 2.3 s, its big minimum (\(-2.7\)) at 3.8 s and a big maximum after 4.7 s. That matches every point.</p>
+<p class="answer">Answer: B (Figure B)</p></div>
+<div class="note"><p>Figure D is exactly Figure B turned upside down: the sign trap. Figures A and C have the right shape but their zeros are shifted, so they do not sit at the tops and bottoms of \(v\). Always check one zero and one sign.</p></div>
+
+<!-- ============================================================ -->
+<h2 id="ex-e1705-q2">Question 2: When is the average velocity \(\tfrac12(v_1+v_2)\)?</h2>
+<p><b>Asked:</b> a car moves on a straight track from velocity \(v_1\) to \(v_2\). When is the average velocity equal to \(\tfrac12(v_1+v_2)\)? A) if the acceleration is constant; B) not for every motion, but for constant acceleration and also for some non-constant ones; C) for every motion.</p>
+<p><b>Idea:</b> the average velocity is defined as displacement over time, i.e. the area under the \(v\)–\(t\) graph divided by \(T\):</p>
+<div class="formula">\[ \bar v = \frac{\Delta x}{T} = \frac1T\int_0^T v(t)\,dt \]</div>
+<div class="example"><p class="h">Solution</p>
+<p>Constant acceleration: the \(v\)–\(t\) graph is a straight line, the area is a trapezoid \(\tfrac12(v_1+v_2)T\), so \(\bar v = \tfrac12(v_1+v_2)\). The formula holds.</p>
+<p>Not every motion: accelerate quickly to \(v_2\) and then cruise. The area is almost \(v_2T\), so \(\bar v\approx v_2 \ne \tfrac12(v_1+v_2)\). So C is false.</p>
+<p>Some non-constant motions work too: \(v(t) = v_1 + (v_2-v_1)\tfrac tT + A\sin(2\pi t/T)\). The sine adds zero area over a full period, so the area is still the trapezoid, but the acceleration is not constant.</p>
+<p class="answer">Answer: B</p></div>
+<div class="note"><p>A is a true statement, but it suggests that constant acceleration is the only case. B is the complete description, so B is the intended answer. \(\tfrac12(v_1+v_2)\) is a shortcut for constant acceleration only; in general you must use \(\Delta x/T\).</p></div>
+
+<!-- ============================================================ -->
+<h2 id="ex-e1705-q3">Question 3: Radius of an unknown planet</h2>
+<p><b>Asked:</b> a planet has mass \(M = 1.07\cdot10^{24}\) kg. A stone dropped from \(h = 1.80\) m lands after \(t = 0.87\) s. Find the radius \(R\).</p>
+<p><b>Idea:</b> two steps. The drop gives the surface gravity \(g_p\) (free fall from rest, constant acceleration). Newton's law of gravitation links \(g_p\) to \(M\) and \(R\).</p>
+<div class="formula">\[ h = \tfrac12 g_p t^2 \quad\Rightarrow\quad g_p = \frac{2h}{t^2}, \qquad g_p = \frac{GM}{R^2}\quad\Rightarrow\quad R = \sqrt{\frac{GM}{g_p}} \]</div>
+<div class="example"><p class="h">Solution</p>
+<p>\(g_p = \dfrac{2\cdot1.80}{0.87^2} = \dfrac{3.60}{0.7569} = 4.756\,\text{m/s}^2\).</p>
+<p>\(R = \sqrt{\dfrac{6.674\cdot10^{-11}\cdot1.07\cdot10^{24}}{4.756}} = \sqrt{1.501\cdot10^{13}\,\text{m}^2} = 3.87\cdot10^{6}\,\text{m}\).</p>
+<p class="answer">Answer: B, \(R = 3.87\cdot10^6\) m</p></div>
+<div class="tip"><p>Combined in one formula: \(R = \sqrt{GMt^2/(2h)}\). The height 1.80 m is tiny next to \(R\), so \(g_p\) is constant during the fall.</p></div>
+
+<!-- ============================================================ -->
+<h2 id="ex-e1705-q4">Question 4: How many boxes can be pulled?</h2>
+<p><b>Asked:</b> boxes of 20 kg each are tied together in a row with horizontal strings. \(\mu_k = 0.1\). A person pulls the first box with 105 N at \(30^\circ\) above the horizontal. What is the largest number of boxes that can be pulled along?</p>
+<p><b>Idea:</b> the boxes can move (at constant speed or speeding up) as long as the horizontal pull is at least the total kinetic friction. Friction is \(\mu_k N\), and the normal force is <i>not</i> \(mg\) for the first box, because the rope lifts it a little.</p>
+<div class="example"><p class="h">Solution</p>
+<p>Pull components: \(F_x = 105\cos30^\circ = 90.9\) N, \(F_y = 105\sin30^\circ = 52.5\) N.</p>
+<p>Weight of one box: \(mg = 20\cdot9.82 = 196.4\) N.</p>
+<p>First box: \(N_1 = mg - F_y = 196.4 - 52.5 = 143.9\) N, so \(f_1 = 0.1\cdot143.9 = 14.4\) N.</p>
+<p>Every other box: \(f = 0.1\cdot196.4 = 19.6\) N.</p>
+<table>
+<tr><th>Boxes</th><td>1</td><td>2</td><td>3</td><td>4</td><td>5</td></tr>
+<tr><th>Total friction (N)</th><td>14.4</td><td>34.0</td><td>53.7</td><td>73.3</td><td>92.9</td></tr>
+</table>
+<p>4 boxes need 73.3 N &lt; 90.9 N. 5 boxes need 92.9 N &gt; 90.9 N.</p>
+<p class="answer">Answer: D, 4 boxes</p></div>
+<div class="note"><p>If you forget that the rope lifts the first box, 5 boxes need \(5\cdot19.6 = 98.2\) N, and you still get 4. But in other numbers the lift can decide the answer, so always use \(N = mg - F\sin\theta\) for the box the rope pulls.</p></div>
+
+<!-- ============================================================ -->
+<h2 id="ex-e1705-q5">Question 5: Mass on a string in a horizontal circle</h2>
+<p><b>Asked:</b> a 100 g mass on a 1.5 m string moves in a horizontal circle at 5.5 m/s. The string tension is 2.4 N. Find the angle \(A\) between the string and the vertical.</p>
+<p><b>Idea:</b> a conical pendulum. The horizontal part of the tension gives the centripetal force, and the radius of the circle depends on the angle: \(r = L\sin A\).</p>
+<div class="formula">\[ T\sin A = \frac{mv^2}{r} = \frac{mv^2}{L\sin A}\quad\Rightarrow\quad \sin^2 A = \frac{mv^2}{TL} \]</div>
+<div class="example"><p class="h">Solution</p>
+<p>\(\sin^2 A = \dfrac{0.100\cdot5.5^2}{2.4\cdot1.5} = \dfrac{3.025}{3.6} = 0.840\), so \(\sin A = 0.917\) and \(A = 66.4^\circ\).</p>
+<p>Check with the vertical direction: \(T\cos A = mg\) gives \(\cos A = 0.982/2.4 = 0.409\), \(A = 65.8^\circ\). Both give \(66^\circ\).</p>
+<p class="answer">Answer: C, \(A \approx 66^\circ\)</p></div>
+<div class="note"><p>The trap is to use \(r = L = 1.5\) m. The mass moves in a circle of radius \(L\sin A\), not \(L\). With \(r = L\) you get \(\sin A = 0.84\), \(A = 57^\circ\), which is close to option B (54°).</p></div>
+
+<!-- ============================================================ -->
+<h2 id="ex-e1705-q6">Question 6: Spring pushes two masses apart</h2>
+<p><b>Asked:</b> masses \(M\) and \(2M\) at rest on a smooth table, with a compressed spring between them. The spring is released. Which statements about the momentum and kinetic energy they get are true?</p>
+<p><b>Idea:</b> no external horizontal force, so the total momentum stays zero. Kinetic energy in terms of momentum is \(K = p^2/(2m)\).</p>
+<div class="example"><p class="h">Solution</p>
+<p>Momentum: \(0 = p_M + p_{2M}\), so \(|p_M| = |p_{2M}| = p\). Both get the same size of momentum (in opposite directions): <b>A true</b>, B and C false.</p>
+<p>Energy: \(K_M = \dfrac{p^2}{2M}\), \(K_{2M} = \dfrac{p^2}{2\cdot2M} = \tfrac12 K_M\). The small mass gets twice as much kinetic energy: <b>E true</b>, D and F false.</p>
+<p class="answer">Answer: A and E</p></div>
+<div class="tip"><p>Same force, same time (Newton's 3rd law) means same impulse, so equal momentum. But the light mass moves faster and so further while the force acts, so the spring does more work on it.</p></div>
+
+<!-- ============================================================ -->
+<h2 id="ex-e1705-q7">Question 7: Completely inelastic collision, \(K_f/K_i\)</h2>
+<p><b>Asked:</b> mass \(A = m\) moves right with speed \(u\); mass \(B = 4m\) moves left with speed \(u\). They stick together (clay). Find \(K_f/K_i\).</p>
+<p><b>Idea:</b> momentum is conserved in every collision; kinetic energy is not (it is lost in an inelastic one). Find the common velocity from momentum, then compare energies.</p>
+<div class="example"><p class="h">Solution</p>
+<p>Momentum (right positive): \(mu + 4m(-u) = 5m\,v_f\Rightarrow v_f = -\tfrac35u\).</p>
+<p>\(K_i = \tfrac12mu^2 + \tfrac12(4m)u^2 = \tfrac52mu^2\).</p>
+<p>\(K_f = \tfrac12(5m)\left(\tfrac35u\right)^2 = \tfrac{9}{10}mu^2\).</p>
+<p>\(K_f/K_i = \dfrac{9/10}{5/2} = \dfrac{9}{25} = 0.36\).</p>
+<p class="answer">Answer: B, \(K_f/K_i = 9/25\)</p></div>
+<div class="note"><p>\(K_f = 0\) (option A) would need the total momentum to be zero, which it is not here (\(-3mu\)). The combined body must keep moving left.</p></div>
+
+<!-- ============================================================ -->
+<h2 id="ex-e1705-q8">Question 8: Moment of inertia of a T-shaped pendulum</h2>
+<p><b>Asked:</b> a vertical thin rod (mass \(m\), length \(L\)) hangs from its top end A. A horizontal thin rod (mass \(m\), length \(L\)) is fixed at its middle to the bottom end of the vertical rod (an upside-down T). Find \(I_A\).</p>
+<p><b>Idea:</b> moments of inertia about the same axis add. Use the table values for a thin rod and the parallel-axis theorem \(I = I_{cm} + Md^2\).</p>
+<div class="formula">\[ I_{\text{rod, end}} = \tfrac13 mL^2,\qquad I_{\text{rod, centre}} = \tfrac1{12}mL^2,\qquad I = I_{cm} + md^2 \]</div>
+<div class="example"><p class="h">Solution</p>
+<p>Vertical rod about its end: \(\tfrac13mL^2 = \tfrac{4}{12}mL^2\).</p>
+<p>Horizontal rod: its centre is a distance \(L\) below A, so \(I = \tfrac1{12}mL^2 + mL^2 = \tfrac{13}{12}mL^2\).</p>
+<p>Total: \(I_A = \tfrac{4}{12}mL^2 + \tfrac{13}{12}mL^2 = \tfrac{17}{12}mL^2\).</p>
+<p class="answer">Answer: C, \(I_A = \tfrac{17}{12}mL^2\)</p></div>
+<div class="note"><p>Forgetting the parallel-axis term \(mL^2\) gives \(\tfrac{5}{12}mL^2\) (option A).</p></div>
+
+<!-- ============================================================ -->
+<h2 id="ex-e1705-q9">Question 9: Period of the T-shaped pendulum</h2>
+<p><b>Asked:</b> the same pendulum swings with small angles. Find the period.</p>
+<p><b>Idea:</b> a physical pendulum with total mass \(M_{tot}\), centre of mass a distance \(d\) below the pivot and moment of inertia \(I\) about the pivot has</p>
+<div class="formula">\[ T = 2\pi\sqrt{\frac{I}{M_{tot}\,g\,d}} \]</div>
+<div class="example"><p class="h">Solution</p>
+<p>Centre of mass: vertical rod at \(L/2\), horizontal rod at \(L\), equal masses: \(d = \tfrac12\left(\tfrac L2 + L\right) = \tfrac34L\).</p>
+<p>\(M_{tot}\,g\,d = 2m\cdot g\cdot\tfrac34L = \tfrac32mgL\).</p>
+<p>\(T = 2\pi\sqrt{\dfrac{\tfrac{17}{12}mL^2}{\tfrac32 mgL}} = 2\pi\sqrt{\dfrac{17}{18}\dfrac Lg}\).</p>
+<p class="answer">Answer: B, \(T = 2\pi\sqrt{\tfrac{17}{18}\tfrac Lg}\)</p></div>
+<div class="tip"><p>Where it comes from: the gravity torque about the pivot is \(-M_{tot}gd\sin\theta\approx -M_{tot}gd\,\theta\), so \(I\ddot\theta = -M_{tot}gd\,\theta\), simple harmonic with \(\omega^2 = M_{tot}gd/I\).</p></div>
+
+<!-- ============================================================ -->
+<h2 id="ex-e1705-q10">Question 10: Bullet into a cylinder</h2>
+<p><b>Asked:</b> a solid cylinder (\(m_1 = 1000\) kg, \(R = 0.05\) m) turns freely about its axis A. A bullet (\(m_2 = 0.01\) kg) moving horizontally hits the bottom edge of the cylinder tangentially and stays there. Right after, \(\omega_0 = 0.12\,\text{s}^{-1}\) (counter-clockwise). Find the bullet's speed \(v\).</p>
+<figure><svg width="380" height="122" viewBox="0 0 380 122" font-family="Inter,sans-serif" font-size="11">
+<circle cx="90" cy="55" r="45" fill="#ddd" stroke="#333"/><circle cx="90" cy="55" r="2.5"/><text x="74" y="52">A</text>
+<line x1="90" y1="55" x2="112" y2="16" stroke="#333"/><text x="104" y="40">R</text>
+<line x1="10" y1="100" x2="80" y2="100" stroke="#c33" stroke-width="1.5"/><polygon points="80,96 88,100 80,104" fill="#c33"/><circle cx="10" cy="100" r="3" fill="#c33"/><text x="16" y="116">m₂, v</text>
+<circle cx="260" cy="55" r="45" fill="#ddd" stroke="#333"/><circle cx="260" cy="55" r="2.5"/><text x="244" y="52">A</text>
+<line x1="260" y1="10" x2="260" y2="110" stroke="#333" stroke-dasharray="4 3"/>
+<line x1="260" y1="55" x2="285" y2="92" stroke="#c33"/><circle cx="285" cy="92" r="3" fill="#c33"/>
+<path d="M 260 75 A 20 20 0 0 0 271 72" fill="none" stroke="#333"/><text x="266" y="88">θ</text>
+<text x="196" y="118">bullet at angle θ from the bottom</text>
+</svg><figcaption>The bullet hits the bottom point moving right, then turns counter-clockwise with the cylinder.</figcaption></figure>
+<p><b>Idea:</b> the collision is very short. The bearing force passes through the axis, so it has no torque about A: angular momentum about A is conserved (linear momentum is not, because the bearing pushes). The bullet's angular momentum is \(L = m_2 v R\) (lever arm \(R\)).</p>
+<div class="formula">\[ m_2vR = \left(\tfrac12m_1R^2 + m_2R^2\right)\omega_0 \]</div>
+<div class="example"><p class="h">Solution</p>
+<p>\(I = \tfrac12\cdot1000\cdot0.05^2 + 0.01\cdot0.05^2 = 1.25 + 0.000025 = 1.250\,\text{kg\,m}^2\).</p>
+<p>\(v = \dfrac{I\omega_0}{m_2R} = \dfrac{1.250\cdot0.12}{0.01\cdot0.05} = 300\,\text{m/s}\).</p>
+<p class="answer">Answer: B, \(v = 300\) m/s</p></div>
+<div class="note"><p>Using \(I = m_1R^2\) (a ring, not a solid cylinder) gives 600 m/s, option A. A solid cylinder has \(I = \tfrac12MR^2\).</p></div>
+
+<!-- ============================================================ -->
+<h2 id="ex-e1705-q11">Question 11: Highest angle after the collision</h2>
+<p><b>Asked:</b> after the collision the cylinder turns until the bullet stops at angle \(\theta\), measured from the starting (bottom) position. Find \(\theta\).</p>
+<p><b>Idea:</b> after the collision there is no friction, so mechanical energy is conserved. The rotational kinetic energy turns into potential energy of the bullet. (The cylinder's centre of mass is on the axis, so its potential energy does not change.) The bullet rises \(R(1-\cos\theta)\).</p>
+<div class="formula">\[ \tfrac12 I\omega_0^2 = m_2gR(1-\cos\theta) \]</div>
+<div class="example"><p class="h">Solution</p>
+<p>\(K = \tfrac12\cdot1.250\cdot0.12^2 = 9.00\cdot10^{-3}\) J.</p>
+<p>\(m_2gR = 0.01\cdot9.82\cdot0.05 = 4.91\cdot10^{-3}\) J.</p>
+<p>\(1-\cos\theta = 9.00/4.91 = 1.833\Rightarrow\cos\theta = -0.833\Rightarrow\theta = 146^\circ\) (147° with \(g = 9.81\)).</p>
+<p class="answer">Answer: C, \(\theta\approx147^\circ\)</p></div>
+<div class="note"><p>\(\cos\theta\) is negative, so the bullet goes past the horizontal (90°) and stops in the upper half. Option D (33.4°) is \(180^\circ - 146.6^\circ\): measuring from the top instead of the bottom.</p></div>
+
+<!-- ============================================================ -->
+<h2 id="ex-e1705-q12">Question 12: Angular acceleration at the highest point</h2>
+<p><b>Asked:</b> the angular acceleration \(\alpha_{max}\) when the bullet is at its highest point (angle \(\theta\) from the bottom, counter-clockwise positive).</p>
+<p><b>Idea:</b> at the turning point \(\omega = 0\), but the torque is not zero. Newton's 2nd law for rotation: \(\tau = I\alpha\). Only the bullet's weight gives a torque about A; its lever arm is \(R\sin\theta\).</p>
+<div class="example"><p class="h">Solution</p>
+<p>The bullet sits at \(\vec r = R(\sin\theta, -\cos\theta)\) and feels \(\vec F = (0, -m_2g)\). The torque (z-component, counter-clockwise positive) is \(\tau = r_xF_y - r_yF_x = -m_2gR\sin\theta\): it turns the cylinder back, clockwise.</p>
+<p>\(\alpha_{max} = \dfrac{\tau}{I} = \dfrac{-m_2gR\sin\theta}{\left(\tfrac12m_1 + m_2\right)R^2} = -\dfrac{m_2g\sin\theta}{R\left(\tfrac12m_1+m_2\right)}\)</p>
+<p>(Numerically \(-2.2\cdot10^{-3}\,\text{rad/s}^2\).)</p>
+<p class="answer">Answer: A</p></div>
+<div class="note"><p>Sign: the bullet went up counter-clockwise (positive), so gravity pulls it back: \(\alpha\) is negative. Lever arm \(\sin\theta\), not \(\cos\theta\), because \(\theta\) is measured from the vertical.</p></div>
+
+<!-- ============================================================ -->
+<h2 id="ex-e1705-q13">Question 13: Heat conduction through copper and aluminium</h2>
+<p><b>Asked:</b> a rod with cross-section 5 cm² is copper (0.40 m, \(k = 386\) W/(m K)) then aluminium (0.50 m, \(k = 220\) W/(m K)). The copper end is in liquid nitrogen at 77 K, the aluminium end in air at 25 °C. \(L_v = 200\) kJ/kg. How much nitrogen boils off in 60 s?</p>
+<p><b>Idea:</b> steady heat conduction. Rods in series carry the same heat current, so their thermal resistances \(R = L/(kA)\) add, like electric resistors in series.</p>
+<div class="formula">\[ P = \frac{\Delta T}{R_1+R_2},\qquad R_i = \frac{L_i}{k_iA},\qquad m = \frac{Pt}{L_v} \]</div>
+<div class="example"><p class="h">Solution</p>
+<p>\(A = 5\cdot10^{-4}\,\text{m}^2\). \(R_1 = \dfrac{0.40}{386\cdot5\cdot10^{-4}} = 2.07\) K/W, \(R_2 = \dfrac{0.50}{220\cdot5\cdot10^{-4}} = 4.55\) K/W.</p>
+<p>\(\Delta T = 298.15 - 77 = 221.15\) K.</p>
+<p>\(P = \dfrac{221.15}{6.62} = 33.4\) W. In 60 s: \(Q = 33.4\cdot60 = 2.00\cdot10^3\) J.</p>
+<p>\(m = \dfrac{2.00\cdot10^3}{200\cdot10^3} = 0.0100\) kg \(= 10\) g.</p>
+<p class="answer">Answer: D, 10 g</p></div>
+<div class="note"><p>Do not add the conductivities or average them. Series means: resistances add. Also convert 25 °C to 298 K before subtracting 77 K.</p></div>
+
+<!-- ============================================================ -->
+<h2 id="ex-e1705-q14">Question 14: Isobaric then linear process</h2>
+<p><b>Asked:</b> \(n\) mol of a diatomic ideal gas starts at \((V_1, p_1)\). Isobaric expansion to \(2V_1\), then a straight line in the pV-diagram to \((3V_1, 2p_1)\). Which statements are true?</p>
+<figure><svg width="230" height="140" viewBox="0 0 230 140" font-family="Inter,sans-serif" font-size="11">
+<line x1="30" y1="120" x2="220" y2="120" stroke="#333"/><line x1="30" y1="120" x2="30" y2="8" stroke="#333"/>
+<text x="212" y="134">V</text><text x="18" y="14">p</text>
+<line x1="80" y1="90" x2="130" y2="90" stroke="#1f5fa8" stroke-width="2"/><line x1="130" y1="90" x2="180" y2="40" stroke="#1f5fa8" stroke-width="2"/>
+<line x1="80" y1="90" x2="80" y2="120" stroke="#999" stroke-dasharray="3 3"/><line x1="130" y1="90" x2="130" y2="120" stroke="#999" stroke-dasharray="3 3"/><line x1="180" y1="40" x2="180" y2="120" stroke="#999" stroke-dasharray="3 3"/>
+<line x1="30" y1="40" x2="180" y2="40" stroke="#999" stroke-dasharray="3 3"/>
+<text x="72" y="134">V₁</text><text x="120" y="134">2V₁</text><text x="170" y="134">3V₁</text><text x="10" y="94">p₁</text><text x="4" y="44">2p₁</text>
+</svg><figcaption>Isobaric from \(V_1\) to \(2V_1\), then a straight line up to \((3V_1, 2p_1)\).</figcaption></figure>
+<p><b>Idea:</b> work is the area under the curve. Temperature follows from \(pV = nRT\) in any equilibrium state, whatever process led there. Heat from the first law \(Q = \Delta U + W\) with \(\Delta U = \tfrac52nR\Delta T\) (diatomic) and, for isobaric, \(Q = nC_p\Delta T = \tfrac72nR\Delta T\).</p>
+<div class="example long"><p class="h">Solution</p>
+<p><b>Temperatures</b> (in units of \(p_1V_1/(nR)\)): start 1, after the isobaric step \(p_1\cdot2V_1\to 2\), final \(2p_1\cdot3V_1\to 6\).</p>
+<p><b>Work</b>: isobaric \(W_1 = p_1(2V_1-V_1) = p_1V_1\). Linear: trapezoid \(W_2 = \tfrac12(p_1+2p_1)\cdot V_1 = \tfrac32p_1V_1\). Total \(W = \tfrac52p_1V_1\).</p>
+<p><b>Heat, isobaric</b>: \(Q_1 = \tfrac72nR\Delta T = \tfrac72nR\cdot\dfrac{p_1V_1}{nR} = \tfrac72p_1V_1\).</p>
+<p><b>Heat, linear</b>: \(\Delta U_2 = \tfrac52nR(6-2)\dfrac{p_1V_1}{nR} = 10p_1V_1\), so \(Q_2 = 10p_1V_1 + \tfrac32p_1V_1 = 11.5\,p_1V_1 &gt; 0\).</p>
+<table>
+<tr><th>Option</th><th>Claim</th><th>True?</th></tr>
+<tr><td>A</td><td>\(W = \tfrac52p_1V_1\)</td><td>yes</td></tr>
+<tr><td>B</td><td>\(T = 2p_1V_1/(nR)\) after the isobaric step</td><td>yes</td></tr>
+<tr><td>C / D</td><td>final \(T = 3\) / \(6\;p_1V_1/(nR)\)</td><td>D yes, C no</td></tr>
+<tr><td>E</td><td>final \(T\) cannot be found</td><td>no</td></tr>
+<tr><td>F / G</td><td>\(Q_1 = \tfrac52\) / \(\tfrac72\;p_1V_1\)</td><td>G yes, F no</td></tr>
+<tr><td>H</td><td>heat is added in the linear step</td><td>yes</td></tr>
+</table>
+<p class="answer">Answer: A, B, D, G and H</p></div>
+<div class="note"><p>Option E is the trap: the state variables \(p, V, T\) of an equilibrium state never depend on the path. Option F uses \(C_V\) instead of \(C_p\); at constant pressure the gas also does work, so \(Q = nC_p\Delta T\).</p></div>
+
+<!-- ============================================================ -->
+<h2 id="ex-e1705-q15">Question 15: A cycle in a temperature–entropy diagram</h2>
+<p><b>Asked:</b> a heat engine runs a cycle of two isochoric and two adiabatic processes, drawn in a diagram with <b>T on the horizontal axis and S on the vertical axis</b>: a→b horizontal at low S (T rises), b→c a curve up to the right (S and T rise), c→d horizontal at high S (T falls), d→a a curve down to the left. Which statements are true?</p>
+<figure><svg width="230" height="150" viewBox="0 0 230 150" font-family="Inter,sans-serif" font-size="11">
+<line x1="30" y1="130" x2="220" y2="130" stroke="#333"/><line x1="30" y1="130" x2="30" y2="8" stroke="#333"/>
+<text x="212" y="144">T</text><text x="18" y="14">S</text>
+<path d="M 70 110 L 110 110" stroke="#1f5fa8" stroke-width="2"/><path d="M 110 110 Q 130 50 180 30" fill="none" stroke="#1f5fa8" stroke-width="2"/>
+<path d="M 180 30 L 100 30" stroke="#1f5fa8" stroke-width="2"/><path d="M 100 30 Q 78 60 70 110" fill="none" stroke="#1f5fa8" stroke-width="2"/>
+<text x="60" y="114">a</text><text x="112" y="122">b</text><text x="184" y="30">c</text><text x="90" y="28">d</text>
+<polygon points="92,106 100,110 92,114" fill="#1f5fa8"/><polygon points="138,26 130,30 138,34" fill="#1f5fa8"/>
+</svg><figcaption>Note the axes: S is vertical, T horizontal.</figcaption></figure>
+<p><b>Idea:</b> a reversible adiabatic process has \(Q = 0\), so \(dS = dQ/T = 0\): entropy constant, a horizontal line here. In an isochoric process \(dS = nC_VdT/T\), so S rises with T along a curve. Heat in where S rises, heat out where S falls. For the volume in an adiabat use \(TV^{\gamma-1} = \text{const}\): T rises means V falls.</p>
+<div class="example"><p class="h">Solution</p>
+<ul>
+<li>a→b: S constant, T rises: <b>adiabatic</b> compression, volume decreases (A, E true).</li>
+<li>b→c: S rises with T along a curve: <b>isochoric</b> heating, heat taken in (B true, F false).</li>
+<li>c→d: S constant, T falls: adiabatic expansion, volume increases (C false, G false).</li>
+<li>d→a: S falls with T: isochoric cooling, heat given off to the surroundings (D false, H true).</li>
+</ul>
+<p>This is the Otto cycle (petrol engine).</p>
+<p class="answer">Answer: A, B, E and H</p></div>
+<div class="note"><p>The axes are swapped compared with the usual T–S diagram. Read "horizontal line" as "S constant" = adiabatic, not isothermal.</p></div>

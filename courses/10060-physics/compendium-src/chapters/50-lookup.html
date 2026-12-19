@@ -1,0 +1,637 @@
+<h1 id="lookup">Quick lookup</h1>
+<style>
+table.lk { break-inside: auto; }
+table.lk tr { break-inside: avoid; }
+table.lk.f td:nth-child(1), table.lk.f th:nth-child(1) { width: 36%; }
+table.lk.f td:nth-child(2), table.lk.f th:nth-child(2) { width: 18%; }
+table.lk.f td:nth-child(4), table.lk.f th:nth-child(4) { width: 13%; }
+table.lk.w td:nth-child(1), table.lk.w th:nth-child(1) { width: 38%; }
+</style>
+<p>This last chapter is for use during the exam and for revision. It has the formula sheet for the whole course, a table that tells you which formula a task needs, the constants and units, a Danish–English glossary, a checklist for the last minutes, and a list of the mistakes the wrong answer options are built from. Each row links to the section where the formula is explained and used.</p>
+
+<h2 id="lookup-formulas">Formula sheet</h2>
+<p>The tables follow the order of the course: spring (mechanics) first, then fall (thermodynamics, gravitation, electromagnetism). The last column compares with the official <em>Formula Booklet 10060 Physics</em> (made with IDA), which you may bring because all aids are allowed:</p>
+<ul>
+<li><b>yes</b>: the booklet has the formula (maybe with other letters).</li>
+<li><b>learn</b>: the booklet does not have it. It was on the slides or in an exam, so you have to know it or find it in this compendium.</li>
+<li><b>derive</b>: not printed, but follows in one line from formulas that are.</li>
+</ul>
+<p>Tables: <a href="#lookup-f-kin">kinematics</a> · <a href="#lookup-f-unc">uncertainty</a> · <a href="#lookup-f-force">forces</a> · <a href="#lookup-f-work">work, energy, momentum</a> · <a href="#lookup-f-rot">rotation</a> · <a href="#lookup-f-heat">heat and gases</a> · <a href="#lookup-f-thermo">processes and engines</a> · <a href="#lookup-f-grav">gravitation</a> · <a href="#lookup-f-elec">electric</a> · <a href="#lookup-f-mag">magnetic</a>.</p>
+<div class="note"><p><b>Errors in the booklet.</b> (1) Rotation: it prints \(\theta_f = \theta_0 + \omega_0 t + \alpha t^2\). The correct formula has \(\tfrac12\alpha t^2\). (2) Straight wire: it prints \(B = \mu_0 I/(2r)\). The correct field is \(B = \mu_0 I/(2\pi r)\). (3) Collisions: it says a collision with the largest loss of kinetic energy is "perfectly elastic". It means perfectly (completely) <em>inelastic</em>. (4) The booklet writes heat engines with positive amounts, \(Q_H = W + Q_C\). The lectures count heat out of the gas as negative, \(W = Q_H + Q_C\) with \(Q_C &lt; 0\). Both give the same numbers if you are consistent (see <a href="#lookup-mistakes">common mistakes</a>).</p></div>
+
+<h3 id="lookup-f-kin">Kinematics</h3>
+<table class="lk f">
+<thead><tr><th>Formula</th><th>Symbols</th><th>When to use</th><th>Booklet</th></tr></thead>
+<tr><td>\(v = \dfrac{dx}{dt},\ a = \dfrac{dv}{dt}\)</td><td>x position, v velocity, a acceleration</td><td>Slopes of x–t and v–t graphs. Areas: \(\Delta x = \int v\,dt\), \(\Delta v = \int a\,dt\)</td><td>yes</td></tr>
+<tr><td>\(v = v_0 + at\)</td><td>\(v_0\) start velocity</td><td>Constant a, time known</td><td>yes</td></tr>
+<tr><td>\(x = x_0 + v_0t + \tfrac12at^2\)</td><td>\(x_0\) start position</td><td>Constant a: position at time t, or time to reach a position</td><td>yes</td></tr>
+<tr><td>\(v^2 = v_0^2 + 2a(x - x_0)\)</td><td></td><td>Constant a, time neither given nor asked (braking distance \(d = v_0^2/2a\))</td><td>yes</td></tr>
+<tr><td>\(x - x_0 = \tfrac12(v_0 + v)t\)</td><td></td><td>Constant a, acceleration not known</td><td>yes</td></tr>
+<tr><td>\(x = x_0 + v_{0}\cos\theta_0\,t\), \(y = y_0 + v_{0}\sin\theta_0\,t - \tfrac12gt^2\)</td><td>\(\theta_0\) launch angle</td><td>Projectile: x and y separately, same t</td><td>yes</td></tr>
+<tr><td>\(R = \dfrac{v_0^2\sin2\theta_0}{g},\ H = \dfrac{v_0^2\sin^2\theta_0}{2g}\)</td><td>R range, H max. height</td><td>Only if it lands at the launch height</td><td>yes</td></tr>
+<tr><td>\(a_\text{rad} = \dfrac{v^2}{R} = \omega^2R\)</td><td>R radius, \(\omega\) angular velocity</td><td>Circular motion, points to the centre</td><td>yes</td></tr>
+<tr><td>\(v = \omega R,\ T = \dfrac{2\pi R}{v} = \dfrac{2\pi}{\omega}\)</td><td>T period</td><td>Uniform circular motion</td><td>yes</td></tr>
+<tr><td>\(a_\text{tan} = \dfrac{d|\vec v|}{dt},\ a = \sqrt{a_\text{rad}^2 + a_\text{tan}^2}\)</td><td></td><td>Speed changes on a curve</td><td>yes</td></tr>
+<tr><td>\(\vec v_{P/A} = \vec v_{P/B} + \vec v_{B/A}\)</td><td>P relative to A, B</td><td>Relative motion: boat in a river, plane in wind</td><td>learn</td></tr>
+</table>
+
+<h3 id="lookup-f-unc">Uncertainty and experiments</h3>
+<table class="lk f">
+<thead><tr><th>Formula</th><th>Symbols</th><th>When to use</th><th>Booklet</th></tr></thead>
+<tr><td>\(\bar x = \frac1N\sum x_i,\ \sigma = \sqrt{\frac{1}{N-1}\sum(x_i - \bar x)^2}\)</td><td>N measurements</td><td>Mean and spread of a series</td><td>yes</td></tr>
+<tr><td>\(\delta\bar x = \sigma/\sqrt N\)</td><td></td><td>Uncertainty of the mean</td><td>yes</td></tr>
+<tr><td>\(\delta z = \sqrt{\delta x^2 + \delta y^2}\)</td><td>\(z = x \pm y\)</td><td>Sum or difference, independent errors</td><td>yes</td></tr>
+<tr><td>\(\delta z = \delta x + \delta y\)</td><td></td><td>Sum, dependent errors (same source)</td><td>yes</td></tr>
+<tr><td>\(\dfrac{\delta z}{|z|} = \sqrt{\left(\dfrac{\delta x}{x}\right)^2 + \left(\dfrac{\delta y}{y}\right)^2}\)</td><td>\(z = xy\) or \(x/y\)</td><td>Product or quotient, independent</td><td>yes</td></tr>
+<tr><td>\(\dfrac{\delta z}{|z|} = |n|\dfrac{\delta x}{|x|}\)</td><td>\(z = x^n\)</td><td>Powers (the factors are dependent)</td><td>derive</td></tr>
+<tr><td>\(\delta z = \sqrt{\left(\dfrac{\partial f}{\partial x}\delta x\right)^2 + \left(\dfrac{\partial f}{\partial y}\delta y\right)^2}\)</td><td>\(z = f(x, y)\)</td><td>General law: sin, roots, quadratic formula</td><td>learn</td></tr>
+<tr><td>Round \(\delta z\) to 1 significant digit (2 if it starts with 1, 2 or 3)</td><td></td><td>Writing a result; the value gets the same last decimal</td><td>learn</td></tr>
+<tr><td>\(\pm1\sigma\): 68 %, \(\pm2\sigma\): 95 %</td><td></td><td>Normal distribution</td><td>learn</td></tr>
+<tr><td>\(\dfrac{|x - x_\text{ref}|}{\delta x}\): &lt; 2 agree, 2–3 grey zone, &gt; 3 reject</td><td>standard score</td><td>Compare a measurement with a reference. Two measurements: use \(x - y\) and \(\sqrt{\delta x^2 + \delta y^2}\)</td><td>learn</td></tr>
+<tr><td>\(\ln T = \alpha\ln k + \text{const}\)</td><td>\(T \propto k^\alpha\)</td><td>Power law: slope of a log–log fit is the exponent</td><td>learn</td></tr>
+<tr><td>\(t_0 = \sqrt{l/g},\ l_0 = v^2/g,\ t_0 = v/g\)</td><td>natural scales</td><td>Dimensionless form, dimension matrix</td><td>learn</td></tr>
+</table>
+
+<h3 id="lookup-f-force">Forces and equations of motion</h3>
+<table class="lk f">
+<thead><tr><th>Formula</th><th>Symbols</th><th>When to use</th><th>Booklet</th></tr></thead>
+<tr><td>\(\sum\vec F = m\vec a,\ \vec F_{AB} = -\vec F_{BA}\)</td><td>N2, N3</td><td>Every force problem: one diagram per body</td><td>yes</td></tr>
+<tr><td>\(w = mg\)</td><td>weight</td><td>Gravity near the Earth</td><td>yes</td></tr>
+<tr><td>\(n = mg\cos\theta\)</td><td>\(\theta\) slope angle</td><td>Only a box on a slope with no other perpendicular forces</td><td>yes</td></tr>
+<tr><td>\(f_s \le \mu_sn,\ f_k = \mu_kn\)</td><td>n normal force</td><td>Static: at rest, takes any value up to the limit. Kinetic: sliding</td><td>yes</td></tr>
+<tr><td>\(F = -k(x - x_0)\)</td><td>k spring constant</td><td>Hooke's law</td><td>yes</td></tr>
+<tr><td>\(\sum F_\text{rad} = m\dfrac{v^2}{R}\)</td><td></td><td>Circular motion: net force towards the centre</td><td>yes</td></tr>
+<tr><td>\(f = Dv^2,\ D = \tfrac12\rho C_DA,\ v_t = \sqrt{mg/D}\)</td><td>\(\rho\) air density, \(C_D\) drag coefficient</td><td>Air resistance, terminal velocity</td><td>learn</td></tr>
+<tr><td>\(a = g(\sin\theta - \mu_k\cos\theta)\)</td><td></td><td>Sliding down a slope with friction</td><td>derive</td></tr>
+<tr><td>\(x \leftarrow x + v\,\Delta t,\ v \leftarrow v + a\,\Delta t\)</td><td>\(\Delta t\) time step</td><td>Euler's method (numerical)</td><td>learn</td></tr>
+<tr><td>\(\omega_0 = \sqrt{k/m},\ T = 2\pi\sqrt{m/k}\)</td><td></td><td>Mass on a spring, no damping</td><td>learn</td></tr>
+<tr><td>\(\omega_0 = \sqrt{g/L}\); ruler: \(\omega_0 = \sqrt{3g/(2l)}\)</td><td></td><td>Pendulum at small angles</td><td>learn</td></tr>
+</table>
+
+<h3 id="lookup-f-work">Work, energy and momentum</h3>
+<table class="lk f">
+<thead><tr><th>Formula</th><th>Symbols</th><th>When to use</th><th>Booklet</th></tr></thead>
+<tr><td>\(W = \vec F\cdot\vec s = Fs\cos\varphi,\ W = \int\vec F\cdot d\vec r\)</td><td>\(\varphi\) angle between F and s</td><td>Work by one force</td><td>yes</td></tr>
+<tr><td>\(K = \tfrac12mv^2 = \dfrac{p^2}{2m}\)</td><td></td><td>Kinetic energy</td><td>yes</td></tr>
+<tr><td>\(W_\text{tot} = \Delta K\)</td><td></td><td>Work–energy theorem: all forces together</td><td>yes</td></tr>
+<tr><td>\(W_\text{spring} = \tfrac12kx_1^2 - \tfrac12kx_2^2\)</td><td>x from the relaxed length</td><td>Work by a spring</td><td>yes</td></tr>
+<tr><td>\(U_g = mgy,\ U_\text{el} = \tfrac12kx^2\)</td><td></td><td>Potential energies near the Earth / of a spring</td><td>yes</td></tr>
+<tr><td>\(K_1 + U_1 + W_\text{other} = K_2 + U_2\)</td><td>\(W_\text{other}\) by friction, drag, motor</td><td>Energy method; mechanical energy conserved if \(W_\text{other} = 0\)</td><td>yes</td></tr>
+<tr><td>\(F_x = -\dfrac{dU}{dx}\)</td><td></td><td>Force from a potential; equilibrium where \(dU/dx = 0\)</td><td>learn</td></tr>
+<tr><td>\(P = \dfrac{dW}{dt} = \vec F\cdot\vec v\)</td><td></td><td>Power; constant speed against drag: \(P = Fv\)</td><td>yes</td></tr>
+<tr><td>\(P_\text{max} = \tfrac{16}{27}\cdot\tfrac12\rho Av^3\)</td><td>Betz limit, 59 %</td><td>Wind turbine</td><td>learn</td></tr>
+<tr><td>\(\vec p = m\vec v,\ \sum\vec F = \dfrac{d\vec p}{dt}\)</td><td>momentum</td><td></td><td>yes</td></tr>
+<tr><td>\(\vec J = \int\vec F\,dt = \Delta\vec p,\ F_\text{avg} = \dfrac{\Delta p}{\Delta t}\)</td><td>impulse</td><td>Short pushes: bounce, kick, catch</td><td>yes</td></tr>
+<tr><td>\(\vec p_\text{before} = \vec p_\text{after}\)</td><td></td><td>Collisions and explosions (no net external force)</td><td>yes</td></tr>
+<tr><td>\(v = \dfrac{m_1v_1 + m_2v_2}{m_1 + m_2}\)</td><td></td><td>Completely inelastic: they stick together</td><td>derive</td></tr>
+<tr><td>\(v_A = \dfrac{m_A - m_B}{m_A + m_B}v_{A1},\ v_B = \dfrac{2m_A}{m_A + m_B}v_{A1}\)</td><td>B at rest before</td><td>Elastic 1D (in general: \(v_{B2} - v_{A2} = -(v_{B1} - v_{A1})\))</td><td>learn</td></tr>
+<tr><td>\(x_\text{cm} = \dfrac{\sum m_ix_i}{\sum m_i}\)</td><td></td><td>Centre of mass</td><td>learn</td></tr>
+</table>
+
+<h3 id="lookup-f-rot">Rotation and energy storage</h3>
+<table class="lk f">
+<thead><tr><th>Formula</th><th>Symbols</th><th>When to use</th><th>Booklet</th></tr></thead>
+<tr><td>\(\omega = \omega_0 + \alpha t,\ \theta = \theta_0 + \omega_0t + \tfrac12\alpha t^2\), \(\omega^2 = \omega_0^2 + 2\alpha\Delta\theta\)</td><td>\(\alpha\) angular acceleration, angles in rad</td><td>Constant angular acceleration</td><td>yes (½ missing in booklet)</td></tr>
+<tr><td>\(v = r\omega,\ a_\text{tan} = r\alpha,\ a_\text{rad} = \omega^2r\)</td><td></td><td>Point at distance r from the axis</td><td>yes</td></tr>
+<tr><td>\(I = \sum m_ir_i^2 = \int r^2\,dm\)</td><td>r distance to the axis</td><td>Moment of inertia; add parts, subtract holes</td><td>yes</td></tr>
+<tr><td>\(I = I_\text{cm} + Md^2\)</td><td>d axis to centre of mass</td><td>Parallel-axis theorem</td><td>yes</td></tr>
+<tr><td>Rod \(\tfrac1{12}ML^2\) (centre), \(\tfrac13ML^2\) (end); disc/cylinder \(\tfrac12MR^2\); hoop \(MR^2\); solid sphere \(\tfrac25MR^2\); hollow sphere \(\tfrac23MR^2\)</td><td></td><td>Standard bodies</td><td>learn (book table)</td></tr>
+<tr><td>\(K = \tfrac12I\omega^2\)</td><td></td><td>Rotational kinetic energy, flywheel</td><td>yes</td></tr>
+<tr><td>\(K = \tfrac12Mv_\text{cm}^2 + \tfrac12I_\text{cm}\omega^2,\ v_\text{cm} = R\omega\)</td><td></td><td>Rolling without slipping</td><td>yes (\(v = R\omega\): learn)</td></tr>
+<tr><td>\(\tau = rF\sin\varphi = Fl\)</td><td>l lever arm</td><td>Torque</td><td>yes</td></tr>
+<tr><td>\(\sum\tau = I\alpha\)</td><td></td><td>N2 for rotation about a fixed axis</td><td>yes</td></tr>
+<tr><td>\(\sum\vec F = 0\) and \(\sum\vec\tau = 0\)</td><td></td><td>Static equilibrium (pick the pivot to remove unknowns)</td><td>learn</td></tr>
+<tr><td>\(W = \tau\Delta\theta,\ P = \tau\omega\)</td><td></td><td>Work and power of a constant torque</td><td>yes</td></tr>
+<tr><td>\(L = I\omega,\ L = mvr\sin\varphi\)</td><td>angular momentum</td><td>Rigid body / point mass</td><td>yes</td></tr>
+<tr><td>\(I_1\omega_1 = I_2\omega_2\)</td><td></td><td>No external torque: skater, disc dropped on a disc, bullet into a cylinder</td><td>yes</td></tr>
+<tr><td>\(\sigma = F/A,\ \varepsilon = \Delta L/L_0\)</td><td>stress, strain</td><td>Strength of a rod or wheel</td><td>learn</td></tr>
+<tr><td>\(\sigma = \rho R^2\omega^2,\ E/V \le \sigma_\text{max}/2\)</td><td>\(\rho\) density</td><td>Thin-ring flywheel: max. stress and energy per volume</td><td>learn</td></tr>
+<tr><td>\(E = \tfrac12I(\omega_1^2 - \omega_2^2)\)</td><td></td><td>Energy delivered when a flywheel slows down</td><td>derive</td></tr>
+</table>
+
+<h3 id="lookup-f-heat">Heat and gases</h3>
+<table class="lk f">
+<thead><tr><th>Formula</th><th>Symbols</th><th>When to use</th><th>Booklet</th></tr></thead>
+<tr><td>\(T_K = T_C + 273.15\)</td><td></td><td>Always before \(pV = nRT\), Carnot, radiation, entropy</td><td>yes</td></tr>
+<tr><td>\(\Delta L = \alpha L_0\Delta T,\ \Delta A = 2\alpha A_0\Delta T,\ \Delta V = \beta V_0\Delta T\)</td><td>\(\beta = 3\alpha\) for solids</td><td>Thermal expansion</td><td>yes (\(\beta = 3\alpha\): learn)</td></tr>
+<tr><td>\(Q = mc\Delta T = nC\Delta T\)</td><td>c per kg, C per mol</td><td>Heating without phase change</td><td>yes</td></tr>
+<tr><td>\(Q = \pm mL\)</td><td>\(L_f\) fusion, \(L_v\) vaporisation</td><td>Phase change at constant T</td><td>yes</td></tr>
+<tr><td>\(\sum Q = 0\)</td><td></td><td>Calorimetry (insulated mixing)</td><td>learn</td></tr>
+<tr><td>\(P = kA\dfrac{T_H - T_C}{L}\)</td><td>k conductivity, L thickness</td><td>Conduction through a slab</td><td>yes</td></tr>
+<tr><td>\(P = \dfrac{T_H - T_C}{\sum L_i/(k_iA)}\)</td><td></td><td>Layers in series: same P through each</td><td>learn</td></tr>
+<tr><td>\(P = \sigma eAT^4,\ P_\text{net} = \sigma eA(T^4 - T_s^4)\)</td><td>e emissivity, \(T_s\) surroundings</td><td>Radiation</td><td>yes</td></tr>
+<tr><td>\(pV = nRT = Nk_BT\)</td><td>\(n = m/M,\ N = nN_A\)</td><td>Ideal gas; \(p_1V_1/T_1 = p_2V_2/T_2\)</td><td>yes</td></tr>
+<tr><td>\(K_\text{tr} = \tfrac12m(v^2)_\text{av} = \tfrac32k_BT\)</td><td>m mass of one molecule</td><td>Average translational energy</td><td>yes</td></tr>
+<tr><td>\(v_\text{rms} = \sqrt{\dfrac{3k_BT}{m}} = \sqrt{\dfrac{3RT}{M}},\ v_\text{av} = \sqrt{\dfrac{8k_BT}{\pi m}},\ v_\text{mp} = \sqrt{\dfrac{2k_BT}{m}}\)</td><td>M molar mass in kg/mol</td><td>Molecular speeds; \(v_\text{mp} &lt; v_\text{av} &lt; v_\text{rms}\)</td><td>yes</td></tr>
+<tr><td>\(\lambda = \dfrac{V}{4\pi\sqrt2\,r^2N}\)</td><td>r molecule radius</td><td>Mean free path</td><td>yes</td></tr>
+<tr><td>\(\left(p + a\dfrac{n^2}{V^2}\right)(V - nb) = nRT\)</td><td>a attraction, b own volume</td><td>Real gas (van der Waals)</td><td>learn</td></tr>
+<tr><td>\(C_V = \tfrac d2R,\ E = \tfrac d2nRT\)</td><td>d = 3 monatomic, 5 diatomic</td><td>Equipartition</td><td>yes</td></tr>
+</table>
+
+<h3 id="lookup-f-thermo">Thermodynamic processes, engines and entropy</h3>
+<table class="lk f">
+<thead><tr><th>Formula</th><th>Symbols</th><th>When to use</th><th>Booklet</th></tr></thead>
+<tr><td>\(\Delta E = Q - W\)</td><td>Q added to the gas, W done by the gas</td><td>First law, every process</td><td>yes</td></tr>
+<tr><td>\(W = \int p\,dV\) (area under the curve)</td><td></td><td>Work from a pV-diagram; loop: enclosed area</td><td>yes</td></tr>
+<tr><td>\(\Delta E = nC_V\Delta T\)</td><td></td><td>Ideal gas, any process</td><td>yes</td></tr>
+<tr><td>\(C_p = C_V + R,\ \gamma = C_p/C_V\)</td><td>\(\gamma\) = 5/3 mono, 7/5 di</td><td></td><td>yes</td></tr>
+<tr><td>Isochoric: \(W = 0,\ Q = nC_V\Delta T\)</td><td></td><td>Constant volume</td><td>yes</td></tr>
+<tr><td>Isobaric: \(W = p\Delta V = nR\Delta T,\ Q = nC_p\Delta T\)</td><td></td><td>Constant pressure</td><td>yes</td></tr>
+<tr><td>Isothermal: \(\Delta E = 0,\ Q = W = nRT\ln\dfrac{V_2}{V_1}\)</td><td></td><td>Constant temperature</td><td>yes</td></tr>
+<tr><td>Adiabatic: \(Q = 0,\ pV^\gamma = \text{const},\ TV^{\gamma-1} = \text{const}\)</td><td></td><td>No heat, fast compression</td><td>yes</td></tr>
+<tr><td>\(W_\text{adiabatic} = nC_V(T_1 - T_2) = \dfrac{p_1V_1 - p_2V_2}{\gamma - 1}\)</td><td></td><td>Work in an adiabatic step</td><td>yes (2nd form: learn)</td></tr>
+<tr><td>\(e = \dfrac{W}{Q_H} = 1 + \dfrac{Q_C}{Q_H}\)</td><td>\(Q_C &lt; 0\) (lecture signs)</td><td>Heat engine efficiency</td><td>yes</td></tr>
+<tr><td>\(K_R = \dfrac{Q_C}{|W|},\ K_P = \dfrac{|Q_H|}{|W|} = K_R + 1\)</td><td>COP, ydelsesfaktor</td><td>Refrigerator / heat pump</td><td>yes (\(K_P = K_R + 1\): learn)</td></tr>
+<tr><td>\(e_C = 1 - \dfrac{T_C}{T_H},\ K_{R,C} = \dfrac{T_C}{T_H - T_C},\ K_{P,C} = \dfrac{T_H}{T_H - T_C}\)</td><td>T in kelvin</td><td>Carnot: the best possible machine</td><td>yes</td></tr>
+<tr><td>\(\Delta S = \int\dfrac{dQ}{T}\); \(\Delta S = \dfrac{Q}{T}\) at constant T</td><td></td><td>Entropy change (along a reversible path)</td><td>yes</td></tr>
+<tr><td>\(\Delta S = nR\ln\dfrac{V_2}{V_1}\)</td><td></td><td>Isothermal ideal gas</td><td>derive</td></tr>
+<tr><td>\(\Delta S = nC_V\ln\dfrac{T_2}{T_1} + nR\ln\dfrac{V_2}{V_1}\)</td><td></td><td>Ideal gas, any two states</td><td>learn</td></tr>
+<tr><td>\(\Delta S_\text{universe} \ge 0\)</td><td>= 0 reversible</td><td>Second law</td><td>yes</td></tr>
+<tr><td>\(H = E + pV,\ \Delta H = Q\) at constant p</td><td>enthalpy</td><td>Real heat pump with a refrigerant</td><td>learn</td></tr>
+<tr><td>\(K_P = \dfrac{h_2 - h_3}{h_2 - h_1}\)</td><td>h per kg: 1 before compressor, 2 after, 3 after condenser</td><td>COP from a ph-diagram</td><td>learn</td></tr>
+</table>
+
+<h3 id="lookup-f-grav">Gravitation</h3>
+<table class="lk f">
+<thead><tr><th>Formula</th><th>Symbols</th><th>When to use</th><th>Booklet</th></tr></thead>
+<tr><td>\(F = G\dfrac{Mm}{r^2}\)</td><td>r between centres</td><td>Force between two masses</td><td>yes</td></tr>
+<tr><td>\(g = \dfrac{GM}{R^2}\)</td><td>R planet radius</td><td>Surface gravity of a planet</td><td>derive</td></tr>
+<tr><td>\(U = -G\dfrac{Mm}{r}\)</td><td>U = 0 at infinity</td><td>Large height changes (use instead of mgh)</td><td>yes</td></tr>
+<tr><td>\(v = \sqrt{\dfrac{GM}{r}},\ T = 2\pi\sqrt{\dfrac{r^3}{GM}}\)</td><td>r = R + h</td><td>Circular orbit (ellipse: r → a)</td><td>yes</td></tr>
+<tr><td>\(v_\text{esc} = \sqrt{\dfrac{2GM}{R}}\)</td><td></td><td>Escape speed</td><td>yes</td></tr>
+<tr><td>\(R_S = \dfrac{2GM}{c^2}\)</td><td></td><td>Schwarzschild radius (black hole)</td><td>learn</td></tr>
+</table>
+
+<h3 id="lookup-f-elec">Electric fields, potential and current</h3>
+<table class="lk f">
+<thead><tr><th>Formula</th><th>Symbols</th><th>When to use</th><th>Booklet</th></tr></thead>
+<tr><td>\(F = \dfrac{1}{4\pi\epsilon_0}\dfrac{|q_1q_2|}{r^2}\)</td><td>\(1/(4\pi\epsilon_0) = k_e\)</td><td>Coulomb's law; add forces as vectors</td><td>yes</td></tr>
+<tr><td>\(\vec E = \vec F/q,\ E = \dfrac{1}{4\pi\epsilon_0}\dfrac{|q|}{r^2}\)</td><td></td><td>Field of a point charge; superposition</td><td>yes</td></tr>
+<tr><td>\(E = \dfrac{\sigma}{2\epsilon_0}\); two plates \(\pm\sigma\): \(\dfrac{\sigma}{\epsilon_0}\)</td><td>\(\sigma\) charge per area</td><td>Infinite plane / parallel plates</td><td>yes (plates: derive)</td></tr>
+<tr><td>\(E = \dfrac{\lambda}{2\pi\epsilon_0r}\)</td><td>\(\lambda\) charge per length</td><td>Infinite line</td><td>yes</td></tr>
+<tr><td>\(U = \dfrac{1}{4\pi\epsilon_0}\dfrac{q_1q_2}{r},\ V = \dfrac{1}{4\pi\epsilon_0}\dfrac{q}{r}\)</td><td>with signs</td><td>Potential energy / potential (scalars, just add)</td><td>yes</td></tr>
+<tr><td>\(\Delta U = q\Delta V,\ \tfrac12mv^2 = |q|\Delta V\)</td><td></td><td>Charge accelerated through a voltage</td><td>yes (2nd: derive)</td></tr>
+<tr><td>\(E_x = -\dfrac{dV}{dx}\); uniform field \(V = Ed\)</td><td></td><td>Field from potential</td><td>yes</td></tr>
+<tr><td>\(I = \dfrac{dQ}{dt},\ v_d = \dfrac{I}{nqA},\ J = \dfrac IA = nqv_d\)</td><td>n carriers per m³</td><td>Current, drift velocity, current density</td><td>yes</td></tr>
+<tr><td>\(J = \sigma E,\ \rho = 1/\sigma\)</td><td>\(\rho\) resistivity</td><td>Microscopic Ohm's law</td><td>yes</td></tr>
+<tr><td>\(R = \rho\dfrac LA,\ \rho = \rho_0[1 + \alpha(T - T_0)]\)</td><td>\(A = \pi d^2/4\)</td><td>Resistance of a wire</td><td>yes</td></tr>
+<tr><td>\(V = IR,\ P = IV = I^2R = V^2/R\)</td><td></td><td>Ohm's law, power</td><td>yes</td></tr>
+</table>
+
+<h3 id="lookup-f-mag">Magnetism and induction</h3>
+<table class="lk f">
+<thead><tr><th>Formula</th><th>Symbols</th><th>When to use</th><th>Booklet</th></tr></thead>
+<tr><td>\(\vec F = q\vec v\times\vec B,\ F = |q|vB\sin\theta\)</td><td></td><td>Force on a moving charge (Lorentz force)</td><td>yes</td></tr>
+<tr><td>\(r = \dfrac{mv_\perp}{|q|B},\ \omega = \dfrac{|q|B}{m},\ T = \dfrac{2\pi m}{|q|B}\)</td><td></td><td>Circle or helix in a uniform B; mass spectrometer</td><td>yes</td></tr>
+<tr><td>\(v = E/B\)</td><td></td><td>Velocity selector: crossed E and B</td><td>yes (Hall section)</td></tr>
+<tr><td>\(\vec F = I\vec l\times\vec B,\ F = IlB\sin\theta\)</td><td></td><td>Force on a straight wire</td><td>yes</td></tr>
+<tr><td>\(\mu = NIA,\ \tau = \mu B\sin\varphi,\ U = -\vec\mu\cdot\vec B\)</td><td>\(\varphi\) between normal and B</td><td>Current loop: torque, motor</td><td>yes</td></tr>
+<tr><td>\(V_H = \dfrac{IB}{nqt}\)</td><td>t thickness along B</td><td>Hall probe</td><td>yes (as \(IBl/(neA)\))</td></tr>
+<tr><td>\(d\vec B = \dfrac{\mu_0}{4\pi}\dfrac{I\,d\vec l\times\hat r}{r^2}\)</td><td></td><td>Biot–Savart</td><td>yes</td></tr>
+<tr><td>\(B = \dfrac{\mu_0I}{2\pi r}\)</td><td></td><td>Long straight wire</td><td>yes (π missing in booklet)</td></tr>
+<tr><td>\(B = \dfrac{\mu_0NI}{2R}\); on the axis \(\dfrac{\mu_0IR^2}{2(R^2 + x^2)^{3/2}}\)</td><td></td><td>Circular loop centre / axis</td><td>yes</td></tr>
+<tr><td>\(B = \mu_0nI = \mu_0\dfrac NLI\); toroid \(\dfrac{\mu_0NI}{2\pi r}\)</td><td>n turns per metre</td><td>Long solenoid / toroid</td><td>yes</td></tr>
+<tr><td>\(B = (1 + \chi)\mu_0nI\)</td><td>\(\chi\) susceptibility</td><td>Solenoid with a core</td><td>learn</td></tr>
+<tr><td>\(\dfrac Fl = \dfrac{\mu_0I_1I_2}{2\pi d}\)</td><td></td><td>Parallel wires; same direction attract</td><td>yes</td></tr>
+<tr><td>\(\Phi = \int\vec B\cdot\hat n\,dA = BA\cos\theta\)</td><td>\(\theta\) between B and the normal</td><td>Magnetic flux, Wb = T·m²</td><td>yes</td></tr>
+<tr><td>\(\varepsilon = -N\dfrac{d\Phi}{dt},\ I = \varepsilon/R\)</td><td></td><td>Faraday's law; sign = Lenz's law</td><td>yes (\(I = \varepsilon/R\): derive)</td></tr>
+<tr><td>\(\varepsilon = Blv\)</td><td></td><td>Rod sliding on rails</td><td>yes</td></tr>
+<tr><td>\(\varepsilon = NBA\omega\sin\omega t,\ \varepsilon_\text{max} = NBA\omega\)</td><td>\(\omega = 2\pi f\)</td><td>Generator: coil turning in B</td><td>learn</td></tr>
+<tr><td>\(\varepsilon = W/q,\ \oint\vec E\cdot d\vec l = -\dfrac{d\Phi}{dt}\)</td><td></td><td>Emf; induced (non-conservative) E-field</td><td>yes (\(W/q\): learn)</td></tr>
+<tr><td>\(c = 1/\sqrt{\epsilon_0\mu_0}\)</td><td></td><td>Maxwell: speed of EM waves</td><td>learn</td></tr>
+</table>
+
+<h2 id="lookup-which">Which formula for which task</h2>
+<p>Read the task and look for what it gives and what it asks. The left column lists typical wordings. The right column says what to use and where it is explained, often with an exam question that does it.</p>
+
+<h3>Mechanics</h3>
+<table class="lk w">
+<thead><tr><th>The task gives / asks …</th><th>Use …</th></tr></thead>
+<tr><td>a v–t or a–t graph, asks for a position or velocity</td><td>Area under the graph (<a href="#kin-basics">kinematics basics</a>; <a href="#ex-e2412-q1">Dec 2024 Q1</a>, <a href="#ex-e2412t-q3">training Q3</a>)</td></tr>
+<tr><td>constant acceleration, no time given or asked</td><td>\(v^2 = v_0^2 + 2a\Delta x\), or \(d = \tfrac12(v_0 + v)t\) if a is unknown (<a href="#kin-const-acc">constant acceleration</a>; <a href="#ex-e2412t-q2">training Q2</a>)</td></tr>
+<tr><td>two objects, "when/where do they meet"</td><td>Write x(t) for both in one coordinate system, set them equal (<a href="#kin-free-fall">free fall</a>; <a href="#ex-e2506-q4">June 2025 Q4</a>)</td></tr>
+<tr><td>a throw at an angle, a drop from a plane</td><td>Split into x (constant v) and y (−g), same t (<a href="#kin-projectile">projectiles</a>; <a href="#ex-e2405-q5">summer 2024 Q5</a>)</td></tr>
+<tr><td>rpm, radius, "how many g"</td><td>\(\omega = 2\pi f\), \(a = \omega^2r\) (<a href="#kin-circ">circular motion</a>; <a href="#ex-e2506-q7">June 2025 Q7</a>)</td></tr>
+<tr><td>a boat in a current, wind, "relative to the ground"</td><td>Add velocities as vectors (<a href="#kin-relative">relative motion</a>; <a href="#ex-e2506-q5">June 2025 Q5</a>)</td></tr>
+<tr><td>measured values with ±, asks for ± of a result</td><td>Sum rule, product rule or general law (<a href="#unc-summary">which rule when</a>; <a href="#ex-e2405-q1">summer 2024 Q1</a>)</td></tr>
+<tr><td>"is the measurement consistent with …"</td><td>Standard score (<a href="#exp-compare">standard score</a>; <a href="#ex-e2506-q2">June 2025 Q2</a>)</td></tr>
+<tr><td>data for T against k, "find the exponent"</td><td>Straight-line fit of ln T against ln k (<a href="#exp-regression">regression</a>; <a href="#ex-e2506-q3">June 2025 Q3</a>)</td></tr>
+<tr><td>"natural time/length scale", "dimensionless"</td><td>Combine the given quantities to get s or m (<a href="#exp-scales">natural scales</a>, <a href="#exp-dim-matrix">dimension matrix</a>; <a href="#ex-e2412-q3">Dec 2024 Q3</a>)</td></tr>
+<tr><td>"which forces act", "force diagram"</td><td>One body at a time: gravity + every contact (<a href="#force-method">standard method</a>; <a href="#ex-e2405-q8">summer 2024 Q8–10</a>)</td></tr>
+<tr><td>a box on a slope, ropes, pulleys</td><td>N2 along and across the slope for each body (<a href="#force-method">standard method</a>; <a href="#ex-e2412-q5">Dec 2024 Q5</a>)</td></tr>
+<tr><td>"constant velocity", "at rest"</td><td>Net force zero (<a href="#force-newton">Newton's laws</a>; <a href="#ex-e2412t-q9">training Q9</a>)</td></tr>
+<tr><td>friction, "just starts to slide", "how many boxes"</td><td>\(f_s \le \mu_sn\), \(f_k = \mu_kn\) (<a href="#force-friction">friction</a>; <a href="#ex-e1705-q4">May 2017 Q4</a>)</td></tr>
+<tr><td>mass on a string in a circle, car in a curve</td><td>Net radial force \(= mv^2/R\) (<a href="#force-circ">circular dynamics</a>; <a href="#ex-e1705-q5">May 2017 Q5</a>, <a href="#ex-e2506-q10">June 2025 Q10</a>)</td></tr>
+<tr><td>air drag, terminal velocity</td><td>\(f = Dv^2\), \(v_t = \sqrt{mg/D}\) (<a href="#force-drag">air resistance</a>)</td></tr>
+<tr><td>drag, sin θ, or "solve numerically"</td><td><code>solve_ivp</code> with an event (<a href="#eom-solve-ivp">solve_ivp</a>, <a href="#eom-events">events</a>; <a href="#eom-pendulum">Dec 2024 Q4</a>)</td></tr>
+<tr><td>heights and speeds, not time</td><td>Energy conservation (<a href="#work-conservation">mechanical energy</a>)</td></tr>
+<tr><td>friction or drag over a path, "thermal energy", "how much it warms"</td><td>\(K_1 + U_1 + W_\text{other} = K_2 + U_2\) (<a href="#work-extended">extended energy theorem</a>; <a href="#ex-e2412t-q6">training Q6</a>, <a href="#ex-e2412t-q13">Q13</a>)</td></tr>
+<tr><td>a spring compressed, launches something</td><td>\(\tfrac12kx^2\) into K or mgh (<a href="#work-var">spring work</a>)</td></tr>
+<tr><td>speed and force, "power"</td><td>\(P = Fv\) (<a href="#work-power">power</a>)</td></tr>
+<tr><td>U(x) graph, "where is the force zero"</td><td>\(F = -dU/dx\) (<a href="#work-force-potential">energy diagrams</a>)</td></tr>
+<tr><td>a collision, "stick together", docking</td><td>Momentum conservation (<a href="#mom-inelastic">inelastic</a>; <a href="#ex-e2412-q8">Dec 2024 Q8</a>)</td></tr>
+<tr><td>"elastic", "bounces off"</td><td>Momentum + kinetic energy (<a href="#mom-elastic">elastic</a>; <a href="#ex-e1708-q8">Aug 2017 Q8</a>)</td></tr>
+<tr><td>short hit, contact time, average force</td><td>\(F_\text{avg} = \Delta p/\Delta t\) (<a href="#mom-impulse">impulse</a>)</td></tr>
+<tr><td>a spring pushes two bodies apart</td><td>Total momentum 0, then energy (<a href="#mom-conservation">conservation</a>; <a href="#ex-e1705-q6">May 2017 Q6</a>, <a href="#ex-e2506-q11">June 2025 Q11–12</a>)</td></tr>
+<tr><td>bullet into a block that then swings up</td><td>Momentum in the collision, then energy for the swing (<a href="#ex-e1705-q10">May 2017 Q10–11</a>)</td></tr>
+<tr><td>a composite body, axis not through the centre</td><td>Sum of parts + parallel-axis theorem (<a href="#rot-inertia">moment of inertia</a>, <a href="#rot-parallel">parallel axis</a>; <a href="#ex-e1705-q8">May 2017 Q8</a>)</td></tr>
+<tr><td>body rolls down a slope, "speed at the bottom"</td><td>\(Mgh = \tfrac12Mv^2 + \tfrac12I\omega^2\), \(v = R\omega\) (<a href="#rot-rolling">rolling</a>; <a href="#ex-e2412t-q11">training Q11</a>)</td></tr>
+<tr><td>torque, angular acceleration of a pivoted body</td><td>\(\sum\tau = I\alpha\) about the pivot (<a href="#rot-newton2">N2 for rotation</a>; <a href="#ex-e1705-q12">May 2017 Q12</a>, <a href="#ex-e1708-q11">Aug 2017 Q11</a>)</td></tr>
+<tr><td>disc dropped on a spinning disc, skater</td><td>\(I_1\omega_1 = (I_1 + I_2)\omega_2\) (<a href="#rot-conservation">angular momentum</a>; <a href="#ex-e2405-q13">summer 2024 Q13</a>, <a href="#ex-e2412t-q12">training Q12</a>)</td></tr>
+<tr><td>flywheel, material strength, "how thick"</td><td>\(\sigma = F/A\) with \(F = mv^2/R\) (<a href="#store-stress">stress</a>, <a href="#store-hoop">spinning hoop</a>; <a href="#ex-e2405-q14">summer 2024 Q14</a>)</td></tr>
+<tr><td>a ball that slides before it rolls</td><td>Kinetic friction slows v and speeds up ω until \(v = R\omega\) (<a href="#ex-e2506-q13">June 2025 Q13</a>)</td></tr>
+<tr><td>two stacked or joined bodies, "centre of mass"</td><td>\(x_\text{cm} = \sum m_ix_i/\sum m_i\) (<a href="#mom-cm">centre of mass</a>; <a href="#ex-e2506-q8">June 2025 Q8</a>)</td></tr>
+</table>
+
+<h3>Thermodynamics and gravitation</h3>
+<table class="lk w">
+<thead><tr><th>The task gives / asks …</th><th>Use …</th></tr></thead>
+<tr><td>a temperature in °C</td><td>Convert to K first, unless only ΔT appears (<a href="#heat-scales">temperature scales</a>)</td></tr>
+<tr><td>length/volume change when heated</td><td>\(\Delta L = \alpha L_0\Delta T\), \(\Delta V = 3\alpha V_0\Delta T\) (<a href="#heat-expansion">expansion</a>)</td></tr>
+<tr><td>heater power, "how long to boil"</td><td>\(t = mc\Delta T/P\) (+ \(mL\) for boiling off) (<a href="#heat-heat">heat capacity</a>; <a href="#ex-e2506-q14">June 2025 Q14</a>)</td></tr>
+<tr><td>hot and cold mixed, "final temperature"</td><td>\(\sum Q = 0\) (<a href="#heat-calorimetry">calorimetry</a>)</td></tr>
+<tr><td>T–t curve with flat parts, ice/steam</td><td>Flat = phase change, \(Q = mL\) (<a href="#heat-phase">phase changes</a>; <a href="#ex-e2412-q11">Dec 2024 Q11</a>)</td></tr>
+<tr><td>a wall, a rod, thickness, conductivity</td><td>\(P = kA\Delta T/L\), layers in series (<a href="#heat-transfer">heat transfer</a>; <a href="#ex-e1705-q13">May 2017 Q13</a>, <a href="#ex-e2506-q15">June 2025 Q15</a>)</td></tr>
+<tr><td>p, V, T, n of a gas; a state in a cycle</td><td>\(pV = nRT\), or \(p_1V_1/T_1 = p_2V_2/T_2\) step by step (<a href="#gas-ideal">ideal gas</a>; <a href="#ex-e2412-q12">Dec 2024 Q12</a>, <a href="#ex-e2412t-q16">training Q16–17</a>)</td></tr>
+<tr><td>molecular speed, energy per molecule</td><td>\(v_\text{rms}\), \(\tfrac32k_BT\) (<a href="#gas-speeds">speeds</a>)</td></tr>
+<tr><td>"monatomic/diatomic", heat at constant V or p</td><td>\(C_V = \tfrac d2R\), \(C_p = C_V + R\) (<a href="#gas-equipartition">equipartition</a>, <a href="#first-cp">C_p and γ</a>)</td></tr>
+<tr><td>a pV-diagram, signs of Q and W</td><td>Process table (<a href="#first-table">W, Q and ΔE</a>; <a href="#ex-e2412-q14">Dec 2024 Q14</a>, <a href="#ex-e2412t-q15">training Q15</a>, <a href="#ex-e2506-q16">June 2025 Q16</a>)</td></tr>
+<tr><td>"no heat exchanged", "fast compression", γ</td><td>Adiabatic: \(TV^{\gamma-1}\), \(pV^\gamma\) constant (<a href="#first-processes">four processes</a>; <a href="#ex-e2506-q18">June 2025 Q18</a>)</td></tr>
+<tr><td>engine: heat in, heat out, work</td><td>\(e = W/Q_H\) (<a href="#second-engine">heat engines</a>; <a href="#ex-e2412-q16">Dec 2024 Q16</a>)</td></tr>
+<tr><td>fridge or heat pump, COP</td><td>\(K_R\), \(K_P = K_R + 1\) (<a href="#second-fridge">refrigerators</a>; <a href="#ex-e2412-q17">Dec 2024 Q17</a>)</td></tr>
+<tr><td>real heat pump, refrigerant, enthalpies in kJ/kg, ph-diagram</td><td>\(K_P = (h_2 - h_3)/(h_2 - h_1)\) (<a href="#pump-ph">ph-diagram</a>, <a href="#pump-example">worked example</a>)</td></tr>
+<tr><td>two temperatures, "best possible"</td><td>Carnot (<a href="#second-carnot">Carnot</a>; <a href="#ex-e2412-q13">Dec 2024 Q13</a>, <a href="#ex-e1708-q15">Aug 2017 Q15</a>)</td></tr>
+<tr><td>entropy change, "slowly", "reversible"</td><td>\(\Delta S = Q/T\) or \(nR\ln(V_2/V_1)\) (<a href="#second-entropy">entropy</a>; <a href="#ex-e2412-q18">Dec 2024 Q18</a>)</td></tr>
+<tr><td>a TS-diagram</td><td>Constant S = adiabatic; heat goes in where S rises. Check which axis is which (<a href="#second-ts">TS-diagram</a>; <a href="#ex-e1705-q15">May 2017 Q15</a>)</td></tr>
+<tr><td>planet mass and a falling stone</td><td>\(g = 2h/t^2 = GM/R^2\) (<a href="#grav-law">gravitation</a>)</td></tr>
+<tr><td>orbit period ↔ radius</td><td>\(T = 2\pi\sqrt{r^3/GM}\) (<a href="#grav-orbit">orbits</a>; <a href="#ex-e2412t-q10">training Q10</a>)</td></tr>
+<tr><td>launch far away, "escape", "how high"</td><td>\(K + U\) with \(U = -GMm/r\) (<a href="#grav-energy">energy and escape</a>)</td></tr>
+<tr><td>elliptic orbit, "where is it fastest"</td><td>Kepler's laws (<a href="#grav-kepler">Kepler</a>; <a href="#ex-e2412-q9">Dec 2024 Q9</a>)</td></tr>
+</table>
+
+<h3>Electromagnetism</h3>
+<table class="lk w">
+<thead><tr><th>The task gives / asks …</th><th>Use …</th></tr></thead>
+<tr><td>point charges, force or field at a point</td><td>Coulomb + vector sum (<a href="#efield-coulomb">Coulomb</a>, <a href="#efield-field">field</a>; <a href="#ex-e2412t-q18">training Q18</a>)</td></tr>
+<tr><td>a charged plane or plates, surface charge σ</td><td>\(\sigma/2\epsilon_0\) or \(\sigma/\epsilon_0\) (<a href="#efield-dist">charge distributions</a>; <a href="#ex-e2506-q20">June 2025 Q20</a>)</td></tr>
+<tr><td>charge in a uniform field, string or path</td><td>Energy with the work \(qEd\), then N2 (<a href="#ex-e2412-q20">Dec 2024 Q20</a>)</td></tr>
+<tr><td>"accelerated through … V"</td><td>\(\tfrac12mv^2 = |q|\Delta V\) (<a href="#circuit-voltage">voltage and energy</a>)</td></tr>
+<tr><td>equipotential map, V(x)</td><td>\(E = -dV/dx\) (<a href="#circuit-field">field from potential</a>)</td></tr>
+<tr><td>wire length, diameter, material</td><td>\(R = \rho L/A\) with \(A = \pi d^2/4\) (<a href="#circuit-resistance">resistance</a>; <a href="#ex-e2412-q19">Dec 2024 Q19</a>)</td></tr>
+<tr><td>current and carriers per m³</td><td>\(v_d = I/(nqA)\) (<a href="#circuit-current">drift velocity</a>)</td></tr>
+<tr><td>voltage, current, power of a resistor</td><td>\(V = IR\), \(P = V^2/R\) (<a href="#circuit-ohm">Ohm's law</a>)</td></tr>
+<tr><td>direction of the force on a moving charge</td><td>Right-hand rule, flip for negative q (<a href="#magforce-cross">cross product</a>, <a href="#magforce-charge">force on a charge</a>)</td></tr>
+<tr><td>ion in a field, radius of the circle</td><td>\(r = mv/(|q|B)\) (<a href="#magforce-circle">circles</a>; <a href="#ex-e2412t-q20">training Q20</a>)</td></tr>
+<tr><td>crossed E and B, "passes straight through"</td><td>\(v = E/B\) (<a href="#magfield-selector">velocity selector</a>; <a href="#ex-e2412-q23">Dec 2024 Q23</a>)</td></tr>
+<tr><td>current in a wire inside B</td><td>\(F = IlB\sin\theta\) (<a href="#magforce-wire">force on a wire</a>; <a href="#ex-e2412-q24">Dec 2024 Q24</a>)</td></tr>
+<tr><td>coil in B, torque, motor</td><td>\(\tau = NIAB\sin\varphi\) (<a href="#magforce-dipole">current loops</a>)</td></tr>
+<tr><td>field from a wire, loop, solenoid</td><td>\(\mu_0I/(2\pi r)\), \(\mu_0NI/(2R)\), \(\mu_0nI\) (<a href="#magfield-wire">wire</a>, <a href="#magfield-loop">loop</a>, <a href="#magfield-solenoid">solenoid</a>; <a href="#ex-e2412-q22">Dec 2024 Q22</a>)</td></tr>
+<tr><td>loop next to a long wire, force</td><td>Near side minus far side (<a href="#magfield-parallel">parallel wires</a>; <a href="#ex-e2412t-q19">training Q19</a>)</td></tr>
+<tr><td>charge moving along a current-carrying wire</td><td>B from the wire, then \(q\vec v\times\vec B\) (<a href="#ex-e2506-q23">June 2025 Q23</a>)</td></tr>
+<tr><td>Hall voltage, "measure B"</td><td>\(V_H = IB/(nqt)\) (<a href="#magfield-hall">Hall probe</a>)</td></tr>
+<tr><td>B changes, loop moves or turns, "induced current"</td><td>Faraday + Lenz (<a href="#induct-faraday">Faraday</a>, <a href="#induct-lenz">Lenz</a>; <a href="#ex-e2412-q26">Dec 2024 Q26</a>, <a href="#ex-e2506-q24">June 2025 Q24–25</a>)</td></tr>
+<tr><td>rod sliding on rails</td><td>\(\varepsilon = Blv\), \(I = \varepsilon/R\) (<a href="#induct-motional">motional emf</a>)</td></tr>
+<tr><td>coil turning in a field, rev/s</td><td>\(\varepsilon_\text{max} = NBA\omega\) (<a href="#induct-generator">generator</a>)</td></tr>
+<tr><td>core material, susceptibility</td><td>\(B = (1 + \chi)\mu_0nI\) (<a href="#induct-materials">magnetic materials</a>)</td></tr>
+</table>
+
+<h2 id="lookup-constants">Constants and SI prefixes</h2>
+<p>Use the value the question gives. The lectures use \(g = 9.82\ \text{m/s}^2\) (the value in Denmark). Some exam questions say 9.81 or 9.8; then use that.</p>
+<table class="lk">
+<thead><tr><th>Constant</th><th>Symbol</th><th>Value</th><th>Source</th></tr></thead>
+<tr><td>Gravitational acceleration</td><td>\(g\)</td><td>\(9.82\ \text{m/s}^2\)</td><td>slides (not in booklet)</td></tr>
+<tr><td>Gravitational constant</td><td>\(G\)</td><td>\(6.674\cdot10^{-11}\ \text{N·m}^2/\text{kg}^2\) (slides: 6.67)</td><td>booklet</td></tr>
+<tr><td>Mass of the Earth</td><td>\(M_\oplus\)</td><td>\(5.97\cdot10^{24}\ \text{kg}\)</td><td>slides</td></tr>
+<tr><td>Radius of the Earth</td><td>\(R_\oplus\)</td><td>\(6370\ \text{km}\)</td><td>slides</td></tr>
+<tr><td>Mass / radius of the Moon</td><td></td><td>\(7.35\cdot10^{22}\ \text{kg}\), \(1737\ \text{km}\)</td><td>textbook</td></tr>
+<tr><td>Mass of the Sun</td><td>\(M_\odot\)</td><td>\(1.99\cdot10^{30}\ \text{kg}\)</td><td>textbook</td></tr>
+<tr><td>Earth–Sun distance</td><td></td><td>\(1.50\cdot10^{11}\ \text{m}\)</td><td>textbook</td></tr>
+<tr><td>Speed of light</td><td>\(c\)</td><td>\(2.998\cdot10^{8}\ \text{m/s}\)</td><td>booklet</td></tr>
+<tr><td>Gas constant</td><td>\(R\)</td><td>\(8.314\ \text{J/(mol·K)}\)</td><td>booklet</td></tr>
+<tr><td>Boltzmann constant</td><td>\(k_B\)</td><td>\(1.381\cdot10^{-23}\ \text{J/K}\)</td><td>booklet</td></tr>
+<tr><td>Avogadro's number</td><td>\(N_A\)</td><td>\(6.022\cdot10^{23}\ \text{mol}^{-1}\)</td><td>booklet</td></tr>
+<tr><td>Stefan–Boltzmann constant</td><td>\(\sigma\)</td><td>\(5.670\cdot10^{-8}\ \text{W/(m}^2\text{K}^4)\)</td><td>booklet</td></tr>
+<tr><td>Absolute zero</td><td></td><td>\(0\ \text{K} = -273.15\ ^\circ\text{C}\)</td><td>booklet</td></tr>
+<tr><td>Standard atmosphere</td><td></td><td>\(1\ \text{atm} = 1.013\cdot10^5\ \text{Pa}\)</td><td>booklet</td></tr>
+<tr><td>Specific heat of water</td><td>\(c_w\)</td><td>\(4190\ \text{J/(kg·K)}\) (some tasks: 4186)</td><td>textbook, exams</td></tr>
+<tr><td>Specific heat of ice</td><td></td><td>\(2100\ \text{J/(kg·K)}\)</td><td>textbook</td></tr>
+<tr><td>Heat of fusion / vaporisation of water</td><td>\(L_f,\ L_v\)</td><td>\(334\ \text{kJ/kg}\), \(2256\ \text{kJ/kg}\)</td><td>textbook</td></tr>
+<tr><td>Density of water / air</td><td>\(\rho\)</td><td>\(1000\ \text{kg/m}^3\), \(1.2\ \text{kg/m}^3\)</td><td>textbook</td></tr>
+<tr><td>Molar masses</td><td>\(M\)</td><td>He 4.0, N₂ 28.0, O₂ 32.0, air 29 g/mol</td><td>textbook</td></tr>
+<tr><td>Elementary charge</td><td>\(e\)</td><td>\(1.602\cdot10^{-19}\ \text{C}\)</td><td>booklet</td></tr>
+<tr><td>Electron mass</td><td>\(m_e\)</td><td>\(9.11\cdot10^{-31}\ \text{kg}\)</td><td>textbook</td></tr>
+<tr><td>Proton mass</td><td>\(m_p\)</td><td>\(1.67\cdot10^{-27}\ \text{kg}\)</td><td>exam Dec 2024</td></tr>
+<tr><td>Atomic mass unit</td><td>u</td><td>\(1.661\cdot10^{-27}\ \text{kg}\)</td><td>textbook</td></tr>
+<tr><td>Vacuum permittivity</td><td>\(\epsilon_0\)</td><td>\(8.854\cdot10^{-12}\ \text{C}^2/(\text{N·m}^2)\) = F/m</td><td>booklet</td></tr>
+<tr><td>Coulomb's constant</td><td>\(k_e = \dfrac{1}{4\pi\epsilon_0}\)</td><td>\(8.988\cdot10^{9}\ \text{N·m}^2/\text{C}^2\)</td><td>booklet</td></tr>
+<tr><td>Vacuum permeability</td><td>\(\mu_0\)</td><td>\(4\pi\cdot10^{-7}\ \text{T·m/A} = 1.257\cdot10^{-6}\)</td><td>booklet, slides</td></tr>
+</table>
+<div class="tip"><p>Quick checks: \(GM_\oplus/R_\oplus^2 = 9.82\ \text{m/s}^2\), \(R = N_Ak_B\), \(k_e = 1/(4\pi\epsilon_0)\), \(c = 1/\sqrt{\epsilon_0\mu_0}\). If one of these fails with your numbers, you mistyped a constant.</p></div>
+<table class="lk">
+<thead><tr><th>Prefix</th><th>Symbol</th><th>Factor</th><th>Prefix</th><th>Symbol</th><th>Factor</th></tr></thead>
+<tr><td>pico</td><td>p</td><td>\(10^{-12}\)</td><td>kilo</td><td>k</td><td>\(10^{3}\)</td></tr>
+<tr><td>nano</td><td>n</td><td>\(10^{-9}\)</td><td>mega</td><td>M</td><td>\(10^{6}\)</td></tr>
+<tr><td>micro</td><td>μ</td><td>\(10^{-6}\)</td><td>giga</td><td>G</td><td>\(10^{9}\)</td></tr>
+<tr><td>milli</td><td>m</td><td>\(10^{-3}\)</td><td>tera</td><td>T</td><td>\(10^{12}\)</td></tr>
+<tr><td>centi</td><td>c</td><td>\(10^{-2}\)</td><td>peta</td><td>P</td><td>\(10^{15}\)</td></tr>
+</table>
+<div class="note"><p>Squared and cubed units take the prefix with them: \(1\ \text{cm}^2 = 10^{-4}\ \text{m}^2\), \(1\ \text{mm}^2 = 10^{-6}\ \text{m}^2\), \(1\ \text{cm}^3 = 10^{-6}\ \text{m}^3\). The symbol M is mega, m is milli; MPa is \(10^6\) Pa.</p></div>
+
+<h2 id="lookup-units">Units and conversions</h2>
+<h3>Conversions</h3>
+<table class="lk">
+<thead><tr><th>Quantity</th><th>Conversion</th></tr></thead>
+<tr><td>Speed</td><td>\(1\ \text{km/h} = 1/3.6\ \text{m/s}\); \(72\ \text{km/h} = 20\ \text{m/s}\), \(100\ \text{km/h} = 27.8\ \text{m/s}\)</td></tr>
+<tr><td>Angle</td><td>\(1\ \text{rev} = 360^\circ = 2\pi\ \text{rad}\); \(1^\circ = 0.01745\ \text{rad}\)</td></tr>
+<tr><td>Rotation rate</td><td>\(\omega = 2\pi f\); \(1\ \text{rpm} = 2\pi/60 = 0.1047\ \text{rad/s}\); \(3000\ \text{rpm} = 314\ \text{rad/s}\)</td></tr>
+<tr><td>Volume</td><td>\(1\ \text{L} = 1\ \text{dm}^3 = 10^{-3}\ \text{m}^3\); \(1\ \text{mL} = 1\ \text{cm}^3 = 10^{-6}\ \text{m}^3\)</td></tr>
+<tr><td>Area</td><td>\(1\ \text{cm}^2 = 10^{-4}\ \text{m}^2\); \(1\ \text{mm}^2 = 10^{-6}\ \text{m}^2\)</td></tr>
+<tr><td>Density</td><td>\(1\ \text{g/cm}^3 = 1000\ \text{kg/m}^3\)</td></tr>
+<tr><td>Mass</td><td>\(1\ \text{g} = 10^{-3}\ \text{kg}\); \(1\ \text{u} = 1.661\cdot10^{-27}\ \text{kg}\); molar mass in g/mol → kg/mol: divide by 1000</td></tr>
+<tr><td>Time</td><td>\(1\ \text{h} = 3600\ \text{s}\); \(1\ \text{day} = 86\,400\ \text{s}\); \(1\ \text{year} = 3.156\cdot10^{7}\ \text{s}\)</td></tr>
+<tr><td>Pressure</td><td>\(1\ \text{Pa} = 1\ \text{N/m}^2\); \(1\ \text{bar} = 10^5\ \text{Pa}\); \(1\ \text{atm} = 101\,325\ \text{Pa}\); \(1\ \text{mmHg} = 1\ \text{Torr} = 133.3\ \text{Pa}\); \(1\ \text{psi} = 6895\ \text{Pa}\); \(1\ \text{MPa} = 1\ \text{N/mm}^2\)</td></tr>
+<tr><td>Temperature</td><td>\(T_K = T_C + 273.15\). A difference of 1 °C equals a difference of 1 K</td></tr>
+<tr><td>Energy</td><td>\(1\ \text{kWh} = 3.6\cdot10^6\ \text{J}\); \(1\ \text{Wh} = 3600\ \text{J}\); \(1\ \text{eV} = 1.602\cdot10^{-19}\ \text{J}\); \(1\ \text{cal} = 4.186\ \text{J}\)</td></tr>
+<tr><td>Charge</td><td>\(1\ \text{mAh} = 3.6\ \text{C}\); battery energy = capacity × voltage (10 000 mAh at 3.8 V = 38 Wh = 0.137 MJ)</td></tr>
+<tr><td>Magnetic field</td><td>\(1\ \text{T} = 10^4\ \text{G}\) (gauss)</td></tr>
+</table>
+
+<h3>Derived units</h3>
+<table class="lk">
+<thead><tr><th>Quantity</th><th>Unit</th><th>In base units</th><th>Also written</th></tr></thead>
+<tr><td>Force</td><td>newton, N</td><td>kg·m/s²</td><td></td></tr>
+<tr><td>Energy, work, heat</td><td>joule, J</td><td>kg·m²/s²</td><td>N·m, W·s, C·V</td></tr>
+<tr><td>Power</td><td>watt, W</td><td>kg·m²/s³</td><td>J/s, V·A</td></tr>
+<tr><td>Pressure, stress</td><td>pascal, Pa</td><td>kg/(m·s²)</td><td>N/m², J/m³</td></tr>
+<tr><td>Frequency</td><td>hertz, Hz</td><td>1/s</td><td></td></tr>
+<tr><td>Momentum, impulse</td><td></td><td>kg·m/s</td><td>N·s</td></tr>
+<tr><td>Torque</td><td></td><td>kg·m²/s²</td><td>N·m (not J)</td></tr>
+<tr><td>Angular momentum</td><td></td><td>kg·m²/s</td><td>J·s</td></tr>
+<tr><td>Moment of inertia</td><td></td><td>kg·m²</td><td></td></tr>
+<tr><td>Spring constant</td><td></td><td>kg/s²</td><td>N/m</td></tr>
+<tr><td>Specific heat c / molar heat capacity C</td><td></td><td></td><td>J/(kg·K) / J/(mol·K)</td></tr>
+<tr><td>Latent heat L</td><td></td><td>m²/s²</td><td>J/kg</td></tr>
+<tr><td>Thermal conductivity k</td><td></td><td></td><td>W/(m·K)</td></tr>
+<tr><td>Entropy</td><td></td><td></td><td>J/K</td></tr>
+<tr><td>Charge</td><td>coulomb, C</td><td>A·s</td><td></td></tr>
+<tr><td>Potential, voltage, emf</td><td>volt, V</td><td>kg·m²/(A·s³)</td><td>J/C, W/A</td></tr>
+<tr><td>Electric field</td><td></td><td>kg·m/(A·s³)</td><td>N/C = V/m</td></tr>
+<tr><td>Resistance</td><td>ohm, Ω</td><td>kg·m²/(A²·s³)</td><td>V/A</td></tr>
+<tr><td>Resistivity \(\rho\) / conductivity \(\sigma\)</td><td></td><td></td><td>Ω·m / 1/(Ω·m)</td></tr>
+<tr><td>Current density</td><td></td><td></td><td>A/m²</td></tr>
+<tr><td>Magnetic field</td><td>tesla, T</td><td>kg/(A·s²)</td><td>N/(A·m)</td></tr>
+<tr><td>Magnetic flux</td><td>weber, Wb</td><td>kg·m²/(A·s²)</td><td>T·m², V·s</td></tr>
+<tr><td>Magnetic dipole moment</td><td></td><td></td><td>A·m² = J/T</td></tr>
+</table>
+<div class="tip"><p>Check a formula by its units. \(\sqrt{l/g}\): \(\sqrt{\text{m}/(\text{m/s}^2)} = \text{s}\), a time. \(mv/(qB)\): kg·(m/s)/(C·T) = m, a length. If your result has the wrong unit, a factor is missing or inverted.</p></div>
+
+<h2 id="lookup-glossary">Danish–English glossary</h2>
+<p>The June 2025 exam and the training exam are in Danish and English, and most fall slides are in Danish. The first tables are the course glossary <em>ordliste_fysik</em> (English → Danish, with the note on vector or scalar). After them come more Danish words from the slides and exams.</p>
+<h3>Course glossary (ordliste_fysik)</h3>
+<table class="lk">
+<thead><tr><th>English</th><th>Danish</th><th>Note</th></tr></thead>
+<tr><td>Acceleration</td><td>Acceleration</td><td>vector</td></tr>
+<tr><td>Angular acceleration</td><td>Vinkelacceleration</td><td>vector</td></tr>
+<tr><td>Angular momentum</td><td>Impulsmoment, angulært moment, bevægelsesmængdemoment</td><td>vector</td></tr>
+<tr><td>Angular position</td><td>Vinkel</td><td>scalar</td></tr>
+<tr><td>Angular velocity</td><td>Vinkelhastighed</td><td>vector</td></tr>
+<tr><td>Center of mass</td><td>Massemidtpunkt, tyngdepunkt</td><td>vector (a position)</td></tr>
+<tr><td>Coefficient of performance</td><td>Virkningsgrad</td><td>scalar. The slides call the COP <i>ydelsesfaktor</i></td></tr>
+<tr><td>Component</td><td>Komposant</td><td>scalar</td></tr>
+<tr><td>Cosmic microwave background radiation</td><td>Kosmisk mikrobølgebaggrundsstråling</td><td></td></tr>
+<tr><td>Damping</td><td>Dæmpning</td><td></td></tr>
+<tr><td>Dark matter</td><td>Mørkt stof</td><td></td></tr>
+<tr><td>Displacement</td><td>Forskydning</td><td>vector</td></tr>
+<tr><td>Distance</td><td>Afstand</td><td>non-negative scalar</td></tr>
+<tr><td>Elastic collision</td><td>Elastisk stød</td><td>kinetic energy is conserved</td></tr>
+<tr><td>Equilibrium</td><td>Ligevægt</td><td></td></tr>
+<tr><td>Equipartition</td><td>Ligefordelingsloven</td><td></td></tr>
+<tr><td>Escape speed</td><td>Undvigelsesfart</td><td>scalar</td></tr>
+<tr><td>Fictitious force</td><td>Fiktiv kraft</td><td>vector</td></tr>
+<tr><td>Force(s)</td><td>Kraft (kræfter)</td><td>vector</td></tr>
+<tr><td>Gauge</td><td>Mål</td><td></td></tr>
+<tr><td>Gravity</td><td>Tyngdekraft</td><td>vector</td></tr>
+<tr><td>Impulse</td><td>Kraftens impuls</td><td>vector</td></tr>
+<tr><td>Inelastic collision</td><td>Uelastisk stød</td><td>kinetic energy is lost</td></tr>
+<tr><td>Inertial frame</td><td>Inertialsystem</td><td>coordinate system</td></tr>
+<tr><td>Isentropic process</td><td>Isentrop</td><td>constant entropy</td></tr>
+<tr><td>Isobaric process</td><td>Isobar</td><td>constant pressure</td></tr>
+<tr><td>Isochoric process</td><td>Isocor (slides: isochor)</td><td>constant volume</td></tr>
+<tr><td>Isothermal process</td><td>Isoterm</td><td>constant temperature</td></tr>
+<tr><td>Kinetic friction</td><td>Kinematisk friktion (slides also: kinetisk gnidning)</td><td>during relative motion</td></tr>
+<tr><td>Latent heat</td><td>Latent varme</td><td>positive scalar</td></tr>
+<tr><td>Lever arm</td><td>Arm, momentarm</td><td>scalar</td></tr>
+<tr><td>Linear momentum, momentum</td><td>Impuls, bevægelsesmængde</td><td>vector</td></tr>
+<tr><td>Mean free path</td><td>Middelfri vejlængde</td><td>scalar</td></tr>
+<tr><td>Moment of inertia</td><td>Inertimoment</td><td>non-negative scalar</td></tr>
+<tr><td>Net force, total force, resultant force</td><td>Resulterende kraft, summen af kræfter</td><td>vector</td></tr>
+<tr><td>Oscillation</td><td>Svingning</td><td></td></tr>
+<tr><td>Parallel-axis theorem</td><td>Parallelakseteoremet, Steiners sætning</td><td></td></tr>
+<tr><td>Perfectly inelastic collision</td><td>Fuldstændig uelastisk stød</td><td>the bodies stick together</td></tr>
+<tr><td>Planetary motion</td><td>Planetbevægelse</td><td></td></tr>
+<tr><td>Position</td><td>Position, sted</td><td>vector</td></tr>
+<tr><td>Power</td><td>Effekt</td><td>scalar</td></tr>
+<tr><td>Pure rolling</td><td>Rulning, ren rulning</td><td></td></tr>
+<tr><td>Reynolds number</td><td>Reynolds tal</td><td>positive scalar</td></tr>
+<tr><td>Rigid object</td><td>Stift legeme</td><td></td></tr>
+<tr><td>Scalar product</td><td>Prikprodukt, skalarprodukt, indre produkt</td><td>scalar</td></tr>
+<tr><td>Shear stress</td><td>Forskydningsspænding</td><td>scalar</td></tr>
+<tr><td>Simple harmonic motion</td><td>Harmonisk svingning</td><td></td></tr>
+<tr><td>Solid</td><td>Faststof</td><td></td></tr>
+<tr><td>Specific heat</td><td>Specifik varmekapacitet</td><td>positive scalar</td></tr>
+<tr><td>Speed</td><td>Fart</td><td>non-negative scalar</td></tr>
+<tr><td>Spring</td><td>Fjeder</td><td></td></tr>
+<tr><td>Static equilibrium</td><td>Statisk ligevægt</td><td></td></tr>
+<tr><td>Strain</td><td>Tøjning</td><td>usually a scalar, a tensor in general</td></tr>
+<tr><td>Stress</td><td>Mekanisk spænding</td><td>usually a scalar, a tensor in general</td></tr>
+<tr><td>Tension</td><td>Spænding</td><td>non-negative scalar</td></tr>
+<tr><td>Thermal energy</td><td>Termisk energi</td><td>positive scalar</td></tr>
+<tr><td>Torque</td><td>Kraftmoment</td><td>vector</td></tr>
+<tr><td>Uniform circular motion</td><td>Jævn cirkelbevægelse</td><td></td></tr>
+<tr><td>Vaporization</td><td>Fordampning</td><td></td></tr>
+<tr><td>Vector product</td><td>Krydsprodukt, ydre produkt</td><td>vector</td></tr>
+<tr><td>Velocity</td><td>Hastighed</td><td>vector</td></tr>
+<tr><td>Viscosity</td><td>Viskositet</td><td>positive scalar</td></tr>
+<tr><td>Weight</td><td>Tyngdekraft</td><td>vector (a force)</td></tr>
+<tr><td>Work</td><td>Arbejde</td><td>scalar</td></tr>
+<tr><td>Work–kinetic energy theorem</td><td>Arbejdssætningen, den levende krafts princip</td><td></td></tr>
+</table>
+<div class="note"><p><b>False friends.</b> Danish <i>impuls</i> is <b>momentum</b> \(m\vec v\). English "impulse" is <i>kraftens impuls</i> \(\int\vec F\,dt\). <i>Spænding</i> can mean tension (a rope), stress (a material) or voltage (electric). <i>Kredsløb</i> is both an orbit and an electric circuit. <i>Kondensator</i> is a condenser in a heat pump but a capacitor in electronics. <i>Virkningsgrad</i> in the glossary is the COP; on the slides the efficiency of an engine is <i>effektivitet</i> or <i>virkningsgrad</i> e, and the COP is <i>ydelsesfaktor</i> K.</p></div>
+
+<h3>More Danish words: mechanics and measurement</h3>
+<table class="lk">
+<thead><tr><th>Danish</th><th>English</th><th>Danish</th><th>English</th></tr></thead>
+<tr><td>usikkerhed</td><td>uncertainty</td><td>fejlophobning</td><td>error propagation</td></tr>
+<tr><td>relativ usikkerhed</td><td>relative uncertainty</td><td>middelværdi, gennemsnit</td><td>mean, average</td></tr>
+<tr><td>standardafvigelse</td><td>standard deviation</td><td>betydende cifre</td><td>significant digits</td></tr>
+<tr><td>systematisk / tilfældig usikkerhed</td><td>systematic / random uncertainty</td><td>dimensionsløs</td><td>dimensionless</td></tr>
+<tr><td>naturlig skala</td><td>natural scale</td><td>dimensionsmatricen</td><td>the dimension matrix</td></tr>
+<tr><td>sted, position</td><td>position</td><td>tid</td><td>time</td></tr>
+<tr><td>frit fald</td><td>free fall</td><td>tyngdeacceleration</td><td>gravitational acceleration g</td></tr>
+<tr><td>kast, skråt kast</td><td>throw, projectile (oblique throw)</td><td>startfart, startvinkel</td><td>launch speed, launch angle</td></tr>
+<tr><td>lodret / vandret</td><td>vertical / horizontal</td><td>hældning</td><td>slope (of a graph)</td></tr>
+<tr><td>skråplan</td><td>inclined plane</td><td>trisse</td><td>pulley</td></tr>
+<tr><td>kraftdiagram</td><td>force (free-body) diagram</td><td>normalkraft</td><td>normal force</td></tr>
+<tr><td>snorkraft</td><td>tension in a string</td><td>gnidning, friktion</td><td>friction</td></tr>
+<tr><td>gnidningskoefficient</td><td>coefficient of friction</td><td>luftmodstand</td><td>air resistance, drag</td></tr>
+<tr><td>fjederkonstant</td><td>spring constant</td><td>bevægelsesligning</td><td>equation of motion</td></tr>
+<tr><td>kinetisk energi</td><td>kinetic energy</td><td>potentiel energi</td><td>potential energy</td></tr>
+<tr><td>energibevarelse</td><td>conservation of energy</td><td>mekanisk energi</td><td>mechanical energy</td></tr>
+<tr><td>stød, kollision</td><td>collision</td><td>impulsbevarelse</td><td>conservation of momentum</td></tr>
+<tr><td>omdrejning</td><td>revolution, turn</td><td>omdrejninger pr. minut</td><td>rpm</td></tr>
+<tr><td>rulning uden at glide</td><td>rolling without slipping</td><td>svinghjul</td><td>flywheel</td></tr>
+<tr><td>massefylde, densitet</td><td>density</td><td>vægt</td><td>weight (in daily speech: mass!)</td></tr>
+</table>
+
+<h3>More Danish words: thermodynamics and gravitation</h3>
+<table class="lk">
+<thead><tr><th>Danish</th><th>English</th><th>Danish</th><th>English</th></tr></thead>
+<tr><td>varme</td><td>heat</td><td>temperatur</td><td>temperature</td></tr>
+<tr><td>termisk ligevægt</td><td>thermal equilibrium</td><td>termodynamikkens 0./1./2. hovedsætning (lov)</td><td>zeroth/first/second law of thermodynamics</td></tr>
+<tr><td>termisk udvidelse, ekspansion</td><td>thermal expansion</td><td>varmekapacitet</td><td>heat capacity</td></tr>
+<tr><td>faseovergang</td><td>phase change</td><td>smeltevarme / fordampningsvarme</td><td>heat of fusion / of vaporisation</td></tr>
+<tr><td>varmeledning</td><td>conduction</td><td>varmeledningsevne</td><td>thermal conductivity</td></tr>
+<tr><td>varmekonvektion</td><td>convection</td><td>varmestråling</td><td>radiation</td></tr>
+<tr><td>tryk</td><td>pressure</td><td>rumfang, volumen</td><td>volume</td></tr>
+<tr><td>stofmængde</td><td>amount of substance (mol)</td><td>molar masse</td><td>molar mass</td></tr>
+<tr><td>idealgasligningen</td><td>ideal gas law</td><td>kinetisk gasteori</td><td>kinetic theory of gases</td></tr>
+<tr><td>frihedsgrader</td><td>degrees of freedom</td><td>indre energi</td><td>internal energy</td></tr>
+<tr><td>monoatomar / diatomar gas</td><td>monatomic / diatomic gas</td><td>varmekapacitetsforholdet</td><td>heat capacity ratio γ</td></tr>
+<tr><td>kredsproces</td><td>cycle</td><td>omgivelser</td><td>surroundings</td></tr>
+<tr><td>varmemaskine</td><td>heat engine</td><td>kølemaskine, køleskab</td><td>refrigerator</td></tr>
+<tr><td>varmepumpe</td><td>heat pump</td><td>ydelsesfaktor</td><td>coefficient of performance K</td></tr>
+<tr><td>effektivitet, virkningsgrad</td><td>efficiency e</td><td>varmereservoir</td><td>heat reservoir</td></tr>
+<tr><td>entropi</td><td>entropy</td><td>enthalpi (entalpi)</td><td>enthalpy</td></tr>
+<tr><td>kølemiddel</td><td>refrigerant</td><td>fordamper / kondensator</td><td>evaporator / condenser</td></tr>
+<tr><td>kompressor</td><td>compressor</td><td>drøvleventil, ekspansionsventil</td><td>throttling (expansion) valve</td></tr>
+<tr><td>gravitation, tyngdekraft</td><td>gravitation, gravity</td><td>omløbstid</td><td>orbital period</td></tr>
+<tr><td>kredsløb, bane</td><td>orbit</td><td>undvigelseshastighed</td><td>escape speed</td></tr>
+<tr><td>brændpunkt</td><td>focus (of an ellipse)</td><td>den halve storakse</td><td>semi-major axis</td></tr>
+<tr><td>sort hul</td><td>black hole</td><td>satellit</td><td>satellite</td></tr>
+</table>
+
+<h3>More Danish words: electromagnetism and the exam</h3>
+<table class="lk">
+<thead><tr><th>Danish</th><th>English</th><th>Danish</th><th>English</th></tr></thead>
+<tr><td>ladning, punktladning</td><td>charge, point charge</td><td>elementarladning</td><td>elementary charge</td></tr>
+<tr><td>elektrisk felt, feltstyrke</td><td>electric field, field strength</td><td>feltlinjer</td><td>field lines</td></tr>
+<tr><td>ladningstæthed</td><td>charge density</td><td>leder / isolator</td><td>conductor / insulator</td></tr>
+<tr><td>potentiel energi</td><td>potential energy</td><td>potential, potentialforskel</td><td>potential, potential difference</td></tr>
+<tr><td>spænding</td><td>voltage</td><td>strøm, strømstyrke</td><td>current</td></tr>
+<tr><td>strømtæthed</td><td>current density</td><td>drifthastighed</td><td>drift velocity</td></tr>
+<tr><td>modstand, resistans</td><td>resistance (modstand also: resistor)</td><td>resistivitet / ledningsevne</td><td>resistivity / conductivity</td></tr>
+<tr><td>effekt</td><td>power</td><td>tværsnit(sareal)</td><td>cross-section (area)</td></tr>
+<tr><td>magnetfelt</td><td>magnetic field</td><td>magnetisk kraft, Lorentzkraften</td><td>magnetic force, Lorentz force</td></tr>
+<tr><td>strømførende ledning</td><td>current-carrying wire</td><td>magnetisk dipolmoment</td><td>magnetic dipole moment</td></tr>
+<tr><td>højrehåndsreglen</td><td>right-hand rule</td><td>Hall-sonde, Hall-potentialet</td><td>Hall probe, Hall voltage</td></tr>
+<tr><td>massespektrometer</td><td>mass spectrometer</td><td>spole, solenoide</td><td>coil, solenoid</td></tr>
+<tr><td>vikling</td><td>turn, winding</td><td>kerne</td><td>core</td></tr>
+<tr><td>permeabilitet, susceptibilitet</td><td>permeability, susceptibility</td><td>para-, dia-, ferromagnetisme</td><td>para-, dia-, ferromagnetism</td></tr>
+<tr><td>induktion</td><td>induction</td><td>magnetisk flux</td><td>magnetic flux</td></tr>
+<tr><td>elektromotorisk kraft (emf)</td><td>electromotive force</td><td>induceret strøm</td><td>induced current</td></tr>
+<tr><td>generator, elektromotor</td><td>generator, electric motor</td><td>jævnstrømsmotor / induktionsmotor</td><td>DC motor / induction motor</td></tr>
+<tr><td>stator, rotor, kommutator</td><td>stator, rotor, commutator</td><td>batteri</td><td>battery</td></tr>
+<tr><td>Hvilke af følgende udsagn er korrekte?</td><td>Which of the following statements are correct?</td><td>Ved ikke</td><td>Don't know</td></tr>
+<tr><td>[Fortsættelse af foregående spørgsmål]</td><td>[Continuation of the previous question]</td><td>Besvarelsen bedømmes som en helhed</td><td>The answers are assessed as a whole</td></tr>
+<tr><td>Alle hjælpemidler er tilladt</td><td>All aids are allowed</td><td>udsagn</td><td>statement</td></tr>
+</table>
+
+<h2 id="lookup-before">Before you hand in</h2>
+<p>Keep the last 15–20 minutes for this list.</p>
+<ol>
+<li><b>Every question answered?</b> From December 2024 on a wrong answer costs nothing, so leave nothing blank. If your front page says wrong answers are deducted (2017, summer 2024), pick "Don't know" instead of a wild guess.</li>
+<li><b>Multi-answer questions:</b> did you read every option? "Which statements are correct" often has two or three correct ones. Tick the ones you are sure of.</li>
+<li><b>Continuation questions:</b> does part 2 use your answer from part 1? If you changed part 1, check part 2 again.</li>
+<li><b>Units:</b> everything in SI before you calculated (km/h, L, cm², mm², g, kJ, μC, g/mol). Is the result in the unit the options use (kJ or J, μT or T, km or m)?</li>
+<li><b>Temperatures</b> in kelvin in \(pV = nRT\), Carnot, \(T^4\), \(Q/T\) and any ratio \(T_2/T_1\).</li>
+<li><b>Angles:</b> was Python/the calculator in radians when you meant degrees? <code>np.sin</code> needs radians: <code>np.sin(np.radians(30))</code>.</li>
+<li><b>Signs:</b> W by or on the gas? Q in or out? Direction of a force on a negative charge flipped?</li>
+<li><b>Size check:</b> is the answer reasonable? A car at 300 m/s, a pot that takes 3 seconds to boil, an efficiency above the Carnot value or above 1, or a COP below 1 for a heat pump means a mistake.</li>
+<li><b>Options close together:</b> they differ by typical mistakes (a factor 2, \(\pi\), \(\sqrt2\), °C vs K, the other root). Recompute the one you chose with more digits.</li>
+<li><b>Uncertainty answers:</b> uncertainty with 1 digit (2 if it starts with 1–3), value rounded to the same decimal place.</li>
+<li><b>The first question</b> in a two-language exam may only ask which language you answer in (June 2025). Answer it.</li>
+<li>Submit on the hand-in page, and check that the hand-in is registered before the time runs out.</li>
+</ol>
+
+<h2 id="lookup-mistakes">Common mistakes</h2>
+<p>The wrong options in the exams are built from these mistakes. Each item says what goes wrong and how to avoid it.</p>
+
+<h3>Thermodynamics: signs</h3>
+<ul>
+<li><b>W is the work done by the gas.</b> The course (and the booklet) writes \(\Delta E = Q - W\). Expansion: \(W > 0\). Compression: \(W &lt; 0\). Some books, and chemistry, use the work done <em>on</em> the gas, \(\Delta E = Q + W\). Do not mix them.</li>
+<li><b>Q is heat into the gas.</b> Heat given off is negative. In the lectures \(Q_C &lt; 0\) for an engine, so \(e = 1 + Q_C/Q_H\). The booklet uses magnitudes, \(e = 1 - Q_C/Q_H\). If you write \(1 - Q_C/Q_H\) with a negative \(Q_C\) you get \(e > 1\).</li>
+<li><b>A cycle has \(\Delta E = 0\)</b>, so the net \(Q\) equals the net \(W\), the area inside the loop. Clockwise in the pV-diagram: an engine (\(W > 0\)). Counter-clockwise: a refrigerator or heat pump.</li>
+<li><b>Isothermal does not mean \(Q = 0\).</b> \(\Delta E = 0\), so \(Q = W\). Adiabatic means \(Q = 0\), and the temperature changes.</li>
+<li><b>\(\Delta E = nC_V\Delta T\) holds for every process</b> of an ideal gas, also an isobaric one. \(Q = nC_p\Delta T\) holds only at constant pressure.</li>
+<li><b>Diatomic gases</b> (N₂, O₂, air) have \(C_V = \tfrac52R\) and \(\gamma = 1.4\), not \(\tfrac32R\).</li>
+<li><b>The COP of a heat pump is \(K_P = K_R + 1\)</b>, and it is always at least 1. An efficiency is always below 1 and below \(1 - T_C/T_H\).</li>
+<li><b>Entropy of a gas compressed slowly at constant T falls</b> (\(Q &lt; 0\)). The surroundings gain the same amount, so the universe's entropy is unchanged. Only an irreversible process increases it.</li>
+</ul>
+
+<h3>°C or K</h3>
+<ul>
+<li>Differences: 1 °C = 1 K, so \(Q = mc\Delta T\), \(\Delta L = \alpha L\Delta T\) and \(P = kA\Delta T/L\) work with °C.</li>
+<li>Absolute temperatures: always K in \(pV = nRT\), \(v_\text{rms}\), Carnot formulas, \(\sigma T^4\), \(\Delta S = Q/T\) and \(V_1/T_1 = V_2/T_2\).</li>
+</ul>
+<div class="example"><p class="h">Example: Carnot efficiency between 20 °C and 100 °C</p>
+<p>Wrong: \(1 - 20/100 = 0.80\). Right: \(1 - 293.15/373.15 = 0.214\).</p>
+<p class="answer">e = 21 %, not 80 %</p></div>
+
+<h3>Degrees or radians</h3>
+<ul>
+<li>Python's <code>np.sin</code>, <code>np.cos</code> and most calculators in "RAD" mode take radians. \(\sin(30)\) in radians is \(-0.988\), not 0.5.</li>
+<li>\(v = r\omega\), \(s = r\theta\), \(a_\text{tan} = r\alpha\) and \(\omega = 2\pi f\) need angles in radians and \(\omega\) in rad/s. Convert rpm: multiply by \(2\pi/60\).</li>
+<li>The small-angle approximation \(\sin\theta \approx \theta\) needs \(\theta\) in radians and works only for small angles (not 45°).</li>
+</ul>
+
+<h3>Mass and weight</h3>
+<ul>
+<li>Mass (kg) is the amount of matter; weight \(w = mg\) (N) is a force. "A 70 kg person" weighs \(70\cdot9.82 = 687\) N. A bathroom scale shows the normal force divided by g.</li>
+<li>The normal force is not always \(mg\): on a slope it is \(mg\cos\theta\), in an accelerating elevator \(m(g + a)\), and an extra push or pull at an angle changes it.</li>
+<li>In Danish, <i>vægt</i> often means mass in daily speech, and <i>tyngdekraft</i> is the weight.</li>
+</ul>
+
+<h3>Mechanics</h3>
+<ul>
+<li>"Centripetal force" is not an extra force in the diagram. It is the net of the real forces (tension, gravity, normal force, friction) towards the centre.</li>
+<li>Static friction is <em>at most</em> \(\mu_sn\); it is only equal to that when the box is about to slide.</li>
+<li>The range formula \(R = v_0^2\sin2\theta/g\) only works when the projectile lands at the launch height.</li>
+<li>At the top of a throw, \(v_y = 0\) but \(a = g\) downwards, not zero.</li>
+<li>Choose the sign of g with your axis: with y up, \(a = -g\).</li>
+<li>A completely inelastic collision conserves momentum but <em>not</em> kinetic energy. For a "bullet into a pendulum", use momentum in the collision and energy only after it.</li>
+<li>Momentum is a vector. A ball bouncing back has \(\Delta p = m(v_1 + v_2)\), not \(m(v_1 - v_2)\).</li>
+<li>Parallel-axis theorem: start from \(I_\text{cm}\), not from the moment of inertia about some other axis.</li>
+<li>Rolling bodies have both \(\tfrac12Mv^2\) and \(\tfrac12I\omega^2\). Forgetting the rotation gives too large a speed.</li>
+<li>Torque in N·m is not energy in J, even though the units are the same.</li>
+<li>Uncertainties: \(x - y\) has \(\delta = \sqrt{\delta x^2 + \delta y^2}\), not \(\delta x - \delta y\). A quantity used twice (like \(L^2\) or the same L in two places) is dependent: use \(2\delta L/L\).</li>
+</ul>
+
+<h3>Gravitation</h3>
+<ul>
+<li>r is from the centre of the planet: \(r = R + h\), not h.</li>
+<li>\(U = mgh\) is only for heights much smaller than the radius. For satellites and escape, use \(U = -GMm/r\).</li>
+<li>The orbiting mass cancels in orbit speed, period and escape speed.</li>
+<li>Kepler's third law needs the period in seconds and gives r in metres. 1039 days = \(1039\cdot86\,400\) s.</li>
+</ul>
+
+<h3>Electromagnetism</h3>
+<ul>
+<li>The electron has charge \(-e\). The force \(q\vec v\times\vec B\) and \(q\vec E\) point opposite to the result for a positive charge.</li>
+<li>\(k_e = 1/(4\pi\epsilon_0)\). Do not put \(\epsilon_0\) where \(k_e\) belongs.</li>
+<li>One charged plane gives \(\sigma/2\epsilon_0\); two oppositely charged plates give \(\sigma/\epsilon_0\) between them.</li>
+<li>Potential and potential energy are scalars: add them with signs. Fields and forces are vectors: add components.</li>
+<li>Wire cross-section from a diameter: \(A = \pi d^2/4\), not \(\pi d^2\). Doubling d quarters R.</li>
+<li>Straight wire \(B = \mu_0I/(2\pi r)\); centre of a loop \(B = \mu_0I/(2R)\). Do not swap them.</li>
+<li>The magnetic force does no work: it changes direction, never speed.</li>
+<li>Flux \(\Phi = BA\cos\theta\) uses the angle to the <em>normal</em> of the surface. A loop parallel to B has \(\Phi = 0\).</li>
+<li>The induced emf depends on how fast the flux <em>changes</em>, not on its size. At the moment B is largest (\(dB/dt = 0\)) the induced current is zero.</li>
+<li>Lenz's law: the induced field opposes the <em>change</em> of the flux, not the field itself. If the flux is falling, the induced field points the same way as the external field.</li>
+</ul>
+
+<h3>Units and numbers</h3>
+<ul>
+<li>Molar mass in g/mol must be divided by 1000 in \(v_\text{rms} = \sqrt{3RT/M}\).</li>
+<li>Specific heat c is per kg (use m); molar heat capacity C is per mol (use n). n (moles) and N (molecules) differ by \(N_A\).</li>
+<li>\(\ln\) in \(nRT\ln(V_2/V_1)\) is the natural log, <code>np.log</code>, not <code>np.log10</code>.</li>
+<li>Litres to m³ (×10⁻³), cm² to m² (×10⁻⁴), mm² to m² (×10⁻⁶), km/h to m/s (÷3.6), μC to C (×10⁻⁶).</li>
+</ul>

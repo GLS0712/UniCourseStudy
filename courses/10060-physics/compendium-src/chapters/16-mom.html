@@ -1,0 +1,131 @@
+<h1 id="mom">Momentum and collisions</h1>
+<p>This chapter covers spring lecture 10, "Stød og impulsbevarelse" (collisions and conservation of momentum, textbook ch. 9). Energy is the right tool when you know the forces along a path; momentum is the right tool for short, violent events (collisions, explosions, kicks) where the forces are unknown but act for a short time and come in action–reaction pairs.</p>
+
+<h2 id="mom-momentum">Momentum and Newton's second law</h2>
+<p>The <b>momentum</b> (impuls, bevægelsesmængde) of a body is mass times velocity. It is a <b>vector</b> with the direction of the velocity:</p>
+<div class="formula">\[ \vec p = m\vec v, \qquad [p] = \text{kg·m/s}, \qquad K = \frac{p^2}{2m} \]</div>
+<p>The last formula follows from \(K = \tfrac12mv^2 = (mv)^2/(2m)\). It is the key to "who gets more kinetic energy" questions: for the same size of momentum, the <b>lighter</b> body has more kinetic energy.</p>
+<p>Newton actually wrote his second law with momentum: the net force is the rate of change of momentum.</p>
+<div class="formula">\[ \sum\vec F = \frac{d\vec p}{dt} \qquad (= m\vec a \text{ when m is constant}) \]</div>
+<table>
+<tr><th>Danish</th><th>English</th><th>Quantity</th></tr>
+<tr><td>Impuls / bevægelsesmængde</td><td>Momentum</td><td>\(\vec p = m\vec v\)</td></tr>
+<tr><td>Kraftens impuls (impulsændring)</td><td>Impulse</td><td>\(\vec J = \Delta\vec p = \int_{t_1}^{t_2}\vec F(t)\,dt\)</td></tr>
+</table>
+<div class="note"><p><b>Language trap.</b> Danish "impuls" means <b>momentum</b>, not impulse. English "impulse" is "kraftens impuls". Notation: index 1 = before, 2 = after, letters for the bodies: \(p_{B2} = m_Bv_{B2}\) is the momentum of B after.</p></div>
+<div class="example"><p class="h">Quiz: which boxes have the same momentum as 4 kg at 6 m/s to the right? (lecture 10)</p>
+<p>The blue box has \(p = 4\cdot 6 = 24\) kg·m/s to the right. A: 4 kg at 6 m/s to the left: same size, wrong direction. B: 2 kg at 12 m/s right: 24 kg·m/s right. C: 1 kg at 12 m/s left: 12, wrong way. D: 1 kg at 12 m/s right: only 12. E: 8 kg at 3 m/s right: 24 right.</p>
+<p class="answer">B and E (momentum is a vector: direction matters)</p></div>
+
+<h2 id="mom-impulse">Impulse and average force</h2>
+<p>Integrate \(\sum\vec F = d\vec p/dt\) over the time of a collision. The result is the <b>impulse–momentum theorem</b>:</p>
+<div class="formula">\[ \vec J = \int_{t_1}^{t_2}\Big(\sum\vec F(t)\Big)dt = \Delta\vec p = \vec p_2 - \vec p_1, \qquad \vec F_\text{av}\,\Delta t = \Delta\vec p \]</div>
+<p>The impulse is the area under the F–t curve. The average force is the constant force with the same area over the same time. For a given change in momentum, a <b>longer</b> collision time gives a <b>smaller</b> average force: that is how airbags, crumple zones, bending your knees when landing, and "giving" with your hands when catching a ball work.</p>
+<div class="example"><p class="h">Quiz: crash test into a wall or into gelatine (lecture 10)</p>
+<p>A car is stopped from 90 km/h either by a wall or by a giant tub of gelatine. In both cases \(\Delta p = 0 - mv\), so the impulse is the same. The gelatine stops it over a longer time, so the average force is smaller.</p>
+<p class="answer">Same impulse in both cases (option C)</p></div>
+<div class="example"><p class="h">Example: ball against a wall (lecture 10)</p>
+<p>A 0.40 kg ball hits a wall at \(v_1 = -30\) m/s and bounces back at \(v_2 = +20\) m/s; contact time 0.01 s. \(\Delta p = m(v_2 - v_1) = 0.40\,(20 - (-30)) = 20\) kg·m/s. \(F_\text{av} = 20/0.01\).</p>
+<p class="answer">F_av = 2000 N, away from the wall</p></div>
+<div class="example"><p class="h">Example: average force on a bouncing ball (lecture 10 card)</p>
+<p>A 0.16 kg ball hits a wall at 30 m/s and bounces straight back at 25 m/s; contact 2.0 ms. The velocity changes sign, so the speeds <b>add</b>: \(|\Delta p| = 0.16\,(30 + 25) = 8.8\) kg·m/s. \(F = 8.8/0.0020\).</p>
+<p class="answer">F = 4400 N</p></div>
+<div class="note"><p><b>Sign trap.</b> For a bounce, \(|\Delta v| = v_1 + v_2\), not \(v_1 - v_2\). Choose an axis and give each velocity its sign before subtracting.</p></div>
+<h3 id="mom-impulse-2d">Impulse in 2D: work component by component</h3>
+<div class="example"><p class="h">Example: football kick (lecture 10)</p>
+<p>A 0.40 kg ball comes in at 20 m/s along −x and leaves at 30 m/s at 45° above +x; contact 0.01 s.</p>
+<p>\(F_x = m(v_{2x} - v_{1x})/\Delta t = 0.40\,(30\cos 45° + 20)/0.01 = 1649\) N.<br>
+\(F_y = m(v_{2y} - v_{1y})/\Delta t = 0.40\,(30\sin 45° - 0)/0.01 = 849\) N.<br>
+\(F = \sqrt{1649^2 + 849^2} = 1854\) N at \(\arctan(849/1649) = 27.2°\) above +x.</p>
+<p class="answer">F_av ≈ 1.85 kN at 27° above the horizontal</p></div>
+<div class="example"><p class="h">Quiz: Wozniacki's return (lecture 10)</p>
+<p>A 58 g tennis ball arrives at 16 m/s, moving down to the left at 30° below the horizontal, and leaves horizontally to the right at 24 m/s; contact 0.004 s.</p>
+<p>Before: \(v_{1x} = -16\cos 30° = -13.86\) m/s, \(v_{1y} = -16\sin 30° = -8.0\) m/s. After: \(v_{2x} = 24\), \(v_{2y} = 0\).<br>
+\(F_x = 0.058\,(24 + 13.86)/0.004 = 549\) N, \(F_y = 0.058\,(0 + 8.0)/0.004 = 116\) N.</p>
+<p class="answer">F_av,x ≈ 0.5 kN, F_av,y ≈ 0.1 kN (option A)</p></div>
+<h3 id="mom-dk-dp">Change in momentum vs change in kinetic energy</h3>
+<p>The two theorems look alike but integrate the force over different things:</p>
+<div class="formula">\[ K_2 = K_1 + \int_{x_1}^{x_2}F(x)\,dx \quad\text{(force over distance)}, \qquad \vec p_2 = \vec p_1 + \int_{t_1}^{t_2}\vec F\,dt \quad\text{(force over time)} \]</div>
+<p>Catching balls: a light fast ball and a heavy slow ball with the same momentum need the same impulse to stop, but the light one has more kinetic energy (\(K = p^2/2m\)), so it needs more work, i.e. a longer stopping distance for the same force.</p>
+
+<h2 id="mom-conservation">Conservation of momentum</h2>
+<p>Consider two bodies A and B that push on each other (internal forces) and maybe feel external forces. By Newton's third law \(\vec F_{AB} = -\vec F_{BA}\), so the internal forces cancel in the total momentum:</p>
+<div class="formula">\[ \frac{d}{dt}(\vec p_A + \vec p_B) = \vec F_{BA} + \vec F_{AB} + \sum\vec F_\text{ext} = \sum\vec F_\text{ext} \]</div>
+<div class="formula">\[ \sum\vec F_\text{ext} = 0 \;\Longrightarrow\; \vec p_{A1} + \vec p_{B1} = \vec p_{A2} + \vec p_{B2} \]</div>
+<p><b>The total momentum of a system is conserved if there is no net external force on it.</b> In a collision the internal forces are huge and short, so external forces like gravity or friction can be neglected during the impact: momentum is conserved in <b>every</b> collision and explosion, elastic or not. It is a vector law: conserve each component separately.</p>
+<div class="example"><p class="h">Quiz: rifle recoil (lecture 10)</p>
+<p>A 3.00 kg rifle fires a 5.00 g bullet at 300 m/s. Total momentum before = 0, so after: \(m_Rv_R + m_Bv_B = 0\).</p>
+<p>\(v_R = -\dfrac{0.00500\cdot 300}{3.00} = -0.500\) m/s. \(K_B = \tfrac12\cdot 0.00500\cdot 300^2 = 225\) J, \(K_R = \tfrac12\cdot 3.00\cdot 0.500^2 = 0.375\) J.</p>
+<p class="answer">v_R = −0.5 m/s, K_B = 225 J, K_R = 0.375 J (option D)</p></div>
+<p>The kinetic energies are very different although the momenta are equal and opposite: \(K = p^2/2m\), and the bullet is 600 times lighter, so it gets 600 times the kinetic energy.</p>
+<h3 id="mom-explosion">Explosions and springs pushing bodies apart</h3>
+<p>Whenever two bodies start at rest and push apart (spring, explosion, recoil, nuclear reaction), the momenta are <b>equal and opposite</b>: \(m_Av_A = -m_Bv_B\). The speeds are inversely proportional to the masses, and so are the kinetic energies: \(K_A/K_B = m_B/m_A\).</p>
+<div class="example"><p class="h">Exam type: spring between two blocks (June 2025, Q11)</p>
+<p>A compressed spring pushes apart blocks A (2.00 kg) and B (6.00 kg) from rest; B moves off at 1.00 m/s. Total momentum stays zero: \(2.00\,v_A = -6.00\cdot 1.00\).</p>
+<p class="answer">v_A = 3.00 m/s, opposite to B</p></div>
+<div class="example"><p class="h">Exam type: masses M and 2M (May 2017, Q6)</p>
+<p>A spring between M and 2M at rest is released. Both get the same size of momentum p. \(K_M = p^2/(2M)\) and \(K_{2M} = p^2/(4M)\), so M gets twice the kinetic energy of 2M.</p>
+<p class="answer">Same size of momentum; M gets more kinetic energy</p></div>
+<div class="example"><p class="h">Exam type: fusion products (June 2025, Q12)</p>
+<p>A helium nucleus (mass 4m) and a neutron (m) fly apart from rest. Kinetic energy is inversely proportional to mass: \(K_\text{He}/K_n = m/4m = 1/4\). Of the total: helium \(1/5 = 20\,\%\), neutron \(4/5 = 80\,\%\).</p>
+<p class="answer">Helium 20 %, neutron 80 %</p></div>
+
+<h2 id="mom-collisions">Types of collisions</h2>
+<p>Momentum is conserved in all collisions (stød). They differ in what happens to the kinetic energy:</p>
+<table>
+<tr><th>Type</th><th>Momentum</th><th>Kinetic energy</th><th>Extra condition</th></tr>
+<tr><td>Elastic (elastisk stød)</td><td>conserved</td><td>conserved</td><td>relative velocity reverses: \(v_{B2} - v_{A2} = -(v_{B1} - v_{A1})\)</td></tr>
+<tr><td>Inelastic (uelastisk stød)</td><td>conserved</td><td>partly lost (heat, deformation, sound)</td><td>—</td></tr>
+<tr><td>Completely inelastic (fuldstændig uelastisk)</td><td>conserved</td><td>maximum loss allowed by momentum conservation</td><td>the bodies stick: common velocity after</td></tr>
+</table>
+<div class="note"><p><b>Common mistake.</b> "Momentum is lost in an inelastic collision": false. Kinetic energy is lost; momentum never is (with no external force). Conversely, a "√" formula like \(v = v_1\sqrt{m/(m+M)}\) comes from conserving kinetic energy in a sticking collision, which is wrong.</p></div>
+
+<h2 id="mom-inelastic">Completely inelastic collisions</h2>
+<p>The bodies stick together (Velcro in the lecture's figure) and move with one velocity v. Momentum conservation alone gives v:</p>
+<div class="formula">\[ m_Av_{A1} + m_Bv_{B1} = (m_A + m_B)\,v \quad\Longrightarrow\quad v = \frac{m_Av_{A1} + m_Bv_{B1}}{m_A + m_B} \]</div>
+<p>This is the velocity of the centre of mass, which a collision cannot change. The kinetic energy lost is \(\Delta K = K_1 - K_2\). If B is at rest: \(K_2/K_1 = m_A/(m_A + m_B)\).</p>
+<div class="example"><p class="h">Exam type: spaceship docking (December 2024, Q8)</p>
+<p>A 7500 kg spaceship at 10 km/h docks with a resting 30 000 kg space station. \(v = \dfrac{7500\cdot 10}{7500 + 30\,000} = \dfrac{75\,000}{37\,500}\). Units can stay in km/h, since both sides have the same unit.</p>
+<p class="answer">v = 2.0 km/h</p></div>
+<div class="example"><p class="h">Example: kinetic energy lost when two carts stick (lecture 10 card)</p>
+<p>A 1.0 kg cart at 4.0 m/s hits a resting 3.0 kg cart and they stick. \(v = 1.0\cdot 4.0/4.0 = 1.0\) m/s. \(K_1 = \tfrac12\cdot 1.0\cdot 4.0^2 = 8.0\) J, \(K_2 = \tfrac12\cdot 4.0\cdot 1.0^2 = 2.0\) J.</p>
+<p class="answer">ΔK = 6.0 J lost (75 %)</p></div>
+<div class="example"><p class="h">Exam type: head-on sticking collision (May 2017, Q7)</p>
+<p>Mass m moving right at u hits mass 4m moving left at u; they stick. \(p = mu - 4mu = -3mu\), so \(v = -3mu/5m = -3u/5\).</p>
+<p>\(K_\text{before} = \tfrac12mu^2 + \tfrac12(4m)u^2 = 2.5\,mu^2\). \(K_\text{after} = \tfrac12(5m)(3u/5)^2 = 0.9\,mu^2\). Ratio \(0.9/2.5\).</p>
+<p class="answer">K_after/K_before = 9/25</p></div>
+<div class="example"><p class="h">Example: the ballistic pendulum (lecture 10)</p>
+<p>A bullet (\(m_B\)) hits a hanging wooden block (\(m_W\)) and sticks; the block swings up a height y. Two steps, two different laws:</p>
+<p>1. Collision (short, completely inelastic): momentum: \(m_Bv_1 = (m_B + m_W)v_2\).<br>
+2. Swing (only gravity does work): energy: \(\tfrac12(m_B + m_W)v_2^2 = (m_B + m_W)gy\), so \(v_2 = \sqrt{2gy}\).</p>
+<p>So \(v_1 = \dfrac{m_B + m_W}{m_B}\sqrt{2gy}\). With the textbook numbers \(m_B = 5.00\) g, \(m_W = 2.00\) kg, \(y = 3.00\) cm: \(v_2 = \sqrt{2\cdot 9.82\cdot 0.0300} = 0.768\) m/s and \(v_1 = (2.005/0.005)\cdot 0.768 = 308\) m/s. Only \(m_B/(m_B + m_W) = 0.25\,\%\) of the bullet's kinetic energy survives the collision.</p>
+<p class="answer">v₁ ≈ 308 m/s</p></div>
+<div class="note"><p><b>Do not use energy conservation across the impact.</b> Use momentum for the collision, then energy for the swing afterwards.</p></div>
+
+<h2 id="mom-elastic">Elastic collisions in 1D</h2>
+<p>In an elastic collision (e.g. two carts with a spring bumper) both momentum and kinetic energy are conserved:</p>
+<div class="formula">\[ m_Av_{A1} + m_Bv_{B1} = m_Av_{A2} + m_Bv_{B2} \]
+\[ v_{B2} - v_{A2} = -(v_{B1} - v_{A1}) \]</div>
+<p>The second line replaces the energy equation (it follows from combining the two conservation laws and is linear, so much easier): the relative velocity has the same size but opposite sign after the collision. Solving both gives</p>
+<div class="formula">\[ v_{A2} = \frac{(m_A - m_B)v_{A1} + 2m_Bv_{B1}}{m_A + m_B}, \qquad v_{B2} = \frac{(m_B - m_A)v_{B1} + 2m_Av_{A1}}{m_A + m_B} \]</div>
+<h3 id="mom-elastic-cm">Shortcut: reflect around the centre-of-mass velocity</h3>
+<p>In the frame moving with the centre of mass, an elastic collision just reverses both velocities. Back in the lab frame:</p>
+<div class="formula">\[ v_\text{cm} = \frac{m_Av_{A1} + m_Bv_{B1}}{m_A + m_B}, \qquad v_2 = 2v_\text{cm} - v_1 \text{ for each body} \]</div>
+<div class="example"><p class="h">Exam type: elastic head-on collision (August 2017, Q8)</p>
+<p>m moves right at u, 4m moves left at u, elastic. \(v_\text{cm} = (mu - 4mu)/5m = -3u/5\).<br>
+\(v_A = 2(-3u/5) - u = -11u/5\), \(v_B = 2(-3u/5) - (-u) = -u/5\).</p>
+<p>Check energy: before \(\tfrac12mu^2 + 2mu^2 = 2.5\,mu^2\); after \(\tfrac12m(11u/5)^2 + \tfrac12(4m)(u/5)^2 = (121 + 4)/50\,mu^2 = 2.5\,mu^2\). ✓</p>
+<p class="answer">v_A = −11u/5, v_B = −u/5</p></div>
+<p>Special cases: equal masses exchange velocities (Newton's cradle); a light body bouncing off a very heavy resting one reverses its velocity; a heavy body hitting a light resting one carries on almost unchanged and the light one flies off at nearly \(2v\).</p>
+<h3 id="mom-billiards">Billiards: elastic collision in 2D</h3>
+<p>Ball A hits an identical resting ball B elastically. Momentum: \(\vec v_{A1} = \vec v_{A2} + \vec v_{B2}\). Energy: \(v_{A1}^2 = v_{A2}^2 + v_{B2}^2\). Squaring the first and comparing gives \(\vec v_{A2}\cdot\vec v_{B2} = 0\): either one velocity is zero (head-on: A stops, B moves on) or <b>the two balls leave at 90°</b>. In real billiards the angle is a bit less than 90°, because the collision is not perfectly elastic and the balls roll and rub on the table.</p>
+
+<h2 id="mom-cm">Centre of mass</h2>
+<p>The <b>centre of mass</b> (massemidtpunkt, tyngdepunkt) is the mass-weighted average position:</p>
+<div class="formula">\[ x_\text{cm} = \frac{m_1x_1 + m_2x_2}{m_1 + m_2}, \qquad \vec r_\text{cm} = \frac{\sum m_i\vec r_i}{\sum m_i} \]</div>
+<p>It lies closer to the heavier mass, not halfway. For a homogeneous symmetric body it is at the geometric centre (cube, sphere, cylinder) or on the symmetry axis; it need not be inside the body (a donut, a high jumper arching over the bar).</p>
+<p>Differentiating gives the total momentum: \(\vec P = \sum m_i\vec v_i = M\vec v_\text{cm}\), and \(M\vec a_\text{cm} = \sum\vec F_\text{ext}\). The centre of mass moves as if all mass and all external forces were at that point. With no external force, \(\vec v_\text{cm}\) is constant, even during collisions and explosions; that is why the sticking velocity in a completely inelastic collision equals \(v_\text{cm}\).</p>
+<div class="example"><p class="h">Example: two masses</p>
+<p>1.0 kg at x = 0 and 3.0 kg at x = 2.0 m: \(x_\text{cm} = (1.0\cdot 0 + 3.0\cdot 2.0)/4.0 = 1.5\) m, three quarters of the way to the heavy mass.</p>
+<p class="answer">x_cm = 1.5 m</p></div>
+<div class="tip"><p><b>Which tool when.</b> Short impact or explosion: momentum, always. Did they stick? Completely inelastic, one common velocity. "Elastic" in the text: also conserve K (or use \(v_2 = 2v_\text{cm} - v_1\)). Force or time of an impact: \(F_\text{av}\Delta t = \Delta p\). Something happens after the impact (swing, slide): switch to energy for that part.</p></div>

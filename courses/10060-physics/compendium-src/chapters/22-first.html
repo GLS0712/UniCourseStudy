@@ -1,0 +1,142 @@
+<h1 id="first">First law of thermodynamics</h1>
+<p>This chapter covers fall lecture 3 (<i>termodynamikkens første hovedsætning</i>) and the matching parts of the repetitions (lecture 5a and 13): work done by a gas, internal energy, the first law, the two heat capacities \(C_V\) and \(C_p\), and the four standard processes. The table in <a href="#first-table">the process table</a> is the single most used thing in the thermodynamics exam questions.</p>
+
+<h2 id="first-systems">Systems, variables and processes</h2>
+<p>A <b>thermodynamic system</b> is the part of the world we look at (the gas in a cylinder); everything else is the <b>surroundings</b> (<i>omgivelserne</i>).</p>
+<table>
+<tr><th>System</th><th>Exchanges energy?</th><th>Exchanges matter?</th><th>Example</th></tr>
+<tr><td>Open</td><td>yes</td><td>yes</td><td>a pot of boiling water without a lid</td></tr>
+<tr><td>Closed</td><td>yes</td><td>no</td><td>gas in a cylinder with a piston</td></tr>
+<tr><td>Isolated</td><td>no</td><td>no</td><td>an ideal thermos flask, a calorimeter</td></tr>
+</table>
+<p><b>State variables</b> (<i>tilstandsvariable</i>) describe the state right now and do not care how it got there: \(p\), \(V\), \(T\), \(n\), the internal energy \(E\), and (next chapter) the entropy \(S\). For a closed system they are linked by an <b>equation of state</b> \(f(p,V,T) = 0\), for an ideal gas \(pV = nRT\).</p>
+<p><b>Heat \(Q\) and work \(W\) are not state variables.</b> They describe a <b>process</b>, a change from one state to another, and depend on the path taken. A gas "has" a temperature and an internal energy, but it does not "have" a heat or a work.</p>
+<p>A <b>quasi-static</b> process is so slow that the gas is in equilibrium all the time, so \(p\), \(V\) and \(T\) are defined along the way and the process can be drawn as a curve in a \(pV\)-diagram. All the processes in this chapter are assumed quasi-static.</p>
+
+<h2 id="first-work">Work done by a gas</h2>
+<p>A gas pushes a piston of area \(A\) with force \(F = pA\). When the piston moves \(dx\), the gas does work \(dW = F\,dx = pA\,dx = p\,dV\). In total</p>
+<div class="formula">\[ W = \int F\,dx = \int_{V_1}^{V_2} p\,dV \]</div>
+<p>\(W\) is the work done <b>by the system on the surroundings</b>. It is positive when the gas expands (\(V_2 > V_1\)), negative when it is compressed, and zero when the volume does not change.</p>
+<p><b>Graphically</b>, \(W\) is the <b>area under the curve</b> in a \(pV\)-diagram, counted positive when the process goes to the right (expansion) and negative when it goes to the left.</p>
+<h3 id="first-path">Work depends on the path</h3>
+<figure><svg width="330" height="210" viewBox="0 0 330 210" font-family="sans-serif" font-size="11">
+<line x1="40" y1="190" x2="310" y2="190" stroke="#333"/><line x1="40" y1="190" x2="40" y2="15" stroke="#333"/>
+<text x="300" y="205">V</text><text x="28" y="20">p</text>
+<polyline points="80,40 92,57 105,70 118,81 130,90 142,98 155,104 168,110 180,115 192,119 205,123 218,127 230,130" fill="none" stroke="#c0392b" stroke-width="2"/>
+<polyline points="80,40 230,40 230,130" fill="none" stroke="#1f5f99" stroke-width="2"/>
+<polyline points="80,40 80,130 230,130" fill="none" stroke="#2e8b57" stroke-width="2" stroke-dasharray="5,3"/>
+<circle cx="80" cy="40" r="3"/><circle cx="230" cy="130" r="3"/><circle cx="230" cy="40" r="3"/><circle cx="80" cy="130" r="3"/>
+<text x="66" y="38">1</text><text x="236" y="38">3</text><text x="236" y="134">2</text><text x="66" y="134">4</text>
+<text x="140" y="34" fill="#1f5f99">isobaric</text><text x="236" y="90" fill="#1f5f99">isochoric</text>
+<text x="128" y="82" fill="#c0392b">isotherm</text><text x="120" y="145" fill="#2e8b57">4→2 isobaric</text>
+<text x="72" y="205">V₁</text><text x="222" y="205">V₂</text><text x="18" y="44">p₁</text><text x="18" y="134">p₂</text>
+</svg><figcaption>Three ways from state 1 to state 2. The work is the area under each path: largest along 1→3→2, smallest along 1→4→2, in between along the isotherm.</figcaption></figure>
+<p>All three paths start and end in the same states, but the areas differ, so the work differs:</p>
+<ul>
+<li>1→3→2: \(W = p_1(V_2 - V_1) + 0\) (isobaric, then isochoric).</li>
+<li>1→4→2: \(W = 0 + p_2(V_2 - V_1)\) (isochoric, then isobaric).</li>
+<li>1→2 along the isotherm: \(W = nRT\ln(V_2/V_1)\).</li>
+</ul>
+<p>So <b>work depends on the process, not only on the start and end states</b>. Since \(\Delta E\) is fixed by the end states, the heat \(Q = \Delta E + W\) also depends on the path.</p>
+<div class="example"><p class="h">Example: final temperature after a non-standard path (exam May 2017, Q14)</p>
+<p>\(n\) mol of ideal gas at \(p_1\), \(V_1\) expands isobarically to \(2V_1\), then along a straight line in the \(pV\)-diagram to \(3V_1\) and \(2p_1\). Final temperature?</p>
+<p>The temperature is a state variable: \(T = pV/(nR)\) holds in any equilibrium state, whatever the path. \(T_f = \dfrac{2p_1\cdot3V_1}{nR} = \dfrac{6p_1V_1}{nR}\).</p>
+<p>(Bonus: the work is the area under the path: \(p_1V_1\) for the isobar plus the trapezoid \(V_1\cdot\frac{p_1 + 2p_1}{2} = 1.5p_1V_1\), in total \(2.5p_1V_1\).)</p>
+<p class="answer">T = 6p₁V₁/(nR)</p></div>
+
+<h2 id="first-law">Internal energy and the first law</h2>
+<p>The <b>internal energy</b> (<i>indre energi</i>) \(E\) (also written \(E_\text{int}\) or \(U\)) is the total kinetic and potential energy of all the molecules. For an <b>ideal gas</b> there are no forces between the molecules, so \(E\) is only kinetic energy and by equipartition \(E = \frac{d}{2}nRT = nC_VT\). Therefore:</p>
+<div class="formula"><p>The internal energy of an ideal gas depends <b>only on its temperature</b>, not on \(p\) or \(V\):</p>
+\[ \Delta E = nC_V\Delta T \quad\text{for every process of an ideal gas} \]</div>
+<p>This holds even when the volume changes: \(C_V\) appears because it is the heat capacity that measures the change in \(E\) alone (no work), not because the process has to be isochoric.</p>
+<p>The <b>first law of thermodynamics</b> (<i>termodynamikkens første hovedsætning</i>) is energy conservation for a thermodynamic system:</p>
+<div class="formula">\[ \Delta E = Q - W \]</div>
+<ul>
+<li>\(Q\) = heat <b>added to</b> the system (positive in, negative out).</li>
+<li>\(W\) = work done <b>by</b> the system on the surroundings (positive when it expands).</li>
+</ul>
+<p>The energy of the gas changes only by heat flowing in and work going out. How fast the heat flows or how long the piston's path is does not matter, only the amounts \(Q\) and \(W\).</p>
+<div class="note"><p><b>Sign conventions differ.</b> The course (and the textbook) uses \(W\) = work done <i>by</i> the gas: \(\Delta E = Q - W\). Some books use \(W\) = work done <i>on</i> the gas and write \(\Delta U = Q + W\). When an exam says "560 J of work is done <i>on</i> the gas", then in the course's convention \(W = -560\,\text{J}\).</p></div>
+<p>For a <b>cyclic process</b> (<i>kredsproces</i>), which returns to its start state, \(\Delta E = 0\), so \(Q = W\): the net heat in equals the net work out. This is the basis of the next chapter.</p>
+<div class="example"><p class="h">Example: isobaric expansion with heat added (flashcard)</p>
+<p>A gas at a constant \(2.0\cdot10^5\,\text{Pa}\) expands from 3.0 L to 5.0 L while 1000 J of heat is added. Change in internal energy?</p>
+<p>\(W = p\Delta V = 2.0\cdot10^5\cdot2.0\cdot10^{-3} = 400\,\text{J}\). \(\Delta E = Q - W = 1000 - 400\).</p>
+<p class="answer">ΔE = 600 J</p></div>
+<div class="example long"><p class="h">Example: two paths in a pV-diagram (lecture 3)</p>
+<p>States: a \((2.0\cdot10^{-3}\,\text{m}^3,\ 3.0\cdot10^4\,\text{Pa})\), b \((2.0\cdot10^{-3},\ 8.0\cdot10^4)\), c \((5.0\cdot10^{-3},\ 3.0\cdot10^4)\), d \((5.0\cdot10^{-3},\ 8.0\cdot10^4)\). In process ab (isochoric) 150 J of heat is added, in bd (isobaric) 600 J. Find (a) \(\Delta E_{ab}\), (b) \(\Delta E_{abd}\), (c) the heat \(Q_{acd}\).</p>
+<p>(a) ab: no volume change, \(W_{ab} = 0\), so \(\Delta E_{ab} = Q_{ab} = 150\,\text{J}\).</p>
+<p>(b) bd: \(W_{bd} = p\Delta V = 8.0\cdot10^4\cdot3.0\cdot10^{-3} = 240\,\text{J}\). Along abd: \(Q = 750\,\text{J}\), \(W = 240\,\text{J}\), \(\Delta E_{abd} = 750 - 240 = 510\,\text{J}\).</p>
+<p>(c) \(\Delta E\) depends only on the end states, so \(\Delta E_{acd} = 510\,\text{J}\) too. \(W_{acd} = W_{ac} + W_{cd} = 3.0\cdot10^4\cdot3.0\cdot10^{-3} + 0 = 90\,\text{J}\). \(Q_{acd} = \Delta E + W = 510 + 90 = 600\,\text{J}\).</p>
+<p>Same start, same end, same \(\Delta E\), but different \(Q\) (750 J vs 600 J) and \(W\) (240 J vs 90 J).</p>
+<p class="answer">ΔE_ab = 150 J, ΔE_abd = 510 J, Q_acd = 600 J</p></div>
+
+<h2 id="first-cp">Heat capacities: C_p = C_V + R and γ</h2>
+<p>At <b>constant volume</b> no work is done, so all the heat goes into internal energy: \(Q = \Delta E = nC_V\Delta T\).</p>
+<p>At <b>constant pressure</b> the gas expands while it warms and does work \(W = p\Delta V = nR\Delta T\) (from \(pV = nRT\) at constant \(p\)). So more heat is needed for the same \(\Delta T\):</p>
+<p>\(Q = \Delta E + W = nC_V\Delta T + nR\Delta T = n(C_V + R)\Delta T \equiv nC_p\Delta T\)</p>
+<div class="formula">\[ C_p = C_V + R \qquad \gamma = \frac{C_p}{C_V} = 1 + \frac{R}{C_V} = 1 + \frac{2}{d} = \frac{d+2}{d} \]</div>
+<p>\(\gamma\) is the <b>ratio of heat capacities</b> (<i>varmekapacitetsforholdet</i>). With \(C_V = \frac{d}{2}R\):</p>
+<table>
+<tr><th>Gas</th><th>\(d\)</th><th>\(C_V\)</th><th>\(C_p\)</th><th>\(\gamma\)</th></tr>
+<tr><td>Monatomic</td><td>3</td><td>\(\frac32R\)</td><td>\(\frac52R\)</td><td>\(5/3 \approx 1.67\)</td></tr>
+<tr><td>Diatomic (air)</td><td>5</td><td>\(\frac52R\)</td><td>\(\frac72R\)</td><td>\(7/5 = 1.40\)</td></tr>
+</table>
+<p>Also useful: \(C_V = \dfrac{R}{\gamma - 1}\).</p>
+
+<h2 id="first-processes">The four standard processes</h2>
+<p>Four processes are worth knowing by heart. Each keeps one thing constant.</p>
+<h3 id="first-isochoric">Isochoric (constant volume, <i>isokor</i>)</h3>
+<p>\(W = \int p\,dV = 0\), so \(\Delta E = Q = nC_V\Delta T\). Example: heating a gas in a rigid bottle. In the \(pV\)-diagram a vertical line. The only process with \(W = 0\) for sure.</p>
+<h3 id="first-isobaric">Isobaric (constant pressure, <i>isobar</i>)</h3>
+<p>\(W = \int_{V_1}^{V_2}p\,dV = p(V_2 - V_1) = nR\Delta T\), \(Q = nC_p\Delta T\), \(\Delta E = nC_V\Delta T\). Example: a gas under a freely moving piston with a weight on it, or a balloon. In the \(pV\)-diagram a horizontal line.</p>
+<h3 id="first-isothermal">Isothermal (constant temperature, <i>isoterm</i>)</h3>
+<p>For an ideal gas \(\Delta E = nC_V\cdot0 = 0\), so \(Q = W\): all heat added becomes work. With \(p = nRT/V\):</p>
+<div class="formula">\[ W = \int_{V_1}^{V_2}\frac{nRT}{V}\,dV = nRT\ln\frac{V_2}{V_1} = Q \]</div>
+<p>\(pV\) is constant, so the curve is a hyperbola \(p \propto 1/V\). Example: a slow process in contact with a large reservoir.</p>
+<div class="example"><p class="h">Example: isothermal expansion (flashcard)</p>
+<p>2.0 mol of ideal gas expands isothermally at 300 K from 10 L to 30 L.</p>
+<p>\(W = nRT\ln(V_2/V_1) = 2.0\cdot8.314\cdot300\cdot\ln3 = 5480\,\text{J}\). Since \(\Delta E = 0\), the gas also takes in \(Q = 5480\,\text{J}\) of heat.</p>
+<p class="answer">W = Q = 5480 J</p></div>
+<h3 id="first-adiabatic">Adiabatic (no heat exchange, <i>adiabatisk</i>)</h3>
+<p>\(Q = 0\), so \(\Delta E = -W\): work done by the gas is paid for by its internal energy. For an ideal gas \(\Delta E = nC_V\Delta T\), so</p>
+<div class="formula">\[ W = -nC_V\Delta T = nC_V(T_1 - T_2) = \frac{1}{\gamma-1}(p_1V_1 - p_2V_2) \]</div>
+<p>(using \(nC_VT = \frac{C_V}{R}pV = \frac{pV}{\gamma-1}\)). An adiabatic <b>compression</b> (\(W &lt; 0\)) <b>heats</b> the gas; an adiabatic expansion cools it. Examples: fast processes with no time for heat to flow (a bicycle pump getting warm, the compression stroke in an engine, sound waves), or a well-insulated cylinder.</p>
+<p><b>Derivation of the adiabat.</b> For a small step \(dE = -dW\): \(nC_V\,dT = -p\,dV = -\dfrac{nRT}{V}dV\). Divide by \(nC_VT\) and use \(R/C_V = \gamma - 1\):</p>
+<p>\(\dfrac{dT}{T} + (\gamma-1)\dfrac{dV}{V} = 0 \;\Rightarrow\; \ln T + (\gamma - 1)\ln V = \text{const} \;\Rightarrow\; \ln\!\left(TV^{\gamma-1}\right) = \text{const}\)</p>
+<div class="formula">\[ T_1V_1^{\gamma-1} = T_2V_2^{\gamma-1} \qquad p_1V_1^{\gamma} = p_2V_2^{\gamma} \]</div>
+<p>The second follows from the first by inserting \(T = pV/(nR)\). Since \(\gamma > 1\), an adiabat is <b>steeper</b> than an isotherm in the \(pV\)-diagram.</p>
+<div class="note"><p>The summary slides in lecture 5a and 13 print \(W = \frac{1}{1-\gamma}(p_1V_1 - p_2V_2)\). That has the wrong sign; lecture 3 and the textbook have \(\frac{1}{\gamma-1}\). Check: compression gives \(p_2V_2 > p_1V_1\), and the work done by the gas must then be negative, which only \(\frac{1}{\gamma-1}\) gives.</p></div>
+<div class="example"><p class="h">Example: pumping a ball (exam June 2025, Q18)</p>
+<p>Air (\(\gamma = 1.40\)) at 20.0 °C in a ball is compressed adiabatically to 90 % of its volume. New temperature?</p>
+<p>\(T_2 = T_1\left(\dfrac{V_1}{V_2}\right)^{\gamma-1} = 293.15\,\text{K}\cdot\left(\dfrac{1}{0.9}\right)^{0.4} = 305.8\,\text{K}\)</p>
+<p class="answer">T₂ = 305.8 K = 32.6 °C</p></div>
+<div class="note"><p>Use kelvin in \(TV^{\gamma-1}\). With °C you would get 20.9 °C, which is one of the wrong options. And the exponent is \(\gamma - 1\) for \(T\), but \(\gamma\) for \(p\).</p></div>
+<div class="example long"><p class="h">Example: compression in a car engine (lecture 3, OpenStax example 3.7)</p>
+<p>Gas–air mixture (diatomic, \(\gamma = 1.4\)) at 20 °C, \(1.00\cdot10^5\,\text{Pa}\) and 240 cm³ is compressed adiabatically to 40 cm³. Find \(p_2\), \(T_2\) and the work done by the mixture.</p>
+<p>Volume ratio \(V_1/V_2 = 6\).</p>
+<p>\(p_2 = p_1(V_1/V_2)^\gamma = 1.00\cdot10^5\cdot6^{1.4} = 1.23\cdot10^6\,\text{Pa}\)</p>
+<p>\(T_2 = T_1(V_1/V_2)^{\gamma-1} = 293.15\cdot6^{0.4} = 600\,\text{K}\)</p>
+<p>\(W = \dfrac{1}{\gamma-1}(p_1V_1 - p_2V_2) = \dfrac{1.00\cdot10^5\cdot240\cdot10^{-6} - 1.23\cdot10^6\cdot40\cdot10^{-6}}{0.4} = \dfrac{24.0 - 49.1}{0.4} = -62.9\,\text{J}\)</p>
+<p>The negative sign means 62.9 J of work is done <i>on</i> the mixture. (Check with \(W = nC_V(T_1 - T_2)\), \(n = p_1V_1/(RT_1) = 9.85\cdot10^{-3}\,\text{mol}\): \(9.85\cdot10^{-3}\cdot20.8\cdot(293 - 600) = -62.9\,\text{J}\).)</p>
+<p class="answer">p₂ = 1.23 MPa, T₂ = 600 K, W = −62.9 J</p></div>
+<div class="note"><p>The slide prints \(p_2 = 5.78\), \(T_2 = 484\,\text{K}\) and \(W = 54.2\,\text{J}\). Those numbers do not follow from the stated data (they correspond to a volume ratio of about 3.5, not 6). The values above are recomputed from the problem text.</p></div>
+
+<h2 id="first-table">Process table: W, Q and ΔE</h2>
+<p>For \(n\) mol of ideal gas going from state 1 to state 2:</p>
+<table>
+<tr><th>Process</th><th>Constant</th><th>Work \(W\) by gas</th><th>Heat \(Q\)</th><th>\(\Delta E\)</th><th>Relation</th></tr>
+<tr><td>Isochoric</td><td>\(V\)</td><td>\(0\)</td><td>\(nC_V\Delta T\)</td><td>\(Q\)</td><td>\(p/T\) const</td></tr>
+<tr><td>Isobaric</td><td>\(p\)</td><td>\(p(V_2 - V_1) = nR\Delta T\)</td><td>\(nC_p\Delta T\)</td><td>\(nC_V\Delta T = Q - W\)</td><td>\(V/T\) const</td></tr>
+<tr><td>Isothermal</td><td>\(T\)</td><td>\(nRT\ln(V_2/V_1)\)</td><td>\(= W\)</td><td>\(0\)</td><td>\(pV\) const</td></tr>
+<tr><td>Adiabatic</td><td>\(Q = 0\)</td><td>\(nC_V(T_1 - T_2) = \dfrac{p_1V_1 - p_2V_2}{\gamma - 1}\)</td><td>\(0\)</td><td>\(-W = nC_V\Delta T\)</td><td>\(pV^\gamma\), \(TV^{\gamma-1}\) const</td></tr>
+<tr><td>Any process</td><td>–</td><td>\(\int p\,dV\) (area)</td><td>\(\Delta E + W\)</td><td>\(nC_V\Delta T\)</td><td>\(pV = nRT\)</td></tr>
+<tr><td>Cycle</td><td>–</td><td>enclosed area</td><td>\(= W\)</td><td>\(0\)</td><td>–</td></tr>
+</table>
+<div class="tip"><p><b>Method for any process question.</b> (1) Find the temperatures of the end states with \(pV = nRT\). (2) \(\Delta E = nC_V\Delta T\) always. (3) Find \(W\) from the process (table, or area under the curve). (4) \(Q = \Delta E + W\). Check signs: heat into the gas and expansion are positive.</p></div>
+<div class="example"><p class="h">Example: isobaric cooling (exam December 2024, Q15)</p>
+<p>0.78 mol of diatomic ideal gas at \(1.5\cdot10^3\,\text{Pa}\) is cooled at constant pressure from 74 °C until \(V = 0.85\,\text{m}^3\). Heat added?</p>
+<p>End temperature: \(T_2 = \dfrac{pV}{nR} = \dfrac{1.5\cdot10^3\cdot0.85}{0.78\cdot8.314} = 196.6\,\text{K}\). Start: \(T_1 = 347.15\,\text{K}\).</p>
+<p>\(Q = nC_p\Delta T = 0.78\cdot\tfrac72\cdot8.314\cdot(196.6 - 347.15) = -3.42\,\text{kJ}\)</p>
+<p>(For completeness: \(\Delta E = nC_V\Delta T = -2.44\,\text{kJ}\) and \(W = nR\Delta T = -0.98\,\text{kJ}\).)</p>
+<p class="answer">Q = −3.4 kJ (heat leaves the gas)</p></div>
+<div class="note"><p>Use \(C_p = \frac72R\), not \(C_V = \frac52R\), for a diatomic gas at constant pressure. The \(C_V\) answer (−2.4 kJ) is \(\Delta E\), not \(Q\).</p></div>

@@ -1,0 +1,142 @@
+<h1 id="exp">Experiments and scales</h1>
+<p>This chapter covers spring lecture 4: the types of experiments, how to test a measurement against a reference value or against another measurement (the standard score), fitting a straight line (regression), and how natural scales and dimensionless quantities make experiments simpler. It builds directly on the <a href="#unc">uncertainty</a> chapter. Exam questions here are short: compute a standard score, pick a natural scale, or fit a power law.</p>
+
+<h2 id="exp-types">Types of experiments</h2>
+<p>New knowledge is created in a cycle: <em>observe → find patterns → explain with a model → make predictions → test → revise the ideas</em>. The lecture names three types of experiment:</p>
+<table>
+<tr><th>Type</th><th>Purpose</th><th>Predictions?</th></tr>
+<tr><td>Observation experiment (observationseksperiment)</td><td>Get ideas about a new phenomenon: collect data, analyse it, look for patterns</td><td>No</td></tr>
+<tr><td>Test experiment (testeksperiment)</td><td>Test an idea: state a hypothesis, predict the outcome, measure, compare</td><td>Yes</td></tr>
+<tr><td>Application experiment (anvendelseseksperiment)</td><td>Solve a realistic problem, e.g. determine an unknown physical quantity, using relations found earlier</td><td>Uses known models</td></tr>
+</table>
+<div class="example"><p class="h">Example: active versus passive learning (lecture 4)</p>
+<p>Deslauriers et al. (PNAS 2019) compared physics students taught by traditional lecture (passive) and by active learning. The active students scored higher on the test of learning, but reported a <em>lower</em> feeling of learning and more discomfort. Conclusion: feeling of learning is not the same as actual learning. It is a test experiment: a hypothesis about teaching methods is tested by comparing two measured values, each with its uncertainty, using the method in the next section.</p></div>
+
+<h2 id="exp-compare">Comparing a measurement with a reference: the standard score</h2>
+<p>In a test experiment you compare a measured \(x \pm \delta x\) with the value \(x_\text{ref}\) predicted by the hypothesis. The <strong>standard score</strong> (standard score, "z-score") counts how many uncertainties the measurement is from the reference:</p>
+<div class="formula">\[ \text{stdscore} = \frac{|x - x_\text{ref}|}{\delta x} \]</div>
+<table>
+<tr><th>Standard score</th><th>Conclusion</th></tr>
+<tr><td>&lt; 2</td><td>Agreement: the difference can easily be random</td></tr>
+<tr><td>2 – 3</td><td>Grey zone: maybe a real difference; more or better data needed</td></tr>
+<tr><td>&gt; 3</td><td>Reject: the difference is taken to be real</td></tr>
+</table>
+<p>Why these limits: for normally distributed errors 95 % of measurements lie within \(\pm2\delta x\) and 99.7 % within \(\pm3\delta x\) (see <a href="#unc-normal">the normal distribution</a>). A score above 3 happens by chance less than 0.3 % of the time.</p>
+<p>When comparing with the mean of a series, use the uncertainty of the mean, \(\delta\bar x = s/\sqrt N\). When asking whether a single new value fits a distribution, use the spread \(s\) itself.</p>
+<div class="example"><p class="h">Example: measured g against the accepted value</p>
+<p>You measure \(g = 9.70 \pm 0.05\ \text{m/s}^2\); the accepted value is 9.82. Standard score: \(|9.70 - 9.82|/0.05 = 0.12/0.05\).</p>
+<p class="answer">2.4 — grey zone</p></div>
+<div class="note"><p>The python package <code>uncertainties</code> has <code>x.std_score(value)</code>, but it computes \((\text{value} - x)/\delta x\), i.e. with the opposite sign of the definition in the slides. Only the size matters.</p></div>
+
+<h3 id="exp-compare-two">Comparing two measurements</h3>
+<p>In an application experiment you often find the same quantity in two different ways, \(x \pm \delta x\) and \(y \pm \delta y\). If they are "the same", their difference is zero within its uncertainty. So form</p>
+<div class="formula">\[ z = x - y, \qquad \delta z = \sqrt{\delta x^2 + \delta y^2}, \qquad \text{stdscore} = \frac{|z|}{\delta z} \]</div>
+<p>(The two measurements are independent, so the uncertainty of the difference is a quadrature sum.) Then use the same table: below 2 they agree.</p>
+<div class="example"><p class="h">Example: two groups measure g</p>
+<p>Group 1: \(9.79 \pm 0.03\ \text{m/s}^2\); group 2: \(9.85 \pm 0.04\ \text{m/s}^2\). \(z = 0.06\), \(\delta z = \sqrt{0.03^2 + 0.04^2} = 0.05\). Standard score \(0.06/0.05 = 1.2\).</p>
+<p class="answer">1.2 &lt; 2: the two values agree</p></div>
+<div class="note"><p>Do not check whether the two error bars overlap, and do not compare \(z\) with only one of the uncertainties. The difference has its own uncertainty, larger than either.</p></div>
+
+<h2 id="exp-regression">Fitting a straight line (regression)</h2>
+<p>Given data \((x_1,y_1),\dots,(x_N,y_N)\), find \(A\) and \(B\) so that \(y = A + Bx\) describes the data as well as possible. <strong>Least squares</strong>: choose \(A, B\) to minimise the residual sum of squares (RSS)</p>
+<div class="formula">\[ d = \sum_{i=1}^N (y_i - A - Bx_i)^2. \]</div>
+<p>Setting \(\partial d/\partial A = \partial d/\partial B = 0\) gives (assuming negligible uncertainty on \(x\) and equal uncertainties on all \(y\)):</p>
+<div class="formula">\[ A = \frac{\sum x^2\sum y - \sum x\sum xy}{\Delta},\qquad B = \frac{N\sum xy - \sum x\sum y}{\Delta},\qquad \Delta = N\sum x^2 - \left(\sum x\right)^2 \]
+\[ \delta y = \sqrt{\frac{1}{N-2}\sum (y_i - A - Bx_i)^2},\qquad \delta A = \delta y\sqrt{\frac{\sum x^2}{\Delta}},\qquad \delta B = \delta y\sqrt{\frac{N}{\Delta}} \]</div>
+<p>The \(N - 2\) is the same idea as \(N - 1\) for a standard deviation: two parameters were calculated from the data.</p>
+<div class="example"><p class="h">Example: a four-point fit by hand</p>
+<p>\(x = 0, 1, 2, 3\) and \(y = 1.1, 2.9, 5.2, 6.8\). Sums: \(\sum x = 6\), \(\sum x^2 = 14\), \(\sum y = 16.0\), \(\sum xy = 33.7\), \(N = 4\). \(\Delta = 4\cdot14 - 36 = 20\).</p>
+<p>\(B = (4\cdot33.7 - 6\cdot16.0)/20 = 1.94\), \(A = (14\cdot16.0 - 6\cdot33.7)/20 = 1.09\). Residuals give \(\delta y = 0.20\), so \(\delta A = 0.20\sqrt{14/20} = 0.17\) and \(\delta B = 0.20\sqrt{4/20} = 0.09\).</p>
+<p class="answer">y = (1.09 ± 0.17) + (1.94 ± 0.09)·x</p></div>
+<div class="tip"><p>In python: <code>param, cov = scipy.optimize.curve_fit(f, x, y)</code> with <code>def f(x, A, B): return A + B*x</code>. The best values are <code>param</code> and their uncertainties <code>np.sqrt(np.diag(cov))</code>. <code>curve_fit</code> also fits non-linear models such as \(At^B\); give a start guess with <code>p0=[...]</code> if needed.</p></div>
+
+<h3 id="exp-residuals">Residuals: is the model good?</h3>
+<p>The residuals \(y_i - f(x_i)\) are the differences between data and model. For a good model they scatter randomly around zero. If they show a clear pattern (a curve, a trend), the model has systematic deviations and is probably wrong, even if the fit "looks" fine on the plot.</p>
+
+<h3 id="exp-powerlaw">Power laws: fit in logarithms</h3>
+<p>If \(T \propto k^\alpha\), i.e. \(T = Ck^\alpha\), take logarithms: \(\ln T = \alpha\ln k + \ln C\). That is a straight line in \((\ln k, \ln T)\) with slope \(\alpha\). Fit a straight line to \(\ln T\) against \(\ln k\) and read off the slope.</p>
+<div class="example"><p class="h">Example: find the exponent (exam June 2025, Q3)</p>
+<p>Data: \(k = 1.2, 1.5, 2.2, 2.4, 3.4\) and \(T = 2.56, 2.29, 1.89, 1.81, 1.52\). <code>np.polyfit(np.log(k), np.log(T), 1)</code> gives slope \(-0.501\) and intercept 1.03.</p>
+<p class="answer">α = −0.50 (T ∝ 1/√k)</p></div>
+
+<h2 id="exp-scales">Natural scales and dimensionless quantities</h2>
+<p>Suppose the period of a pendulum depends on mass, \(g\), length and amplitude: \(T = f(m, g, l, A)\). Measuring 10 values of each of 4 parameters needs \(10^4 = 10\,000\) experiments. Natural scales give a systematic way to need far fewer.</p>
+<p>The idea: instead of measuring in SI units, measure each quantity in units built from the problem itself: a characteristic mass \(\mu\), length \(\lambda\) and time \(\tau\). Then the units disappear from the equation, and the variables combine into a few <strong>dimensionless groups</strong>.</p>
+
+<h3 id="exp-pendulum">Example: the pendulum</h3>
+<p>Choose \(\mu = m\), \(\lambda = l\) and \(\tau = \sqrt{l/g}\) (the only combination of \(l\) and \(g\) with the unit of time). Divide every quantity by its scale:</p>
+<div class="formula">\[ \frac{T}{\sqrt{l/g}} = f\!\left(\frac{m}{m}, \frac{g}{l/(l/g)}, \frac{l}{l}, \frac{A}{l}\right) = f\!\left(1, 1, 1, \frac{A}{l}\right) = F\!\left(\frac{A}{l}\right) \]</div>
+<p>Four variables have become one. The period is the natural time scale times a function of the amplitude ratio only; the mass drops out completely. For small swings \(F \to 2\pi\), giving the familiar \(T = 2\pi\sqrt{l/g}\). Now you only need to vary \(A/l\).</p>
+
+<h3 id="exp-scale-table">Finding natural scales</h3>
+<p>A natural scale is a combination of the given quantities with the right unit. Useful combinations of a speed \(v\), a length \(L\), \(g\), a mass \(m\) and a force \(F\):</p>
+<table>
+<tr><th>Dimension</th><th>Natural scales</th></tr>
+<tr><td>Length</td><td>\(L\), \(v^2/g\), \(mv^2/F\)</td></tr>
+<tr><td>Time</td><td>\(\sqrt{L/g}\), \(L/v\), \(v/g\), \(\sqrt{mL/F}\), \(mv/F\)</td></tr>
+<tr><td>Acceleration</td><td>\(g\), \(v^2/L\), \(F/m\)</td></tr>
+</table>
+<p>Check units: \(v^2/g\) has \((\text{m}^2/\text{s}^2)/(\text{m}/\text{s}^2) = \text{m}\), a length. \(v/g\) has \((\text{m/s})/(\text{m/s}^2) = \text{s}\), a time.</p>
+<div class="example"><p class="h">Example: natural length scale (exam December 2024, Q3)</p>
+<p>Which combination of a speed \(v\) and \(g\) is a natural length? Only \(v^2/g\) has unit m (it is, up to a factor 2, the height a ball thrown up at \(v\) reaches).</p>
+<p class="answer">v²/g</p></div>
+<div class="example"><p class="h">Example: the model a = f(m, v, L, g, F) (lecture 4 quiz)</p>
+<p>Which are natural scales of length \(\lambda\) and time \(\tau\)? Lengths: \(L\) and \(v^2/g\) (also \(mv^2/F\)); \(v\) and \(vL\) do not have the unit m. Times: \(L/v\) and \(\sqrt{L/g}\); \(v/L\) has unit 1/s, and \(mL/F\) has unit s², so only its square root is a time.</p>
+<p class="answer">λ = L, v²/g; τ = L/v, √(L/g)</p></div>
+
+<h3 id="exp-g-example">Example: how to determine g</h3>
+<p>Model: \(g = f(t, h)\) for a fall of height \(h\) in time \(t\). The natural length is \(h\), the natural time \(t\), so the natural acceleration is \(h/t^2\). Then \(g/(h/t^2)\) is dimensionless and, with no other variables left, must be a constant:</p>
+<div class="formula">\[ g = k\,\frac{h}{t^2}. \]</div>
+<p>Dimensional analysis gives the form but not \(k\); it must be measured. The same holds for any constant-acceleration motion, e.g. a body sliding a distance \(l\) down an inclined plane: \(a = kl/t^2\).</p>
+<div class="example"><p class="h">Example: finding k from an inclined plane (lecture 4)</p>
+<p>Measured \(a = 0.37, 0.56, 0.89, 1.4\ \text{m/s}^2\), \(l = 0.30, 0.50, 0.90, 1.0\) m, \(t = 1.29, 1.31, 1.41, 1.23\) s. Then \(k = at^2/l = 2.05, 1.92, 1.97, 2.12\). Mean 2.01, SDOM 0.04. Test the hypothesis \(k = 2\): standard score \(|2.01 - 2|/0.04 = 0.33\).</p>
+<p class="answer">k = 2.01 ± 0.04, consistent with k = 2 (so l = ½at²)</p></div>
+<div class="example"><p class="h">Example: g from fall times (lecture 4)</p>
+<p>Fall times measured for heights \(h\) up to 20 m without air resistance are fitted with \(T = A\,h^B\). The fit gives \(A = 0.4513\), \(B = 0.500\). From \(h = \tfrac12gT^2\): \(T = \sqrt{2/g}\,\sqrt h\), so \(A = \sqrt{2/g}\) and \(g = 2/A^2 = 2/0.4513^2\).</p>
+<p class="answer">g = 9.82 m/s²</p></div>
+
+<h3 id="exp-kin-example">Example: finding a kinematics formula from data</h3>
+<p>A particle starts with speed \(v_1\), moves a distance \(x\) with constant acceleration \(a\) and ends with speed \(v_2\). Model: \(v_2 = f(v_1, a, x)\). Natural speed \(v_1\), natural length \(x\); the remaining dimensionless group is \(ax/v_1^2\). So</p>
+<div class="formula">\[ \pi_1 = \frac{v_2}{v_1} = F\!\left(\frac{ax}{v_1^2}\right) = F(\pi_2). \]</div>
+<p>The lecture plots \(\pi_1\) against \(\pi_2\) for measured data. A straight-line fit \(\pi_1 = A + B\pi_2\) gives \(A = 1.00\), \(B = 1.35\), but the residuals show a clear systematic curve: the model is wrong. Trying \(\pi_1 = \sqrt{A + B\pi_2}\) instead gives \(A = 1.009 \pm 0.009\) and \(B = 2.009 \pm 0.028\), with standard scores 1.0 and 0.3 against \(A = 1\), \(B = 2\). So \(v_2^2/v_1^2 = 1 + 2ax/v_1^2\), i.e.</p>
+<div class="formula">\[ v_2^2 = v_1^2 + 2ax, \]</div>
+<p>the time-free kinematics equation from <a href="#kin-const-acc">chapter 1</a>, found from data.</p>
+
+<h2 id="exp-dim-matrix">Dimensional analysis with the dimension matrix</h2>
+<p>For harder problems there are many possible scales, and a systematic method helps. The example: the fall time of a body with linear air resistance \(F = kv\),</p>
+<div class="formula">\[ t = f(m, g, h, k). \]</div>
+<p>First find the dimension of \(k\): \([k] = [F]/[v] = \text{MLT}^{-2}/\text{LT}^{-1} = \text{MT}^{-1}\) (kg/s). The <strong>dimension matrix</strong> (dimensionsmatricen) lists, for each variable, the exponents of mass M, length L and time T:</p>
+<table>
+<tr><th></th><th>\(m\)</th><th>\(g\)</th><th>\(h\)</th><th>\(k\)</th></tr>
+<tr><td>M</td><td>1</td><td>0</td><td>0</td><td>1</td></tr>
+<tr><td>L</td><td>0</td><td>1</td><td>1</td><td>0</td></tr>
+<tr><td>T</td><td>0</td><td>−2</td><td>0</td><td>−1</td></tr>
+</table>
+<p>A product \(m^Ag^Bh^Ck^D\) has dimension \(\text{M}^{A+D}\,\text{L}^{B+C}\,\text{T}^{-2B-D}\): each row of the matrix gives one exponent. To get a characteristic <strong>mass</strong> \(\mu\), require</p>
+<div class="formula">\[ A + D = 1,\qquad B + C = 0,\qquad -2B - D = 0. \]</div>
+<p>Three equations, four unknowns: choose one exponent freely. Some solutions:</p>
+<table>
+<tr><th>Scale</th><th>Simple choices</th></tr>
+<tr><td>Mass \(\mu\) (rhs 1, 0, 0)</td><td>\(m\); \(\;hk^2/(mg)\); \(\;m^3g/(hk^2)\)</td></tr>
+<tr><td>Length \(\lambda\) (rhs 0, 1, 0)</td><td>\(h\); \(\;m^2g/k^2\); \(\;h^2k^2/(m^2g)\)</td></tr>
+<tr><td>Time \(\tau\) (rhs 0, 0, 1)</td><td>\(m/k\); \(\;hk/(mg)\); \(\;m^3g/(hk^3)\)</td></tr>
+</table>
+<p>Combinations whose exponents all add to zero (rhs 0, 0, 0) are <strong>dimensionless</strong>. Choose the simplest scales: \(\mu = m\), \(\lambda = h\), \(\tau = m/k\). Measure every quantity in these units:</p>
+<div class="formula">\[ \frac{t}{m/k} = f\!\left(\frac{m}{m}, \frac{g}{h/(m/k)^2}, \frac{h}{h}, \frac{k}{m/(m/k)}\right) = f\!\left(1, \frac{m^2g}{hk^2}, 1, 1\right) = F\!\left(\frac{m^2g}{hk^2}\right) \]</div>
+<p>So \(tk/m\) depends only on the single group \(m^2g/(hk^2)\). In the experiment you vary height and mass, and plot \(tk/m\) against \(m^2g/(hk^2)\): all points fall on one curve.</p>
+
+<h3 id="exp-dimless-why">Why the dimensionless form pays off</h3>
+<p>A physical law cannot depend on the choice of units, so it can always be written as a relation between dimensionless groups. The number of groups is the number of variables minus the number of independent dimensions (here 5 − 3 = 2: \(tk/m\) and \(m^2g/(hk^2)\)). Fewer variables mean fewer experiments: one curve instead of a four-dimensional table, and measurements done with different masses and heights can be compared directly.</p>
+<div class="example"><p class="h">Example: data with air resistance (lecture 4)</p>
+<p>With air resistance a power law \(T = Ah^B\) fitted to fall times gives \(A = 0.41\), \(B = 0.74\), not 0.5, and the residuals show a clear U-shaped systematic pattern (largest deviation 0.10 s). The power law is the wrong model here; the dimensionless analysis above tells you what to plot instead.</p></div>
+
+<h2 id="exp-summary">Summary</h2>
+<table>
+<tr><th>Task</th><th>Tool</th></tr>
+<tr><td>Measurement vs. reference value</td><td>\(|x - x_\text{ref}|/\delta x\): &lt; 2 agree, 2–3 grey zone, &gt; 3 reject</td></tr>
+<tr><td>Two measurements</td><td>\(z = x - y\), \(\delta z = \sqrt{\delta x^2+\delta y^2}\), score \(|z|/\delta z\)</td></tr>
+<tr><td>Straight-line fit</td><td>Least squares; <code>curve_fit</code>; check residuals</td></tr>
+<tr><td>Power law \(y \propto x^\alpha\)</td><td>Straight line in \(\ln y\) vs. \(\ln x\); slope = \(\alpha\)</td></tr>
+<tr><td>Natural scales</td><td>Combine the given quantities to the right unit; e.g. \(\sqrt{l/g}\), \(v^2/g\), \(v/g\)</td></tr>
+<tr><td>Dimension matrix</td><td>Exponents of M, L, T per variable; solve for scales; reduce to dimensionless groups</td></tr>
+</table>

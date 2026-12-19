@@ -1,0 +1,327 @@
+<h1 id="ex-e2506">Exam June 2025</h1>
+<p>The written exam of Monday 2 June 2025 (printed with course number 10062): 25 multiple-choice questions, 4 hours, all aids allowed except the internet. Question 1 only asks whether you answer the Danish or the English version, so there are 24 physics questions. Some questions have one correct option, others need a combination, and wrong answers do not count negatively. Try each question yourself before you read the solution. Every number below was checked in Python. Constants: \(g = 9.82\,\text{m/s}^2\) (Q20 says 9.8), \(\varepsilon_0 = 8.854\cdot10^{-12}\,\text{F/m}\).</p>
+
+<table>
+<tr><th>Q</th><th>Topic</th><th>Answer</th><th>Q</th><th>Topic</th><th>Answer</th></tr>
+<tr><td>1</td><td>Language</td><td>—</td><td>14</td><td>Time to boil water</td><td>G</td></tr>
+<tr><td>2</td><td>Is a new value normal?</td><td>A</td><td>15</td><td>Conduction through a pot</td><td>B</td></tr>
+<tr><td>3</td><td>Power-law exponent</td><td>E</td><td>16</td><td>pV cycle signs</td><td>B, C, F, H, I</td></tr>
+<tr><td>4</td><td>Two balls meet</td><td>I</td><td>17</td><td>Temperature from pV</td><td>G</td></tr>
+<tr><td>5</td><td>Boat on a river</td><td>B</td><td>18</td><td>Adiabatic compression</td><td>E</td></tr>
+<tr><td>6</td><td>Diving bird a<sub>y</sub>(t)</td><td>C</td><td>19</td><td>Engine diagram</td><td>B, H</td></tr>
+<tr><td>7</td><td>Centrifuge radius</td><td>C</td><td>20</td><td>Charge above charged floor</td><td>A</td></tr>
+<tr><td>8</td><td>Stacked blocks, a<sub>cm</sub></td><td>D</td><td>21</td><td>Force on an electron</td><td>E, F, G</td></tr>
+<tr><td>9</td><td>Curling stone μ<sub>k</sub></td><td>A</td><td>22</td><td>Field lines and potential</td><td>A, E, G, I</td></tr>
+<tr><td>10</td><td>Pendulum string force</td><td>F</td><td>23</td><td>Electron next to a wire</td><td>D</td></tr>
+<tr><td>11</td><td>Spring between blocks</td><td>D</td><td>24</td><td>Current in a ring</td><td>B, E, H</td></tr>
+<tr><td>12</td><td>Fusion energy split</td><td>D</td><td>25</td><td>Falling current loop</td><td>B, D</td></tr>
+<tr><td>13</td><td>Sliding bowling ball</td><td>B, C, F, I</td><td></td><td></td><td></td></tr>
+</table>
+
+<!-- ───────────────────────── Q1 ───────────────────────── -->
+<h2 id="ex-e2506-q1">Question 1: Language</h2>
+<p><b>Asked:</b> Do you answer the Danish (A) or the English (B) version? There is no physics here; pick the language you read best. Both versions are printed on the same page, so you can always check a confusing word in the other language.</p>
+
+<!-- ───────────────────────── Q2 ───────────────────────── -->
+<h2 id="ex-e2506-q2">Question 2: Does a new sample fit the series?</h2>
+<p><b>Asked:</b> Earlier samples weighed 20.1 g, 20.2 g, 20.5 g and 19.8 g. A new sample weighs 20.6 g. Can we assume it has the same mass as the earlier samples? (A: yes, B: maybe, C: no.)</p>
+<p><b>Idea:</b> the question is whether one new value fits the distribution of single measurements. So compare its distance from the mean with the spread \(s\) of the series (the uncertainty of <em>one</em> measurement), not with the uncertainty of the mean.</p>
+<div class="formula">\[ \bar x = \frac1N\sum x_i,\qquad s = \sqrt{\frac{1}{N-1}\sum (x_i - \bar x)^2},\qquad \text{stdscore} = \frac{|x_\text{new} - \bar x|}{s} \]</div>
+<div class="example"><p class="h">Solution</p>
+<p>\(\bar x = (20.1 + 20.2 + 20.5 + 19.8)/4 = 20.15\,\text{g}\).</p>
+<p>Deviations: \(-0.05, 0.05, 0.35, -0.35\). \(s = \sqrt{(0.0025 + 0.0025 + 0.1225 + 0.1225)/3} = \sqrt{0.0833} = 0.289\,\text{g}\).</p>
+<p>Standard score: \(|20.6 - 20.15|/0.289 = 0.45/0.289 = 1.56\).</p>
+<p>That is below 2: the new value lies inside \(\bar x \pm 2s\), where 95 % of normal measurements fall. It is a normal value.</p>
+<p class="answer">Answer A: yes</p></div>
+<div class="note"><p>Using the uncertainty of the mean, \(s/\sqrt N = 0.144\,\text{g}\), gives a score of 3.1 and the wrong answer "no". \(s/\sqrt N\) is for comparing the <em>mean</em> with something; a single new sample scatters like a single old sample, with \(s\).</p></div>
+
+<!-- ───────────────────────── Q3 ───────────────────────── -->
+<h2 id="ex-e2506-q3">Question 3: Exponent of a power law</h2>
+<p><b>Asked:</b> The period \(T\) depends on a parameter \(k\) as \(T \propto k^\alpha\). Data: <code>k = [1.2, 1.5, 2.2, 2.4, 3.4]</code>, <code>T = [2.56, 2.29, 1.89, 1.81, 1.52]</code>. Find \(\alpha\).</p>
+<p><b>Idea:</b> take the logarithm. A power law becomes a straight line in a log–log plot, and the slope is the exponent.</p>
+<div class="formula">\[ T = C k^\alpha \;\Rightarrow\; \ln T = \alpha \ln k + \ln C \]</div>
+<div class="example"><p class="h">Solution</p>
+<p>Fit a straight line to \((\ln k, \ln T)\), for example <code>np.polyfit(np.log(k), np.log(T), 1)</code>. It returns slope \(-0.501\) and intercept \(1.031\).</p>
+<p>Quick check with the end points: \(\ln(1.52/2.56)/\ln(3.4/1.2) = -0.521/1.041 = -0.50\).</p>
+<p class="answer">Answer E: α = −0.50</p></div>
+<div class="note"><p>Fitting \(T\) against \(k\) directly gives a slope in s per unit of \(k\), not an exponent. Only the log–log slope is \(\alpha\). (Here \(T \propto 1/\sqrt k\), like a mass on a spring with spring constant \(k\).)</p></div>
+
+<!-- ───────────────────────── Q4 ───────────────────────── -->
+<h2 id="ex-e2506-q4">Question 4: Two balls meet in the air</h2>
+<p><b>Asked:</b> A ball is thrown straight up from the ground at 50 m/s. At the same moment a second ball is dropped from 100 m straight above it. At what height do they meet?</p>
+<p><b>Idea:</b> both balls have the same acceleration \(-g\), so relative to each other they move with constant velocity. The gap of 100 m closes at 50 m/s.</p>
+<div class="formula">\[ y_1 = v_0 t - \tfrac12 g t^2,\qquad y_2 = h - \tfrac12 g t^2,\qquad y_1 = y_2 \Rightarrow t = \frac{h}{v_0} \]</div>
+<div class="example"><p class="h">Solution</p>
+<p>\(t = 100\,\text{m}/50\,\text{m/s} = 2.0\,\text{s}\).</p>
+<p>Height: \(y = 100 - \tfrac12\cdot 9.82\cdot 2.0^2 = 100 - 19.64 = 80.36\,\text{m}\). (Check: \(50\cdot 2 - 19.64 = 80.36\) m.)</p>
+<p class="answer">Answer I: 80.4 m</p></div>
+<div class="note"><p>H (80.0 m) is what you get with \(g = 10\,\text{m/s}^2\). The options are this close on purpose: use 9.82.</p></div>
+
+<!-- ───────────────────────── Q5 ───────────────────────── -->
+<h2 id="ex-e2506-q5">Question 5: Boat up and down a river</h2>
+<p><b>Asked:</b> A river flows at \(v_0\). A boat with speed \(v\) relative to the water covers a distance \(L\) downstream in time \(T\), and the same \(L\) upstream in \(2T\). Find \(v\).</p>
+<p><b>Idea:</b> relative velocity: speed over the ground is \(v + v_0\) downstream and \(v - v_0\) upstream.</p>
+<div class="example"><p class="h">Solution</p>
+<p>Downstream: \(L = (v + v_0)T\). Upstream: \(L = (v - v_0)\cdot 2T\).</p>
+<p>Set them equal and divide by \(T\): \(v + v_0 = 2v - 2v_0\), so \(v = 3v_0\).</p>
+<p>Check: ground speeds \(4v_0\) and \(2v_0\), a ratio of 2. Good.</p>
+<p class="answer">Answer B: v = 3v₀</p></div>
+<div class="note"><p>A common slip is to put the factor 2 on the wrong side, \(2(v + v_0) = v - v_0\), which gives a negative speed. The slower trip (upstream) takes the longer time.</p></div>
+
+<!-- ───────────────────────── Q6 ───────────────────────── -->
+<h2 id="ex-e2506-q6">Question 6: Vertical acceleration of a diving bird</h2>
+<p><b>Asked:</b> A bird flies horizontally high up, dives, and flies horizontally low over the ground. Which graph of \(a_y(t)\) (y up) fits? The options: A a positive bump; B a negative dip; C first a negative dip, then a positive bump; D first a positive bump, then a negative dip; E–H steps that stay non-zero.</p>
+<p><b>Idea:</b> \(a_y = dv_y/dt\). Look at \(v_y\): it is 0 before the dive, negative during it, and 0 again after.</p>
+<div class="example"><p class="h">Solution</p>
+<p>Start of the dive: \(v_y\) goes from 0 to negative, so \(a_y \lt 0\).</p>
+<p>End of the dive: \(v_y\) goes from negative back to 0, so \(a_y \gt 0\).</p>
+<p>Before and after, \(v_y = 0\) is constant, so \(a_y = 0\). The total area under \(a_y(t)\) is \(\Delta v_y = 0\), so the dip and the bump have equal areas.</p>
+<p class="answer">Answer C: negative dip, then positive bump</p></div>
+<div class="note"><p>D is the mirror image (a bird that climbs). The steps E–H leave \(a_y \ne 0\) at the end, which would mean the bird keeps speeding up vertically.</p></div>
+
+<!-- ───────────────────────── Q7 ───────────────────────── -->
+<h2 id="ex-e2506-q7">Question 7: Radius of a centrifuge</h2>
+<p><b>Asked:</b> A centrifuge spins at 10000 rpm, and the centripetal acceleration at the rim is 8500 g. Find the rotor radius.</p>
+<p><b>Idea:</b> centripetal acceleration in uniform circular motion, with the angular velocity in rad/s.</p>
+<div class="formula">\[ a_c = \omega^2 r = \frac{v^2}{r},\qquad \omega = 2\pi f \;\Rightarrow\; r = \frac{a_c}{\omega^2} \]</div>
+<div class="example"><p class="h">Solution</p>
+<p>\(f = 10000/60 = 166.7\,\text{s}^{-1}\), so \(\omega = 2\pi\cdot 166.7 = 1047\,\text{rad/s}\).</p>
+<p>\(a_c = 8500\cdot 9.82 = 8.35\cdot10^4\,\text{m/s}^2\).</p>
+<p>\(r = 8.35\cdot10^4/1047^2 = 0.0761\,\text{m} = 7.6\,\text{cm}\).</p>
+<p class="answer">Answer C: 7.6 cm</p></div>
+<div class="note"><p>rpm is revolutions per <em>minute</em>. Forget the 60 or the \(2\pi\) and you land on one of the absurd options (mm or km). A lab centrifuge with a radius of a few cm is the sanity check.</p></div>
+
+<!-- ───────────────────────── Q8 ───────────────────────── -->
+<h2 id="ex-e2506-q8">Question 8: Centre of mass of two stacked blocks</h2>
+<p><b>Asked:</b> Two 1.0 kg blocks are stacked on a frictionless floor. Between them \(\mu_s = 0.80\), \(\mu_k = 0.50\). A horizontal force \(F = 20\) N pulls the top block. Find the acceleration of the common centre of mass.</p>
+<p><b>Idea:</b> Newton's 2nd law for a system: only external forces accelerate the centre of mass. Friction between the blocks is internal and cancels (Newton's 3rd law).</p>
+<div class="formula">\[ \sum \vec F_\text{ext} = M_\text{tot}\,\vec a_\text{cm} \]</div>
+<div class="example"><p class="h">Solution</p>
+<p>Horizontal external forces: only \(F\) (the floor is frictionless). \(a_\text{cm} = 20\,\text{N}/2.0\,\text{kg} = 10\,\text{m/s}^2\).</p>
+<p>Check of what the blocks do: moving together, the bottom block would need a friction force \(1.0\cdot 10 = 10\) N, but static friction can give at most \(0.80\cdot 9.82 = 7.86\) N. So they slip. Kinetic friction is \(0.50\cdot 9.82 = 4.91\) N: the top block gets \((20 - 4.91)/1.0 = 15.1\,\text{m/s}^2\), the bottom one \(4.91\,\text{m/s}^2\). Their mean is \((15.09 + 4.91)/2 = 10\,\text{m/s}^2\), as it must be.</p>
+<p class="answer">Answer D: 10 m/s²</p></div>
+<div class="note"><p>The friction data is a distraction for this question. 15 m/s² (B) is the top block alone; 5.1 is roughly the bottom block. The centre of mass does not care whether the blocks slip.</p></div>
+
+<!-- ───────────────────────── Q9 ───────────────────────── -->
+<h2 id="ex-e2506-q9">Question 9: Friction coefficient from a v–t graph</h2>
+<p><b>Asked:</b> A curling stone is pushed and then slides until it stops. The v–t graph rises from 0 to about 2.0 m/s at \(t \approx 5\) s (the push), then falls to 0 at \(t \approx 24.7\) s. Find \(\mu_k\).</p>
+<figure><svg width="300" height="140" viewBox="0 0 300 140" font-family="Inter,sans-serif" font-size="10">
+<line x1="30" y1="120" x2="290" y2="120" stroke="#000"/><line x1="30" y1="10" x2="30" y2="125" stroke="#000"/>
+<path d="M30,120 C34,60 45,30 80,28 C140,30 200,70 277,120" fill="none" stroke="#1d4f91" stroke-width="2"/>
+<line x1="27" y1="28" x2="80" y2="28" stroke="#999" stroke-dasharray="3,3"/>
+<text x="10" y="32">2</text><text x="76" y="134">5</text><text x="268" y="134">24.7</text><text x="250" y="110">t (s)</text><text x="36" y="18">v (m/s)</text>
+</svg><figcaption>Question 9 (sketch): the push ends near 5 s, then friction alone slows the stone.</figcaption></figure>
+<p><b>Idea:</b> after the push, only kinetic friction acts horizontally: \(-\mu_k mg = ma\), so \(|a| = \mu_k g\). The size of the slope of the falling part gives \(\mu_k\).</p>
+<div class="formula">\[ \mu_k = \frac{|a|}{g} = \frac{|\Delta v/\Delta t|}{g} \]</div>
+<div class="example"><p class="h">Solution</p>
+<p>Whole sliding part: \(|a| = 2.0\,\text{m/s}/(24.7 - 5)\,\text{s} = 0.10\,\text{m/s}^2\), so \(\mu_k = 0.10/9.82 = 0.010\).</p>
+<p>The curve bends slightly, so the last part is a bit steeper: from \(t = 15\) s (\(v \approx 1.2\)) to 24.7 s, \(|a| \approx 0.12\,\text{m/s}^2\) and \(\mu_k \approx 0.013\). Either reading is closest to 0.01, and the options are 0.01 apart.</p>
+<p class="answer">Answer A: μk ≈ 0.01</p></div>
+<div class="note"><p>Do not use the rising part: there the person pushes. And remember that \(\mu_k\) is dimensionless: divide the deceleration by \(g\).</p></div>
+
+<!-- ───────────────────────── Q10 ───────────────────────── -->
+<h2 id="ex-e2506-q10">Question 10: String force in a swinging pendulum</h2>
+<p><b>Asked:</b> A 1.00 kg weight hangs on a 1.00 m string. At the bottom it has horizontal speed 10.0 m/s. Find the string force when the string is horizontal.</p>
+<p><b>Idea:</b> energy conservation gives the speed at the new height. When the string is horizontal, gravity is tangential (along the motion), so only the string provides the centripetal force.</p>
+<div class="formula">\[ \tfrac12 m v_0^2 = \tfrac12 m v^2 + mgR,\qquad T = \frac{m v^2}{R}\ \text{(string horizontal)} \]</div>
+<div class="example"><p class="h">Solution</p>
+<p>\(v^2 = v_0^2 - 2gR = 100 - 2\cdot 9.82\cdot 1.00 = 80.36\,\text{m}^2/\text{s}^2\). (Positive, so the weight does reach the horizontal position.)</p>
+<p>\(T = 1.00\cdot 80.36/1.00 = 80.4\,\text{N}\).</p>
+<p class="answer">Answer F: T = 80.4 N</p></div>
+<div class="note"><p>Do not add or subtract \(mg\) here: at the horizontal position \(mg\) is perpendicular to the string. At the bottom it would be \(T = mg + mv_0^2/R = 109.8\) N.</p></div>
+
+<!-- ───────────────────────── Q11 ───────────────────────── -->
+<h2 id="ex-e2506-q11">Question 11: Spring pushes two blocks apart</h2>
+<p><b>Asked:</b> A compressed light spring between block A (2.00 kg) and block B (6.00 kg) on a smooth table pushes them apart from rest. B moves right at 1.00 m/s. Find the speed of A.</p>
+<p><b>Idea:</b> an "explosion": no external horizontal forces, so total momentum stays zero.</p>
+<div class="formula">\[ 0 = m_A v_A + m_B v_B \]</div>
+<div class="example"><p class="h">Solution</p>
+<p>\(v_A = -m_B v_B/m_A = -6.00\cdot 1.00/2.00 = -3.00\,\text{m/s}\): 3.00 m/s to the left.</p>
+<p class="answer">Answer D: 3 m/s</p></div>
+<div class="note"><p>The lighter block gets the larger speed. Kinetic energy is not "shared equally" either: A gets 9 J and B 3 J, out of the spring's 12 J.</p></div>
+
+<!-- ───────────────────────── Q12 ───────────────────────── -->
+<h2 id="ex-e2506-q12">Question 12: How fusion energy is shared</h2>
+<p><b>Asked:</b> D and T at rest fuse into a helium nucleus and a neutron, releasing 17.6 MeV of kinetic energy. The helium mass is 4 times the neutron mass. How is the kinetic energy shared?</p>
+<p><b>Idea:</b> momentum conservation from rest: the two products have equal and opposite momenta. With the same \(p\), kinetic energy \(K = p^2/(2m)\) is inversely proportional to mass.</p>
+<div class="formula">\[ p_\text{He} = p_n \;\Rightarrow\; \frac{K_\text{He}}{K_n} = \frac{m_n}{m_\text{He}} \]</div>
+<div class="example"><p class="h">Solution</p>
+<p>\(K_\text{He}/K_n = 1/4\). Out of 5 equal parts the helium gets 1 and the neutron 4: 20 % and 80 % (3.52 MeV and 14.08 MeV).</p>
+<p class="answer">Answer D: helium 20 %, neutron 80 %</p></div>
+<div class="note"><p>B (80/20) is the reverse: the heavy particle gets the <em>small</em> share. The 17.6 MeV and the 200 million degrees are not needed for the percentages.</p></div>
+
+<!-- ───────────────────────── Q13 ───────────────────────── -->
+<h2 id="ex-e2506-q13">Question 13: A bowling ball that slides</h2>
+<p><b>Asked:</b> A bowling ball is released moving right without rotation, and slides on a rough floor. Forces: gravity, normal force and friction at the contact point, pointing left. The figure sets \(x\) to the right and positive rotation <em>clockwise</em>. Which statements hold shortly after release?</p>
+<p><b>Idea:</b> sliding means the contact point moves over the floor, so the friction is kinetic and opposes the slip (points backwards). It both slows the ball (force) and spins it up (torque) until \(v = r\omega\) and pure rolling starts.</p>
+<div class="formula">\[ m a = -f_k,\qquad I\alpha = f_k r,\qquad f_k = \mu_k mg \]</div>
+<div class="example"><p class="h">Solution</p>
+<p>Acceleration: the only horizontal force points left, so \(a \lt 0\) (B).</p>
+<p>Angular acceleration: a force to the left at the bottom of the ball turns it clockwise about the centre, which is the positive direction in the figure: \(\alpha \gt 0\) (C). This is the same sense as rolling to the right.</p>
+<p>Friction: the ball slides over the floor, so it is kinetic friction (F).</p>
+<p>Rolling condition: at release \(\omega = 0\) while \(v \ne 0\), so \(v \ne r\omega\) (I). Only later, when \(v\) has dropped and \(\omega\) has grown enough, does \(v = r\omega\) hold.</p>
+<p class="answer">Answer B, C, F, I</p></div>
+<div class="note"><p>Static friction belongs to rolling <em>without</em> slipping. The sign of \(\alpha\) depends on the convention in the figure; here clockwise is positive, so check the little rotation arrow before you choose C or D.</p></div>
+
+<!-- ───────────────────────── Q14 ───────────────────────── -->
+<h2 id="ex-e2506-q14">Question 14: Time to boil water</h2>
+<p><b>Asked:</b> 2.3 L of water at 15 °C on a 1.5 kW gas burner, \(c = 4190\,\text{J/(kg K)}\). How long until it boils?</p>
+<p><b>Idea:</b> the heat needed to warm a mass is \(Q = mc\Delta T\); with constant power \(P\), the time is \(Q/P\). Boiling starts at 100 °C, so \(\Delta T = 85\) K.</p>
+<div class="formula">\[ Q = m c \Delta T,\qquad t = \frac{Q}{P} \]</div>
+<div class="example"><p class="h">Solution</p>
+<p>2.3 L of water is 2.3 kg. \(Q = 2.3\cdot 4190\cdot 85 = 8.19\cdot10^5\,\text{J}\).</p>
+<p>\(t = 8.19\cdot10^5/1500 = 546\,\text{s} = 9.1\,\text{min}\).</p>
+<p class="answer">Answer G: 9.1 min</p></div>
+<div class="note"><p>The question asks for the time until it boils, not until it has boiled away, so no latent heat. Using \(\Delta T = 100\) K instead of 85 K gives 10.7 min, which is not an option.</p></div>
+
+<!-- ───────────────────────── Q15 ───────────────────────── -->
+<h2 id="ex-e2506-q15">Question 15: Heat conduction through a pot base</h2>
+<p><b>Asked:</b> A steel pot base (\(k = 50.2\,\text{W/(m K)}\), 2.00 cm thick) sits on a hob of diameter 10 cm. Hob 150 °C, water 25.0 °C. How much heat flows per second at first?</p>
+<p><b>Idea:</b> steady conduction through a slab: heat current is proportional to area and temperature difference, inversely to thickness.</p>
+<div class="formula">\[ H = \frac{dQ}{dt} = kA\frac{T_H - T_C}{L} \]</div>
+<div class="example"><p class="h">Solution</p>
+<p>Radius 0.050 m: \(A = \pi\cdot 0.050^2 = 7.85\cdot10^{-3}\,\text{m}^2\). \(\Delta T = 125\) K.</p>
+<p>\(H = 50.2\cdot 7.85\cdot10^{-3}\cdot 125/0.0200 = 2464\,\text{W}\).</p>
+<p class="answer">Answer B: 2464 W</p></div>
+<div class="note"><p>C (9857 W) uses the diameter as radius, which makes the area 4 times too big. A temperature difference is the same in °C and K, so no conversion is needed.</p></div>
+
+<!-- ───────────────────────── Q16 ───────────────────────── -->
+<h2 id="ex-e2506-q16">Question 16: Signs in a pV cycle</h2>
+<p><b>Asked:</b> An ideal gas runs the cycle A(10, 30) → B(10, 10) → C(20, 10) → D(20, 20) → A in a pV diagram (V on the horizontal axis, p up). \(W \gt 0\) is work by the gas, \(Q \gt 0\) heat into the gas. Which statements are correct?</p>
+<figure><svg width="230" height="170" viewBox="0 0 230 170" font-family="Inter,sans-serif" font-size="11">
+<defs><marker id="e2506a" markerWidth="8" markerHeight="8" refX="4" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 z" fill="#1d4f91"/></marker></defs>
+<line x1="30" y1="150" x2="220" y2="150" stroke="#000"/><line x1="30" y1="150" x2="30" y2="5" stroke="#000"/>
+<polygon points="80,30 80,130 180,130 180,80" fill="#dbe6f3" stroke="#1d4f91" stroke-width="2"/>
+<line x1="80" y1="40" x2="80" y2="85" stroke="#1d4f91" stroke-width="2" marker-end="url(#e2506a)"/>
+<line x1="90" y1="130" x2="135" y2="130" stroke="#1d4f91" stroke-width="2" marker-end="url(#e2506a)"/>
+<line x1="180" y1="125" x2="180" y2="100" stroke="#1d4f91" stroke-width="2" marker-end="url(#e2506a)"/>
+<line x1="170" y1="75" x2="128" y2="54" stroke="#1d4f91" stroke-width="2" marker-end="url(#e2506a)"/>
+<text x="70" y="26">A</text><text x="66" y="144">B</text><text x="184" y="144">C</text><text x="184" y="78">D</text>
+<text x="10" y="34">30</text><text x="10" y="84">20</text><text x="10" y="134">10</text><text x="74" y="164">10</text><text x="172" y="164">20</text><text x="208" y="164">V</text><text x="36" y="14">p</text>
+</svg><figcaption>Question 16: the cycle runs counter-clockwise (down the left side, right along the bottom).</figcaption></figure>
+<p><b>Idea:</b> work is the area under the curve, \(W = \int p\,dV\): positive when V grows. For a vertical (isochoric) step \(W = 0\), so \(Q = \Delta U = nC_V\Delta T\), and \(T \propto pV\). A clockwise cycle in a pV diagram is a heat engine (net work by the gas); a counter-clockwise cycle is a refrigerator or heat pump (net work on the gas).</p>
+<div class="example"><p class="h">Solution</p>
+<p>B→C: V grows at \(p = 10\), \(W_{BC} = 10\cdot 10 = 100 \gt 0\) (C).</p>
+<p>D→A: V shrinks from 20 to 10 while p rises from 20 to 30, \(W_{DA} = -\tfrac12(20 + 30)\cdot 10 = -250 \lt 0\) (F).</p>
+<p>The vertical steps do no work, so \(W_\text{net} = 100 - 250 = -150 \lt 0\): the gas is expanded at low pressure and compressed at high pressure. Net work is done <em>on</em> the gas, so the device is a refrigerator (B), not a heat engine. In the diagram: A→B goes down the left side and B→C to the right along the bottom, which is counter-clockwise.</p>
+<p>A→B: constant V, p drops from 30 to 10, so T drops and \(Q_{AB} = \Delta U \lt 0\) (H).</p>
+<p>C→D: constant V, p rises from 10 to 20, so T rises and \(Q_{CD} \gt 0\) (I).</p>
+<p class="answer">Answer B, C, F, H, I</p></div>
+<div class="note"><p>Read the direction off the arrows, not off the shape. A quick test: compare the work on the expansion step (here at low pressure) with the work on the compression step (here at high pressure). If compression costs more than expansion gives, the cycle is a refrigerator.</p></div>
+
+<!-- ───────────────────────── Q17 ───────────────────────── -->
+<h2 id="ex-e2506-q17">Question 17: Temperature at another corner of the cycle</h2>
+<p><b>Asked:</b> In the cycle of question 16 the gas has \(T_B = 45.0\) °C at B. Find \(T_D\).</p>
+<p><b>Idea:</b> ideal gas with a fixed amount: \(pV = nRT\), so \(T \propto pV\). Ratios work in any pressure and volume units, but the temperature must be in kelvin.</p>
+<div class="formula">\[ \frac{T_D}{T_B} = \frac{p_D V_D}{p_B V_B} \]</div>
+<div class="example"><p class="h">Solution</p>
+<p>\(p_BV_B = 10\cdot 10 = 100\), \(p_DV_D = 20\cdot 20 = 400\): a factor 4.</p>
+<p>\(T_B = 45.0 + 273.15 = 318.15\,\text{K}\), so \(T_D = 4\cdot 318.15 = 1272.6\,\text{K} = 999.4\,\text{°C}\).</p>
+<p class="answer">Answer G: T_D = 999 °C</p></div>
+<div class="note"><p>Two traps: C (180 °C) multiplies the Celsius temperature by 4, and H (1272) is the right number in kelvin but the options are in °C.</p></div>
+
+<!-- ───────────────────────── Q18 ───────────────────────── -->
+<h2 id="ex-e2506-q18">Question 18: Adiabatic squeeze of a ball</h2>
+<p><b>Asked:</b> A bat hits a ball with air (\(\gamma = 1.40\)) at 20.0 °C. The volume drops by 10.0 % adiabatically. Find the new temperature.</p>
+<p><b>Idea:</b> for a reversible adiabatic process of an ideal gas \(TV^{\gamma-1}\) is constant. Compression heats the gas because the work done on it goes into internal energy (\(Q = 0\)).</p>
+<div class="formula">\[ T_1V_1^{\gamma-1} = T_2V_2^{\gamma-1} \;\Rightarrow\; T_2 = T_1\left(\frac{V_1}{V_2}\right)^{\gamma-1} \]</div>
+<div class="example"><p class="h">Solution</p>
+<p>\(V_2 = 0.900\,V_1\), \(T_1 = 293.15\) K.</p>
+<p>\(T_2 = 293.15\cdot(1/0.900)^{0.40} = 293.15\cdot 1.0430 = 305.8\,\text{K} = 32.6\,\text{°C}\).</p>
+<p class="answer">Answer E: 32.6 °C</p></div>
+<div class="note"><p>A (20.9 °C) is \(20.0\cdot(1/0.9)^{0.4}\), the formula used in °C. Always use kelvin in \(pV = nRT\) and its consequences. The exponent is \(\gamma - 1\) for \(TV\); \(\gamma\) belongs to \(pV^\gamma\).</p></div>
+
+<!-- ───────────────────────── Q19 ───────────────────────── -->
+<h2 id="ex-e2506-q19">Question 19: Reading an energy-flow diagram</h2>
+<p><b>Asked:</b> The diagram shows heat \(Q_h\) flowing from a hot reservoir (\(T_h = 500\) K) into a device, work \(W\) coming out, and heat \(Q_c\) flowing on into a cold reservoir (\(T_c = 300\) K). \(Q_h = 100\) kJ, \(W = 20\) kJ. Which statements are correct?</p>
+<p><b>Idea:</b> heat in from the hot side and work out means a heat engine. The first law over a cycle gives \(Q_c\); the Carnot formulas give the theoretical maximum performance between the two temperatures.</p>
+<div class="formula">\[ |Q_h| = W + |Q_c|,\qquad e_\text{Carnot} = 1 - \frac{T_c}{T_h},\qquad K_\text{R,Carnot} = \frac{T_c}{T_h - T_c} \]</div>
+<div class="example"><p class="h">Solution</p>
+<p>The arrows say engine. Its actual efficiency is \(e = W/Q_h = 20/100 = 0.20\), but the question asks for the <em>theoretical maximum</em>: \(e_\text{Carnot} = 1 - 300/500 = 0.40\) (B).</p>
+<p>Heat rejected: \(|Q_c| = 100 - 20 = 80\,\text{kJ}\) (H).</p>
+<p>For comparison: a refrigerator between the same reservoirs could at best reach \(K_R = 300/(500 - 300) = 1.5\). But the arrows in this diagram (heat from hot to cold, work out) describe an engine, not a refrigerator.</p>
+<p class="answer">Answer B, H</p></div>
+<div class="note"><p>A (0.2) is the actual efficiency of this engine, not the theoretical maximum. \(e = 1.0\) (C) would break the second law. G (20 kJ) confuses \(Q_c\) with \(W\), and I (120 kJ) adds instead of subtracts.</p></div>
+
+<!-- ───────────────────────── Q20 ───────────────────────── -->
+<h2 id="ex-e2506-q20">Question 20: Charged particle above a charged floor</h2>
+<p><b>Asked:</b> A particle (\(m = 50\) g, \(q = 1.0\,\mu\text{C}\)) is released from rest halfway up a room of height \(h = 2.5\) m. The insulating floor carries \(\sigma = 5.0\,\mu\text{C/m}^2\); treat it as an infinite plane. \(g = 9.8\,\text{m/s}^2\). What happens? (The text extraction shows "mC", but the exam has μC.)</p>
+<p><b>Idea:</b> the field of an infinite charged plane is uniform, \(E = \sigma/(2\varepsilon_0)\), pointing away from a positive plane. So the electric force is a constant upward force, just like gravity is a constant downward one. Compare them; the work of the net force gives the kinetic energy.</p>
+<div class="formula">\[ E = \frac{\sigma}{2\varepsilon_0},\qquad K = (mg - qE)\,\frac h2 \]</div>
+<div class="example"><p class="h">Solution</p>
+<p>\(E = 5.0\cdot10^{-6}/(2\cdot 8.854\cdot10^{-12}) = 2.82\cdot10^5\,\text{N/C}\), upwards.</p>
+<p>\(qE = 1.0\cdot10^{-6}\cdot 2.82\cdot10^5 = 0.282\,\text{N}\) up; \(mg = 0.050\cdot 9.8 = 0.490\,\text{N}\) down.</p>
+<p>Net force 0.208 N downwards, constant, so the particle falls straight down. Over \(h/2 = 1.25\) m: \(K = 0.208\cdot 1.25 = 0.26\,\text{J}\).</p>
+<p class="answer">Answer A: hits the floor with K = 0.26 J</p></div>
+<div class="note"><p>Each option is one specific mistake: C (0.61 J) ignores the field; D (0.97 J) adds the two forces; H (0.093 J, to the ceiling) uses \(E = \sigma/\varepsilon_0\), the field <em>between two</em> plates, which makes \(qE\) larger than \(mg\). The field is uniform, so the distance to the floor does not matter.</p></div>
+
+<!-- ───────────────────────── Q21 ───────────────────────── -->
+<h2 id="ex-e2506-q21">Question 21: Possible directions of the force on an electron</h2>
+<p><b>Asked:</b> A proton (bottom) and an unknown particle (top: proton, neutron or electron) are fixed a distance \(d\) apart on a vertical line. An electron sits to the right, at equal distance from both, so that the lines to them make 45° with the vertical line. Directions A–H are the eight compass directions: A up, B up-right, C right, D down-right, E down, F down-left, G left, H up-left. Which directions are possible for the total force on the electron?</p>
+<figure><svg width="230" height="170" viewBox="0 0 230 170" font-family="Inter,sans-serif" font-size="11">
+<defs><marker id="e2506b" markerWidth="8" markerHeight="8" refX="4" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 z" fill="#c0601a"/></marker></defs>
+<line x1="50" y1="20" x2="50" y2="150" stroke="#999" stroke-dasharray="4,3"/>
+<line x1="50" y1="20" x2="115" y2="85" stroke="#999" stroke-dasharray="4,3"/><line x1="50" y1="150" x2="115" y2="85" stroke="#999" stroke-dasharray="4,3"/>
+<circle cx="50" cy="20" r="11" fill="#fff" stroke="#000"/><text x="46" y="24">?</text>
+<circle cx="50" cy="150" r="11" fill="#fff" stroke="#000"/><text x="41" y="154">+e</text>
+<circle cx="115" cy="85" r="11" fill="#fff" stroke="#000"/><text x="107" y="89">−e</text>
+<line x1="126" y1="96" x2="150" y2="120" stroke="#c0601a" stroke-width="2" marker-end="url(#e2506b)"/>
+<line x1="104" y1="96" x2="85" y2="115" stroke="#1d4f91" stroke-width="2" marker-end="url(#e2506a)"/>
+<text x="70" y="134">F (proton)</text><text x="140" y="138">D (if ? = electron)</text><text x="56" y="90">d</text>
+</svg><figcaption>Question 21: the proton always pulls the electron down-left (F).</figcaption></figure>
+<p><b>Idea:</b> Coulomb forces add as vectors. Both particles are at the same distance, so every non-zero force has the same size \(ke^2/r^2\). Attraction points towards the other charge, repulsion away from it.</p>
+<div class="example"><p class="h">Solution</p>
+<p>The proton below attracts the electron along the line towards it: down-left (F).</p>
+<p>Unknown = neutron: no force. Total: F.</p>
+<p>Unknown = proton: attraction towards it, up-left (H). Two equal forces at 90° add to a force halfway between F and H: left (G).</p>
+<p>Unknown = electron: repulsion away from it, down-right (D). D plus F of equal size gives straight down (E).</p>
+<p class="answer">Answer E, F, G</p></div>
+<div class="note"><p>Equal sizes are the key: two forces of the same size at 90° always add along the bisector. Do not forget the neutron case: zero charge is a possibility, and it gives the proton's force alone.</p></div>
+
+<!-- ───────────────────────── Q22 ───────────────────────── -->
+<h2 id="ex-e2506-q22">Question 22: Field lines, field strength and potential</h2>
+<p><b>Asked:</b> Horizontal field lines all point either right or left. In the upper half the lines are evenly spaced on the left and squeezed together on the right. A and B (one above the other) and C sit on the left, in the evenly spaced region; D sits far to the right, where the lines are close together. A positive particle released at rest at P moves to the right along a dotted line. Which statements are correct?</p>
+<p><b>Idea:</b> three rules. (1) A positive charge released from rest starts to move along \(\vec E\). (2) The field strength is proportional to the density of field lines. (3) The potential decreases in the direction of the field.</p>
+<div class="example"><p class="h">Solution</p>
+<p>The positive particle moves right from rest, so the force and the field point right (A).</p>
+<p>A and B lie between the same two straight, evenly spaced lines: same density, \(E(A) = E(B)\) (E).</p>
+<p>D lies where the lines are about twice as dense as at C: \(E(C) \lt E(D)\) (G).</p>
+<p>D is far "downstream" of C along the field, so \(V(C) \gt V(D)\) (I).</p>
+<p class="answer">Answer A, E, G, I</p></div>
+<div class="note"><p>The dotted path is not a field line: the particle gains speed and its inertia carries it across lines. Only the start (from rest) tells you the direction of \(\vec E\). And \(E\) is read from the line density, not from the distance to the nearest line.</p></div>
+
+<!-- ───────────────────────── Q23 ───────────────────────── -->
+<h2 id="ex-e2506-q23">Question 23: Electron moving along a current-carrying wire</h2>
+<p><b>Asked:</b> An electron moves parallel to a straight wire, in the direction opposite to the current. How does the wire's magnetic field affect it at that moment?</p>
+<p><b>Idea:</b> the wire's field circles the wire (right-hand rule). The force is \(\vec F = q\vec v\times\vec B\). Shortcut: a negative charge moving against the current is like a positive charge moving with it, and parallel currents attract.</p>
+<div class="formula">\[ \vec F = q\,\vec v\times\vec B,\qquad B = \frac{\mu_0 I}{2\pi r} \]</div>
+<div class="example"><p class="h">Solution</p>
+<p>Put the wire on the z axis with \(I\) along \(+\hat z\), and the electron at \(+x\). There \(\vec B\) points along \(+\hat y\). The electron moves along \(-\hat z\).</p>
+<p>\(\vec v\times\vec B \propto (-\hat z)\times\hat y = +\hat x\). With \(q = -e\): \(\vec F \propto -\hat x\), towards the wire.</p>
+<p class="answer">Answer D: deflected towards the wire</p></div>
+<div class="note"><p>The magnetic force is perpendicular to \(\vec v\), so it never changes the speed (E, F are out). "Left/right seen in the direction of motion" (A, B) has no meaning without saying where the wire is; the physics answer is towards or away from the wire.</p></div>
+
+<!-- ───────────────────────── Q24 ───────────────────────── -->
+<h2 id="ex-e2506-q24">Question 24: Reconstructing B from the induced current</h2>
+<p><b>Asked:</b> A conducting ring sits in a uniform field perpendicular to the page that is zero at first. The induced current \(I(t)\) (positive counter-clockwise) shows first a large positive peak, then a smaller and shorter negative dip with a minimum (red dot), and then zero for good (green triangle). Which statements are correct?</p>
+<p><b>Idea:</b> Faraday and Lenz. A counter-clockwise current makes a field out of the page. Take \(B\) positive out of the page: then \(I = -\dfrac{A}{R}\dfrac{dB}{dt}\). So \(B(t)\) is minus the running area under \(I(t)\), up to a positive factor.</p>
+<div class="formula">\[ \varepsilon = -\frac{d\Phi_B}{dt},\qquad B(t) = -\frac{R}{A}\int_0^t I\,dt' \]</div>
+<div class="example"><p class="h">Solution</p>
+<p>Positive peak: \(I \gt 0\) means \(dB/dt \lt 0\). Starting from 0, \(B\) becomes more and more negative: the field points into the page and grows in size.</p>
+<p>Red dot (minimum of \(I\), where \(I \lt 0\)): \(dB/dt \gt 0\), so \(B\) is moving back towards zero. The area of the dip so far is much smaller than the area of the peak, so \(B\) is still negative: into the page (E), with its size decreasing (H).</p>
+<p>Final state: \(I = 0\), so \(B\) is constant. The total area under \(I(t)\) is clearly positive (the peak is much larger than the dip), so \(B_\text{final} \lt 0\): into the page (B).</p>
+<p class="answer">Answer B, E, H</p></div>
+<div class="note"><p>The current tells you how \(B\) <em>changes</em>, not what \(B\) is. To get \(B\) itself you must add up (integrate) the current from the start, where \(B = 0\). "Zero current" in the end means a constant field, not a zero field.</p></div>
+
+<!-- ───────────────────────── Q25 ───────────────────────── -->
+<h2 id="ex-e2506-q25">Question 25: A current loop falling in a non-uniform field</h2>
+<p><b>Asked:</b> A rectangular loop carries a counter-clockwise current in a field out of the page that is constant in \(x\) but grows with \(y\) (upwards). Gravity acts down. Released from rest, the loop falls. Which statements are correct?</p>
+<p><b>Idea:</b> the force on each side is \(\vec F = I\vec L\times\vec B\). The forces on the two vertical sides cancel (same \(B\) at the same heights, opposite currents). The top and bottom sides feel different \(B\), so there is a net vertical force. Then use Lenz's law for the change of current while it falls.</p>
+<div class="formula">\[ \vec F = I\,\vec L\times\vec B,\qquad F_\text{net} = IL\,(B_\text{top} - B_\text{bottom})\ \text{(upwards here)} \]</div>
+<div class="example"><p class="h">Solution</p>
+<p>Top side: the current runs to the left, \((-\hat x)\times\hat z = +\hat y\): force up, \(ILB_\text{top}\).</p>
+<p>Bottom side: the current runs to the right, \(\hat x\times\hat z = -\hat y\): force down, \(ILB_\text{bottom}\).</p>
+<p>\(B_\text{top} \gt B_\text{bottom}\), so the net magnetic force points up. Gravity is larger (it falls), but the net downward force is less than \(mg\): \(a \lt g\) (B).</p>
+<p>Induction: falling moves the loop into weaker field, so the outward flux decreases. The induced current opposes this by making more outward field: counter-clockwise, the same direction as the existing current. So the current grows (D).</p>
+<p class="answer">Answer B, D</p></div>
+<div class="note"><p>A current loop is pulled towards stronger field when its own field (here out of the page, from the counter-clockwise current) is parallel to the external field. That is why the magnetic force here holds the loop up. Lenz's law then works in the same direction: the motion is opposed, and the current that opposes it adds to the existing current.</p></div>

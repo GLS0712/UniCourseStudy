@@ -1,0 +1,151 @@
+<h1 id="work">Work and energy</h1>
+<p>This chapter covers spring lectures 8 ("Arbejde og energi", textbook ch. 7) and 9 ("Energibevarelse", ch. 8). Newton's law tells you how the velocity changes in time; energy methods tell you how the speed changes with <b>position</b>, without following the motion step by step. Many exam problems ("how fast is it at the bottom?", "how much heat was made?") are one line with energy and many lines with forces.</p>
+
+<h2 id="work-def">Work done by a constant force</h2>
+<p><b>Work</b> (arbejde) is done when a force acts on an object that moves. For a constant force \(\vec F\) and a straight displacement \(\vec s\):</p>
+<div class="formula">\[ W = \vec F\cdot\vec s = Fs\cos\phi \qquad [W] = \text{N·m} = \text{J (joule)} \]</div>
+<p>\(\phi\) is the angle between the force and the displacement. Only the component of the force <b>along</b> the motion, \(F_\parallel = F\cos\phi\), does work. Work is a scalar and has a sign:</p>
+<table>
+<tr><th>Angle</th><th>Sign of W</th><th>Example</th></tr>
+<tr><td>\(0 \le \phi &lt; 90°\)</td><td>positive: the force helps the motion</td><td>pulling a sled forward; gravity on a falling ball</td></tr>
+<tr><td>\(\phi = 90°\)</td><td>zero</td><td>normal force on a flat road; tension in a circular orbit</td></tr>
+<tr><td>\(90° &lt; \phi \le 180°\)</td><td>negative: the force works against the motion</td><td>kinetic friction; gravity on a rising ball</td></tr>
+</table>
+<div class="note"><p><b>Be clear about which object the force does work on.</b> A weightlifter holding a barbell still does no work on it (\(s = 0\)), however tiring it is. When he lowers it, the force from his hands points up and the barbell moves down, so he does <b>negative</b> work on the barbell.</p></div>
+
+<h3 id="work-gravity">Work done by gravity</h3>
+<p>Gravity \(\vec w = (0, -mg)\) is constant. Moving from height \(y_1\) to \(y_2\) along any path:</p>
+<div class="formula">\[ W_\text{grav} = \vec F\cdot\vec s = -mg(y_2 - y_1) \]</div>
+<p>Only the start and end heights matter, not the path. The work by gravity is positive when the object moves down and negative when it moves up.</p>
+<div class="example"><p class="h">Quiz: three connected boxes (lecture 8)</p>
+<p>Box A slides on a horizontal table, box B is pulled up a 36.9° slope, box C hangs and falls. Each moves a distance d. Gravity does zero work on A (motion horizontal, \(\phi = 90°\)), negative work on B (it rises \(d\sin 36.9°\)), and positive work on C (it falls d).</p>
+<p class="answer">Zero on A, negative on B, positive on C (option C)</p></div>
+
+<div class="example"><p class="h">Example: work from several forces on a sled of firewood (lecture 8)</p>
+<p>A tractor pulls a sled of firewood a distance \(s = 20\) m along flat ground. The rope pulls with \(T = 5000\) N at \(\phi = 36.9°\) above the horizontal; kinetic friction is \(f_k = 3500\) N. (The slide gives the symbols \(\mu_k, m, T, \phi, \Delta s\); the numbers are the textbook's.)</p>
+<p>Gravity and the normal force are perpendicular to the motion: \(W_w = W_n = 0\).<br>
+Tension: \(W_T = Ts\cos\phi = 5000\cdot 20\cdot\cos 36.9° = 80.0\) kJ.<br>
+Friction: \(W_f = f_k s\cos 180° = -3500\cdot 20 = -70.0\) kJ.<br>
+Total: \(W_\text{tot} = 80.0 - 70.0 = 10.0\) kJ. By the work–energy theorem below, this is the sled's gain in kinetic energy.</p>
+<p class="answer">W_T = 80.0 kJ, W_f = −70.0 kJ, W_tot = 10.0 kJ</p></div>
+
+<h2 id="work-theorem">Kinetic energy and the work–energy theorem</h2>
+<p>The <b>kinetic energy</b> (kinetisk energi) of a body of mass m and speed v is</p>
+<div class="formula">\[ K = \tfrac12 mv^2 \]</div>
+<p><b>Where it comes from.</b> Take a constant net force \(F\) along x. Then \(a = F/m\) and the kinematics formula \(v_2^2 = v_1^2 + 2as\) gives \(Fs = ma s = \tfrac12 mv_2^2 - \tfrac12 mv_1^2\). The left side is the total work. This holds in general (for varying forces too, by integrating \(F = m\,dv/dt\) over \(dx = v\,dt\)):</p>
+<div class="formula">\[ W_\text{tot} = \Delta K = K_2 - K_1 = \tfrac12 mv_2^2 - \tfrac12 mv_1^2 \]</div>
+<p>This is the <b>work–energy theorem</b> (arbejdssætningen). \(W_\text{tot}\) is the work done by <b>all</b> forces together (the net force), conservative or not. Positive total work speeds the body up, negative total work slows it down, zero total work leaves the speed unchanged (e.g. uniform circular motion).</p>
+<div class="example"><p class="h">Quiz: two ice boats (lecture 8)</p>
+<p>Two ice boats with masses m and 2m start from rest on frictionless ice; the wind pushes each with the same constant force F over the same distance s to the finish line. Both get the work \(W = Fs\), so both cross with the same \(K = Fs\). (The light boat is faster, but \(\tfrac12 mv^2\) is the same.)</p>
+<p class="answer">Same kinetic energy (option D)</p></div>
+<div class="example"><p class="h">Quiz: 6.00 kg and 8.00 kg boxes (lecture 8)</p>
+<p>An 8.00 kg box on a table is tied over a pulley to a hanging 6.00 kg box. After both have moved 2.00 m, which has received more total work? The string makes them move with the same speed v at every moment. Total work = \(\Delta K = \tfrac12 mv^2\), so the 8.00 kg box gets 8/6 times as much. With a frictionless table: \(a = 6g/14 = 4.21\) m/s², \(W_8 = 8\cdot 4.21\cdot 2.00 = 67.3\) J and \(W_6 = 6\cdot 4.21\cdot 2.00 = 50.5\) J.</p>
+<p class="answer">Larger on the 8.00 kg box (option A)</p></div>
+
+<h2 id="work-var">Work by a varying force; the spring</h2>
+<p>If the force depends on position, cut the path into small pieces \(\Delta x_i\), on each of which the force is almost constant, and add up \(F(x_i)\Delta x_i\). In the limit:</p>
+<div class="formula">\[ W = \int_{x_1}^{x_2} F(x)\,dx \qquad\text{(area under the F–x curve)} \]</div>
+<p>Along a curved path, only the component along each small step \(d\vec l\) counts:</p>
+<div class="formula">\[ W = \int_{P_1}^{P_2} \vec F\cdot d\vec l = \int_{P_1}^{P_2} F\cos\phi\, dl \]</div>
+<h3 id="work-spring">Work done by a spring</h3>
+<p>A spring (fjeder) obeys Hooke's law \(F = -kx\), where x is measured from the <b>unstretched</b> length (x = 0 is always the natural length). The spring always pulls back towards x = 0. The work the spring does when the stretch goes from \(x_1\) to \(x_2\):</p>
+<div class="formula">\[ W_\text{spring} = \int_{x_1}^{x_2} (-kx)\,dx = \tfrac12 kx_1^2 - \tfrac12 kx_2^2 \]</div>
+<p>The spring does positive work when it relaxes towards its natural length (\(|x_2| &lt; |x_1|\)) and negative work when it is stretched or compressed further. The work <b>you</b> do to stretch it from 0 to x is \(+\tfrac12 kx^2\) (the triangle under \(F = kx\)).</p>
+<div class="example"><p class="h">Example: a steel ball shot by a spring (lecture 8 quiz)</p>
+<p>A spring (k = 1460 N/m) on a smooth horizontal surface is compressed 4.35 cm, and a 0.075 kg steel ball is placed in front of it and released. The spring does work \(\tfrac12 kx^2 - 0\) on the ball as it goes from x = −0.0435 m to 0; that is the ball's kinetic energy:</p>
+<p>\(\tfrac12 mv^2 = \tfrac12 kx^2 \Rightarrow v = x\sqrt{k/m} = 0.0435\sqrt{1460/0.075} = 6.07\) m/s.</p>
+<p class="answer">v = 6.1 m/s (option A)</p></div>
+
+<h2 id="work-power">Power</h2>
+<p><b>Power</b> (effekt) is the rate of doing work: how fast energy is transferred.</p>
+<div class="formula">\[ P = \frac{dW}{dt} = \vec F\cdot\frac{d\vec r}{dt} = \vec F\cdot\vec v, \qquad P_\text{av} = \frac{\Delta W}{\Delta t}, \qquad [P] = \text{J/s} = \text{W (watt)} \]</div>
+<p>For a constant force along the motion, \(P = Fv\). Other units: 1 kW = 10³ W. The kilowatt-hour is a unit of <b>energy</b>: 1 kWh = 1000 W · 3600 s = 3.6·10⁶ J = 3.6 MJ (about 2 kr as electricity). One horsepower is 1 hp = 746 W, the power needed to lift 550 pounds by 1 foot in 1 second; a go-kart has about 10 hp, a car about 100 hp.</p>
+<div class="example"><p class="h">Example: engine power at constant speed (lecture 8)</p>
+<p>A car holds 25 m/s against a total drag force of 500 N. At constant speed the net force is zero, so the driving force equals the drag, 500 N. \(P = Fv = 500\cdot 25 = 12\,500\) W.</p>
+<p class="answer">P = 12.5 kW</p></div>
+<div class="example"><p class="h">Example: cycling up Passo dello Stelvio (lecture 8)</p>
+<p>The climb is 23.6 km at an average gradient of 8.2 %. The slide only gives the road; we add a rider plus bike of 80 kg and a time of 1.5 h. A gradient of 8.2 % means 8.2 m up per 100 m horizontally, so the height gained is about \(23\,600\cdot 0.082 = 1.94\) km (1.93 km if the 23.6 km is measured along the slope). Work against gravity: \(mgh = 80\cdot 9.82\cdot 1930 = 1.5\) MJ. Average power: \(1.5\cdot 10^6/(1.5\cdot 3600) = 280\) W, before air drag and rolling resistance.</p>
+<p class="answer">About 280 W just to lift rider and bike</p></div>
+
+<h2 id="work-conservative">Conservative forces and potential energy</h2>
+<p>Lift a book and put it back: gravity does negative work on the way up and the same positive work on the way down, total zero. This defines a <b>conservative force</b> (konservativ kraft):</p>
+<div class="formula"><p><b>A force is conservative if its work around any closed path is zero.</b> Equivalently, the work from A to B is the same along every path; it only depends on the end points.</p></div>
+<p>Gravity and spring forces are conservative: their work can be stored and given back as kinetic energy. <b>Friction is not</b>: it always opposes the motion, so its work is negative both going and coming back, and that energy cannot be turned back into kinetic energy (it becomes heat).</p>
+<p>For a conservative force we can define a <b>potential energy</b> (potentiel energi) U, so that the work equals minus the change in U:</p>
+<div class="formula">\[ W_{AB} = -\Delta U_{AB}, \qquad \Delta U_{AB} = -\int_A^B \vec F\cdot d\vec r \quad\Big(\text{1D: } \Delta U = -\int_{x_1}^{x_2} F(x)\,dx\Big) \]</div>
+<p>Why the minus? When you lift an object, gravity does negative work (\(\vec F\cdot\Delta\vec r &lt; 0\)), and the stored energy should go <b>up</b> (\(\Delta U > 0\)). When force and motion point the same way, \(\Delta U &lt; 0\).</p>
+<table>
+<tr><th>Force</th><th>Potential energy</th><th>Zero point</th></tr>
+<tr><td>Gravity near the ground, \(F_y = -mg\)</td><td>\(U = mgy\), \(\Delta U = mg\Delta y\)</td><td>any chosen height</td></tr>
+<tr><td>Spring, \(F = -kx\)</td><td>\(U = \tfrac12 kx^2\) (elastisk potentiel energi)</td><td>natural length, x = 0</td></tr>
+</table>
+<p>Only differences in U matter, so you may choose where U = 0 for gravity. The lecture's list of energy forms: kinetic \(\tfrac12mv^2\), potential \(mgh\), electrical \(UI\Delta t = (U^2/R)\Delta t\), nuclear \(mc^2\), radiation \(\hbar\omega\), internal (thermal) \(c_vNT\). Energy is "the ability to do work", and it is always conserved: it only changes form.</p>
+
+<h2 id="work-force-potential">Force from potential energy; energy diagrams</h2>
+<p>The relation \(\Delta U = -\int F\,dx\) can be turned around: the force is minus the slope of the potential energy curve.</p>
+<div class="formula">\[ F_x(x) = -\frac{dU(x)}{dx} \]</div>
+<p>So the force always points "downhill" in the energy landscape, towards lower U. Check: \(U = mgy\) gives \(F_y = -mg\) (gravity pulls down; U has no minimum). \(U = \tfrac12kx^2\) gives \(F = -kx\) (pushed towards the middle). A point where \(dU/dx = 0\) is an <b>equilibrium</b> (ligevægtspunkt): F = 0 there. At a minimum of U the equilibrium is stable (it costs energy to move away); at a maximum it is unstable.</p>
+<figure><svg width="330" height="150" viewBox="0 0 330 150" font-family="Inter, sans-serif" font-size="11">
+<line x1="30" y1="80" x2="320" y2="80" stroke="#000"/><line x1="30" y1="140" x2="30" y2="10" stroke="#000"/>
+<text x="312" y="95">x</text><text x="14" y="18">U</text>
+<path d="M 45 15 C 60 110, 85 130, 120 125 C 150 120, 175 60, 205 55 C 225 52, 240 62, 300 66" fill="none" stroke="#285a8c" stroke-width="2"/>
+<circle cx="70" cy="80" r="3"/><text x="64" y="96">a</text>
+<circle cx="118" cy="80" r="3"/><text x="113" y="96">b</text>
+<circle cx="170" cy="80" r="3"/><text x="166" y="96">c</text>
+<circle cx="205" cy="80" r="3"/><text x="201" y="96">d</text>
+<line x1="205" y1="45" x2="180" y2="45" stroke="#b0682a" stroke-width="1.5"/><polygon points="180,41 172,45 180,49" fill="#b0682a"/><text x="192" y="40">v</text>
+</svg><figcaption>The lecture's energy diagram: U has a minimum near b and a maximum near d. The particle starts at d moving left.</figcaption></figure>
+<div class="example"><p class="h">Quiz: reading an energy diagram (lecture 9)</p>
+<p><b>Greatest speed?</b> E = K + U is constant, so K is largest where U is smallest: at b. From d to b the force (−dU/dx) points in the direction of motion, W > 0 and K grows. <b>Slowing down?</b> Between b and a, U rises in the direction of motion: the force opposes it. So at a. <b>Zero force?</b> Where the slope is zero: at b (minimum) and d (maximum).</p>
+<p class="answer">Fastest at b; slowing down at a; F = 0 at b and d</p></div>
+<h3 id="work-lj">The Lennard-Jones potential</h3>
+<p>The potential energy of two neutral atoms (e.g. two argon atoms, \(x_0 = 0.34\) nm, \(U_0 = 1.70\cdot 10^{-21}\) J) is often modelled as</p>
+<div class="formula">\[ U(x) = 4U_0\left[\left(\frac{x_0}{x}\right)^{12} - \left(\frac{x_0}{x}\right)^{6}\right] \]</div>
+<p>The positive \(x^{-12}\) term is repulsion at short range (Pauli principle); the negative \(x^{-6}\) term is the van der Waals attraction. \(x_0\) is not the equilibrium: setting \(dU/dx = 0\) gives \(x_\text{min} = 2^{1/6}x_0 = 0.38\) nm, where \(U = -U_0\). Near the minimum \(F \approx -k(x - x_\text{min})\): every smooth potential looks like a spring close to its minimum. (Here \(k = U''(x_\text{min}) = 72U_0/x_\text{min}^2 \approx 0.84\) N/m.)</p>
+
+<h2 id="work-conservation">Conservation of mechanical energy</h2>
+<p>If only conservative forces do work, then \(W_\text{net} = \Delta K\) (work–energy theorem) and \(W_\text{net} = -\Delta U\) (definition of U). Together:</p>
+<div class="formula">\[ \Delta K + \Delta U = 0 \quad\Longleftrightarrow\quad K_1 + U_1 = K_2 + U_2 \]
+\[ \tfrac12 mv_1^2 + mgy_1 + \tfrac12 kx_1^2 = \tfrac12 mv_2^2 + mgy_2 + \tfrac12 kx_2^2 \]</div>
+<p>The mechanical energy E = K + U stays constant; it only moves between kinetic and potential form. Forces that do no work, like the normal force on a frictionless surface or the tension in a pendulum string (always perpendicular to the motion), do not spoil this.</p>
+<div class="example"><p class="h">Example: sliding down a frictionless hill (lecture 9)</p>
+<p>An object starts from rest at height h and slides down a frictionless hill of any shape. The normal force is perpendicular to the motion and does no work, so \(mgh + 0 = 0 + \tfrac12 mv^2\):</p>
+<p class="answer">v = √(2gh), independent of the shape and slope of the hill (and of the mass)</p></div>
+<div class="example"><p class="h">Example: pendulum quiz (lecture 9)</p>
+<p>A pendulum 1 m long is released at 30° (A), passes B, and reaches the bottom C. E is the same bar in every graph. At A: E = U, K = 0. At C (lowest point, U = 0): E = K. At B: both U and K are positive and add up to E. The drop from A to C is \(h = 1 - \cos 30° = 0.134\) m, so at C \(v = \sqrt{2gh} = \sqrt{2\cdot 9.82\cdot 0.134} = 1.62\) m/s.</p>
+<p class="answer">v at the bottom = 1.62 m/s</p></div>
+<div class="example"><p class="h">Example: the elephant tranquiliser gun (lecture 9)</p>
+<p>A dart of mass m is shot by a spring compressed a distance x. Initially all energy is in the spring (\(U_0 = \tfrac12kx^2\), \(K_0 = 0\)); when the dart leaves, it is all kinetic: \(\tfrac12 mv^2 = \tfrac12 kx^2\), so \(v = x\sqrt{k/m}\). With illustrative numbers k = 2000 N/m, x = 0.10 m, m = 0.050 kg: \(v = 0.10\sqrt{2000/0.050} = 20\) m/s.</p>
+<p class="answer">v = x·√(k/m) = 20 m/s</p></div>
+<div class="example"><p class="h">Example: spring and gravity, how high does the ball go? (lecture 9)</p>
+<p>A 0.20 kg ball is pressed 5.0 cm into a spring (k = 800 N/m) and shot straight up. Start: spring energy only. Top: gravitational energy only (K = 0). \(\tfrac12kx^2 = mgh\):</p>
+<p>\(h = \dfrac{kx^2}{2mg} = \dfrac{800\cdot 0.050^2}{2\cdot 0.20\cdot 9.82} = 0.509\) m, measured from the compressed position.</p>
+<p class="answer">h = 0.51 m</p></div>
+<h3 id="work-osc-energy">Energy in a spring oscillator</h3>
+<p>For a mass on a horizontal spring \(E = \tfrac12mv^2 + \tfrac12kx^2\) is constant. At the turning points \(x = \pm A\) the speed is zero and all energy is potential: \(E = \tfrac12kA^2\). At the equilibrium x = 0, U = 0 and all energy is kinetic: \(v_\text{max} = A\sqrt{k/m}\). So <b>the kinetic energy is largest at the equilibrium position</b> and zero at the turning points.</p>
+
+<h2 id="work-extended">Non-conservative forces: the extended energy theorem</h2>
+<p>If non-conservative forces (friction, drag, a push from your hand, an engine) also do work \(W_\text{other}\), add it on the left:</p>
+<div class="formula">\[ K_1 + U_1 + W_\text{other} = K_2 + U_2 \]</div>
+<p>\(U\) collects the potential energy of all conservative forces; \(W_\text{other}\) is the work of all other forces from position 1 to 2 along the actual path. Friction makes \(W_\text{other}\) negative: mechanical energy becomes thermal energy (indre energi). Writing the heat made as \(\Delta E_\text{int} = -W_\text{friction}\):</p>
+<div class="formula">\[ \Delta K + \Delta U + \Delta E_\text{int} = 0 \]</div>
+<p>(The lecture writes this as \(\Delta K + \Delta U = E_\text{int}\), with \(E_\text{int} = W_\text{other}\) negative for friction.) Energy is still conserved in total; it just leaves the mechanical form. Can heat become mechanical energy again? Yes, but only partly, in a heat engine such as a steam engine (fall semester, second law).</p>
+<div class="example"><p class="h">Example: a spring pushes a block onto a rough floor (lecture 9)</p>
+<p>A spring compressed \(x_0\) pushes a block (mass m) out onto a floor where the friction coefficient is μ after the spring. From 0 to \(x_0\): U → K. Then friction turns K into heat over a distance Δx: \(\tfrac12kx_0^2 = \mu mg\,\Delta x\), so \(\Delta x = kx_0^2/(2\mu mg)\). With k = 200 N/m, \(x_0\) = 0.10 m, μ = 0.30, m = 0.50 kg (illustrative): \(\Delta x = 200\cdot 0.01/(2\cdot 0.30\cdot 0.50\cdot 9.82) = 0.68\) m.</p>
+<p class="answer">Δx = kx₀²/(2μmg) = 0.68 m</p></div>
+<div class="example"><p class="h">Exam type: heat made by a ski jumper (training exam 2025, Q6)</p>
+<p>A 95.3 kg ski jumper starts at rest and lands 130 m lower at 28.0 m/s (\(g = 9.81\) m/s² in this task). Lost mechanical energy = heat:</p>
+<p>\(E = mgh - \tfrac12mv^2 = 95.3\cdot 9.81\cdot 130 - \tfrac12\cdot 95.3\cdot 28.0^2 = 121.5\text{ kJ} - 37.4\text{ kJ}\).</p>
+<p class="answer">E = 84.2 kJ</p></div>
+<div class="example"><p class="h">Exam type: a raindrop warmed by drag (training exam 2025, Q13)</p>
+<p>An 8.0 mg raindrop falls 1.0 km at constant speed against a constant drag of 1.4·10⁻⁴ N and keeps all the heat (c = 4190 J/(kg·K)). At constant speed K does not change, so all the lost potential energy goes to heat, and that equals the drag's work: \(Q = Fh = 1.4\cdot 10^{-4}\cdot 1000 = 0.14\) J. Then \(Q = mc\Delta T\):</p>
+<p>\(\Delta T = \dfrac{Fh}{mc} = \dfrac{0.14}{8.0\cdot 10^{-6}\cdot 4190} = 4.18\) K.</p>
+<p class="answer">ΔT ≈ 4.2 K</p></div>
+<div class="note"><p><b>Units trap.</b> 8.0 mg = 8.0·10⁻⁶ kg, not 8.0·10⁻³ kg.</p></div>
+
+<h2 id="work-hydro-wind">Energy applications: pumped hydro and the Betz limit</h2>
+<p><b>Pumped hydro storage.</b> Surplus electricity (e.g. from wind turbines at night) pumps water up into a reservoir: electrical energy → potential energy \(mgh\). When power is needed, the water runs down through turbines. The round trip has over 70 % efficiency.</p>
+<p><b>The Betz limit.</b> A wind turbine takes kinetic energy out of the air by slowing it down. If it stopped the air completely, no new air could flow through the rotor, and the power would be zero; if it did not slow the air at all, it would extract nothing. The best compromise slows the wind to one third of its upstream speed, and then the turbine extracts</p>
+<div class="formula">\[ C_{P,\max} = \frac{16}{27} \approx 59.3\,\% \]</div>
+<p>of the kinetic energy flowing through the rotor area. (With \(b = v_\text{after}/v_\text{before}\) the extracted fraction is \(C_P = \tfrac12(1 + b)(1 - b^2)\), which is maximal at \(b = 1/3\).) Real turbines reach about 45–50 %.</p>
+<div class="tip"><p><b>Which tool when.</b> Asked for a speed at a position, a height, or a heat: use energy. Asked for a time or an acceleration: use forces (Newton). Always list which forces do work: no friction → \(K + U\) constant; friction or a motor → \(K_1 + U_1 + W_\text{other} = K_2 + U_2\).</p></div>

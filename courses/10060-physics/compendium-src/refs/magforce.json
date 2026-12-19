@@ -1,0 +1,15 @@
+{
+ "magforce1": "magforce-charge",
+ "magforce2": "magforce-nowork",
+ "magforce3": "magforce-circle",
+ "magforce4": "magforce-wire",
+ "magforce5": "magforce-dipole",
+ "magforce6": "magforce-dipole",
+ "magforce7": "magforce-field",
+ "magforce8": "magforce-circle",
+ "magforce9": "magforce-circle",
+ "magforce10": "magforce-circle",
+ "magforce11": "magforce-circle",
+ "magforce12": "magforce-wire",
+ "magforce13": "magforce-dipole"
+}

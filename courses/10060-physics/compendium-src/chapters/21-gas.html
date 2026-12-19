@@ -1,0 +1,131 @@
+<h1 id="gas">Kinetic gas theory</h1>
+<p>This chapter covers fall lecture 2 (<i>kinetisk gasteori</i>): the ideal gas law, how it follows from molecules bouncing off the walls, the speeds of gas molecules, real gases, and how the number of degrees of freedom sets the heat capacity of a gas. These results are used all through the next two chapters.</p>
+
+<h2 id="gas-ideal">Pressure and the ideal gas law</h2>
+<p><b>Pressure</b> (<i>tryk</i>) is force per area on a surface:</p>
+<div class="formula">\[ p = \frac{F}{A}\qquad [p] = \text{Pa} = \text{N/m}^2,\quad 1\,\text{atm} = 1.013\cdot10^5\,\text{Pa} \]</div>
+<p>In a gas or liquid the pressure acts equally in all directions and always perpendicular to a surface.</p>
+<p>The state of a gas is described by the <b>state variables</b> pressure \(p\), volume \(V\), amount of gas (\(N\) molecules or \(n\) mol) and temperature \(T\). For an <b>ideal gas</b> they are linked by the <b>ideal gas law</b> (<i>idealgasligningen</i>):</p>
+<div class="formula">\[ pV = Nk_BT \qquad\text{or}\qquad pV = nRT \]</div>
+<ul>
+<li>\(k_B = 1.38\cdot10^{-23}\,\text{J/K}\) is Boltzmann's constant (per molecule).</li>
+<li>\(n = N/N_A\) is the amount of substance, with Avogadro's number \(N_A = 6.02\cdot10^{23}\,\text{mol}^{-1}\).</li>
+<li>\(R = k_BN_A = 8.31\,\text{J/(mol·K)}\) is the gas constant (per mole).</li>
+</ul>
+<p>Both forms say the same: \(Nk_B = nN_Ak_B = nR\). Use \(N\) and \(k_B\) when you count molecules, \(n\) and \(R\) when you count moles.</p>
+<h3 id="gas-ratios">What changes what</h3>
+<p>Solve for \(p = Nk_BT/V\): if everything else is constant, the pressure rises when you raise \(T\) or add more gas (\(N\)), and falls when you increase \(V\). For a fixed amount of gas \(pV/T = nR\) is constant, so between two states</p>
+<div class="formula">\[ \frac{p_1V_1}{T_1} = \frac{p_2V_2}{T_2} \]</div>
+<p>At constant pressure \(V \propto T\); at constant volume \(p \propto T\); at constant temperature \(pV\) is constant.</p>
+<div class="note"><p>Always use kelvin and SI units: Pa, m³ (1 L = \(10^{-3}\,\text{m}^3\)), mol. The gas law in °C gives nonsense; at 0 °C it would say the volume is zero.</p></div>
+<div class="example"><p class="h">Example: balloon party (lecture 2)</p>
+<p>50 balloons, each 1 L at room temperature 293 K, are dipped in liquid nitrogen (77 K). Will they fit in a 15 L bin?</p>
+<p>The pressure in a balloon stays about atmospheric, so at constant \(p\) and \(n\): \(V_2 = V_1\,T_2/T_1\).</p>
+<p>\(V_2 = 50\,\text{L}\cdot\dfrac{77\,\text{K}}{293\,\text{K}} = 13.1\,\text{L}\)</p>
+<p class="answer">13 L, so yes, they fit in the 15 L bin</p></div>
+<div class="example"><p class="h">Example: temperature from p, V and n (exam December 2024, Q12)</p>
+<p>0.0200 mol of an ideal gas at 1.35 atm fills 3.20 L. What is its temperature?</p>
+<p>SI units: \(p = 1.35\cdot101325 = 1.368\cdot10^5\,\text{Pa}\), \(V = 3.20\cdot10^{-3}\,\text{m}^3\), so \(pV = 437.7\,\text{J}\).</p>
+<p>\(T = \dfrac{pV}{nR} = \dfrac{437.7\,\text{J}}{0.0200\cdot8.314\,\text{J/K}} = 2633\,\text{K}\)</p>
+<p class="answer">T = 2633 K</p></div>
+
+<h2 id="gas-kinetic">The kinetic model: pressure from molecules</h2>
+<p>The ideal gas law can be derived from simple mechanics. Assumptions:</p>
+<ol>
+<li>A container of fixed volume \(V\) holds \(N \gg 1\) molecules, each of mass \(m\).</li>
+<li>The molecules are point particles, much smaller than the container and than the distances between them.</li>
+<li>They move freely and collide <b>elastically</b> with each other and with the walls.</li>
+</ol>
+<p><b>Derivation.</b> Pressure is force per area, \(p = F/A\), and the force on a wall is the rate of change of momentum, \(F = dP/dt\). Look at a wall of area \(A\) perpendicular to \(x\).</p>
+<ul>
+<li>One collision reverses \(v_x\), so the momentum change is \(2m|v_x|\).</li>
+<li>In time \(dt\) the molecules that hit the wall are those within distance \(|v_x|dt\), i.e. in a cylinder of volume \(A|v_x|dt\). There are \(\frac{N}{V}A|v_x|dt\) molecules in it, and half of them move towards the wall: \(\frac12\frac{N}{V}A|v_x|dt\) collisions.</li>
+</ul>
+<p>So \(dP = \frac12\frac{N}{V}A|v_x|dt\cdot2m|v_x| = \frac{N}{V}Amv_x^2dt\) and</p>
+<p>\(p = \dfrac{F}{A} = \dfrac{1}{A}\dfrac{dP}{dt} = \dfrac{Nm v_x^2}{V}\)</p>
+<p>The molecules have different speeds, so use the average \((v_x^2)_\text{av}\). By symmetry \(v^2 = v_x^2 + v_y^2 + v_z^2\) and no direction is special, so \((v_x^2)_\text{av} = \frac13(v^2)_\text{av}\). Then</p>
+<div class="formula">\[ pV = \tfrac13 Nm(v^2)_\text{av} = \tfrac23 N\left[\tfrac12 m(v^2)_\text{av}\right] \]</div>
+<p>Compare with \(pV = Nk_BT\):</p>
+<div class="formula">\[ K_\text{tr} = \tfrac12 m(v^2)_\text{av} = \tfrac32 k_BT \]</div>
+<p>This is the microscopic meaning of temperature: <b>the average translational kinetic energy of a molecule is proportional to the absolute temperature</b>, and does not depend on which gas it is. At 300 K it is \(\frac32\cdot1.38\cdot10^{-23}\cdot300 = 6.2\cdot10^{-21}\,\text{J}\) for every gas.</p>
+<p>The total translational kinetic energy of all molecules is \(N\cdot\frac32k_BT = \frac32nRT = \frac32pV\). For a monatomic gas this is all of the internal energy: \(E_\text{int} = \frac32nRT\).</p>
+<div class="example"><p class="h">Example: kinetic energy of the air in a room (lecture 3 recap, problem 42)</p>
+<p>What is the total translational kinetic energy of the air molecules in a 23 m³ room at \(9.5\cdot10^4\,\text{Pa}\) and 21 °C? Is any data unnecessary?</p>
+<p>\(K_\text{tot} = \frac32nRT = \frac32pV = \frac32\cdot9.5\cdot10^4\,\text{Pa}\cdot23\,\text{m}^3 = 3.28\cdot10^6\,\text{J}\)</p>
+<p class="answer">3.28·10⁶ J; the temperature is not needed</p></div>
+
+<h2 id="gas-speeds">Molecular speeds and the Maxwell–Boltzmann distribution</h2>
+<p>The molecules do not all have the same speed. Their speeds follow the <b>Maxwell–Boltzmann distribution</b>:</p>
+<div class="formula">\[ f(v) = 4\pi\left(\frac{m}{2\pi k_BT}\right)^{3/2} v^2 \exp\!\left(-\frac{mv^2}{2k_BT}\right) \]</div>
+<p>\(f(v)\,dv\) is the fraction of molecules with speed between \(v\) and \(v+dv\). The \(v^2\) factor makes \(f(0) = 0\) (few molecules are nearly at rest), and the exponential kills very high speeds. A higher temperature or a lighter molecule shifts the peak to higher speeds and makes the curve wider and lower.</p>
+<p>Three characteristic speeds are used:</p>
+<div class="formula">\[ v_\text{mp} = \sqrt{\frac{2k_BT}{m}}\qquad v_\text{av} = \sqrt{\frac{8k_BT}{\pi m}}\qquad v_\text{rms} = \sqrt{\frac{3k_BT}{m}} = \sqrt{\frac{3RT}{M}} \]</div>
+<ul>
+<li><b>Most probable speed</b> \(v_\text{mp}\): the peak of \(f(v)\).</li>
+<li><b>Average speed</b> \(v_\text{av} = \int_0^\infty v f(v)\,dv\).</li>
+<li><b>Root-mean-square speed</b> \(v_\text{rms} = \sqrt{(v^2)_\text{av}}\), straight from \(\frac12m(v^2)_\text{av} = \frac32k_BT\). In the molar form \(M\) is the molar mass in kg/mol.</li>
+</ul>
+<p>In units of \(\sqrt{k_BT/m}\) they are \(\sqrt2 = 1.41\), \(\sqrt{8/\pi} = 1.60\) and \(\sqrt3 = 1.73\), so always</p>
+<div class="formula">\[ v_\text{mp} &lt; v_\text{av} &lt; v_\text{rms} \]</div>
+<p>The distribution has a long tail to the right, which pulls the average above the peak, and squaring weights the fast molecules even more.</p>
+<div class="example"><p class="h">Example: nitrogen at 300 K (flashcard)</p>
+<p>A nitrogen molecule has \(m = 4.65\cdot10^{-26}\,\text{kg}\).</p>
+<p>\(v_\text{rms} = \sqrt{\dfrac{3\cdot1.38\cdot10^{-23}\cdot300}{4.65\cdot10^{-26}}} = 517\,\text{m/s}\)</p>
+<p>For comparison \(v_\text{mp} = 422\,\text{m/s}\) and \(v_\text{av} = 476\,\text{m/s}\).</p>
+<p class="answer">v_rms = 517 m/s</p></div>
+<div class="note"><p>\(v_\text{rms} \propto \sqrt{T}\), not \(\propto T\). Doubling the speed needs four times the absolute temperature.</p></div>
+
+<h2 id="gas-real">Real gases: the van der Waals equation</h2>
+<p>The ideal gas law ignores two things: the molecules attract each other, and they take up some volume themselves. The <b>van der Waals equation</b> corrects for both:</p>
+<div class="formula">\[ \left(p + a\frac{N^2}{V^2}\right)(V - Nb) = Nk_BT \]</div>
+<ul>
+<li>\(a\) describes the <b>attraction</b> between molecules. It pulls molecules back from the wall and lowers the pressure, so \(a(N/V)^2\) is added to the measured \(p\).</li>
+<li>\(b\) is the <b>volume of one molecule</b>. The free volume the molecules can move in is \(V - Nb\).</li>
+</ul>
+<p>With moles it reads \(\left(p + a\frac{n^2}{V^2}\right)(V - nb) = nRT\) (with \(a\), \(b\) per mole). It still does not describe phase changes properly.</p>
+<p><b>When is the ideal gas law good?</b> When both corrections are small: at <b>low density</b> (low pressure), so the molecules are far apart and their own volume is negligible, and at <b>high temperature</b>, so their kinetic energy is much larger than the attraction. It fails at high pressure, low temperature and near condensation (the boiling point), and for liquids.</p>
+
+<h2 id="gas-equipartition">Heat capacity of gases and equipartition</h2>
+<p>For a gas the heat is usually written per mole: \(Q = nC_V\Delta T\) at constant volume, with \(C_V\) the <b>molar heat capacity at constant volume</b> in J/(mol·K). Measured values:</p>
+<table>
+<tr><th>Type</th><th>Gas</th><th>\(C_V\) (J/(mol·K))</th><th>in units of \(R\)</th></tr>
+<tr><td>Monatomic</td><td>He, Ar</td><td>12.47</td><td>\(\frac32R\)</td></tr>
+<tr><td>Diatomic</td><td>H₂, N₂, O₂, CO</td><td>20.4–20.9</td><td>\(\frac52R\)</td></tr>
+<tr><td>Polyatomic</td><td>CO₂, SO₂, H₂S</td><td>26–31</td><td>\(\ge 3R\)</td></tr>
+</table>
+<p>The heat capacity is not set by the mass of the molecule but by <b>how many atoms it has</b>, because that decides how many ways it can store energy.</p>
+<h3 id="gas-equi-theorem">The equipartition theorem</h3>
+<div class="formula"><p>Each degree of freedom (each independent quadratic term in the energy) has on average \(\tfrac12k_BT\) of energy per molecule, i.e. \(\tfrac12RT\) per mole.</p></div>
+<p>"Energy is shared equally between the degrees of freedom." With \(d\) active degrees of freedom the internal energy is \(E = \frac{d}{2}nRT\), so \(dE/dT = \frac{d}{2}nR\) and</p>
+<div class="formula">\[ C_V = \frac{d}{2}R \]</div>
+<table>
+<tr><th>Molecule</th><th>Degrees of freedom \(d\)</th><th>\(C_V\)</th><th>\(C_p = C_V + R\)</th><th>\(\gamma = C_p/C_V\)</th></tr>
+<tr><td>Monatomic (He, Ar)</td><td>3 translation</td><td>\(\frac32R = 12.5\)</td><td>\(\frac52R\)</td><td>\(5/3 \approx 1.67\)</td></tr>
+<tr><td>Diatomic (N₂, O₂, air)</td><td>3 translation + 2 rotation</td><td>\(\frac52R = 20.8\)</td><td>\(\frac72R\)</td><td>\(7/5 = 1.4\)</td></tr>
+</table>
+<p><b>Why 5 for a diatomic molecule?</b> A dumbbell can rotate about two axes perpendicular to its bond; rotation about the bond itself has a negligible moment of inertia and does not count. Vibration would add 2 more (kinetic + potential), but it is <b>frozen out</b> at room temperature: in H₂ rotation starts above about 50 K and vibration only above about 600 K, so \(C_V\) climbs in steps \(\frac32R \to \frac52R \to \frac72R\). Quantum mechanics explains the freezing out; the course just uses \(d = 3\) and \(d = 5\).</p>
+<div class="example"><p class="h">Example: heating a diatomic gas at constant volume (flashcard)</p>
+<p>How much heat raises 2.0 mol of a diatomic ideal gas by 30 K at constant volume?</p>
+<p>\(Q = nC_V\Delta T = 2.0\cdot\frac52\cdot8.314\cdot30 = 1247\,\text{J}\)</p>
+<p class="answer">Q = 1247 J</p></div>
+<div class="example long"><p class="h">Example: helium gets faster (lecture 2)</p>
+<p>3.00 mol of helium (\(M = 4.00\,\text{g/mol}\)) in a rigid container have \(v_\text{rms} = 900\,\text{m/s}\). What is \(v_\text{rms}\) after 2400 J of heat is added?</p>
+<p>1. Start temperature from \(v_\text{rms} = \sqrt{3RT/M}\): \(T_1 = \dfrac{Mv_\text{rms}^2}{3R} = \dfrac{0.00400\cdot900^2}{3\cdot8.314} = 129.9\,\text{K}\).</p>
+<p>2. Rigid container = constant volume, monatomic gas: \(Q = n\frac32R\Delta T\), so \(\Delta T = \dfrac{2400}{3.00\cdot1.5\cdot8.314} = 64.1\,\text{K}\) and \(T_2 = 194.1\,\text{K}\).</p>
+<p>3. \(v_\text{rms,2} = \sqrt{\dfrac{3\cdot8.314\cdot194.1}{0.00400}} = 1100\,\text{m/s}\).</p>
+<p>Check: \(v \propto \sqrt T\), and \(\sqrt{194.1/129.9} = 1.222\), so \(1.222\cdot900 = 1100\,\text{m/s}\).</p>
+<p class="answer">v_rms = 1100 m/s</p></div>
+
+<h2 id="gas-summary">Summary of formulas</h2>
+<table>
+<tr><th>Quantity</th><th>Formula</th></tr>
+<tr><td>Pressure</td><td>\(p = F/A\)</td></tr>
+<tr><td>Ideal gas law</td><td>\(pV = Nk_BT = nRT\), \(R = k_BN_A\)</td></tr>
+<tr><td>Fixed amount of gas</td><td>\(p_1V_1/T_1 = p_2V_2/T_2\)</td></tr>
+<tr><td>Kinetic theory</td><td>\(pV = \frac13Nm(v^2)_\text{av}\)</td></tr>
+<tr><td>Translational kinetic energy</td><td>\(\frac12m(v^2)_\text{av} = \frac32k_BT\)</td></tr>
+<tr><td>Speeds</td><td>\(v_\text{mp} = \sqrt{2k_BT/m}\), \(v_\text{av} = \sqrt{8k_BT/(\pi m)}\), \(v_\text{rms} = \sqrt{3k_BT/m}\)</td></tr>
+<tr><td>van der Waals</td><td>\((p + aN^2/V^2)(V - Nb) = Nk_BT\)</td></tr>
+<tr><td>Equipartition</td><td>\(\frac12k_BT\) per degree of freedom, \(C_V = \frac{d}{2}R\)</td></tr>
+<tr><td>Heat at constant volume</td><td>\(Q = nC_V\Delta T\)</td></tr>
+</table>

@@ -1,0 +1,9 @@
+{
+ "pump1": "pump-enthalpy",
+ "pump2": "pump-enthalpy",
+ "pump3": "pump-real",
+ "pump4": "pump-cycle",
+ "pump5": "pump-ph",
+ "pump6": "pump-ph",
+ "pump7": "pump-ph"
+}

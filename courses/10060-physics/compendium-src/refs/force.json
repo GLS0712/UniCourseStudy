@@ -1,0 +1,20 @@
+{
+ "force1": "force-n1",
+ "force2": "force-n3",
+ "force3": "force-incline",
+ "force4": "force-newton",
+ "force5": "force-elevator",
+ "force6": "force-hooke",
+ "force7": "force-friction",
+ "force8": "force-terminal",
+ "force9": "force-drag",
+ "force10": "force-friction-incline",
+ "force11": "force-friction-incline",
+ "force12": "force-cm",
+ "force13": "force-conical",
+ "force14": "force-circ-kin",
+ "force15": "force-friction-incline",
+ "force16": "force-conical",
+ "force17": "force-terminal",
+ "force18": "force-friction"
+}

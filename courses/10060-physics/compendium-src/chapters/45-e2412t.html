@@ -1,0 +1,240 @@
+<h1 id="ex-e2412t">Training exam (December 2024)</h1>
+<p>The written training exam for Physics (PF), December 2024 (file <code>Exam_training_Physics_PF_10060_2025</code>; a Danish version, "Eksamenstræning", has the same questions). 20 multiple-choice questions; some have one correct option, others a combination. Try each question first, then read the solution. Every number was checked in Python. The exam itself says \(g = 9.81\,\text{m/s}^2\) in questions 6 and 8, so that value is used throughout.</p>
+
+<table>
+<tr><th>Q</th><th>Topic</th><th>Answer</th><th>Q</th><th>Topic</th><th>Answer</th></tr>
+<tr><td>1</td><td>Uncertainty of F = ma</td><td>H</td><td>11</td><td>Rolling cylinder + block</td><td>C</td></tr>
+<tr><td>2</td><td>Stopping distance</td><td>C</td><td>12</td><td>Disks, angular momentum</td><td>D</td></tr>
+<tr><td>3</td><td>Position from v–t</td><td>I</td><td>13</td><td>Heated raindrop</td><td>F</td></tr>
+<tr><td>4</td><td>Projectile range</td><td>F</td><td>14</td><td>Entropy, isothermal</td><td>B</td></tr>
+<tr><td>5</td><td>Force diagram</td><td>B, D, G</td><td>15</td><td>Heat signs in a cycle</td><td>B, C, H</td></tr>
+<tr><td>6</td><td>Ski jumper energy loss</td><td>C</td><td>16</td><td>Volume at c</td><td>B</td></tr>
+<tr><td>7</td><td>Bungee energies</td><td>A, E, H, L</td><td>17</td><td>Volume at d</td><td>C</td></tr>
+<tr><td>8</td><td>Skier air drag</td><td>D</td><td>18</td><td>Four charges</td><td>A, D</td></tr>
+<tr><td>9</td><td>Friction coefficient</td><td>G</td><td>19</td><td>Loop near a wire</td><td>D</td></tr>
+<tr><td>10</td><td>Orbit radius</td><td>H</td><td>20</td><td>Ion in a B-field</td><td>B</td></tr>
+</table>
+
+<!-- ───────────────────────── Q1 ───────────────────────── -->
+<h2 id="ex-e2412t-q1">Question 1: Uncertainty of a force</h2>
+<p><b>Asked:</b> An electric car has \(m = (1.7 \pm 0.1)\cdot10^3\) kg and maximum acceleration \(a = 12 \pm 1\,\text{m/s}^2\), measured independently. What is the maximum force, with uncertainty?</p>
+<p><b>Idea:</b> \(F = ma\) is a product of independent quantities, so the <em>relative</em> uncertainties are added in quadrature. Then round the uncertainty and match the digits of the result.</p>
+<div class="example"><p class="h">Solution</p>
+<p>\(F = 1700\cdot 12 = 20\,400\,\text{N} = 20.4\,\text{kN}\).</p>
+<p>\(\dfrac{\delta F}{F} = \sqrt{\left(\dfrac{0.1}{1.7}\right)^2 + \left(\dfrac{1}{12}\right)^2} = \sqrt{0.0588^2 + 0.0833^2} = 0.102\).</p>
+<p>\(\delta F = 0.102\cdot 20.4\,\text{kN} = 2.08\,\text{kN}\). Its first digit is 2, so it keeps two digits: 2.1 kN, and the result is written to the same decimal place.</p>
+<p class="answer">Answer H: F = 20.4 ± 2.1 kN</p></div>
+<div class="note"><p>D (20 ± 2 kN) uses one digit; the course rule keeps two digits when the leading digit is 1, 2 or 3. C (± 0.2 kN) and E (± 0.08 N) are far too small: a 6 % and an 8 % uncertainty can't combine to 1 % or less. Adding the relative uncertainties linearly (14 %, 2.9 kN) is the rule for dependent quantities, not for these.</p></div>
+
+<!-- ───────────────────────── Q2 ───────────────────────── -->
+<h2 id="ex-e2412t-q2">Question 2: Stopping distance in a field</h2>
+<p><b>Asked:</b> A car leaves the road at 220 km/h onto a soft field and stops 4.60 s later with constant deceleration. How far does it go?</p>
+<p><b>Idea:</b> with constant acceleration, the average velocity is the mean of start and end velocity, so \(d = \tfrac12(v_0 + 0)\,t\). No need to find \(a\).</p>
+<div class="example"><p class="h">Solution</p>
+<p>\(v_0 = 220/3.6 = 61.1\,\text{m/s}\). \(d = \tfrac12\cdot 61.1\cdot 4.60 = 141\,\text{m}\).</p>
+<p class="answer">Answer C: 141 m</p></div>
+<div class="note"><p>F (281 m) is \(v_0t\), as if the car kept its speed. Forgetting km/h → m/s gives 506 m (H).</p></div>
+
+<!-- ───────────────────────── Q3 ───────────────────────── -->
+<h2 id="ex-e2412t-q3">Question 3: Position from a v–t graph</h2>
+<p><b>Asked:</b> \(v = 4\,\text{m/s}\) from 0 to 4 s, then rises linearly to 10 m/s at 10 s. At \(t = 0\) the object is at \(x = 10.0\) m. Find \(x(10\,\text{s})\).</p>
+<figure><svg width="260" height="130" viewBox="0 0 260 130" font-family="Inter,sans-serif" font-size="10">
+<line x1="30" y1="115" x2="250" y2="115" stroke="#000"/><line x1="30" y1="115" x2="30" y2="5" stroke="#000"/>
+<polygon points="30,115 30,79 102,79 210,25 210,115" fill="#dbe6f3" stroke="none"/>
+<polyline points="30,79 102,79 210,25" fill="none" stroke="#1d4f91" stroke-width="2"/>
+<line x1="102" y1="79" x2="102" y2="115" stroke="#999" stroke-dasharray="3,3"/>
+<text x="16" y="82">4</text><text x="10" y="28">10</text><text x="98" y="126">4</text><text x="204" y="126">10</text><text x="228" y="126">t (s)</text><text x="36" y="14">v (m/s)</text>
+<text x="55" y="100">16 m</text><text x="140" y="100">42 m</text></svg>
+<figcaption>Question 3: the area under v(t) is the displacement.</figcaption></figure>
+<p><b>Idea:</b> the area under the v–t graph is the displacement. Add the starting position.</p>
+<div class="example"><p class="h">Solution</p>
+<p>0–4 s: rectangle \(4\cdot4 = 16\) m. 4–10 s: trapezoid \(\tfrac12(4 + 10)\cdot 6 = 42\) m.</p>
+<p>\(x = 10 + 16 + 42 = 68\,\text{m}\).</p>
+<p class="answer">Answer I: x = 68.0 m</p></div>
+<div class="note"><p>G (58 m) forgets the starting position \(x_0 = 10\) m.</p></div>
+
+<!-- ───────────────────────── Q4 ───────────────────────── -->
+<h2 id="ex-e2412t-q4">Question 4: Which projectile lands at the red dot?</h2>
+<p><b>Asked:</b> Trajectories for \(v_0\) = 10, 11, 12 m/s and launch angles 40°, 50°, 60°, all from the origin, no air resistance. One impact point (at about \(x = 10.7\) m) is marked. Which \(v_0\) and angle?</p>
+<p><b>Idea:</b> the range on level ground is \(R = v_0^2\sin(2\theta)/g\). Compute all nine and match.</p>
+<div class="example"><p class="h">Solution</p>
+<table><tr><th>\(v_0\)</th><th>40° and 50°</th><th>60°</th></tr>
+<tr><td>10 m/s</td><td>10.04 m</td><td>8.83 m</td></tr>
+<tr><td>11 m/s</td><td>12.15 m</td><td>10.68 m</td></tr>
+<tr><td>12 m/s</td><td>14.46 m</td><td>12.71 m</td></tr></table>
+<p>Only 11 m/s at 60° lands at 10.7 m.</p>
+<p class="answer">Answer F: 11 m/s and 60°</p></div>
+<div class="tip"><p>40° and 50° give the same range because \(\sin 80° = \sin 100°\): complementary angles land at the same point. That is why the figure has only six distinct landing points for nine curves.</p></div>
+
+<!-- ───────────────────────── Q5 ───────────────────────── -->
+<h2 id="ex-e2412t-q5">Question 5: Forces on a box on a smooth slope</h2>
+<p><b>Asked:</b> A box is pulled up a smooth (frictionless) slope by a constant force \(\vec T\) parallel to the slope. Seven candidate arrows: A straight up, G perpendicular to the slope (up and slightly left), B up the slope, C horizontal right, D straight down, E down the slope, F horizontal left. Which belong in the force diagram?</p>
+<p><b>Idea:</b> list the real forces: things that touch the box, plus gravity. Here: gravity, the normal force from the slope, and the pull \(T\). No friction, because the slope is smooth.</p>
+<div class="example"><p class="h">Solution</p>
+<p>Gravity: straight down (D). Normal force: perpendicular to the slope (G). Pull: along the slope, upwards (B).</p>
+<p class="answer">Answer B, D, G</p></div>
+<div class="note"><p>A (straight up) is not the normal force: the normal force is perpendicular to the surface, not opposite to gravity. E would be friction, which a smooth slope does not have. Never add "the net force" or "\(ma\)" as an extra arrow.</p></div>
+
+<!-- ───────────────────────── Q6 ───────────────────────── -->
+<h2 id="ex-e2412t-q6">Question 6: Thermal energy of a ski jumper</h2>
+<p><b>Asked:</b> A 95.3 kg ski jumper starts at rest and lands 130 m lower at 28.0 m/s. How much thermal energy did air drag and friction produce? (\(g = 9.81\,\text{m/s}^2\).)</p>
+<p><b>Idea:</b> energy balance. The potential energy lost either became kinetic energy or was turned into heat.</p>
+<div class="example"><p class="h">Solution</p>
+<p>\(mgh = 95.3\cdot 9.81\cdot130 = 121.5\,\text{kJ}\). \(\tfrac12mv^2 = \tfrac12\cdot95.3\cdot28.0^2 = 37.4\,\text{kJ}\).</p>
+<p>\(E_v = mgh - \tfrac12mv^2 = 121.5 - 37.4 = 84.2\,\text{kJ}\).</p>
+<p class="answer">Answer C: E_v = 84.2 kJ</p></div>
+<div class="note"><p>A (37.4 kJ) and E (121 kJ) are the two intermediate results. F (159 kJ) adds them instead of subtracting.</p></div>
+
+<!-- ───────────────────────── Q7 ───────────────────────── -->
+<h2 id="ex-e2412t-q7">Question 7: Energies of a bungee jump</h2>
+<p><b>Asked:</b> A bungee jumper falls freely for \(l = 20\) m, then the rope stretches until the lowest point at 40 m. Four curves vs fallen distance \(x\): (i) a straight line falling from +10 kJ to −10 kJ; (ii) zero until 20 m, then rising like a parabola to about 20 kJ; (iii) rising from 0 to about 11 kJ near 25 m and back to 0 at 40 m; (iv) constant at 10 kJ. Which is which?</p>
+<p><b>Idea:</b> know the shape of each energy. Gravitational PE falls linearly with \(x\). Elastic PE is \(\tfrac12k(x - l)^2\) after the rope gets taut and zero before. Kinetic energy is zero at the start and at the lowest point. Total mechanical energy is constant (no friction).</p>
+<div class="example"><p class="h">Solution</p>
+<p>(i) straight decreasing line: gravitational PE. (ii) zero, then parabola: elastic PE. (iii) zero at both ends: kinetic energy. (iv) constant: total mechanical energy.</p>
+<p class="answer">Answer A, E, H, L</p></div>
+<div class="tip"><p>Check: at the lowest point (40 m) the kinetic energy is 0 and the total \(10\,\text{kJ} = U_g + U_e = -10 + 20\). Kinetic energy is largest where the curve (iii) peaks, a bit past 20 m: the jumper keeps speeding up until the rope force equals the weight.</p></div>
+
+<!-- ───────────────────────── Q8 ───────────────────────── -->
+<h2 id="ex-e2412t-q8">Question 8: Air drag on a skier</h2>
+<p><b>Asked:</b> A 100 kg skier glides at constant velocity down a 21.3° slope with \(\mu_k = 0.100\). How large is the air drag? (\(g = 9.81\).)</p>
+<p><b>Idea:</b> constant velocity means the net force is zero (Newton's 1st law). Along the slope: gravity component down the slope = friction + air drag.</p>
+<div class="example"><p class="h">Solution</p>
+<p>\(mg\sin\theta = 981\cdot\sin21.3° = 356.3\,\text{N}\). Normal force \(n = mg\cos\theta\), friction \(\mu_k n = 0.100\cdot981\cdot\cos21.3° = 91.4\,\text{N}\).</p>
+<p>\(F_l = 356.3 - 91.4 = 265\,\text{N}\).</p>
+<p class="answer">Answer D: F_l = 265 N</p></div>
+<div class="note"><p>Swapping sin and cos gives a very different number. On a slope, the component <em>along</em> the slope is \(mg\sin\theta\) (zero for a flat surface), and the normal force is \(mg\cos\theta\).</p></div>
+
+<!-- ───────────────────────── Q9 ───────────────────────── -->
+<h2 id="ex-e2412t-q9">Question 9: Friction coefficient from constant velocity</h2>
+<p><b>Asked:</b> Two boxes \(M = 10\) kg on rough tables on either side of a gap. A rope runs from the left box over a pulley, down around a movable pulley carrying \(m = 2.0\) kg, up over another pulley to the right box. The mass sinks at constant velocity. Find \(\mu\).</p>
+<p><b>Idea:</b> constant velocity: zero net force on every part. The rope tension \(T\) is the same everywhere. The hanging pulley is held by two rope segments.</p>
+<div class="example"><p class="h">Solution</p>
+<p>Hanging mass: \(2T = mg\), so \(T = mg/2\).</p>
+<p>Each box: \(T = \mu Mg\).</p>
+<p>\(\mu = \dfrac{T}{Mg} = \dfrac{m}{2M} = \dfrac{2.0}{20} = 0.10\).</p>
+<p class="answer">Answer G: μ = 0.10</p></div>
+<div class="note"><p>F (0.20) forgets that the movable pulley hangs in two segments.</p></div>
+
+<!-- ───────────────────────── Q10 ───────────────────────── -->
+<h2 id="ex-e2412t-q10">Question 10: Orbit radius from the period</h2>
+<p><b>Asked:</b> A planet of mass \(5.97\cdot10^{24}\) kg orbits a star of mass \(M = 2.43\cdot10^{29}\) kg in a circle with period 1039 days. Find the radius.</p>
+<p><b>Idea:</b> gravity provides the centripetal force: \(GMm/r^2 = m\,(2\pi/T)^2 r\). The planet's mass cancels (Kepler's 3rd law).</p>
+<div class="example"><p class="h">Solution</p>
+<p>\(T = 1039\cdot 86400 = 8.977\cdot10^7\,\text{s}\).</p>
+<p>\(r = \left(\dfrac{GMT^2}{4\pi^2}\right)^{1/3} = \left(\dfrac{6.674\cdot10^{-11}\cdot2.43\cdot10^{29}\cdot(8.977\cdot10^7)^2}{4\pi^2}\right)^{1/3} = 1.49\cdot10^{11}\,\text{m}\).</p>
+<p class="answer">Answer H: 149·10⁶ km</p></div>
+<div class="note"><p>The planet's mass is a distractor. Convert days to seconds before using \(G\).</p></div>
+
+<!-- ───────────────────────── Q11 ───────────────────────── -->
+<h2 id="ex-e2412t-q11">Question 11: Block pulling a rolling cylinder up a slope</h2>
+<p><b>Asked:</b> A block \(m = 1.00\) kg hangs on a rope that runs over a pulley at the top of a 30° slope to the axle of a solid cylinder (same mass, radius 8 cm) that rolls without slipping on the slope. Released from rest, how fast is the block after falling \(d = 10\) cm?</p>
+<p><b>Idea:</b> energy conservation for the whole system. The cylinder moves \(d\) up the slope and rolls, so it has both translational and rotational energy, with \(\omega = v/r\) and \(I = \tfrac12 mr^2\). Static friction at the contact point does no work.</p>
+<div class="example"><p class="h">Solution</p>
+<p>Potential energy: the block loses \(mgd\), the cylinder gains \(mgd\sin\theta\). Net loss \(mgd(1 - \sin30°) = \tfrac12 mgd\).</p>
+<p>Kinetic energy: block \(\tfrac12mv^2\), cylinder \(\tfrac12mv^2 + \tfrac12\cdot\tfrac12mr^2\cdot(v/r)^2 = \tfrac34mv^2\). Total \(\tfrac54 mv^2\).</p>
+<p>\(\tfrac54v^2 = \tfrac12 gd\), so \(v = \sqrt{\dfrac{2gd}{5}} = \sqrt{\dfrac{2\cdot9.81\cdot0.10}{5}} = 0.63\,\text{m/s}\).</p>
+<p class="answer">Answer C: 0.63 m/s</p></div>
+<div class="note"><p>The radius does not matter: it cancels in \(I\omega^2\). Forgetting the rotation gives \(v = \sqrt{gd/2} = 0.70\) m/s, close to E (0.71).</p></div>
+
+<!-- ───────────────────────── Q12 ───────────────────────── -->
+<h2 id="ex-e2412t-q12">Question 12: Disk dropped on a rotating disk</h2>
+<p><b>Asked:</b> A disk with \(I_1\) rotates with \(\omega_1\) on a smooth surface. A non-rotating disk \(I_2\) falls onto it, and they end up rotating together with \(\omega_2 = \tfrac35\omega_1\). Find \(I_2\).</p>
+<p><b>Idea:</b> no external torque about the axis, so angular momentum is conserved (a rotational "completely inelastic collision").</p>
+<div class="example"><p class="h">Solution</p>
+<p>\(I_1\omega_1 = (I_1 + I_2)\cdot\tfrac35\omega_1\), so \(I_1 + I_2 = \tfrac53I_1\) and \(I_2 = \tfrac23I_1\).</p>
+<p class="answer">Answer D: I₂ = (2/3)·I₁</p></div>
+<div class="note"><p>Kinetic energy is <em>not</em> conserved here: friction between the disks makes them turn together.</p></div>
+
+<!-- ───────────────────────── Q13 ───────────────────────── -->
+<h2 id="ex-e2412t-q13">Question 13: How much a raindrop warms up</h2>
+<p><b>Asked:</b> An 8.0 mg water drop falls 1.0 km against a constant air drag of \(1.4\cdot10^{-4}\) N. How much does it warm up (all heat stays in the drop, \(c = 4190\,\text{J/(kg K)}\))?</p>
+<p><b>Idea:</b> the work done by drag becomes heat: \(Q = F_d\,h\). Then \(Q = mc\Delta T\).</p>
+<div class="example"><p class="h">Solution</p>
+<p>\(Q = 1.4\cdot10^{-4}\cdot1000 = 0.14\,\text{J}\).</p>
+<p>\(\Delta T = \dfrac{Q}{mc} = \dfrac{0.14}{8.0\cdot10^{-6}\cdot4190} = 4.2\,\text{K}\).</p>
+<p class="answer">Answer F: 4.2 K</p></div>
+<div class="note"><p>8.0 mg = \(8.0\cdot10^{-6}\) kg, not \(10^{-3}\). Using all of \(mgh\) as heat would give 2.3 K, but part of \(mgh\) stays as kinetic energy; the drag work is what becomes heat.</p></div>
+
+<!-- ───────────────────────── Q14 ───────────────────────── -->
+<h2 id="ex-e2412t-q14">Question 14: Entropy change in a slow isothermal compression</h2>
+<p><b>Asked:</b> An ideal gas at 20 °C is compressed slowly at constant temperature; 560 J of work is done on it. Find the gas's entropy change.</p>
+<p><b>Idea:</b> isothermal ideal gas: \(\Delta U = 0\), so the heat given off equals the work done on the gas. Reversible at constant T: \(\Delta S = Q/T\).</p>
+<div class="example"><p class="h">Solution</p>
+<p>The gas does work \(W = -560\) J, so \(Q = W = -560\) J (heat leaves).</p>
+<p>\(\Delta S = \dfrac{-560}{293.15} = -1.91\,\text{J/K}\).</p>
+<p class="answer">Answer B: ΔS = −1.91 J/K</p></div>
+<div class="note"><p>H (−28.0 J/K) uses T = 20 instead of 293.15 K. The sign: compression squeezes the gas into a smaller volume, so its entropy decreases.</p></div>
+
+<!-- ───────────────────────── Q15 ───────────────────────── -->
+<h2 id="ex-e2412t-q15">Question 15: Heat in each step of a cycle</h2>
+<p><b>Asked:</b> 1.3 mol of a monatomic ideal gas runs the cycle a→b→c→d→a. a→b: straight down at constant volume. b→c: to the right at constant pressure. c→d: adiabatic, up and to the left. d→a: isothermal, up and to the left back to a. For which steps is \(Q > 0\) or \(Q \lt 0\)?</p>
+<figure><svg width="220" height="140" viewBox="0 0 220 140" font-family="Inter,sans-serif" font-size="11">
+<defs><marker id="e2412ta" markerWidth="8" markerHeight="8" refX="4" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 z" fill="#1d4f91"/></marker></defs>
+<line x1="20" y1="125" x2="210" y2="125" stroke="#000"/><line x1="20" y1="125" x2="20" y2="5" stroke="#000"/><text x="195" y="137">V</text><text x="6" y="14">p</text>
+<path d="M50,20 L50,105 L180,105 Q140,80 120,62 Q85,35 50,20" fill="#eef4fa" stroke="#1d4f91" stroke-width="2"/>
+<line x1="50" y1="58" x2="50" y2="68" stroke="#1d4f91" marker-end="url(#e2412ta)"/>
+<line x1="110" y1="105" x2="120" y2="105" stroke="#1d4f91" marker-end="url(#e2412ta)"/>
+<line x1="152" y1="86" x2="146" y2="82" stroke="#1d4f91" marker-end="url(#e2412ta)"/>
+<line x1="88" y1="40" x2="82" y2="37" stroke="#1d4f91" marker-end="url(#e2412ta)"/>
+<text x="40" y="18">a</text><text x="40" y="116">b</text><text x="184" y="116">c</text><text x="122" y="56">d</text></svg>
+<figcaption>Question 15: the cycle runs counter-clockwise.</figcaption></figure>
+<p><b>Idea:</b> use the 1st law \(Q = \Delta U + W\) per step, with \(\Delta U = nC_V\Delta T\) and \(T\propto pV\).</p>
+<div class="example"><p class="h">Solution</p>
+<p>ab: constant V, so \(W = 0\); p drops so T drops, \(Q = \Delta U \lt 0\) (B).</p>
+<p>bc: constant p, V grows, so T grows and the gas does work; \(Q = nC_p\Delta T > 0\) (C).</p>
+<p>cd: adiabatic, \(Q = 0\) by definition (neither E nor F).</p>
+<p>da: isothermal, \(\Delta U = 0\), V shrinks so \(W \lt 0\), and \(Q = W \lt 0\) (H).</p>
+<p class="answer">Answer B, C, H</p></div>
+
+<!-- ───────────────────────── Q16 ───────────────────────── -->
+<h2 id="ex-e2412t-q16">Question 16: Volume at point c</h2>
+<p><b>Asked:</b> Same cycle. \(V_a = 1.10\) L, \(T_a = 77.0\) °C, \(T_b = 17.0\) °C, \(T_c = 62.0\) °C. Find \(V_c\).</p>
+<p><b>Idea:</b> follow the cycle. a→b is at constant volume, so \(V_b = V_a\). b→c is at constant pressure, so \(V/T\) is constant (Charles's law), with T in kelvin.</p>
+<div class="example"><p class="h">Solution</p>
+<p>\(V_c = V_b\,\dfrac{T_c}{T_b} = 1.10\,\text{L}\cdot\dfrac{335.15}{290.15} = 1.27\,\text{L}\).</p>
+<p class="answer">Answer B: V_c = 1.27 L</p></div>
+<div class="note"><p>In °C the ratio would be 62/17 and give 4.01 L (D). Gas-law ratios need kelvin.</p></div>
+
+<!-- ───────────────────────── Q17 ───────────────────────── -->
+<h2 id="ex-e2412t-q17">Question 17: Volume at point d</h2>
+<p><b>Asked:</b> Same cycle. Find \(V_d\).</p>
+<p><b>Idea:</b> d lies on the isotherm through a, so \(T_d = T_a = 350.15\) K. It also lies on the adiabat through c: \(TV^{\gamma - 1}\) is constant, with \(\gamma = 5/3\) for a monatomic gas.</p>
+<div class="example"><p class="h">Solution</p>
+<p>\(T_cV_c^{2/3} = T_dV_d^{2/3}\), so \(V_d = V_c\left(\dfrac{T_c}{T_d}\right)^{3/2} = 1.271\cdot\left(\dfrac{335.15}{350.15}\right)^{1.5} = 1.19\,\text{L}\).</p>
+<p class="answer">Answer C: V_d = 1.19 L</p></div>
+<div class="tip"><p>Sanity check: d must lie between a (1.10 L) and c (1.27 L) on the way back, and it does. The adiabatic compression from c to d heats the gas from 62 °C to 77 °C.</p></div>
+
+<!-- ───────────────────────── Q18 ───────────────────────── -->
+<h2 id="ex-e2412t-q18">Question 18: Four charges on a square</h2>
+<p><b>Asked:</b> A square with side \(a\) is turned 45°, with its corners on the axes. Charges \(+q\) at 1 (left, on the x-axis) and 3 (right); \(-q\) at 2 (top, on the y-axis) and 4 (bottom). Which statements hold?</p>
+<p><b>Idea:</b> use symmetry for the fields and forces, and sum over all pairs for the potential energy \(U = k\sum q_iq_j/r_{ij}\). The distance from the centre to a corner is \(a/\sqrt2\); opposite corners are \(a\sqrt2\) apart.</p>
+<div class="example"><p class="h">Solution</p>
+<p>A: at the origin, the two \(+q\) fields cancel and the two \(-q\) fields cancel. True.</p>
+<p>B, C: at a general point on the x-axis the fields don't cancel (close to charge 3 the field is huge). False.</p>
+<p>D: on charge 1, charge 3 repels it to the left with \(kq^2/(2a^2)\). Charges 2 and 4 attract it towards themselves with \(kq^2/a^2\) each; their y-parts cancel and their x-parts add to \(2\cdot\tfrac{1}{\sqrt2}kq^2/a^2 = 1.41\,kq^2/a^2\) to the right. Net: \(0.91\,kq^2/a^2\) to the right, along the x-axis. True.</p>
+<p>E: on charge 2, charge 4 repels it upwards (\(0.5\,kq^2/a^2\)), but 1 and 3 pull it down with \(1.41\,kq^2/a^2\). The net force points down. False.</p>
+<p>F, G: four neighbour pairs \((+q)(-q)\) at distance \(a\) and two diagonal pairs of equal charges at \(a\sqrt2\): \(U = \dfrac{kq^2}{a}\left(-4 + \dfrac{2}{\sqrt2}\right) = -2.59\,\dfrac{kq^2}{a} \lt 0\). Both false.</p>
+<p class="answer">Answer A and D</p></div>
+<div class="note"><p>Check which charge is "1": the figure numbers the left red charge 1 and the top blue charge 2. Negative potential energy means the configuration is bound: work is needed to pull it apart.</p></div>
+
+<!-- ───────────────────────── Q19 ───────────────────────── -->
+<h2 id="ex-e2412t-q19">Question 19: Force on a square loop near a long wire</h2>
+<p><b>Asked:</b> A long straight wire carries \(I = 7.00\) A to the right. A square loop (side \(a = 30.0\) cm, current \(i = 3.00\) A) lies above it in the same plane, its lower side \(h = 10.0\) cm from the wire. The loop current runs down the left side and up the right side (counter-clockwise), so along the lower side it runs to the right. Find the net force.</p>
+<p><b>Idea:</b> the field of the wire is \(B = \mu_0I/(2\pi r)\). Forces on the two sides perpendicular to the wire cancel. Parallel currents attract, antiparallel repel. The near side feels the stronger field.</p>
+<div class="example"><p class="h">Solution</p>
+<p>Lower side (\(r = 0.10\) m, current parallel to \(I\)): attracted, \(F_1 = \dfrac{\mu_0Iia}{2\pi\cdot0.10} = 2\cdot10^{-7}\cdot7\cdot3\cdot0.3/0.10 = 1.26\cdot10^{-5}\,\text{N}\) down.</p>
+<p>Upper side (\(r = 0.40\) m, antiparallel): repelled, \(F_2 = 2\cdot10^{-7}\cdot7\cdot3\cdot0.3/0.40 = 3.15\cdot10^{-6}\,\text{N}\) up.</p>
+<p>Net: \(1.26\cdot10^{-5} - 3.15\cdot10^{-6} = 9.45\cdot10^{-6}\,\text{N}\), down (towards the wire).</p>
+<p class="answer">Answer D: 9.45·10⁻⁶ N, down</p></div>
+<div class="note"><p>A and C are the two side forces on their own. The far side is at \(h + a = 40\) cm, not at \(a = 30\) cm.</p></div>
+
+<!-- ───────────────────────── Q20 ───────────────────────── -->
+<h2 id="ex-e2412t-q20">Question 20: Where does the Cl⁻ ion leave the field?</h2>
+<p><b>Asked:</b> A Cl⁻ ion (35 u, charge \(-e\)) enters a 5 cm × 10 cm region with \(B = 1\) T into the page, moving to the right at \(2.76\cdot10^4\) m/s through the middle of the left edge. Exit points on the left edge: C, B, A at about 1, 2 and 4 cm below the entry; D, E, F at 1, 2 and 4 cm above; G at the top edge; H straight across. Where does it leave?</p>
+<p><b>Idea:</b> in a uniform B-field perpendicular to the velocity the ion moves in a circle with \(r = mv/(|q|B)\). It makes a half circle and leaves the left edge a distance \(2r\) from where it entered. The direction of the bend follows from \(\vec F = q\vec v\times\vec B\).</p>
+<div class="example"><p class="h">Solution</p>
+<p>\(m = 35\cdot1.661\cdot10^{-27} = 5.81\cdot10^{-26}\) kg. \(r = \dfrac{5.81\cdot10^{-26}\cdot2.76\cdot10^4}{1.602\cdot10^{-19}\cdot1} = 1.00\cdot10^{-2}\,\text{m} = 1.0\,\text{cm}\).</p>
+<p>Direction: \(\vec v\times\vec B = \hat x\times(-\hat z) = +\hat y\) (up), and \(q \lt 0\) flips it: the force points down. The ion curves downwards.</p>
+<p>It leaves the left edge \(2r = 2.0\) cm below the entry point.</p>
+<p class="answer">Answer B: in point B</p></div>
+<div class="note"><p>A positive ion would bend up and leave at E. C (1 cm below) is the radius, not the diameter.</p></div>

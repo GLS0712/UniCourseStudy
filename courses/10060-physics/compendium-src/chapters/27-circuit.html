@@ -1,0 +1,123 @@
+<h1 id="circuit">Potential, current and resistance</h1>
+<p>This chapter covers fall lecture 8 (electric potential, current and resistance, <i>elektrisk potential, strøm og modstand</i>). You learn to define the electric potential and relate it to potential energy and to the field, to describe how electrons drift through a wire, and to use resistivity, resistance and Ohm's law in simple circuits.</p>
+
+<h2 id="circuit-potential">Electric potential</h2>
+<p>The electric potential \(V\) is potential energy per charge. Just as \(\vec E = \vec F/q\) removes the test charge from the force, \(V = U/q\) removes it from the energy. For a point charge \(Q\):</p>
+<div class="formula">\[ V = \frac{U}{q} = \frac{1}{4\pi\epsilon_0}\,\frac{Q}{r}, \qquad [V] = \text{J/C} = \text{V (volt)} \]</div>
+<p>The four quantities fit in one square. Going down divides by the test charge \(q\); going right integrates (the reverse, \(-\nabla\), differentiates):</p>
+<table>
+<tr><th></th><th>vector (force-like)</th><th>scalar (energy-like)</th></tr>
+<tr><td>with test charge \(q\)</td><td>\(\vec F_E = \dfrac{1}{4\pi\epsilon_0}\dfrac{qQ}{r^2}\hat r\) &nbsp; [N = J/m]</td><td>\(U = \dfrac{1}{4\pi\epsilon_0}\dfrac{qQ}{r}\) &nbsp; [J]</td></tr>
+<tr><td>per charge (÷ q)</td><td>\(\vec E = \dfrac{1}{4\pi\epsilon_0}\dfrac{Q}{r^2}\hat r\) &nbsp; [N/C = V/m]</td><td>\(V = \dfrac{1}{4\pi\epsilon_0}\dfrac{Q}{r}\) &nbsp; [V = J/C]</td></tr>
+</table>
+<p>\(\vec F_E = -\nabla U\) and \(\vec E = -\nabla V\). The unit of the field, V/m, comes from this: a field is a potential change per metre.</p>
+<p><b>Several charges.</b> Potentials are scalars, so they just add (no vectors, no components):</p>
+<div class="formula">\[ V = \sum_i V_i = \frac{1}{4\pi\epsilon_0}\sum_i\frac{q_i}{r_i}, \qquad V = \frac{1}{4\pi\epsilon_0}\int\frac{dq}{r} \]</div>
+<div class="note"><p>Units trap (lecture 8 quiz): the potential is measured in V = J/C. Not J (that is energy), not V/m (that is the field).</p></div>
+
+<h2 id="circuit-field">The field from the potential</h2>
+<div class="formula">\[ \vec E = -\nabla V = -\left(\frac{\partial V}{\partial x},\ \frac{\partial V}{\partial y},\ \frac{\partial V}{\partial z}\right), \qquad \text{in 1D: } E_x = -\frac{dV}{dx} \]</div>
+<p>What this means in pictures:</p>
+<ul>
+<li>\(\vec E\) points in the direction in which \(V\) <b>falls fastest</b> (downhill). A positive test charge is pushed downhill in potential, a negative one uphill.</li>
+<li>Equipotential surfaces (lines where \(V\) is constant) are <b>perpendicular</b> to \(\vec E\). Moving along an equipotential does no work.</li>
+<li>The field is <b>strongest where the equipotentials are closest</b>, because the same \(\Delta V\) happens over a shorter distance: \(E \approx \Delta V/\Delta s\).</li>
+<li>The sign of \(V\) says nothing about the size of \(E\). \(E\) depends on how fast \(V\) changes, not on its value. \(V\) can be zero where \(E\) is not, and vice versa.</li>
+</ul>
+<p>Think of a map: \(V\) is the height of a landscape, a positive charge is a hill and a negative charge is a pit. Equipotentials are contour lines, and \(\vec E\) points straight down the steepest slope.</p>
+<div class="example"><p class="h">Example: where is the field largest? (lecture 8 quiz)</p>
+<p>A map shows closed equipotential lines at 50, 40, 30, 20 and 10 V around a small region. Where is \(E\) largest?</p>
+<p>All neighbouring lines differ by 10 V. So \(E\approx 10\ \text{V}/\Delta s\) is largest where the gap \(\Delta s\) between two lines is smallest. The field points from the 50 V region towards the 10 V region, perpendicular to the lines.</p>
+<p class="answer">Where the equipotential lines are closest together.</p></div>
+
+<h2 id="circuit-voltage">Voltage and energy: \(\Delta U = q\Delta V\)</h2>
+<p>The voltage (<i>spænding</i>) between two points is their potential difference \(\Delta V\). A charge \(q\) that moves through it changes its potential energy by</p>
+<div class="formula">\[ \Delta U = q\,\Delta V \qquad\text{and, with energy conservation,}\qquad \Delta K = -q\,\Delta V \]</div>
+<p>A positive charge loses potential energy moving to lower potential and gains the same amount as kinetic energy. An electron (\(q = -e\)) gains kinetic energy moving to <b>higher</b> potential.</p>
+<p>The electron volt is the energy one elementary charge gains through 1 V: \(1\ \text{eV} = 1.602\cdot10^{-19}\) J.</p>
+<div class="example"><p class="h">Example: a proton accelerated through 200 V</p>
+<p>From rest, \(\tfrac12 m v^2 = e\,\Delta V = 200\) eV \(= 3.20\cdot10^{-17}\) J.</p>
+<p>\(v = \sqrt{\dfrac{2e\Delta V}{m}} = \sqrt{\dfrac{2\cdot1.602\cdot10^{-19}\cdot200}{1.67\cdot10^{-27}}} = 1.96\cdot10^{5}\) m/s.</p>
+<p class="answer">K = 200 eV, v = 1.96·10⁵ m/s (used again in the velocity selector, <a href="#magfield-selector">section on crossed fields</a>)</p></div>
+
+<h2 id="circuit-current">Current, drift velocity and current density</h2>
+<p>Electric current (<i>strøm, strømstyrke</i>) is the charge that passes a cross-section of a wire per time:</p>
+<div class="formula">\[ I = \frac{\Delta Q}{\Delta t} \quad\left(I = \frac{dQ}{dt}\right), \qquad [I] = \text{C/s} = \text{A (ampere)} \]</div>
+<p>By convention the current direction is the direction positive charges would move. In a metal the moving charges are electrons, so they move <b>opposite</b> to the current.</p>
+<h3 id="circuit-drift">Drift velocity</h3>
+<p>Free electrons in a metal move at huge thermal speeds (around \(10^{6}\) m/s), but in random directions, and they collide with the ions all the time. An electric field adds a small average velocity along the wire, the drift velocity (<i>drifthastighed</i>).</p>
+<p>Why \(v_d = I/(nqA)\): in a time \(\Delta t\) the carriers move \(v_d\Delta t\), so all carriers in a cylinder of volume \(A v_d\Delta t\) pass the cross-section. With \(n\) carriers per m³, each with charge \(q\): \(\Delta Q = nqAv_d\Delta t\), so \(I = nqAv_d\).</p>
+<div class="formula">\[ v_d = \frac{I}{nqA} \]</div>
+<div class="example"><p class="h">Example: drift velocity in a copper wire</p>
+<p>\(I = 2.0\) A, \(A = 1.0\ \text{mm}^2 = 1.0\cdot10^{-6}\ \text{m}^2\), \(n = 8.5\cdot10^{28}\ \text{m}^{-3}\).</p>
+<p>\(v_d = \dfrac{2.0}{8.5\cdot10^{28}\cdot1.602\cdot10^{-19}\cdot1.0\cdot10^{-6}} = 1.5\cdot10^{-4}\) m/s.</p>
+<p class="answer">v_d = 0.15 mm/s: the electrons crawl, even though the lamp turns on at once (the field travels at nearly the speed of light).</p></div>
+<h3 id="circuit-density">Current density</h3>
+<p>Current per cross-section area is the current density \(J\). As a vector it points along the drift of positive charge, i.e. along \(\vec E\):</p>
+<div class="formula">\[ J = \frac{I}{A} = nqv_d, \qquad \vec J = nq\,\vec v_d \]</div>
+
+<h2 id="circuit-resistance">Resistivity and resistance</h2>
+<p>In a conductor the current density is proportional to the field (microscopic Ohm's law). The constant is the conductivity \(\sigma\), and its inverse is the resistivity (<i>resistivitet</i>) \(\rho\):</p>
+<div class="formula">\[ \vec J = \sigma\vec E, \qquad \rho = \frac{1}{\sigma}, \qquad \vec E = \rho\vec J, \qquad [\rho] = \Omega\,\text{m} \]</div>
+<p>Resistivity is a property of the <b>material</b>. Resistance (<i>resistans, modstand</i>) is a property of a specific <b>object</b>. For a wire with length \(L\) and cross-section \(A\), with voltage \(V\) across it: \(E = V/L\) and \(J = I/A\), so</p>
+<div class="formula">\[ \frac{V}{L} = \rho\frac{I}{A} \;\Longrightarrow\; V = \underbrace{\rho\frac{L}{A}}_{R}\,I, \qquad R = \frac{\rho L}{A}, \qquad [R] = \Omega = \text{V/A} \]</div>
+<ul>
+<li>Longer wire: more resistance (\(R\propto L\)).</li>
+<li>Thicker wire: less resistance (\(R\propto 1/A\); for a round wire \(A = \pi d^2/4\), so \(R\propto 1/d^2\)).</li>
+<li>Hotter metal: more resistance, because the ions vibrate more and scatter the electrons: \(\rho = \rho_0\,[1+\alpha(T-T_0)]\).</li>
+</ul>
+<table>
+<tr><th>Material (20 °C)</th><th>\(\rho\) (Ω m)</th><th>\(\sigma\) (1/(Ω m))</th><th>\(\alpha\) (1/°C)</th></tr>
+<tr><td>Silver</td><td>\(1.59\cdot10^{-8}\)</td><td>\(6.29\cdot10^{7}\)</td><td>0.0038</td></tr>
+<tr><td>Copper</td><td>\(1.68\cdot10^{-8}\)</td><td>\(5.95\cdot10^{7}\)</td><td>0.0039</td></tr>
+<tr><td>Gold</td><td>\(2.44\cdot10^{-8}\)</td><td>\(4.10\cdot10^{7}\)</td><td>0.0034</td></tr>
+<tr><td>Aluminium</td><td>\(2.65\cdot10^{-8}\)</td><td>\(3.77\cdot10^{7}\)</td><td>0.0039</td></tr>
+</table>
+<div class="example"><p class="h">Example: Christmas lights (lecture 8)</p>
+<p>How can a lecturer lower the resistance of a string of lights?</p>
+<p>Longer string: \(L\) up, \(R\) up. No. Only on during the warmer day: \(T\) up, \(\rho\) up. No. Gold wires instead of copper: gold has larger \(\rho\). No. <b>Thicker wire</b>: \(A\) up, \(R\) down. Yes.</p>
+<p class="answer">Use thicker wire.</p></div>
+<div class="example"><p class="h">Example: resistance of a 25 m copper wire</p>
+<p>\(\rho = 1.7\cdot10^{-8}\) Ω m, \(L = 25\) m, \(A = 0.50\ \text{mm}^2 = 0.50\cdot10^{-6}\ \text{m}^2\).</p>
+<p>\(R = \dfrac{1.7\cdot10^{-8}\cdot25}{0.50\cdot10^{-6}} = 0.85\) Ω.</p>
+<p class="answer">R = 0.85 Ω</p></div>
+<div class="example"><p class="h">Example: ratio of two wire resistances (December 2024, Q19)</p>
+<p>Same material. Wire A: 10 km long, 1 cm diameter. Wire B: 50 km long, 2 cm diameter.</p>
+<p>\(R = \rho L/A\) with \(A = \pi d^2/4\), so \(R\propto L/d^2\) and \(\rho\) and \(\pi/4\) cancel in the ratio:</p>
+<p>\(\dfrac{R_A}{R_B} = \dfrac{L_A/d_A^2}{L_B/d_B^2} = \dfrac{10/1^2}{50/2^2} = \dfrac{10}{12.5} = 0.80\).</p>
+<p class="answer">R_A/R_B = 4/5</p></div>
+<div class="note"><p>Doubling the diameter makes the area four times larger. Forgetting the square is the classic error in this task.</p></div>
+
+<h2 id="circuit-ohm">Ohm's law and electric power</h2>
+<div class="formula">\[ V = IR \]</div>
+<p>Ohm's law holds for <b>ohmic</b> materials, where \(R\) is a constant that does not depend on \(V\) or \(I\) (a straight line in an I–V graph). A diode or a hot light bulb filament is not ohmic.</p>
+<h3 id="circuit-power">Power</h3>
+<p>A charge \(\Delta q\) moving through the voltage \(V\) loses the energy \(\Delta U = \Delta q\,V\). Per time:</p>
+<div class="formula">\[ P = \frac{\Delta U}{\Delta t} = \frac{\Delta q}{\Delta t}V = IV, \qquad\text{in a resistor: } P = I^2R = \frac{V^2}{R}, \qquad E = P\,\Delta t \]</div>
+<p>In a resistor the electrical energy becomes heat (thermal energy). It cannot be turned fully back into electrical energy: the second law of thermodynamics decides what happens to it, not Ohm's law.</p>
+<div class="example"><p class="h">Example: battery and resistor (lecture 8)</p>
+<p>A 20.00 V battery drives current through a 10 kΩ resistor; the wires have no resistance. (a) Current? (b) Power in the resistor? (c) Power from the battery? (d) Where does the energy go?</p>
+<p>(a) \(I = V/R = 20/10\,000 = 2.0\cdot10^{-3}\) A.</p>
+<p>(b) \(P = V^2/R = 400/10\,000 = 0.040\) W (check: \(I^2R = (0.002)^2\cdot10^4 = 0.040\) W).</p>
+<p>(c) \(P = IV = 0.002\cdot20 = 0.040\) W, the same: all the battery's power ends in the resistor.</p>
+<p>(d) It becomes heat.</p>
+<p class="answer">2 mA, 40 mW, 40 mW, heat</p></div>
+<div class="example"><p class="h">Example: 2.0 kΩ on a 4.0 V battery</p>
+<p>\(P = V^2/R = 4.0^2/2000 = 8.0\cdot10^{-3}\) W. The current is \(I = V/R = 2.0\) mA.</p>
+<p class="answer">P = 8.0 mW</p></div>
+<div class="tip"><p>Pick the power formula that uses what you know: \(V\) and \(R\) given → \(V^2/R\); \(I\) and \(R\) → \(I^2R\); \(I\) and \(V\) → \(IV\).</p></div>
+
+<h2 id="circuit-summary">Summary</h2>
+<table>
+<tr><th>Quantity</th><th>Formula</th><th>Unit</th></tr>
+<tr><td>Potential</td><td>\(V = U/q = \dfrac{Q}{4\pi\epsilon_0 r}\)</td><td>V = J/C</td></tr>
+<tr><td>Field from potential</td><td>\(\vec E = -\nabla V\)</td><td>V/m</td></tr>
+<tr><td>Energy change</td><td>\(\Delta U = q\Delta V\)</td><td>J (or eV)</td></tr>
+<tr><td>Current</td><td>\(I = \Delta Q/\Delta t\)</td><td>A = C/s</td></tr>
+<tr><td>Drift velocity</td><td>\(v_d = I/(nqA)\)</td><td>m/s</td></tr>
+<tr><td>Current density</td><td>\(J = I/A = nqv_d = \sigma E\)</td><td>A/m²</td></tr>
+<tr><td>Resistance</td><td>\(R = \rho L/A\), \(\rho = \rho_0[1+\alpha(T-T_0)]\)</td><td>Ω</td></tr>
+<tr><td>Ohm's law</td><td>\(V = IR\)</td><td></td></tr>
+<tr><td>Power</td><td>\(P = IV = I^2R = V^2/R\)</td><td>W</td></tr>
+</table>
+<p>Details: <a href="#circuit-drift">drift velocity</a>, <a href="#circuit-density">current density</a>, <a href="#circuit-power">power</a>.</p>

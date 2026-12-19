@@ -1,0 +1,137 @@
+<h1 id="grav">Gravitation</h1>
+<p>This chapter covers fall lecture 6 (gravitation, <i>tyngdekraft</i>). You learn to compute the gravitational force between two bodies, to choose between the exact potential energy \(-GMm/r\) and the approximation \(mgh\), to compute orbit speeds and periods, and to state Kepler's laws. The same ideas come back in the next chapter, because Coulomb's law has exactly the same form.</p>
+
+<h2 id="grav-law">Newton's law of gravitation</h2>
+<p>Two bodies with masses \(m\) and \(M\) attract each other. The force on \(m\) is (Newton's law of gravitation, <i>Newtons gravitationslov</i>):</p>
+<div class="formula">\[ \vec F_g = -G\,\frac{mM}{r^2}\,\hat r, \qquad F_g = G\,\frac{mM}{r^2}, \qquad G = 6.67\cdot 10^{-11}\ \text{N\,m}^2/\text{kg}^2 \]</div>
+<ul>
+<li>\(r\) is the distance between the <b>centres of mass</b>, not between the surfaces.</li>
+<li>\(\hat r\) is the unit vector from \(M\) to \(m\). The minus sign means the force on \(m\) points towards \(M\): gravity always attracts.</li>
+<li>The force on \(M\) from \(m\) is equally large and opposite (Newton's 3rd law).</li>
+<li>The force depends only on the two masses and the distance. It does not depend on the speed of the bodies.</li>
+</ul>
+<div class="note"><p>A spherical planet pulls as if all its mass sat in its centre. For a person on the Earth's surface, \(r = R_\oplus = 6370\) km, not 0.</p></div>
+
+<h3 id="grav-g">Gravitational acceleration at a surface</h3>
+<p>Divide the force on \(m\) by \(m\) to get the acceleration. At the surface of a planet with mass \(M\) and radius \(R\):</p>
+<div class="formula">\[ g = \frac{F_g}{m} = \frac{GM}{R^2} \]</div>
+<p>The mass of the falling object cancels, which is why all bodies fall equally fast without air resistance.</p>
+<div class="example"><p class="h">Example: g on the Earth (lecture 6)</p>
+<p>\(M_\oplus = 5.97\cdot10^{24}\) kg, \(R_\oplus = 6370\) km \(= 6.37\cdot10^{6}\) m.</p>
+<p>\(g = \dfrac{6.67\cdot10^{-11}\cdot 5.97\cdot10^{24}}{(6.37\cdot10^{6})^2} = 9.81\ \text{m/s}^2\)</p>
+<p class="answer">g = 9.81 m/s² (the course often rounds to 9.82 m/s², the value in Denmark)</p></div>
+<div class="example"><p class="h">Example: find a planet's radius from a falling stone (May 2017, Q3)</p>
+<p>A planet has \(M = 1.07\cdot10^{24}\) kg. A stone dropped from \(h = 1.80\) m lands after \(t = 0.87\) s. What is the radius?</p>
+<p>1. Free fall from rest: \(h = \tfrac12 g t^2\), so \(g = \dfrac{2h}{t^2} = \dfrac{2\cdot1.80}{0.87^2} = 4.76\ \text{m/s}^2\).</p>
+<p>2. Surface gravity: \(g = GM/R^2\), so \(R = \sqrt{GM/g} = \sqrt{\dfrac{GMt^2}{2h}}\).</p>
+<p>3. \(R = \sqrt{\dfrac{6.67\cdot10^{-11}\cdot1.07\cdot10^{24}}{4.76}} = 3.87\cdot10^{6}\) m.</p>
+<p class="answer">R = 3.87·10⁶ m</p></div>
+
+<h2 id="grav-potential">Gravitational potential energy</h2>
+<p>Gravity is a <b>conservative</b> force: the work it does from one point to another does not depend on the path. So it has a potential energy \(U\) (unit J), related to the force by</p>
+<div class="formula">\[ \vec F_g = -\nabla U \qquad\Longleftrightarrow\qquad \Delta U = -\int_{r_1}^{r_2} \vec F_g\cdot d\vec r \]</div>
+<p>Integrating \(-GMm/r^2\) and choosing \(U = 0\) at infinite distance gives</p>
+<div class="formula">\[ U = -G\,\frac{mM}{r} \]</div>
+<p>Why negative? You must <b>add</b> energy to pull two masses apart to infinity, where \(U = 0\). So every finite distance has less energy than that: \(U &lt; 0\). \(U\) rises (towards 0) when \(r\) grows.</p>
+
+<h3 id="grav-mgh">When is \(mgh\) good enough?</h3>
+<p>Lift an object from the surface \(r = R_\oplus\) to \(r = R_\oplus + h\). The exact change is</p>
+<div class="formula">\[ \Delta U = -G\frac{mM_\oplus}{R_\oplus+h} + G\frac{mM_\oplus}{R_\oplus} = m\,\underbrace{\frac{GM_\oplus}{R_\oplus^2}}_{g}\,R_\oplus\left(1-\frac{1}{1+h/R_\oplus}\right) = \frac{mgh}{1+h/R_\oplus} \]</div>
+<p>When \(h \ll R_\oplus\), the denominator is almost 1, so \(\Delta U \approx mgh\). For heights comparable to the Earth's radius (satellites, rockets) you must use the exact formula.</p>
+<div class="example"><p class="h">Example: lifting 1000 kg to 400 km (the height of the ISS)</p>
+<p>Exact: \(\Delta U = GM_\oplus m\left(\dfrac{1}{R_\oplus} - \dfrac{1}{R_\oplus+h}\right) = 3.69\cdot10^{9}\) J.</p>
+<p>Approximation: \(mgh = 1000\cdot9.81\cdot4.00\cdot10^5 = 3.93\cdot10^{9}\) J, which is 6 % too high (\(h/R_\oplus = 0.063\)).</p>
+<p class="answer">Use −GMm/r once h is more than a few percent of R.</p></div>
+
+<h2 id="grav-energy">Energy conservation and escape speed</h2>
+<p>With no other forces than gravity, the mechanical energy is conserved:</p>
+<div class="formula">\[ K_1 + U_1 = K_2 + U_2 \quad\Longrightarrow\quad \tfrac12 m v_1^2 - G\frac{mM}{r_1} = \tfrac12 m v_2^2 - G\frac{mM}{r_2} \]</div>
+<h3 id="grav-escape">Escape speed</h3>
+<p>The escape speed (<i>undvigelseshastighed</i>) is the smallest launch speed that lets an object reach infinity. "Just escaping" means it arrives at \(r = \infty\) with \(v = 0\), so the total energy there is 0. Energy conservation from the start at distance \(R\):</p>
+<div class="formula">\[ \tfrac12 m v_\text{esc}^2 - G\frac{mM}{R} = 0 \quad\Longrightarrow\quad v_\text{esc} = \sqrt{\frac{2GM}{R}} \]</div>
+<p>The object's own mass cancels. Compare with the circular orbit speed \(\sqrt{GM/r}\) in the next section: the escape speed is \(\sqrt2\) times larger at the same distance.</p>
+<div class="example"><p class="h">Example: escape from the Earth and from the Sun (lecture 6)</p>
+<p>Earth: \(v = \sqrt{\dfrac{2\cdot6.67\cdot10^{-11}\cdot5.97\cdot10^{24}}{6.37\cdot10^{6}}} = 1.12\cdot10^{4}\) m/s ≈ 11 km/s.</p>
+<p>The Sun, starting at the Earth's orbit (\(R = 1.50\cdot10^{11}\) m, \(M = 1.99\cdot10^{30}\) kg): \(v = \sqrt{2GM/R} = 4.21\cdot10^{4}\) m/s ≈ 42 km/s.</p>
+<p class="answer">11.2 km/s from the Earth; 42 km/s to leave the solar system from the Earth's orbit</p></div>
+<div class="example"><p class="h">Example: escape speed from the Moon</p>
+<p>\(M = 7.35\cdot10^{22}\) kg, \(R = 1737\) km. \(v = \sqrt{\dfrac{2\cdot6.67\cdot10^{-11}\cdot7.35\cdot10^{22}}{1.737\cdot10^{6}}} = 2.38\cdot10^{3}\) m/s.</p>
+<p class="answer">v = 2.38 km/s</p></div>
+<div class="note"><p>Escape speed does not depend on the direction of launch (ignoring air), only on the speed, because energy is a scalar.</p></div>
+
+<h2 id="grav-orbit">Circular orbits: speed and period</h2>
+<p>Gravity always points towards the centre of the planet, so it can act as the centripetal force (<i>centripetalkraft</i>) for a circular orbit (<i>kredsløb</i>). Recall uniform circular motion: the speed is constant, but the velocity keeps changing direction, and the centripetal force is perpendicular to the velocity.</p>
+<div class="formula">\[ \underbrace{m\frac{v^2}{r}}_{F_c} = \underbrace{G\frac{mM}{r^2}}_{F_g} \quad\Longrightarrow\quad v_\text{orbit} = \sqrt{\frac{GM}{r}}, \qquad T = \frac{2\pi r}{v} = 2\pi\sqrt{\frac{r^3}{GM}} \]</div>
+<ul>
+<li>\(r\) is measured from the centre of the planet: \(r = R + h\).</li>
+<li>The satellite's mass \(m\) cancels. A pebble and a space station at the same height move equally fast.</li>
+<li>A larger orbit gives a lower speed and a longer period (<i>omløbstid</i>).</li>
+</ul>
+<div class="example"><p class="h">Example: throwing chalk into orbit (lecture 6)</p>
+<p>A lecturer throws a piece of chalk (3.28 g) horizontally at \(h = 2\) m above the surface. Ignore air and buildings. How fast must it go to orbit?</p>
+<p>\(r = R_\oplus + 2\ \text{m} \approx 6.37\cdot10^{6}\) m (the 2 m does not matter).</p>
+<p>\(v = \sqrt{\dfrac{GM_\oplus}{r}} = \sqrt{\dfrac{6.67\cdot10^{-11}\cdot5.97\cdot10^{24}}{6.37\cdot10^{6}}} = 7.91\cdot10^{3}\) m/s.</p>
+<p>The chalk's mass is not needed. The period would be \(2\pi\sqrt{r^3/GM} = 84\) min.</p>
+<p class="answer">v = 7.91 km/s</p></div>
+<div class="example"><p class="h">Example: the International Space Station (lecture 6)</p>
+<p>The ISS orbits 400 km above the surface: \(r = 6.37\cdot10^{6} + 4.00\cdot10^{5} = 6.77\cdot10^{6}\) m.</p>
+<p>\(v = \sqrt{GM_\oplus/r} = 7.67\cdot10^{3}\) m/s, \(T = 2\pi\sqrt{r^3/GM_\oplus} = 5.55\cdot10^{3}\) s ≈ 92 min.</p>
+<p class="answer">v = 7.67 km/s, T = 5.55·10³ s (just over 90 minutes)</p></div>
+
+<h3 id="grav-period">Finding the orbit radius from the period</h3>
+<p>Square the period formula and solve for \(r\):</p>
+<div class="formula">\[ T^2 = \frac{4\pi^2}{GM}\,r^3 \quad\Longrightarrow\quad r = \left(\frac{GMT^2}{4\pi^2}\right)^{1/3} \]</div>
+<div class="example"><p class="h">Example: a planet around a distant star (training exam 2025, Q10)</p>
+<p>A planet (\(m = 5.97\cdot10^{24}\) kg) orbits a star of mass \(M = 2.43\cdot10^{29}\) kg in a circle with period 1039 days. Find the distance.</p>
+<p>1. Convert: \(T = 1039\cdot 86400\ \text{s} = 8.98\cdot10^{7}\) s.</p>
+<p>2. \(r = \left(\dfrac{6.67\cdot10^{-11}\cdot2.43\cdot10^{29}\cdot(8.98\cdot10^{7})^2}{4\pi^2}\right)^{1/3} = 1.49\cdot10^{11}\) m.</p>
+<p>The planet's mass is a distractor: it cancels.</p>
+<p class="answer">r = 1.49·10¹¹ m = 149·10⁶ km</p></div>
+
+<h2 id="grav-kepler">Kepler's laws</h2>
+<figure><svg width="340" height="200" viewBox="0 0 340 200" xmlns="http://www.w3.org/2000/svg" font-family="sans-serif" font-size="11">
+<path d="M50 90 L33.4 117.4 A140 80 0 0 1 33.4 62.6 Z" fill="#3b7dd8" opacity="0.25"/>
+<path d="M50 90 L303.6 78.9 A140 80 0 0 1 303.6 101.1 Z" fill="#3b7dd8" opacity="0.25"/>
+<ellipse cx="165" cy="90" rx="140" ry="80" fill="none" stroke="#1f4e79" stroke-width="1.5"/>
+<circle cx="50" cy="90" r="9" fill="#f2b632"/><text x="40" y="114">Sun</text>
+<circle cx="280" cy="90" r="2.5" fill="#888"/><text x="238" y="125" fill="#666">empty focus</text>
+<line x1="165" y1="90" x2="305" y2="90" stroke="#999" stroke-dasharray="3,3"/><text x="210" y="85" fill="#666">a</text>
+<circle cx="165" cy="90" r="1.8" fill="#666"/>
+<text x="0" y="60">fast</text><text x="306" y="70">slow</text>
+<text x="110" y="192">a = semi-major axis</text>
+</svg><figcaption>Kepler's 1st and 2nd laws: the Sun sits in one focus, and the two shaded areas are swept in equal times. Close to the Sun the planet must move fast.</figcaption></figure>
+<h3 id="grav-kepler1">1st law: orbits are ellipses</h3>
+<p>The orbit of a planet is an ellipse with the Sun in one of the two foci (<i>brændpunkter</i>). Nothing sits in the other focus. A circle is the special case where the two foci coincide with the centre. The same holds for a satellite around the Earth: the Earth sits in one focus.</p>
+<h3 id="grav-kepler2">2nd law: equal areas in equal times</h3>
+<p>The line from the Sun to the planet sweeps out equal areas in equal time intervals. This follows from conservation of angular momentum \(\vec L = \vec r\times m\vec v\): gravity points along \(\vec r\), so its torque \(\vec r\times\vec F_g = 0\) and \(L\) is constant. The area swept per time is \(L/(2m)\), so it is constant too.</p>
+<p>Consequence: at the closest point (small \(r\)) the planet must move fast, and at the far point slowly, because \(L = mvr\) there (velocity perpendicular to \(\vec r\)).</p>
+<h3 id="grav-kepler3">3rd law: \(T^2 \propto a^3\)</h3>
+<p>The square of the period is proportional to the cube of the semi-major axis \(a\) (<i>halve store akse</i>):</p>
+<div class="formula">\[ T^2 = \frac{4\pi^2}{GM}\,a^3 \]</div>
+<p>For a circle \(a = r\), and this is exactly the period formula from the previous section.</p>
+<div class="example"><p class="h">Example: where is the Earth? (December 2024, Q9)</p>
+<p>A satellite's elliptical orbit is shown with the velocity arrows at six times, and five candidate points A–E: the centre C, two points B and D on the long axis, and A and E on the short axis.</p>
+<p>By the 1st law the Earth is in a focus, which lies on the long axis, so B or D. By the 2nd law the satellite moves fastest nearest the Earth: pick the focus at the end where the velocity arrows are longest.</p>
+<p class="answer">The Earth is in the focus nearest the part of the orbit where the satellite moves fastest.</p></div>
+
+<h2 id="grav-einstein">Beyond Newton: black holes</h2>
+<p>Newton's theory works for everyday speeds and fields. Einstein's general theory of relativity describes gravity as curved space-time and is needed for very strong fields. One of its predictions is the black hole (<i>sort hul</i>): nothing inside the Schwarzschild radius ever gets out.</p>
+<div class="formula">\[ R_S = \frac{2GM}{c^2}, \qquad c = 299\,792\,458\ \text{m/s} \]</div>
+<p>A way to remember it: set the Newtonian escape speed \(\sqrt{2GM/r}\) equal to \(c\) and solve for \(r\). (The Newtonian argument is not a real derivation, but it gives the right formula.)</p>
+<div class="example"><p class="h">Example: Schwarzschild radius of the Sun and the Earth</p>
+<p>Sun: \(R_S = 2\cdot6.67\cdot10^{-11}\cdot1.99\cdot10^{30}/(3.00\cdot10^{8})^2 = 2.95\cdot10^{3}\) m. Earth: \(R_S = 8.9\) mm.</p>
+<p class="answer">The Sun would have to be squeezed to a radius of about 3 km to become a black hole.</p></div>
+
+<h2 id="grav-summary">Summary: which formula when</h2>
+<table>
+<tr><th>Question</th><th>Formula</th><th>Note</th></tr>
+<tr><td>Force between two masses</td><td>\(F = GMm/r^2\)</td><td>r between centres</td></tr>
+<tr><td>Surface gravity</td><td>\(g = GM/R^2\)</td><td>combine with \(h = \frac12gt^2\)</td></tr>
+<tr><td>Potential energy</td><td>\(U = -GMm/r\)</td><td>\(mgh\) only if \(h \ll R\)</td></tr>
+<tr><td>Speed changes with height</td><td>\(K_1+U_1 = K_2+U_2\)</td><td>use exact U</td></tr>
+<tr><td>Escape speed</td><td>\(v = \sqrt{2GM/R}\)</td><td>\(\sqrt2\) × orbit speed</td></tr>
+<tr><td>Circular orbit speed</td><td>\(v = \sqrt{GM/r}\)</td><td>\(r = R + h\)</td></tr>
+<tr><td>Period / orbit radius</td><td>\(T = 2\pi\sqrt{r^3/GM}\)</td><td>ellipse: r → a</td></tr>
+<tr><td>Black hole</td><td>\(R_S = 2GM/c^2\)</td><td></td></tr>
+</table>
+<div class="tip"><p>In orbit and escape problems the small mass always cancels. If the exam gives it, it is there to test you.</p></div>
