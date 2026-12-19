@@ -5,7 +5,7 @@
 // name      Course name.
 // color     Optional page colour for this course: [light mode, dark mode].
 // features  The study tools this course has, in tab order. Each one:
-//             type     Which tool, from the features/ folder (for now: "flashcards").
+//             type     Which tool, from the features/ folder: "flashcards", "compendium" or "code".
 //             label    Optional tab name. Defaults to the tool's own name.
 //             scripts  Data files to load before the tool starts.
 //             ...      Any other settings the tool reads (see that tool's section in README.md).
@@ -34,14 +34,25 @@ const COURSES = [
     features: [
       {
         type: 'flashcards',
-        scripts: ['courses/10060-physics/cards.js', 'courses/10060-physics/compendium.js'],
+        scripts: ['courses/10060-physics/cards.js', 'courses/10060-physics/compendium.js', 'courses/10060-physics/code.js'],
         deck: '10060',
         compendium: '10060',
+        library: '10060',
+        images: 'courses/10060-physics/img/',
       },
       {
         type: 'compendium',
         id: 'compendium',
-        scripts: ['courses/10060-physics/compendium.js'],
+        scripts: ['courses/10060-physics/compendium.js', 'courses/10060-physics/code.js'],
+        compendium: '10060',
+        library: '10060',
+      },
+      {
+        type: 'code',
+        id: 'code',
+        label: 'Code',
+        scripts: ['courses/10060-physics/code.js', 'courses/10060-physics/compendium.js'],
+        library: '10060',
         compendium: '10060',
       },
     ],

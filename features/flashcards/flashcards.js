@@ -4,15 +4,19 @@
 //   images   Folder for card figures: a card with {i: 'e24'} shows <images>e24.png.
 //   compendium  Optional: which entry of COMPENDIA to link to. Each card then shows buttons that open the
 //            compendium at the section that explains it, and at the solved exam question for exam cards.
+//   library  Optional: which entry of CODELIBS (the Code tool's library) to link to. Each card then also shows
+//            buttons that open the code for its compendium section, and the worked exam question in the code.
 // Calculation cards: add {n: [value, 'unit']} (and optionally tol: 0.05, the allowed relative error,
 // default 0.02). The options are then formulas. After picking one, the student types the result,
 // which is checked against value. The card counts as correct only if both are right.
 // A topic can name its semester as a third item: ["Topic", [cards...], "spring"]. When any topic
 // does, a Semester menu appears with Both, Spring and Fall.
+// {k: 1} marks a multiple-choice card that is still a calculation (a derivation with a symbolic answer), so the
+// Type filter puts it under Calculations and not under Other questions.
 const SEMESTERS = { spring: 'Spring', fall: 'Fall' };
 FEATURES.flashcards = {
   label: 'Flashcards',
-  mount(el, { config, store, esc }) {
+  mount(el, { course, config, store, esc }) {
     const DECK = DECKS[config.deck];
     if (!DECK) throw new Error(`No flashcard deck called "${config.deck}" was loaded. Check "deck" and "scripts" in courses/courses.js.`);
     const imgBase = config.images || '';
@@ -62,7 +66,9 @@ FEATURES.flashcards = {
     const all = {};
     for (const t in DECK) DECK[t][1].forEach(([s, q, o, e, x], i) => all[t + (i + 1)] = { t, s, q, o, e, ...x });
     const ids = Object.keys(all);
-    const hasCalc = ids.some(i => all[i].n);
+    // A calculation is a card with a typed result (n), or a derivation marked {k: 1}.
+    const isCalc = c => !!(c.n || c.k);
+    const hasCalc = ids.some(i => isCalc(all[i]));
     let st = { p: {}, star: {}, t: {}, u: {}, clr: 0, f: { sem: 'all', topic: 'all', src: 'all', kind: 'all', pile: 'all' }, cur: null };
     const o = store.load();
     if (o && o.p) st = { ...st, ...o, f: { ...st.f, ...o.f } };
@@ -105,6 +111,20 @@ FEATURES.flashcards = {
     // Links to the compendium: the section that explains the card, and the solved exam question.
     const CMP = config.compendium && typeof COMPENDIA != 'undefined' ? COMPENDIA[config.compendium] : null;
     const BOOK = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5.5C5.5 4 8.5 4 12 6c3.5-2 6.5-2 9-.5V19c-2.5-1.5-5.5-1.5-9 .5-3.5-2-6.5-2-9-.5z"/><path d="M12 6v13.5"/></svg>';
+    const LIB = config.library && typeof CODELIBS != 'undefined' ? CODELIBS[config.library] : null;
+    const CODE_IC = '<svg class="code-ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 7l-5 5 5 5M16 7l5 5-5 5M14 4l-4 16"/></svg>';
+    // Links to the code: the code for the card's section, and the worked exam question.
+    const codes = id => {
+      if (!LIB || !CMP) return [];
+      const out = [], seen = new Set();
+      const push = (l, label) => { const k = l.file + ':' + l.line; if (!seen.has(k)) { seen.add(k); out.push([l.file, l.line, label]); } };
+      for (const x of all[id].s.split(', ')) {
+        const m = x.match(/^E(\d{2,4}T?) Q(\d+)$/);
+        if (m) for (const l of LIB.links[`ex-e${m[1].toLowerCase()}-q${m[2]}`] || []) push(l, `Code: ${exam(x)} solved in ${l.file}`);
+      }
+      for (const l of FEATURES.code.linksFor(LIB, CMP, CMP.cards[id] || '').slice(0, 2)) push(l, `Code: ${l.title.replace(/\s*\(.*$/, '')} in ${l.file}`);
+      return out;
+    };
     const reads = id => {
       if (!CMP) return [];
       const out = [], sid = CMP.cards[id], sec = CMP.sections[sid];
@@ -118,7 +138,7 @@ FEATURES.flashcards = {
     const hit = id => {
       const c = all[id], f = st.f;
       return inSem(c.t) && (f.topic == 'all' || c.t == f.topic) && (f.src == 'all' || c.s.includes(f.src)) &&
-        (f.kind == 'all' || (f.kind == 'calc') == !!c.n) &&
+        (f.kind == 'all' || (f.kind == 'calc') == isCalc(c)) &&
         (f.pile == 'all' || (f.pile == 'new' ? !(id in st.p) : f.pile == 'miss' ? st.p[id] === 0 : st.star[id]));
     };
     function start(first) {
@@ -131,13 +151,16 @@ FEATURES.flashcards = {
       $('play').hidden = !it; $('end').hidden = !!it;
       if (it) {
         const c = all[it.id], ans = it.pick !== undefined, fin = finished(it); st.cur = it.id;
-        $('from').textContent = DECK[c.t][0] + ' · ' + where(c.s, DECK[c.t][2]) + (c.n ? ' · Calculation' : '');
+        $('from').textContent = DECK[c.t][0] + ' · ' + where(c.s, DECK[c.t][2]) + (isCalc(c) ? ' · Calculation' : '');
         $('star').setAttribute('aria-pressed', !!st.star[it.id]);
         $('q').innerHTML = fmt(c.q);
         const links = reads(it.id);
-        $('read').hidden = !links.length;
-        $('read').innerHTML = links.map(([, page, label], k) => `<button data-k="${k}" title="Opens the compendium on page ${page}">${BOOK}<span>${esc(label)}</span></button>`).join('');
+        const code = codes(it.id);
+        $('read').hidden = !links.length && !code.length;
+        $('read').innerHTML = links.map(([, page, label], k) => `<button data-k="${k}" title="Opens the compendium on page ${page}">${BOOK}<span>${esc(label)}</span></button>`).join('')
+          + code.map(([file, line, label], k) => `<button data-c="${k}" title="Shows the Python code (${esc(file)}, line ${line})">${CODE_IC}<span>${esc(label)}</span></button>`).join('');
         $('read').links = links;
+        $('read').code = code;
         $('code').hidden = !c.c; $('code').textContent = c.c || '';
         $('fig').hidden = !c.i; if (c.i) $('pic').src = imgBase + c.i + '.png';
         $('opts').innerHTML = it.order.map((o, i) => {
@@ -231,6 +254,7 @@ FEATURES.flashcards = {
     $('sem').addEventListener('change', e => { st.f.sem = e.target.value; if (st.f.topic != 'all' && !inSem(st.f.topic)) st.f.topic = 'all'; sync(); start(); });
     $('read').addEventListener('click', e => {
       const b = e.target.closest('button'); if (!b) return;
+      if (b.dataset.c) { const [file, line, label] = $('read').code[b.dataset.c]; FEATURES.code.open(LIB, file, line, label.replace(/^Code: /, ''), FEATURES.code.href(course, file, line)); return; }
       const [sid, , label] = $('read').links[b.dataset.k];
       FEATURES.compendium.open(CMP, sid, label);
     });

@@ -5,12 +5,17 @@
 .cmp h3{margin:0;font-size:18px}
 .cmp .head a{font-size:14px;color:inherit}
 .cmp ol{list-style:none;margin:0;padding:0}
+.cmp li{display:flex;align-items:start;gap:2px}
 .cmp li button{display:grid;grid-template-columns:2.6em 1fr auto;gap:6px;width:100%;text-align:left;border:0;background:none;padding:5px 6px;border-radius:6px;font-size:14px;line-height:1.35}
 .cmp li.c button{font-weight:700;margin-top:8px}
 .cmp li.s button{color:var(--soft)}
 .cmp li button span{font-variant-numeric:tabular-nums}
 .cmp li button small{font-size:13px;color:var(--soft);font-variant-numeric:tabular-nums}
 .cmp li button:hover{background:var(--code)}
+.cmp li button.cd{display:flex;width:auto;flex:none;padding:5px 6px;color:var(--soft)}
+.cmp li.c button.cd{margin-top:8px}
+.cmp li button.cd svg{width:16px;fill:none;stroke:currentColor;stroke-width:2;stroke-linejoin:round}
+.cmp li button.cd:hover{color:var(--ink)}
 .cmp li button[aria-current=true]{background:var(--reg);color:var(--ink)}
 .cmp .frame,.cmp-pop .frame{background:#fff;border:2px solid var(--line);border-radius:12px;overflow:hidden}
 .cmp .frame{height:calc(100vh - 170px);min-height:480px}
