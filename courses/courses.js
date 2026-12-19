@@ -37,6 +37,7 @@ const COURSES = [
         scripts: ['courses/10060-physics/cards.js', 'courses/10060-physics/compendium.js'],
         deck: '10060',
         compendium: '10060',
+        images: 'courses/10060-physics/img/',
       },
       {
         type: 'compendium',

@@ -9,6 +9,8 @@
 // which is checked against value. The card counts as correct only if both are right.
 // A topic can name its semester as a third item: ["Topic", [cards...], "spring"]. When any topic
 // does, a Semester menu appears with Both, Spring and Fall.
+// {k: 1} marks a multiple-choice card that is still a calculation (a derivation with a symbolic answer), so the
+// Type filter puts it under Calculations and not under Other questions.
 const SEMESTERS = { spring: 'Spring', fall: 'Fall' };
 FEATURES.flashcards = {
   label: 'Flashcards',
@@ -62,7 +64,9 @@ FEATURES.flashcards = {
     const all = {};
     for (const t in DECK) DECK[t][1].forEach(([s, q, o, e, x], i) => all[t + (i + 1)] = { t, s, q, o, e, ...x });
     const ids = Object.keys(all);
-    const hasCalc = ids.some(i => all[i].n);
+    // A calculation is a card with a typed result (n), or a derivation marked {k: 1}.
+    const isCalc = c => !!(c.n || c.k);
+    const hasCalc = ids.some(i => isCalc(all[i]));
     let st = { p: {}, star: {}, t: {}, u: {}, clr: 0, f: { sem: 'all', topic: 'all', src: 'all', kind: 'all', pile: 'all' }, cur: null };
     const o = store.load();
     if (o && o.p) st = { ...st, ...o, f: { ...st.f, ...o.f } };
@@ -118,7 +122,7 @@ FEATURES.flashcards = {
     const hit = id => {
       const c = all[id], f = st.f;
       return inSem(c.t) && (f.topic == 'all' || c.t == f.topic) && (f.src == 'all' || c.s.includes(f.src)) &&
-        (f.kind == 'all' || (f.kind == 'calc') == !!c.n) &&
+        (f.kind == 'all' || (f.kind == 'calc') == isCalc(c)) &&
         (f.pile == 'all' || (f.pile == 'new' ? !(id in st.p) : f.pile == 'miss' ? st.p[id] === 0 : st.star[id]));
     };
     function start(first) {
@@ -131,7 +135,7 @@ FEATURES.flashcards = {
       $('play').hidden = !it; $('end').hidden = !!it;
       if (it) {
         const c = all[it.id], ans = it.pick !== undefined, fin = finished(it); st.cur = it.id;
-        $('from').textContent = DECK[c.t][0] + ' · ' + where(c.s, DECK[c.t][2]) + (c.n ? ' · Calculation' : '');
+        $('from').textContent = DECK[c.t][0] + ' · ' + where(c.s, DECK[c.t][2]) + (isCalc(c) ? ' · Calculation' : '');
         $('star').setAttribute('aria-pressed', !!st.star[it.id]);
         $('q').innerHTML = fmt(c.q);
         const links = reads(it.id);

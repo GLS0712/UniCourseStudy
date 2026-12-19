@@ -84,6 +84,7 @@ DECKS['01001'] = {
   ["L1", "A car brakes from 25 m/s to rest at 5.0 m/s². Which formula gives the braking distance? Then calculate it in metres.", ["d = v₀²/(2a)", "d = v₀²/a", "d = v₀·a/2", "d = ½·a·v₀"], "d = 25²/(2·5.0) = 62.5 m.", {n: [62.5, "m"]}],
   ```
   When a deck has calculation cards, a Type menu (All cards, Calculations, Other questions) appears.
+- **Symbolic calculations**: a card whose answer is a derived expression (like `aT²/3`) stays multiple choice, but add `{k: 1}` so the Type menu counts it as a calculation. "Other questions" should only hold understanding, logic and graph-reading cards.
 - **Only add new cards at the end of a topic.** A card's id is its topic plus its position (`limits7`), and saved progress uses that id. Inserting or deleting cards in the middle moves saved progress onto the wrong cards.
 - A new topic is a new key. It shows up in the topic menu and the progress list by itself.
 - **Semester** (optional): a third item on a topic, `"spring"` or `"fall"`, as in `kin: ["Kinematics", [...], "spring"]`. When a deck has these, a Semester menu (Both, Spring, Fall) appears, and lecture sources show as "Spring lecture 3".

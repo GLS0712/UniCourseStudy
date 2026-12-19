@@ -53,7 +53,7 @@ function checkDeck(at, f) {
       if (!Array.isArray(opts) || opts.length !== 4) errors.push(`${id}: needs exactly 4 options (the correct one first)`);
       else if (new Set(opts).size !== 4) errors.push(`${id}: has duplicate options`);
       if (typeof why !== 'string' || !why.trim()) errors.push(`${id}: missing explanation`);
-      for (const k of Object.keys(extra)) if (!['c', 'i', 'n', 'tol'].includes(k)) errors.push(`${id}: unknown field "${k}" (use c for code, i for image, n for a calculation result)`);
+      for (const k of Object.keys(extra)) if (!['c', 'i', 'n', 'tol', 'k'].includes(k)) errors.push(`${id}: unknown field "${k}" (use c for code, i for image, n for a calculation result, k: 1 for a symbolic calculation)`);
       if (extra.n !== undefined && !(Array.isArray(extra.n) && extra.n.length === 2 && Number.isFinite(extra.n[0]) && typeof extra.n[1] === 'string')) errors.push(`${id}: n must be [number, "unit"]`);
       if (extra.tol !== undefined && !(extra.n && extra.tol > 0 && extra.tol < 1)) errors.push(`${id}: tol must be between 0 and 1, and only goes with n`);
       if (extra.i && !existsSync(join(root, (f.images || '') + extra.i + '.png'))) errors.push(`${id}: image ${(f.images || '')}${extra.i}.png not found`);
