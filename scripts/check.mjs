@@ -1,15 +1,15 @@
 // Checks courses/courses.js and every flashcard deck for mistakes: run `npm run check`.
-import { readFileSync, existsSync } from 'node:fs';
+import { readFileSync, existsSync, readdirSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import { dirname, join } from 'node:path';
 import vm from 'node:vm';
 
 const root = join(dirname(fileURLToPath(import.meta.url)), '..');
-const ctx = vm.createContext({ DECKS: {}, FEATURES: {}, COMPENDIA: {} });
+const ctx = vm.createContext({ DECKS: {}, FEATURES: {}, COMPENDIA: {}, CODELIBS: {} });
 const run = file => vm.runInContext(readFileSync(join(root, file), 'utf8'), ctx, { filename: file });
 
 const errors = [];
-const known = ['flashcards', 'compendium'];
+const known = ['flashcards', 'compendium', 'code'];
 run('courses/courses.js');
 const COURSES = vm.runInContext('COURSES', ctx);
 const seen = new Set();
@@ -29,6 +29,7 @@ for (const c of COURSES) {
     }
     if (f.type === 'flashcards') checkDeck(at, f);
     if (f.compendium) checkCompendium(at, f);
+    if (f.type === 'code') checkCode(at, f);
   }
 }
 
@@ -72,6 +73,25 @@ function checkCompendium(at, f) {
     if (DECK) { const [, t, n] = id.match(/^(.*?)(\d+)$/) || []; if (!DECK[t] || !DECK[t][1][n - 1]) errors.push(`${f.compendium}: card ${id} is not in deck ${f.deck}`); }
   }
   if (DECK) for (const t in DECK) DECK[t][1].forEach((_, i) => { if (!C.cards[t + (i + 1)]) errors.push(`${f.compendium}: card ${t}${i + 1} has no compendium section`); });
+}
+
+// A code library: loaded, and the same as the .py files in its folder (else run `npm run build-code`).
+function checkCode(at, f) {
+  const L = ctx.CODELIBS[f.library];
+  if (!L) { errors.push(`${at}: code library "${f.library}" is not set by any of its scripts`); return; }
+  const dir = join(root, (f.scripts?.[0] || '').replace(/\.js$/, ''));
+  if (!existsSync(dir)) return;
+  const onDisk = readdirSync(dir).filter(n => n.endsWith('.py'));
+  const inData = L.files.map(x => x.name);
+  for (const n of onDisk) {
+    const x = L.files.find(y => y.name === n);
+    if (!x) errors.push(`${at}: code/${n} is not in the app yet. Run npm run build-code.`);
+    else if (x.source !== readFileSync(join(dir, n), 'utf8').replace(/\r\n/g, '\n')) errors.push(`${at}: code/${n} changed since the last build. Run npm run build-code.`);
+  }
+  for (const n of inData) if (!onDisk.includes(n)) errors.push(`${at}: ${n} is in the app but not in the code folder. Run npm run build-code.`);
+  // Every `[compendium: ...]` tag and worked exam question must name a section the compendium has.
+  const C = f.compendium && ctx.COMPENDIA[f.compendium];
+  if (C) for (const [id, ls] of Object.entries(L.links || {})) if (!C.sections[id]) errors.push(`${at}: ${ls[0].file} line ${ls[0].line} links to unknown compendium section "${id}"`);
 }
 
 if (errors.length) {

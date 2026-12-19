@@ -5,6 +5,7 @@
   "description": "Study tools for my university courses",
   "scripts": {
     "check": "node scripts/check.mjs",
+    "build-code": "node scripts/build-code.mjs",
     "start": "npx --yes http-server -c-1 -o"
   }
 }

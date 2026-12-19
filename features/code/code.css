@@ -1,0 +1,69 @@
+/* Code library tool. Everything is inside .code so it can't affect other tools. */
+.code{display:grid;grid-template-columns:270px minmax(0,1fr);gap:20px;align-items:start}
+.code h3{margin:0;font-size:18px}
+.code aside{background:var(--card);border:2px solid var(--line);border-radius:12px;padding:12px;position:sticky;top:12px;max-height:calc(100vh - 24px);display:flex;flex-direction:column;gap:10px}
+.code .search span{display:block;font-size:14px;font-weight:600;margin-bottom:4px}
+.code .search input{width:100%;min-height:42px;font:inherit;font-size:15px;padding:0 10px;border:2px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink)}
+.code nav{overflow:auto;flex:1;margin:0 -6px;padding:0 6px}
+.code details{margin-bottom:2px}
+.code summary{cursor:pointer;padding:6px 8px;border-radius:6px;font-weight:600;font-family:"JetBrains Mono",ui-monospace,monospace;font-size:14px}
+.code summary small{font-family:Figtree,system-ui,sans-serif;font-weight:500;color:var(--soft);font-size:12px}
+.code summary:hover{background:var(--code)}
+.code summary[aria-current=true]{background:var(--reg)}
+.code nav ul{list-style:none;margin:2px 0 8px;padding:0 0 0 12px}
+.code nav li.sec{font-size:12px;text-transform:uppercase;letter-spacing:.04em;color:var(--soft);margin:8px 0 2px 6px}
+.code nav li button{display:block;width:100%;text-align:left;border:0;background:none;padding:3px 6px;border-radius:5px;font-family:"JetBrains Mono",ui-monospace,monospace;font-size:12.5px;overflow-wrap:anywhere}
+.code nav li button:hover{background:var(--code)}
+.code .none{color:var(--soft);font-size:14px;margin:6px}
+.code aside .btn{min-height:40px;font-size:14px}
+
+.code .col{display:grid;gap:20px;min-width:0}
+.code .viewer,.code .console{background:var(--card);border:2px solid var(--line);border-radius:12px;padding:12px 14px;min-width:0}
+.code header{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px 14px;margin-bottom:10px}
+.code header p{margin:2px 0 0;color:var(--soft);font-size:14px}
+.code #cname{font-family:"JetBrains Mono",ui-monospace,monospace}
+.code .acts{display:flex;gap:8px;flex-wrap:wrap}
+.code header .btn{min-height:40px;padding:0 14px;font-size:14px}
+.code .btn:disabled{opacity:.45;cursor:default}
+
+.code .src{max-height:62vh;overflow:auto;background:var(--code);border-radius:8px;position:relative}
+.code .src pre{margin:0;padding:10px 0;font-size:13px;line-height:1.55;min-width:max-content}
+.code .ln{display:block;padding:0 14px 0 0;position:relative}
+.code .ln::before{content:attr(data-n);display:inline-block;width:3.4em;padding-right:1em;text-align:right;color:var(--soft);opacity:.6;user-select:none}
+.code .ln.hit{background:var(--reg)}
+.code .ln.def{border-top:1px dashed color-mix(in srgb,var(--soft) 40%,transparent);margin-top:2px;padding-top:2px}
+.code .ln .acts{position:sticky;float:right;right:8px;display:inline-flex;gap:6px;font-family:Figtree,system-ui,sans-serif}
+.code .ln .acts button{border:1.5px solid var(--line);background:var(--card);border-radius:999px;padding:0 10px;font-size:12px;font-weight:600;line-height:20px}
+.code .ln .acts button:hover{background:var(--reg)}
+.code i{font-style:normal}
+.code .kw{color:light-dark(#8a2be2,#d4a5ff);font-weight:500}
+.code .fn{color:light-dark(#0b5cad,#7cc4ff);font-weight:600}
+.code .bi{color:light-dark(#0b6b62,#6fe0cf)}
+.code .str{color:light-dark(#a33d00,#ffb27a)}
+.code .doc{color:light-dark(#3d6b1f,#b4e08c)}
+.code .com{color:var(--soft);font-style:italic}
+.code .cell{color:light-dark(#b3125a,#ff8fc0);font-weight:600}
+.code .num{color:light-dark(#b0006b,#ff9bd2)}
+
+.code .console h3{font-size:18px}
+.code #cstat{flex:1;font-size:14px;color:var(--soft)}
+.code .hint{margin:0 0 8px;font-size:14px;color:var(--soft)}
+.code textarea{display:block;width:100%;resize:vertical;min-height:120px;font:13.5px/1.5 "JetBrains Mono",ui-monospace,monospace;padding:10px 12px;border:2px solid var(--line);border-radius:8px;background:var(--code);color:var(--ink);tab-size:4}
+.code .out{margin-top:10px;max-height:60vh;overflow:auto}
+.code .out:empty{display:none}
+.code .out pre{margin:0;padding:6px 10px;font-size:13px;line-height:1.5;white-space:pre-wrap;overflow-wrap:anywhere}
+.code .out pre.err{color:light-dark(#a3140c,#ff9d94)}
+.code .out .cmd{margin-top:10px;padding:4px 10px;border-left:4px solid var(--line);font:12.5px/1.45 "JetBrains Mono",ui-monospace,monospace;white-space:pre-wrap;color:var(--soft);max-height:5.8em;overflow:hidden}
+.code .out .cmd:first-child{margin-top:0}
+.code .out img{display:block;max-width:100%;background:#fff;border-radius:8px;margin:6px 0}
+
+@media(max-width:860px){.code{grid-template-columns:minmax(0,1fr)}.code aside{position:static;max-height:360px}}
+
+/* Links to the compendium on tagged lines, and the pop-up other tools open the code in */
+.code .ln .acts button.cmp{display:inline-flex;align-items:center;gap:4px}
+.code .ln .acts svg,.fc .read svg.code-ic{width:14px;fill:none;stroke:currentColor;stroke-width:2;stroke-linejoin:round}
+.code .ln.tag{background:color-mix(in srgb,var(--reg) 35%,transparent)}
+.code-pop[open]{display:flex}
+.code-pop .src{flex:1;width:100%;max-height:none}
+.code-pop .bar a[hidden]{display:none}
+.code-pop .bar{display:flex;align-items:center;gap:16px;flex-wrap:wrap}.code-pop .bar strong{flex:1;font-size:17px}

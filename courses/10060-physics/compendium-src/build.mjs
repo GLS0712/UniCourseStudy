@@ -15,6 +15,18 @@ const arg = k => { const i = process.argv.indexOf(k); return i > 0 ? process.arg
 const only = arg('--only')?.split(',');
 const out = arg('--out') || join(root, 'out');
 mkdirSync(out, { recursive: true });
+// Where the Python code for a section is: the `[compendium: ...]` tags and worked exam questions in ../code,
+// read the same way as the app's Code tab (scripts/build-code.mjs). Shown as a line under the heading.
+const { bundle, codeLinks } = await import(pathToFileURL(join(root, '../../../scripts/build-code.mjs')).href);
+const codeDir = join(root, '..', 'code');
+const code = codeLinks(bundle(codeDir));
+const codeRef = id => {
+  const ls = code[id]; if (!ls) return '';
+  const e = s => s.replace(/&/g, '&amp;').replace(/</g, '&lt;');
+  const where = ls.map(l => `<span class="file">${l.file}</span>${id.startsWith('ex-') ? '' : ' › ' + e(l.title)} (line ${l.line})`).join('; ');
+  return `<p class="coderef">${id.startsWith('ex-') ? 'Solved in Python' : 'Python code'}: ${where}</p>`;
+};
+
 const files = readdirSync(join(root, 'chapters')).filter(f => /^\d\d.*\.html$/.test(f) && (!only || only.includes(f.slice(0, 2)))).sort();
 
 const unesc = s => s.replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&amp;/g, '&');
@@ -44,7 +56,7 @@ for (const f of files) {
     const plain = text.replace(/<[^>]+>/g, '').trim();
     if (lvl !== '3' && !id) errors.push(`${f}: <h${lvl}> "${plain}" has no id`);
     if (id) toc.push({ id, lvl: +lvl, num, title: plain, file: f });
-    return lvl === '3' ? all : `<h${lvl}${attrs}>${num}&nbsp; ${text}</h${lvl}>`;
+    return (lvl === '3' ? all : `<h${lvl}${attrs}>${num}&nbsp; ${text}</h${lvl}>`) + (id ? codeRef(id) : '');
   });
   body += html;
 }

@@ -1,6 +1,8 @@
 // Compendium: a course's PDF compendium, with its contents beside it.
 // Settings in courses/courses.js:
 //   compendium  Which entry of COMPENDIA to use (the data file sets COMPENDIA['<id>'] = {file, title, sections, cards}).
+//   library     Optional: which entry of CODELIBS to link to. Sections that have Python code then get a code button
+//               in the contents, which shows that code in a pop-up.
 // Other tools open it at a section with FEATURES.compendium.open(data, sectionId, label), which shows the PDF
 // in a pop-up over the page, so you can read and then carry on where you were.
 FEATURES.compendium = {
@@ -31,19 +33,27 @@ FEATURES.compendium = {
     d.querySelector('.frame').replaceChildren(this.frame(data.file, id));
     d.showModal();
   },
-  mount(el, { config, esc }) {
+  mount(el, { course, config, esc }) {
     const data = COMPENDIA[config.compendium];
     if (!data) throw new Error(`No compendium called "${config.compendium}" was loaded. Check "compendium" and "scripts" in courses/courses.js.`);
     const secs = Object.entries(data.sections);
+    const LIB = config.library && typeof CODELIBS != 'undefined' ? CODELIBS[config.library] : null;
+    const code = id => LIB && LIB.links[id] ? LIB.links[id] : [];
+    const CODE_IC = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 7l-5 5 5 5M16 7l5 5-5 5M14 4l-4 16"/></svg>';
     el.innerHTML = `<div class="cmp">
 <nav aria-label="Contents"><div class="head"><h3>Contents</h3><a target="_blank" rel="noopener" href="${esc(data.file)}">Open in a new tab</a></div>
 <ol>${secs.filter(([, [n]]) => n).map(([id, [n, t, p]]) =>
-      `<li class="${n.includes('.') ? 's' : 'c'}"><button data-id="${esc(id)}"><span>${esc(n)}</span>${esc(t)}<small>${p}</small></button></li>`).join('')}</ol></nav>
+      `<li class="${n.includes('.') ? 's' : 'c'}"><button data-id="${esc(id)}"><span>${esc(n)}</span>${esc(t)}<small>${p}</small></button>${code(id).length ? `<button class="cd" data-code="${esc(id)}" title="Python code: ${esc(code(id).map(l => l.file + ' › ' + l.title).join(', '))}" aria-label="Python code for ${esc(n)} ${esc(t)}">${CODE_IC}</button>` : ''}</li>`).join('')}</ol></nav>
 <div class="frame"></div></div>`;
     const frame = el.querySelector('.frame');
     const go = id => frame.replaceChildren(this.frame(data.file, id));
     el.querySelector('ol').addEventListener('click', e => {
       const b = e.target.closest('button'); if (!b) return;
+      if (b.dataset.code) {
+        const l = code(b.dataset.code)[0], sec = data.sections[b.dataset.code];
+        FEATURES.code.open(LIB, l.file, l.line, `Code for ${sec[0]} ${sec[1]} · ${l.file}`, FEATURES.code.href(course, l.file, l.line));
+        return;
+      }
       el.querySelectorAll('[aria-current]').forEach(x => x.removeAttribute('aria-current'));
       b.setAttribute('aria-current', 'true');
       go(b.dataset.id);

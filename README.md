@@ -5,7 +5,7 @@ Study tools for my university courses, in one page. Pick a course with **Change 
 | Course | Study tools |
 | --- | --- |
 | 02132 Computer systems | Flashcards: 323 cards from the 2026 lecture slides and past exams (2009 to 2025) |
-| 10060 Physics | Flashcards: 294 cards from the spring and fall lecture slides and past exams (2017 to 2025), 66 of them calculations. Compendium: a 231-page PDF with the theory, formulas and examples from the slides and all six past exams solved; every card links to the section that explains it |
+| 10060 Physics | Flashcards: 294 cards from the spring and fall lecture slides and past exams (2017 to 2025), 66 of them calculations. Compendium: a 235-page PDF with the theory, formulas and examples from the slides and all six past exams solved; every card links to the section that explains it. Code: a Python library with about 580 functions for every topic, which you can read and run in the page |
 
 ## Use it
 
@@ -22,6 +22,20 @@ Physics has a **Compendium** tab with the PDF and its contents. On each flashcar
 
 The PDF is built from `courses/10060-physics/compendium-src/`: one HTML file per chapter in `chapters/`, and in `refs/` the section each card links to (`{"kin1": "kin-graphs", ...}`). To rebuild after editing, run `npm install` and then `npm run build` in that folder. It needs Chrome (set `CHROME` to its path), Python with `pypdf` (set `PYTHON` if it isn't `python3`) and `pdfinfo`. The build writes `compendium.pdf` and `compendium.js` (section numbers, titles and pages, and the card links) next to the deck. `npm run check` reports any card without a section.
 
+## Code
+
+Physics has a **Code** tab with a Python library for every calculation in the course: the code from the course notebooks, and new code in the same style for the topics that had none (momentum, rotation, heat, gases, thermodynamics, gravitation, electric and magnetic fields, induction). There is one file per topic, in course order, in `courses/10060-physics/code/`:
+
+`constants` · `kinematics` · `uncertainty` · `experiments` · `forces` · `simulation` · `work_energy` · `momentum` · `rotation` · `heat` · `gas` · `thermodynamics` · `gravitation` · `electric` · `magnetism` · `induction`, and `physics.py`, which imports them all.
+
+- Every function has a docstring with the formula, the units and an `Example:` line. The bottom of each file solves the past exam questions and lecture examples of that topic with the functions, and prints the compendium's answer next to the result.
+- In the tab: search the functions, read the code, and run Python in the page. **Try** runs a function's example, **Edit a copy** copies a function into the console so you can change it for a question that's a bit different, and **Run worked examples** runs the file's exam solutions. Plots are shown as pictures.
+- Python runs in the browser with [Pyodide](https://pyodide.org). The first run downloads it with numpy, scipy, sympy, matplotlib and uncertainties (about 40 MB, then cached), so it needs internet the first time.
+- To use the library in Jupyter or VS Code, click **Download all files (.zip)** or copy the `code` folder next to your notebook, then `from physics import *` (or one topic, `from rotation import *`). The `# %%` lines split each file into cells in VS Code.
+- **Links between the three tabs.** Each flashcard has **Code** buttons next to its compendium buttons: one shows the code for the card's topic, and exam cards also get the worked solution of that exam question. In the Compendium tab, the `</>` button next to a section shows its code, and the PDF itself says under each heading which file, section and line has the code ("Python code: kinematics.py › Projectile motion (line 554)"). In the Code tab, tagged sections and worked exam questions have buttons that open the compendium there. The code opens in a pop-up with a link to the Code tab at that line, where you can run it.
+- The links come from the code itself: a `# %%` line names its compendium sections, like `# %% Projectile motion   [compendium: kin-projectile]`, and a worked example whose heading says `print('--- Exam June 2025, Q13: ...')` links to that exam question. After changing them, run `npm run build-code`, and rebuild the compendium for the references in the PDF.
+- After editing a `.py` file, run `npm run build-code` so the app shows the new version (`npm run check` tells you when you forgot).
+
 ## How it's organised
 
 ```
@@ -30,8 +44,9 @@ style.css               Shared look (colours, buttons, header, menu, tabs)
 app/app.js              Loads the chosen course and starts its study tools
 courses/courses.js      The list of courses and which tools each one has
 courses/<course>/       A course's own data: flashcard decks, images, ...
-features/<tool>/        One study tool: its .js and .css (flashcards, compendium)
+features/<tool>/        One study tool: its .js and .css (flashcards, compendium, code)
 scripts/check.mjs       Checks courses and decks for mistakes (npm run check)
+scripts/build-code.mjs  Bundles a course's .py files for the Code tab (npm run build-code)
 ```
 
 Course data and tools are separate, so a tool such as flashcards can be reused by any course with its own deck, and a new tool can be added for the courses where it's useful.
