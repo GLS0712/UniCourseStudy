@@ -5,7 +5,7 @@ Study tools for my university courses, in one page. Pick a course with **Change 
 | Course | Study tools |
 | --- | --- |
 | 02132 Computer systems | Flashcards: 323 cards from the 2026 lecture slides and past exams (2009 to 2025) |
-| 10060 Physics | Flashcards: 294 cards from the spring and fall lecture slides and past exams (2017 to 2025), 66 of them calculations. Compendium: a 235-page PDF with the theory, formulas and examples from the slides and all six past exams solved; every card links to the section that explains it. Code: a Python library with about 580 functions for every topic, which you can read and run in the page |
+| 10060 Physics | Flashcards: 294 cards from the spring and fall lecture slides and past exams (2017 to 2025), 66 of them calculations. Compendium: a 238-page PDF with the theory, formulas and examples from the slides and all six past exams solved; every card links to the section that explains it. Solver: calculators for every topic that pick the formula from what you fill in, with units, constants, a unit converter and a Danish–English glossary, and the Python library (about 580 functions) as a second view you can read, change and run |
 
 ## Use it
 
@@ -22,9 +22,23 @@ Physics has a **Compendium** tab with the PDF and its contents. On each flashcar
 
 The PDF is built from `courses/10060-physics/compendium-src/`: one HTML file per chapter in `chapters/`, and in `refs/` the section each card links to (`{"kin1": "kin-graphs", ...}`). To rebuild after editing, run `npm install` and then `npm run build` in that folder. It needs Chrome (set `CHROME` to its path), Python with `pypdf` (set `PYTHON` if it isn't `python3`) and `pdfinfo`. The build writes `compendium.pdf` and `compendium.js` (section numbers, titles and pages, and the card links) next to the deck. `npm run check` reports any card without a section.
 
+## Solver
+
+Physics has a **Solver** tab (made from `Physics_solver.html`). Pick a topic on the left, or search for a calculator, a formula, a Danish word or an exam question (Ctrl+K).
+
+- **Fill in what you know, leave the rest blank.** Each calculator works out which formula to use from the values you filled in and the ones you left blank (for example any three of Δx, v₀, v, a and t in the SUVAT solver).
+- **Units.** Inputs have a unit menu next to them (km/h, cm, min, g, ...), and the results are shown in more than one unit.
+- **Constants, units & glossary.** The course's constants (the same values as `constants.py`, with the Python name of each), a unit converter for 14 kinds of quantity, the SI prefixes, and a Danish–English glossary: the course's official word list (`ordliste_fysik.pdf`) plus the terms from the lecture slides. The search box above them filters all three tables.
+- **Calculator** opens a scratchpad that knows the constants (`g`, `R`, `kB`, `eps0`, `mu0`, ...); click a symbol in the constants table to use it there. **g used everywhere** sets g for every calculator (9.82 by default).
+- **Past exams, solved**: the worked solutions with the traps, and **Open in Calculator** fills in the right calculator.
+- **Formula calculators.** Under each topic's own calculators there are 100 smaller ones for the formulas in the Python library that the solver didn't have yet (braking distance, curves, bungee jumps, the bowling ball, Otto cycles, the mass spectrometer, ...). Each shows its equations; fill in any values you know and every blank that can be worked out is calculated as you type (the calculated ones are green), with the formula each came from. If the values you gave don't fit together, it says which equation they break. **Example** fills in a worked example and **Clear** goes back to the starting values. Angles are in degrees, and every value has a unit menu (°C works for temperatures).
+- **Compendium links.** Each topic's header has buttons for its chapters in the compendium, and each calculator has buttons for the sections that explain it; they open the PDF in a pop-up at that section. The Dec 2024 exam questions under Past exams link to their worked solution.
+- **Python code**: the switch at the top shows the course's Python library instead (see Code below), so you can still change and run the code during the exam. Each topic has buttons for its `.py` files, and each formula calculator lists the Python functions it calculates (a click shows the function in the code view). The address `#10060/solver/code` opens that view, and `#10060/solver/kinematics.py:120` opens a file at a line.
+- The solver is `courses/10060-physics/solver.js` (the page, its calculators and the compendium sections of each), the formula calculators are `courses/10060-physics/formulas.js`, and the tool around them is `features/solver/` (`formulas.js` there is the engine that solves the formula cards; its first lines describe how to write one). It remembers the topic, the view and g you used last. `npm run check` checks the formula cards too: names, equations, compendium sections, Python functions and that each example works.
+
 ## Code
 
-Physics has a **Code** tab with a Python library for every calculation in the course: the code from the course notebooks, and new code in the same style for the topics that had none (momentum, rotation, heat, gases, thermodynamics, gravitation, electric and magnetic fields, induction). There is one file per topic, in course order, in `courses/10060-physics/code/`:
+The Physics **Solver** tab has a **Python code** view with a Python library for every calculation in the course: the code from the course notebooks, and new code in the same style for the topics that had none (momentum, rotation, heat, gases, thermodynamics, gravitation, electric and magnetic fields, induction). There is one file per topic, in course order, in `courses/10060-physics/code/`:
 
 `constants` · `kinematics` · `uncertainty` · `experiments` · `forces` · `simulation` · `work_energy` · `momentum` · `rotation` · `heat` · `gas` · `thermodynamics` · `gravitation` · `electric` · `magnetism` · `induction`, and `physics.py`, which imports them all.
 
@@ -32,8 +46,8 @@ Physics has a **Code** tab with a Python library for every calculation in the co
 - In the tab: search the functions, read the code, and run Python in the page. **Try** runs a function's example, **Edit a copy** copies a function into the console so you can change it for a question that's a bit different, and **Run worked examples** runs the file's exam solutions. Plots are shown as pictures.
 - Python runs in the browser with [Pyodide](https://pyodide.org). The first run downloads it with numpy, scipy, sympy, matplotlib and uncertainties (about 40 MB, then cached), so it needs internet the first time.
 - To use the library in Jupyter or VS Code, click **Download all files (.zip)** or copy the `code` folder next to your notebook, then `from physics import *` (or one topic, `from rotation import *`). The `# %%` lines split each file into cells in VS Code.
-- **Links between the three tabs.** Each flashcard has **Code** buttons next to its compendium buttons: one shows the code for the card's topic, and exam cards also get the worked solution of that exam question. In the Compendium tab, the `</>` button next to a section shows its code, and the PDF itself says under each heading which file, section and line has the code ("Python code: kinematics.py › Projectile motion (line 554)"). In the Code tab, tagged sections and worked exam questions have buttons that open the compendium there. The code opens in a pop-up with a link to the Code tab at that line, where you can run it.
-- The links come from the code itself: a `# %%` line names its compendium sections, like `# %% Projectile motion   [compendium: kin-projectile]`, and a worked example whose heading says `print('--- Exam June 2025, Q13: ...')` links to that exam question. After changing them, run `npm run build-code`, and rebuild the compendium for the references in the PDF.
+- **Links between the tabs.** Each flashcard has **Code** buttons next to its compendium buttons: one shows the code for the card's topic, and exam cards also get the worked solution of that exam question. In the Compendium tab, the `</>` button next to a section shows its code, and the PDF itself says under each heading where to find it in the Solver ("Solver: Kinematics 1D & 2D › Braking and stopping distance (with reaction time)"); the list comes from `scripts/solver-links.mjs`. In the code view, tagged sections and worked exam questions have buttons that open the compendium there. The code opens in a pop-up with a link to the code view at that line, where you can run it.
+- The links come from the code itself: a `# %%` line names its compendium sections, like `# %% Projectile motion   [compendium: kin-projectile]`, and a worked example whose heading says `print('--- Exam June 2025, Q13: ...')` links to that exam question. After changing them, run `npm run build-code`. Rebuild the compendium after changing these or the Solver's compendium links, for the references in the PDF.
 - After editing a `.py` file, run `npm run build-code` so the app shows the new version (`npm run check` tells you when you forgot).
 
 ## How it's organised
@@ -44,9 +58,10 @@ style.css               Shared look (colours, buttons, header, menu, tabs)
 app/app.js              Loads the chosen course and starts its study tools
 courses/courses.js      The list of courses and which tools each one has
 courses/<course>/       A course's own data: flashcard decks, images, ...
-features/<tool>/        One study tool: its .js and .css (flashcards, compendium, code)
+features/<tool>/        One study tool: its .js and .css (flashcards, compendium, code, solver)
 scripts/check.mjs       Checks courses and decks for mistakes (npm run check)
-scripts/build-code.mjs  Bundles a course's .py files for the Code tab (npm run build-code)
+scripts/build-code.mjs  Bundles a course's .py files for the code view (npm run build-code)
+scripts/solver-links.mjs  Where each compendium section is in the Solver (for the compendium PDF)
 ```
 
 Course data and tools are separate, so a tool such as flashcards can be reused by any course with its own deck, and a new tool can be added for the courses where it's useful.

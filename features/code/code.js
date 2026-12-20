@@ -236,9 +236,12 @@ function snippetRange(source, line) {
   return [line, end];
 }
 
-// The address of the Code tab at a line, for a course (empty when the course has no Code tab).
+// The address of the code at a line, for a course: its Code tab, or else the code view of its Solver tab
+// (empty when the course has neither).
 FEATURES.code.href = (course, file, line) => {
-  const i = course.features.findIndex(f => f.type === 'code'); if (i < 0) return '';
+  let i = course.features.findIndex(f => f.type === 'code');
+  if (i < 0) i = course.features.findIndex(f => f.type === 'solver' && f.library);
+  if (i < 0) return '';
   const f = course.features[i], id = f.id || f.type + (i ? i + 1 : '');
   return `#${encodeURIComponent(course.id)}/${encodeURIComponent(id)}/${encodeURIComponent(file)}:${line}`;
 };
@@ -252,7 +255,7 @@ FEATURES.code.open = function (lib, file, line, label, href) {
     d = document.createElement('dialog');
     d.id = 'code-pop';
     d.className = 'cmp-pop code-pop code';
-    d.innerHTML = `<div class="bar"><strong></strong><a>Open in the Code tab to run it</a><button class="btn main" autofocus>Close</button></div><div class="src"></div>`;
+    d.innerHTML = `<div class="bar"><strong></strong><a>Open the whole file to run it</a><button class="btn main" autofocus>Close</button></div><div class="src"></div>`;
     d.querySelector('button').addEventListener('click', () => d.close());
     d.querySelector('a').addEventListener('click', () => d.close());
     d.addEventListener('click', e => { if (e.target === d) d.close(); });

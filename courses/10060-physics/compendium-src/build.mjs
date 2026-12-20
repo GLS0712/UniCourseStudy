@@ -15,16 +15,16 @@ const arg = k => { const i = process.argv.indexOf(k); return i > 0 ? process.arg
 const only = arg('--only')?.split(',');
 const out = arg('--out') || join(root, 'out');
 mkdirSync(out, { recursive: true });
-// Where the Python code for a section is: the `[compendium: ...]` tags and worked exam questions in ../code,
-// read the same way as the app's Code tab (scripts/build-code.mjs). Shown as a line under the heading.
-const { bundle, codeLinks } = await import(pathToFileURL(join(root, '../../../scripts/build-code.mjs')).href);
-const codeDir = join(root, '..', 'code');
-const code = codeLinks(bundle(codeDir));
+// Where a section is in the app's Solver: the topic, and the calculators for it (scripts/solver-links.mjs,
+// from the solver's data and the Python code's `[compendium: ...]` tags). Shown as a line under the heading.
+const scripts = join(root, '../../../scripts');
+const { bundle, codeLinks } = await import(pathToFileURL(join(scripts, 'build-code.mjs')).href);
+const { solverLinks } = await import(pathToFileURL(join(scripts, 'solver-links.mjs')).href);
+const { links: solver } = solverLinks([join(root, '../solver.js'), join(root, '../formulas.js')], '10060', '10060', codeLinks(bundle(join(root, '..', 'code'))));
 const codeRef = id => {
-  const ls = code[id]; if (!ls) return '';
+  const ls = solver[id]; if (!ls) return '';
   const e = s => s.replace(/&/g, '&amp;').replace(/</g, '&lt;');
-  const where = ls.map(l => `<span class="file">${l.file}</span>${id.startsWith('ex-') ? '' : ' › ' + e(l.title)} (line ${l.line})`).join('; ');
-  return `<p class="coderef">${id.startsWith('ex-') ? 'Solved in Python' : 'Python code'}: ${where}</p>`;
+  return `<p class="coderef">${id.startsWith('ex-') ? 'In the Solver' : 'Solver'}: ${ls.map(l => `<span class="file">${e(l)}</span>`).join('; ')}</p>`;
 };
 
 const files = readdirSync(join(root, 'chapters')).filter(f => /^\d\d.*\.html$/.test(f) && (!only || only.includes(f.slice(0, 2)))).sort();

@@ -5,7 +5,7 @@
 // name      Course name.
 // color     Optional page colour for this course: [light mode, dark mode].
 // features  The study tools this course has, in tab order. Each one:
-//             type     Which tool, from the features/ folder: "flashcards", "compendium" or "code".
+//             type     Which tool, from the features/ folder: "flashcards", "compendium", "solver" or "code".
 //             label    Optional tab name. Defaults to the tool's own name.
 //             scripts  Data files to load before the tool starts.
 //             ...      Any other settings the tool reads (see that tool's section in README.md).
@@ -48,12 +48,17 @@ const COURSES = [
         library: '10060',
       },
       {
-        type: 'code',
-        id: 'code',
-        label: 'Code',
-        scripts: ['courses/10060-physics/code.js', 'courses/10060-physics/compendium.js'],
+        // The solver, with the Python code library as its second view (Solver / Python code switch).
+        type: 'solver',
+        id: 'solver',
+        scripts: ['courses/10060-physics/solver.js', 'courses/10060-physics/formulas.js', 'courses/10060-physics/code.js', 'courses/10060-physics/compendium.js'],
+        solver: '10060',
+        // Extra fill-in-what-you-know calculators for the Python functions the solver didn't have.
+        formulas: '10060',
         library: '10060',
         compendium: '10060',
+        // The code view keeps the saved console and file of the old Code tab.
+        codeStorageKey: 'ucs:10060:code',
       },
     ],
   },
