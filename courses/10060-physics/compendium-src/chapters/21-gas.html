@@ -74,6 +74,15 @@
 <p>For comparison \(v_\text{mp} = 422\,\text{m/s}\) and \(v_\text{av} = 476\,\text{m/s}\).</p>
 <p class="answer">v_rms = 517 m/s</p></div>
 <div class="note"><p>\(v_\text{rms} \propto \sqrt{T}\), not \(\propto T\). Doubling the speed needs four times the absolute temperature.</p></div>
+<h3 id="gas-fraction">The fraction of molecules in a speed interval</h3>
+<p>Because \(f(v)\,dv\) is the fraction with speeds in \([v, v + dv]\), the fraction between \(v_1\) and \(v_2\) is the area under \(f\):</p>
+<div class="formula">\[ \text{fraction}(v_1 &lt; v &lt; v_2) = \int_{v_1}^{v_2} f(v)\,dv, \qquad \int_0^\infty f(v)\,dv = 1 \]</div>
+<p>The integral has no simple closed form, so do it numerically: make a fine array of speeds, evaluate \(f\), and use the trapezoid rule, <code>scipy.integrate.trapezoid(f(v), v)</code> (y first, then x), or <code>scipy.integrate.quad(f, v1, v2)</code>. If the interval is narrow, \(f(\bar v)\,\Delta v\) is a quick estimate.</p>
+<div class="example"><p class="h">Example: oxygen at 250 °C between 100 and 150 m/s</p>
+<p>\(T = 523.15\) K, \(m = M/N_A = 0.0320/6.022\cdot10^{23} = 5.31\cdot10^{-26}\) kg. Here \(v_\text{mp} = \sqrt{2k_BT/m} = 521\) m/s, so 100–150 m/s is far down the left side of the curve, where \(f\) grows as \(v^2\).</p>
+<p>The trapezoid rule with 101 points from 100 to 150 m/s gives 0.0119 (<code>quad</code> agrees). Quick check: \(f(125\ \text{m/s}) = 2.3\cdot10^{-4}\) s/m times 50 m/s gives 0.012.</p>
+<p class="answer">About 1.2 % of the molecules</p></div>
+<div class="note"><p>Use the mass of <b>one molecule</b> (kg) with \(k_B\), or the molar mass (kg/mol) with \(R\); never mix them. And \(T\) in kelvin.</p></div>
 
 <h2 id="gas-real">Real gases: the van der Waals equation</h2>
 <p>The ideal gas law ignores two things: the molecules attract each other, and they take up some volume themselves. The <b>van der Waals equation</b> corrects for both:</p>

@@ -66,6 +66,15 @@ Total: \(W_\text{tot} = 80.0 - 70.0 = 10.0\) kJ. By the work–energy theorem be
 <div class="example"><p class="h">Example: cycling up Passo dello Stelvio (lecture 8)</p>
 <p>The climb is 23.6 km at an average gradient of 8.2 %. The slide only gives the road; we add a rider plus bike of 80 kg and a time of 1.5 h. A gradient of 8.2 % means 8.2 m up per 100 m horizontally, so the height gained is about \(23\,600\cdot 0.082 = 1.94\) km (1.93 km if the 23.6 km is measured along the slope). Work against gravity: \(mgh = 80\cdot 9.82\cdot 1930 = 1.5\) MJ. Average power: \(1.5\cdot 10^6/(1.5\cdot 3600) = 280\) W, before air drag and rolling resistance.</p>
 <p class="answer">About 280 W just to lift rider and bike</p></div>
+<h3 id="work-power-time">Power that changes in time; average power</h3>
+<p>\(P = Fv\) changes when the speed changes. A constant force \(F\) on a body starting from rest on a smooth surface gives \(v = (F/m)t\), so</p>
+<div class="formula">\[ P(t) = Fv = \frac{F^2}{m}\,t \quad\text{(a straight line through the origin)}, \qquad P_\text{av} = \frac{W}{\Delta t} = \frac{\Delta K}{\Delta t} \]</div>
+<div class="example"><p class="h">Example: average power of friction (problem set ch. 7, P6)</p>
+<p>A 20.0 kg block slides from 8.00 m/s to rest, \(\mu_k = 0.200\). Friction does \(W = -\tfrac12mv^2 = -640\) J. The deceleration is \(\mu_kg = 1.96\) m/s², so it stops after \(8.00/1.96 = 4.07\) s. \(P_\text{av} = -640/4.07 = -157\) W. (Shortcut: constant force, so \(P_\text{av} = -f\,\bar v = -\mu_kmg\cdot v_0/2\).)</p>
+<p class="answer">P_av = −157 W (friction takes 157 W out of the block)</p></div>
+<div class="example"><p class="h">Example: lowering a block with a string (problem set ch. 7, P5)</p>
+<p>A block is lowered a height \(h\) from rest with constant acceleration \(g/4\) downwards. N2 (down positive): \(mg - T = mg/4\), so \(T = \tfrac34mg\). The string pulls up while the block moves down: \(W_\text{person} = -Th = -\tfrac34mgh\). Speed: \(v^2 = 2\cdot\tfrac g4\cdot h\). Check with energy: \(\tfrac12mv^2 = mgh - \tfrac34mgh = \tfrac14mgh\). ✓</p>
+<p class="answer">T = ¾mg, W = −¾mgh, v = √(gh/2)</p></div>
 
 <h2 id="work-conservative">Conservative forces and potential energy</h2>
 <p>Lift a book and put it back: gravity does negative work on the way up and the same positive work on the way down, total zero. This defines a <b>conservative force</b> (konservativ kraft):</p>
@@ -142,6 +151,34 @@ Total: \(W_\text{tot} = 80.0 - 70.0 = 10.0\) kJ. By the work–energy theorem be
 <p>\(\Delta T = \dfrac{Fh}{mc} = \dfrac{0.14}{8.0\cdot 10^{-6}\cdot 4190} = 4.18\) K.</p>
 <p class="answer">ΔT ≈ 4.2 K</p></div>
 <div class="note"><p><b>Units trap.</b> 8.0 mg = 8.0·10⁻⁶ kg, not 8.0·10⁻³ kg.</p></div>
+<div class="example long"><p class="h">Example: hills, a rough floor and a spring (problem set ch. 7, P4)</p>
+<p>A 5.00 kg block leaves surface 1 at 5.00 m/s and arrives 12.0 m lower (point 2) at 10.0 m/s. Then it slides \(l = 9.50\) m on a floor with \(\mu_k = 0.350\) to a spring (\(k = 1000\) N/m).</p>
+<p>a) Friction from 1 to 2, from \(K_1 + U_1 + W_f = K_2 + U_2\): \(W_f = \tfrac12m(v_2^2 - v_1^2) - mgh = 187.5 - 589.2 = -402\) J.</p>
+<p>b) Along the floor: \(\tfrac12mv_3^2 = \tfrac12mv_2^2 - \mu_kmgl\), so \(v_3 = \sqrt{100 - 2\cdot0.350\cdot9.82\cdot9.50} = 5.89\) m/s.</p>
+<p>c) While the spring is compressed by \(d\), friction still acts over \(d\): \(\tfrac12mv_3^2 = \tfrac12kd^2 + \mu_kmgd\), i.e. \(500d^2 + 17.2d - 86.7 = 0\), positive root \(d = 0.400\) m.</p>
+<p class="answer">W_f = −402 J, v₃ = 5.89 m/s, d = 0.40 m</p></div>
+<div class="note"><p>Friction acts during the compression too. Leaving out the term \(\mu_kmgd\) gives \(d = v_3\sqrt{m/k} = 0.42\) m.</p></div>
+<div class="example"><p class="h">Example: dropped onto a spring (problem set ch. 8, P5)</p>
+<p>A 1.20 kg weight falls \(h = 0.80\) m onto a spring (\(k = 1600\) N/m). At maximum compression \(d\) it is at rest again, and it has fallen \(h + d\) in total: \(mg(h + d) = \tfrac12kd^2\). Quadratic in \(d\): \(d = \dfrac{mg + \sqrt{(mg)^2 + 2kmgh}}{k} = \dfrac{11.8 + 174.1}{1600}\).</p>
+<p class="answer">d = 0.116 m (forgetting the extra fall d gives 0.108 m)</p></div>
+
+<h2 id="work-vcircle">Energy and forces together: pendulums, loops and losing contact</h2>
+<p>On a curved path, energy conservation gives the <b>speed</b> at each point, and Newton's second law in the radial direction gives the <b>force</b> (tension or normal force). Use both:</p>
+<div class="formula">\[ v^2 = v_0^2 + 2g\,(\text{height lost}), \qquad \sum F_\text{towards centre} = \frac{mv^2}{R} \]</div>
+<ul>
+<li><b>Pendulum</b> released at angle \(\theta_0\) (string length \(R\)): it drops \(R(1 - \cos\theta_0)\), so at the bottom \(v^2 = 2gR(1 - \cos\theta_0)\) and \(T - mg = mv^2/R\):
+<div class="formula">\[ T_\text{bottom} = mg\,(3 - 2\cos\theta_0) \]</div>
+Released from horizontal (\(\theta_0 = 90°\)): \(T = 3mg\).</li>
+<li><b>Losing contact</b>: a string goes slack or a block leaves a track when the tension or normal force reaches zero. At the top of a vertical circle this happens if \(v_\text{top}^2 &lt; gR\), so a full loop needs \(v_\text{top} \ge \sqrt{gR}\). Starting from rest without friction, that means starting at least \(2.5R\) above the bottom.</li>
+</ul>
+<div class="example"><p class="h">Example: block in a loop, released at the height of its top (problem set ch. 8, P4)</p>
+<p>The block starts from rest at height \(2R\) above the bottom of a smooth loop. At angle \(\theta\) from the bottom it is at height \(R(1 - \cos\theta)\), so \(v^2 = 2gR(1 + \cos\theta)\). Towards the centre the track pushes with \(n\), and gravity has the component \(-mg\cos\theta\) (at the bottom it points straight away from the centre). So \(n - mg\cos\theta = mv^2/R\), and \(n = \dfrac{mv^2}{R} + mg\cos\theta = mg(2 + 3\cos\theta)\).</p>
+<p>It leaves the track where \(n = 0\): \(\cos\theta_c = -\tfrac23\).</p>
+<p class="answer">v = √(2gR(1 + cos θ)); leaves the track at θ_c = 131.8° (about 42° past the side, before the top)</p></div>
+<div class="example"><p class="h">Example: pendulum caught by a nail (problem set ch. 8, P8)</p>
+<p>A pendulum of length \(L\) is released from horizontal; a nail a distance \(d\) below the pivot makes it swing on a circle of radius \(r = L - d\). The top of that small circle is \(2r\) above the lowest point, i.e. \(L - 2r\) below the start: \(v_\text{top}^2 = 2g(L - 2r)\). A full turn needs \(v_\text{top}^2 \ge gr\): \(2L - 4r \ge r\), so \(r \le \tfrac25L\).</p>
+<p class="answer">d ≥ 3L/5</p></div>
+<div class="note"><p>The radius in \(mv^2/R\) is the radius of the circle the body is on <b>at that moment</b> (here \(r\) after the nail, not \(L\)). And the centripetal force is not a separate force: it is the sum of tension (or normal force) and the radial part of gravity.</p></div>
 
 <h2 id="work-hydro-wind">Energy applications: pumped hydro and the Betz limit</h2>
 <p><b>Pumped hydro storage.</b> Surplus electricity (e.g. from wind turbines at night) pumps water up into a reservoir: electrical energy → potential energy \(mgh\). When power is needed, the water runs down through turbines. The round trip has over 70 % efficiency.</p>

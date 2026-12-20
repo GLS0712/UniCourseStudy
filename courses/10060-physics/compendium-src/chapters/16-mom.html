@@ -43,6 +43,13 @@
 <p>Before: \(v_{1x} = -16\cos 30° = -13.86\) m/s, \(v_{1y} = -16\sin 30° = -8.0\) m/s. After: \(v_{2x} = 24\), \(v_{2y} = 0\).<br>
 \(F_x = 0.058\,(24 + 13.86)/0.004 = 549\) N, \(F_y = 0.058\,(0 + 8.0)/0.004 = 116\) N.</p>
 <p class="answer">F_av,x ≈ 0.5 kN, F_av,y ≈ 0.1 kN (option A)</p></div>
+<h3 id="mom-wall-angle">A ball bouncing off a wall at an angle</h3>
+<p>A smooth wall can only push perpendicular to itself. So in an elastic bounce the component of the velocity <b>along</b> the wall is unchanged, and the component <b>perpendicular</b> to the wall reverses. If the velocity makes the angle \(\beta\) with the wall:</p>
+<div class="formula">\[ |\Delta\vec p| = 2mv\sin\beta, \qquad F_\text{av} = \frac{2mv\sin\beta}{\Delta t}\quad\text{(perpendicular to the wall)} \]</div>
+<div class="example"><p class="h">Example: ball at 60° to the wall (problem set ch. 9, P4)</p>
+<p>\(m = 0.1\) kg, \(v = 10\) m/s at 60° to the wall, contact \(1.0\cdot10^{-3}\) s. \(F_\text{av} = 2\cdot0.1\cdot10\cdot\sin60°/1.0\cdot10^{-3}\).</p>
+<p class="answer">F_av ≈ 1.7·10³ N, pointing out of the wall</p></div>
+<div class="note"><p>Check which angle the figure gives. Measured from the <b>normal</b> to the wall, the formula has \(\cos\) instead of \(\sin\); with the wrong one you get \(1.0\cdot10^3\) N here.</p></div>
 <h3 id="mom-dk-dp">Change in momentum vs change in kinetic energy</h3>
 <p>The two theorems look alike but integrate the force over different things:</p>
 <div class="formula">\[ K_2 = K_1 + \int_{x_1}^{x_2}F(x)\,dx \quad\text{(force over distance)}, \qquad \vec p_2 = \vec p_1 + \int_{t_1}^{t_2}\vec F\,dt \quad\text{(force over time)} \]</div>
@@ -101,6 +108,21 @@
 <p>So \(v_1 = \dfrac{m_B + m_W}{m_B}\sqrt{2gy}\). With the textbook numbers \(m_B = 5.00\) g, \(m_W = 2.00\) kg, \(y = 3.00\) cm: \(v_2 = \sqrt{2\cdot 9.82\cdot 0.0300} = 0.768\) m/s and \(v_1 = (2.005/0.005)\cdot 0.768 = 308\) m/s. Only \(m_B/(m_B + m_W) = 0.25\,\%\) of the bullet's kinetic energy survives the collision.</p>
 <p class="answer">v₁ ≈ 308 m/s</p></div>
 <div class="note"><p><b>Do not use energy conservation across the impact.</b> Use momentum for the collision, then energy for the swing afterwards.</p></div>
+<p>The same two steps work when the bullet is shot <b>up</b> into a block through a hole in the table (problem set ch. 9, P1): \(v = \dfrac{m}{m + M}v_1\) just after, then the block and bullet rise \(h = v^2/(2g)\).</p>
+<h3 id="mom-inelastic-2d">Sticking collisions in 2D</h3>
+<p>Momentum is a vector, so conserve each component. The common velocity after a sticking collision is the centre-of-mass velocity: add the momentum vectors and divide by the total mass.</p>
+<div class="example"><p class="h">Example: car crash at a crossing (problem set ch. 9, P7)</p>
+<p>Car 1: 1500 kg, 25.0 m/s east. Car 2: 2500 kg, 20.0 m/s north. They stick. \(p_x = 1500\cdot25.0 = 37\,500\) kg·m/s, \(p_y = 2500\cdot20.0 = 50\,000\) kg·m/s.</p>
+<p>\(v = \dfrac{\sqrt{37\,500^2 + 50\,000^2}}{4000} = \dfrac{62\,500}{4000} = 15.6\) m/s at \(\arctan(50\,000/37\,500) = 53.1°\) north of east.</p>
+<p class="answer">v = 15.6 m/s, 53.1° north of east</p></div>
+<h3 id="mom-chain">Several collisions in a row</h3>
+<p>Treat the collisions one at a time, each with its own type (elastic or sticking), and carry the velocities from one to the next.</p>
+<div class="example"><p class="h">Example: elastic, then sticking (problem set ch. 9, P9)</p>
+<p>A (m, 9.0 m/s) hits B (2m, at rest) elastically: \(v_\text{cm} = 9.0/3 = 3.0\) m/s, so \(v_A = 2\cdot3.0 - 9.0 = -3.0\) m/s and \(v_B = 2\cdot3.0 - 0 = 6.0\) m/s. Then B (2m, 6.0 m/s) sticks to C (m, at rest): \(v = 2m\cdot6.0/3m\).</p>
+<p class="answer">C ends with 4.0 m/s</p></div>
+<div class="example"><p class="h">Example: a bullet through one block and into the next (problem set ch. 9, P6)</p>
+<p>A bullet (\(m\), \(v\)) passes through \(M_1\) (which then moves with \(v_2\)), leaving with \(v_1\), and sticks in \(M_2\), which also ends with \(v_2\). First collision: \(mv = M_1v_2 + mv_1\). Second: \(mv_1 = (M_2 + m)v_2\). Insert the second in the first: \(mv = (M_1 + M_2 + m)v_2\).</p>
+<p class="answer">v₂ = mv/(M₁ + M₂ + m), v₁ = (M₂ + m)v/(M₁ + M₂ + m)</p></div>
 
 <h2 id="mom-elastic">Elastic collisions in 1D</h2>
 <p>In an elastic collision (e.g. two carts with a spring bumper) both momentum and kinetic energy are conserved:</p>

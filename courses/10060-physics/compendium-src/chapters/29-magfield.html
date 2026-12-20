@@ -36,6 +36,9 @@
 <p>2. Field between two oppositely charged plates: \(E = \sigma/\varepsilon_0 = 1.00\cdot10^{-6}/8.854\cdot10^{-12} = 1.13\cdot10^5\) V/m.</p>
 <p>3. \(B = E/v = \dfrac{\sigma/\varepsilon_0}{\sqrt{2eV/m}} = \dfrac{1.13\cdot10^5}{1.96\cdot10^5} = 0.577\) T.</p>
 <p class="answer">B = (σ/ε₀)/√(2eV/m) = 0.577 T</p></div>
+<div class="example"><p class="h">Example: electron accelerated, then straight through crossed fields (problem set EM week 4, exercise 1)</p>
+<p>An electron is accelerated from rest by \(E_a = 2.5\cdot10^2\) V/m over \(L = 0.73\) m: \(v = \sqrt{2eE_aL/m} = \sqrt{2\cdot1.602\cdot10^{-19}\cdot250\cdot0.73/9.11\cdot10^{-31}} = 8.0\cdot10^6\) m/s. It then moves straight in crossed fields with \(E = 3.5\cdot10^4\) V/m: \(B = E/v\).</p>
+<p class="answer">v = 8.0·10⁶ m/s, B = 4.4·10⁻³ T</p></div>
 <div class="note"><p>Between two oppositely charged plates the field is \(\sigma/\varepsilon_0\). A single plane gives only \(\sigma/(2\varepsilon_0)\), and using that gives the wrong answer 0.288 T. See <a href="#ex-e2412-q23">the full exam solution</a> for the force directions.</p></div>
 <h3 id="magfield-massspec">The mass spectrometer</h3>
 <p>A mass spectrometer (<i>massespektrometer</i>) sends ions from an unknown substance first through a velocity selector (fields \(E\) and \(B\)), so they all have the same speed \(v = E/B\). Then they enter a region with only a uniform magnetic field \(B_0\), where they move on a half circle with radius \(R = mv/(qB_0)\) (see <a href="#magforce-circle">circles in a uniform field</a>) and hit a detector. Solve for \(m/q\) and insert \(v = E/B\):</p>
@@ -188,6 +191,27 @@
 <p>A toroid with 500 turns carries 2.0 A. At \(r = 10\) cm: \(B = \dfrac{\mu_0NI}{2\pi r} = 2\cdot10^{-7}\cdot\dfrac{500\cdot2.0}{0.10} = 2.0\cdot10^{-3}\) T.</p>
 <p class="answer">B = 2.0 mT</p></div>
 
+<h2 id="magfield-dipole-in-field">Charges and small dipoles in the field of wires, loops and coils</h2>
+<p>These tasks combine the two chapters: first find \(\vec B\) at the point from the sources in this chapter (wire, loop centre, solenoid), then use the force or dipole formulas from <a href="#magforce">magnetic forces</a>:</p>
+<div class="formula">\[ \vec F = q\vec v\times\vec B, \qquad f = \frac{|q|B}{2\pi m}\ \text{(circling frequency)}, \qquad \vec\tau = \vec\mu\times\vec B, \qquad U = -\vec\mu\cdot\vec B, \qquad U_\text{antiparallel} - U_\text{parallel} = 2\mu B \]</div>
+<p>A small loop or atom counts as a point dipole when the field is nearly constant over its size.</p>
+<div class="example"><p class="h">Example: electron moving parallel to a wire (problem set EM week 4, exercise 4)</p>
+<p>\(I = 2.7\) A, distance 12 cm, \(v = 3.5\cdot10^6\) m/s parallel to the wire. \(B = \mu_0I/(2\pi r) = 4.5\cdot10^{-6}\) T, perpendicular to \(\vec v\): \(F = evB = 1.602\cdot10^{-19}\cdot3.5\cdot10^6\cdot4.5\cdot10^{-6}\). Direction: an electron moving with the current is attracted to the wire, against the current repelled (<a href="#magfield-parallel">parallel currents</a>, with the sign of the charge).</p>
+<p class="answer">F = 2.5·10⁻¹⁸ N</p></div>
+<div class="example"><p class="h">Example: find the current from an electron's circling frequency (problem set EM week 4, exercise 5)</p>
+<p>An electron circles at \(f = 1.0\cdot10^7\) Hz in the (locally uniform) field 1.0 cm from a long wire. \(B = 2\pi mf/e = 2\pi\cdot9.11\cdot10^{-31}\cdot10^7/1.602\cdot10^{-19} = 3.57\cdot10^{-4}\) T. Then \(I = 2\pi dB/\mu_0 = 0.010\cdot3.57\cdot10^{-4}/(2\cdot10^{-7})\). The direction of \(I\) follows from the field direction needed for the electron's sense of rotation.</p>
+<p class="answer">I = 17.9 A</p></div>
+<div class="example"><p class="h">Example: torque on an atom between two wires (problem set EM week 4, exercise 6)</p>
+<p>Two parallel wires along \(y\), 10.0 cm apart, both carrying current in \(+y\): \(I_1 = 3.00\) A (left), \(I_2 = 10.0\) A (right). Midway, \(I_1\) gives \(\mu_0I_1/(2\pi\cdot0.05)\) into the page and \(I_2\) gives \(\mu_0I_2/(2\pi\cdot0.05)\) out of it. Net: \(B = 2\cdot10^{-7}\cdot7.00/0.050 = 2.8\cdot10^{-5}\) T out of the page (\(+\hat z\)). The moment \(\mu_B = 9.27\cdot10^{-24}\) J/T lies in the xy-plane at 45°: \(\vec\tau = \mu_B(\cos45°, \sin45°, 0)\times(0, 0, B) = \mu_BB(\sin45°, -\cos45°, 0)\).</p>
+<p class="answer">τ_x = μ_B B sin 45° = 1.84·10⁻²⁸ N m</p></div>
+<div class="example"><p class="h">Example: a proton's dipole inside a solenoid (problem set EM week 5, exercise 2)</p>
+<p>\(B = \mu_0nI = 4\pi\cdot10^{-7}\cdot500\cdot12.0 = 7.54\cdot10^{-3}\) T along the axis. Direction: the cut shows the current going into the page in the top row and out of it in the bottom row. Either wire's field at the axis points to the left (e.g. top wire: \((-\hat z)\times(-\hat y) = -\hat x\)). So orientation B (pointing left) is parallel to \(\vec B\), \(U_B = -\mu B\), and A (pointing right) is antiparallel, \(U_A = +\mu B\).</p>
+<p class="answer">E_A − E_B = 2μB = 2·1.41·10⁻²⁶·7.54·10⁻³ = 2.13·10⁻²⁸ J</p></div>
+<div class="example"><p class="h">Example: turning a small loop at the centre of a big one (problem set EM week 5, exercise 5)</p>
+<p>Outer loop \(b = 2.00\) m with 2.00 A, inner loop \(a = 1.00\) cm with 5.00 A, both counterclockwise in the figure. The outer loop's field at the centre: \(B = \mu_0\cdot2.00/(2\cdot2.00) = 6.28\cdot10^{-7}\) T, out of the page. Inner loop: \(\mu = 5.00\cdot\pi\cdot0.0100^2 = 1.57\cdot10^{-3}\ \text{A\,m}^2\), also out of the page, so it starts in the stable position. Turning it 180° about the y-axis takes it from \(-\mu B\) to \(+\mu B\): \(W = 2\mu B\). (\(\mu B\propto I_\text{inner}I_\text{outer}\), so swapping the two currents gives the same number.)</p>
+<p class="answer">W = +1.97 nJ (work must be done on the loop)</p></div>
+<div class="note"><p>On the axis of a loop the field points along the axis on <b>both</b> sides (the same way as inside the loop), it is largest at the centre, \(\mu_0I/(2R)\), and far away it falls as \(1/x^3\), not \(1/x^2\) (problem set EM week 5, exercise 1).</p></div>
+
 <h2 id="magfield-summary">Summary</h2>
 <table>
 <tr><th>Situation</th><th>Formula</th><th>Direction / remark</th></tr>
@@ -200,4 +224,5 @@
 <tr><td>Loop, on axis</td><td>\(B = \dfrac{\mu_0IR^2}{2(R^2+y^2)^{3/2}}\), centre \(\dfrac{\mu_0I}{2R}\)</td><td>fingers along I, thumb = B</td></tr>
 <tr><td>Long solenoid</td><td>\(B = \mu_0nI\), \(n = N/L\)</td><td>uniform inside, ≈ 0 outside</td></tr>
 <tr><td>Toroid</td><td>\(B = \dfrac{\mu_0NI}{2\pi r}\)</td><td>zero outside the ring</td></tr>
+<tr><td>Dipole in such a field</td><td>\(\vec\tau = \vec\mu\times\vec B\), \(\Delta U = 2\mu B\) for a half turn</td><td>find B first</td></tr>
 </table>

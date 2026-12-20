@@ -51,7 +51,7 @@ const COURSES = [
         // The solver, with the Python code library as its second view (Solver / Python code switch).
         type: 'solver',
         id: 'solver',
-        scripts: ['courses/10060-physics/solver.js', 'courses/10060-physics/formulas.js', 'courses/10060-physics/code.js', 'courses/10060-physics/compendium.js'],
+        scripts: ['courses/10060-physics/solver.js', 'courses/10060-physics/solver-groups.js', 'courses/10060-physics/formulas.js', 'courses/10060-physics/code.js', 'courses/10060-physics/compendium.js'],
         solver: '10060',
         // Extra fill-in-what-you-know calculators for the Python functions the solver didn't have.
         formulas: '10060',

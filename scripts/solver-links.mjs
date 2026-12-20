@@ -1,15 +1,22 @@
 // Where a compendium section is in a course's Solver, for the references under the compendium's headings
 // (and for scripts/check.mjs). Loads the solver's data files in a sandbox, the way the page would.
 //
-// solverLinks(files, solverId, formulasId, codeLinks) returns {section id: ['Topic › Calculator', ...]}:
+// solverLinks(files, solverId, formulasId, codeLinks) returns {section id: ['Topic › Subcategory › Calculator', ...]}:
 //   - a topic's chapters (SOLVERS[id].cmp.modules) link to the topic,
 //   - a section named by a calculator (SOLVERS[id].cmp.cards, or a formula card's cmp) links to that calculator,
+//     with the subcategory it is in (SOLVERS[id].groups, from solver-groups.js next to solver.js) when it has one,
 //   - a worked exam question links to the Past exams topic (Dec 2024),
 //   - any other section with Python code (codeLinks) links to the topic that file belongs to.
-import { readFileSync } from 'node:fs';
+import { readFileSync, existsSync } from 'node:fs';
+import { dirname, join, basename } from 'node:path';
 import vm from 'node:vm';
 
 export function loadSolver(files) {
+  // The subcategories live in solver-groups.js next to solver.js: load it right after solver.js if it isn't listed.
+  files = files.flatMap(f => {
+    const g = join(dirname(f), 'solver-groups.js');
+    return basename(f) === 'solver.js' && existsSync(g) && !files.some(x => basename(x) === 'solver-groups.js' && dirname(x) === dirname(f)) ? [f, g] : [f];
+  });
   const ctx = { FEATURES: {}, console, Math, JSON, Object, Array, String, Number, RegExp, Set, Map };
   vm.createContext(ctx);
   // const/let at the top of a classic script are not properties of the context: expose the ones needed.
@@ -29,12 +36,17 @@ export function solverLinks(files, solverId, formulasId, codeLinks = {}) {
   // Topic names from the sidebar, and each topic's calculator titles.
   const topic = {};
   for (const m of html.matchAll(/data-mod="([\w-]+)"><span>([\s\S]*?)<\/span>/g)) topic[m[1]] = plain(m[2]);
-  const titles = {};
+  const titles = {}, keys = {};
   const mods = [...html.matchAll(/<section class="module[^"]*" id="([\w-]+)"/g)];
   mods.forEach((m, i) => {
     const part = html.slice(m.index, i + 1 < mods.length ? mods[i + 1].index : html.length);
     titles[m[1]] = [...part.matchAll(/class="card-title"[^>]*>([\s\S]*?)<\/h2>/g)].map(x => plain(x[1]));
+    // A hand-written card's key (data-card="...") goes with the first title after it.
+    for (const x of part.matchAll(/data-card="([^"]+)"[\s\S]*?class="card-title"[^>]*>([\s\S]*?)<\/h2>/g)) keys[`${m[1]}|${plain(x[2])}`] = x[1];
   });
+  // 'Topic › Subcategory › Calculator', or 'Topic › Calculator' for a card in no subcategory.
+  const groupOf = (mod, key) => (S.groups?.[mod] || []).find(g => (g.items || []).includes(key))?.title;
+  const label = (mod, key, title) => [topic[mod], groupOf(mod, key), title].filter(Boolean).join(' › ');
   const out = {};
   const add = (id, text) => { (out[id] ||= []).includes(text) || out[id].push(text); };
   for (const [mod, ids] of Object.entries(S.cmp?.modules || {})) for (const id of ids) add(id, topic[mod]);
@@ -42,9 +54,9 @@ export function solverLinks(files, solverId, formulasId, codeLinks = {}) {
     const mod = Object.keys(titles).find(m => titles[m].some(t => t.startsWith(start)));
     if (!mod) throw new Error(`No solver calculator's title starts with "${start}"`);
     const t = titles[mod].find(x => x.startsWith(start));
-    for (const id of ids) add(id, `${topic[mod]} › ${t}`);
+    for (const id of ids) add(id, label(mod, keys[`${mod}|${t}`], t));
   }
-  for (const c of F?.cards || []) for (const id of c.cmp || []) add(id, `${topic[c.mod]} › ${c.title}`);
+  for (const c of F?.cards || []) for (const id of c.cmp || []) add(id, label(c.mod, c.id, c.title));
   // Worked exam questions.
   const ex = topic['mod-exam'];
   for (const q of EXAM_QS) add(`ex-e2412-q${q.q}`, `${ex} › Dec 2024 Q${q.q}`);

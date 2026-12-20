@@ -1,5 +1,6 @@
 /* Shared look for every course and study tool. Tool-specific styles live in features/<tool>/. */
 :root{color-scheme:light dark;--bg:light-dark(#a9d7e5,#0b2730);--ink:light-dark(#0e2730,#e6f3f7);--card:light-dark(#fff,#143843);--soft:light-dark(#4a646d,#a5c2cb);--line:light-dark(#0e2730,#7fb4c4);--reg:light-dark(#fbd3b4,#5c3a22);--code:light-dark(#eef6f9,#0d2b35);--ok:light-dark(#cfe3b4,#35511f);--no:light-dark(#f7c3bd,#6a2b27);--go:light-dark(#0e2730,#fbd3b4);--goink:light-dark(#fff,#0b2730)}
+:root{--zoom:1;--page-max:none}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Figtree,system-ui,sans-serif;overflow-x:clip;transition:background-color .2s}
@@ -16,8 +17,20 @@ select{display:block;min-height:44px;font-size:16px;padding:0 10px;border:2px so
 .main{background:var(--go);color:var(--goink);border-color:var(--go)}
 
 /* Page frame: course header on top, then the current study tool */
-.wrap{max-width:1180px;margin:auto;padding:22px 16px 56px}
+/* The page fills the window. The size buttons in the header set --zoom (text and layout size) and
+   --page-max (full width, or a centred column); app/app.js saves them. Inside .wrap, 100vh is scaled by
+   the zoom too, so heights that fill the window divide by var(--zoom). */
+.wrap{max-width:var(--page-max);margin:auto;padding:22px clamp(12px,2vw,32px) 40px;zoom:var(--zoom)}
 .top{display:flex;flex-wrap:wrap;gap:12px 20px;align-items:center;justify-content:space-between;margin-bottom:20px}
+.top .title{margin-right:auto}
+.viewctl{display:inline-flex;align-items:stretch;border:2px solid var(--line);border-radius:8px;background:var(--card);overflow:hidden}
+.viewctl button{min-height:40px;min-width:40px;padding:0 10px;border:0;background:none;font-weight:600;font-size:15px;display:inline-flex;align-items:center;gap:6px}
+.viewctl button+button{border-left:1px solid color-mix(in srgb,var(--line) 35%,transparent)}
+.viewctl button:hover{background:var(--code)}
+.viewctl button:disabled{opacity:.4;cursor:default;background:none}
+#zoom-reset{min-width:58px;justify-content:center;font-variant-numeric:tabular-nums;font-weight:500}
+#width svg{width:20px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+#width[aria-pressed=true]{background:var(--reg)}
 .title{display:flex;align-items:center;gap:6px 16px;flex-wrap:wrap}
 h1{font-size:clamp(28px,4.4vw,40px);line-height:1.05;margin:0;font-weight:700;letter-spacing:-.02em}
 #course-code{display:block;font-size:14px;font-weight:600;letter-spacing:.04em;color:var(--soft)}
@@ -37,4 +50,7 @@ h1{font-size:clamp(28px,4.4vw,40px);line-height:1.05;margin:0;font-weight:700;le
 #tabs a[aria-current=page]{background:var(--card);border-color:var(--line);border-bottom-color:var(--card)}
 #tabs a:hover:not([aria-current=page]){text-decoration:underline}
 .status{font-size:18px;padding:40px 0}
-@media(max-width:560px){.wrap{padding-top:14px}.top{margin-bottom:14px}}
+@media(max-width:560px){.wrap{padding-top:14px}.top{margin-bottom:14px}#width span{display:none}}
+
+/* Sticky side panels of the other tools: keep them inside the window at any zoom. */
+@media(min-width:861px){.wrap .code aside,.wrap .sv .sidebar{max-height:calc(100vh / var(--zoom) - 24px)}}

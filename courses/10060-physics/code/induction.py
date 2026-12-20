@@ -316,6 +316,77 @@ def speed_of_em_waves(epsilon=epsilon_0, mu=mu_0):
     return 1 / np.sqrt(epsilon * mu)
 
 
+# %% Generator with a load, loops inside loops, the bicycle light (EM exercises weeks 5-6)   [compendium: induct-generator, induct-faraday-law, magfield-loop]
+def generator_with_load(N, B, A, omega, R):
+    """Generator coil turning at omega, connected to a resistance R (self-induction neglected).
+
+    Formula: emf = N B A omega sin(omega t),  I = emf / R
+             braking torque tau = N I A B sin(omega t) = (N B A)^2 omega sin^2(omega t) / R
+             average power P = emf_max^2 / (2 R)  (= average tau * omega)
+    N turns, B field (T), A coil area (m^2), omega (rad/s), R resistance (Ohm)
+    Returns dict: emf_max, I_max, tau_max, P_avg.
+    Example: generator_with_load(100, 0.15, 0.020, 2 * np.pi * 50, 10.0)['P_avg']   # -> 444 W
+    """
+    emf_max = N * B * A * omega
+    I_max = emf_max / R
+    return {'emf_max': emf_max, 'I_max': I_max, 'tau_max': N * I_max * A * B, 'P_avg': emf_max**2 / (2 * R)}
+
+
+def small_loop_in_big_loop(R_big, I0, r_small, omega, R0):
+    """Small loop (radius r) at the centre of a big loop (radius R) with an AC current I0 cos(omega t).
+
+    Formula: B = mu_0 I / (2 R) at the centre (the same over the small loop);  Phi = pi r^2 B
+             emf = -dPhi/dt = pi r^2 mu_0 I0 omega sin(omega t) / (2 R);  I = emf / R0
+             mutual inductance M = mu_0 pi r^2 / (2 R);  field of the induced current B_ind = mu_0 I / (2 r)
+    R_big, r_small radii (m), I0 current amplitude (A), omega (rad/s), R0 small loop resistance (Ohm)
+    Returns dict: B_centre, emf_max, I_max, B_induced, M.
+    Example: small_loop_in_big_loop(1.0, 10.0, 0.01, 2 * np.pi * 50, 0.1)['emf_max']   # -> 6.20e-7 V
+    """
+    B = mu_0 * I0 / (2 * R_big)
+    emf_max = np.pi * r_small**2 * B * omega
+    I_max = emf_max / R0
+    return {'B_centre': B, 'emf_max': emf_max, 'I_max': I_max, 'B_induced': mu_0 * I_max / (2 * r_small),
+            'M': mu_0 * np.pi * r_small**2 / (2 * R_big)}
+
+
+def flip_work_small_loop(I_small, a, I_big, b):
+    """Work to turn a small loop (radius a, current I_small) 180 deg at the centre of a big loop (radius b).
+
+    Formula: B = mu_0 I_big / (2 b);  mu = I_small pi a^2;  W = 2 mu B (from aligned to opposite)
+    Returns W (J) (negative if the loop starts opposite to the field).
+    Example: flip_work_small_loop(2.00, 0.0100, 5.00, 2.00)   # -> 1.97e-9 J
+    """
+    return 2 * I_small * np.pi * a**2 * mu_0 * I_big / (2 * b)
+
+
+def magnet_axis_field(M, h, d_M, z):
+    """Field on the axis of a cylindrical magnet (modelled as one current loop), z from its surface.
+
+    Formula: B(z) = mu_0 M h d_M^2 / (8 ((d_M/2)^2 + (h/2 + z)^2)^(3/2))
+    M magnetisation (A/m), h magnet height (m), d_M magnet diameter (m), z distance (m)
+    Returns B (T).
+    Example: magnet_axis_field(1000e3, 0.005, 0.010, 0.0025)   # -> 0.222 T
+    """
+    return mu_0 * M * h * d_M**2 / (8 * ((d_M / 2)**2 + (h / 2 + z)**2)**1.5)
+
+
+def bike_light(N, d_S, B, v, d_M, V_need, I_need, rho=1.68e-8):
+    """Magnet passing a coil (bicycle light): emf, and the thinnest copper wire that still lights the diodes.
+
+    Formula: B grows from 0 to B in dt = d_M / v:  emf = N (pi d_S^2/4) B / dt
+             wire: R_max = (emf - V_need) / I_need,  length L = N pi d_S,  d = sqrt(4 rho L / (pi R_max))
+    N turns, d_S coil diameter (m), B field at the coil (T), v speed (m/s), d_M magnet diameter (m)
+    V_need, I_need voltage and current the lamps need (V, A), rho wire resistivity (Ohm m)
+    Returns dict: emf, R_max, L_wire, d_wire.
+    Example: bike_light(1000, 0.01, 0.222, 5.0, 0.01, 5.0, 0.020)['emf']   # -> 8.72 V
+    """
+    emf = N * np.pi * d_S**2 / 4 * B / (d_M / v)
+    R_max = (emf - V_need) / I_need
+    L_wire = N * np.pi * d_S
+    d_wire = np.sqrt(4 * rho * L_wire / (np.pi * R_max)) if R_max > 0 else float('nan')
+    return {'emf': emf, 'R_max': R_max, 'L_wire': L_wire, 'd_wire': d_wire}
+
+
 if __name__ == "__main__":
     print('--- Aluminium core in an 800-turn solenoid (0.40 m, 1.5 A) ---')
     print(f'B = {B_coil_with_core(800, 0.40, 1.5, 0.0) * 1e3:.4f} mT empty, '
@@ -384,3 +455,26 @@ if __name__ == "__main__":
 
     print('\n--- Speed of light from epsilon_0 and mu_0 ---')
     print(f'c = {speed_of_em_waves():.3e} m/s   (compendium: 3.00e8 m/s)')
+
+    print('\n--- EM week 5, exercise 3: ring a = 20.0 cm, R0 = 10.0 Ohm, B = B0 (1 - exp(-t/t0)) ---')
+    A_ring = np.pi * 0.200**2
+    print(f'I(t) = A B0 exp(-t/t0) / (t0 R0): I(0) = {A_ring * 0.1 / (2.00e-3 * 10.0):.3f} A, '
+          f'I(t0) = {A_ring * 0.1 * np.exp(-1) / (2.00e-3 * 10.0):.3f} A')
+
+    print('\n--- EM week 5, exercise 4: R = 1.00 m, r = 1.00 cm, I0 = 10 A at 50 Hz, R0 = 0.1 Ohm ---')
+    s = small_loop_in_big_loop(1.00, 10.0, 0.0100, 2 * np.pi * 50, 0.1)
+    print(f"emf_max = {s['emf_max']:.3g} V, I_max = {s['I_max']:.3g} A, B_ind = {s['B_induced']:.3g} T "
+          f"(vs B = {s['B_centre']:.3g} T: tiny, so neglecting it was fine)")
+
+    print('\n--- EM week 5, exercise 5: a = 1.00 cm (I1 = 2.00 A) at the centre of b = 2.00 m (I2 = 5.00 A) ---')
+    print(f'|W| = 2 mu B = {flip_work_small_loop(2.00, 0.0100, 5.00, 2.00) * 1e9:.2f} nJ   (answer: 1.97 nJ, sign from the figure)')
+
+    print('\n--- EM week 6, exercise 2: bicycle light, N = 1000, d = 1 cm, magnet 1 cm x 0.5 cm, M = 1000 kA/m ---')
+    B_mag = magnet_axis_field(1000e3, 0.005, 0.010, 0.0025)
+    bl = bike_light(1000, 0.010, B_mag, 18 / 3.6, 0.010, 2 * 2.5, 0.020)
+    print(f"B = {B_mag:.3f} T, emf = {bl['emf']:.1f} V, wire at least {bl['d_wire'] * 1e3:.3f} mm thick "
+          f"(R_max = {bl['R_max']:.0f} Ohm for {bl['L_wire']:.1f} m)")
+
+    print('\n--- EM week 6, exercise 1: generator with a load, e.g. N = 100, B = 0.15 T, A = 0.020 m^2, 1500 rpm, R = 10 Ohm ---')
+    gl = generator_with_load(100, 0.15, 0.020, 1500 * 2 * np.pi / 60, 10.0)
+    print(f"emf_max = {gl['emf_max']:.1f} V, I_max = {gl['I_max']:.2f} A, tau_max = {gl['tau_max']:.2f} N m, P_avg = {gl['P_avg']:.0f} W")

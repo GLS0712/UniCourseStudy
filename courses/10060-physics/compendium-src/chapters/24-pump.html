@@ -187,6 +187,36 @@
 <p>As a refrigerator the same cycle would have \(K_R = 155/55 = 2.8 = K_P - 1\).</p>
 <div class="tip"><p>Mass flow in general: \(\dot m = P_\text{heat}/(h_2 - h_3)\) for a heating power, or \(\dot m = P_\text{cool}/(h_1 - h_4)\) for a cooling power. Units: kW divided by kJ/kg gives kg/s.</p></div>
 
+<h2 id="pump-scop">Carnot limit, seasonal COP and heat pump versus gas boiler (lecture 5 problems)</h2>
+<h3 id="pump-carnot-power">An ideal heat pump delivering a given power</h3>
+<p>For a heat-pump task with powers instead of energies, divide the cycle equations by time: \(P_H = K_P\,P_\text{el}\) and \(P_C = P_H - P_\text{el}\) (heat out = heat in + work). The best possible \(K_P\) is the Carnot value \(T_H/(T_H - T_C)\) (<a href="#second-carnot">Carnot</a>).</p>
+<div class="example"><p class="h">Example: Carnot heat pump from 263 K to 308 K (lecture 5 problem 1)</p>
+<p>\(K_P = \dfrac{308}{308 - 263} = 6.84\). To deliver 10 kW: \(P_\text{el} = 10/6.84 = 1.46\) kW, and the rest, \(10 - 1.46 = 8.54\) kW, is taken from the cold reservoir.</p>
+<p class="answer">K_P = 6.8; 1.46 kW of electricity; 8.54 kW from outside</p></div>
+<p>Real machines reach roughly half the Carnot COP. For a refrigerant cycle read off the ph-diagram, use the <a href="#pump-example">worked example</a> (problem 2 is the same procedure).</p>
+
+<h3 id="pump-scop-def">Seasonal COP (SCOP)</h3>
+<p>The COP drops when it is cold outside (larger \(T_H - T_C\)), and that is exactly when most heat is needed, at the highest radiator (supply) temperature. What the owner pays for is the whole year:</p>
+<div class="formula">\[ \text{SCOP} = \frac{\text{total heat delivered in a year}}{\text{total electricity used in a year}} = \frac{\sum_i P_{\text{heat},i}\,t_i}{\sum_i P_{\text{heat},i}\,t_i/\text{COP}_i} \]</div>
+<p>Split the year into temperature bands, find heat \(= P\,t\) and electricity \(= P\,t/\text{COP}\) for each, and divide the <b>sums</b>. Do not average the COP values: that weights a mild hour as much as a cold one.</p>
+<div class="example long"><p class="h">Example: SCOP from a COP chart (lecture 5 problem 3)</p>
+<table>
+<tr><th>Outside</th><th>\(T_H\) / \(T_C\)</th><th>\(P_\text{heat}\)</th><th>Hours</th><th>Heat</th><th>COP (chart)</th><th>Electricity</th></tr>
+<tr><td>below 0 °C</td><td>55 / −3 °C</td><td>6 kW</td><td>1000</td><td>6000 kWh</td><td>≈ 2.7</td><td>2220 kWh</td></tr>
+<tr><td>0 to 5 °C</td><td>45 / 2 °C</td><td>4 kW</td><td>2000</td><td>8000 kWh</td><td>≈ 3.6</td><td>2220 kWh</td></tr>
+<tr><td>5 to 10 °C</td><td>35 / 7 °C</td><td>2 kW</td><td>3000</td><td>6000 kWh</td><td>≈ 4.7</td><td>1280 kWh</td></tr>
+<tr><td>Total</td><td></td><td></td><td></td><td>20 000 kWh</td><td></td><td>5720 kWh</td></tr>
+</table>
+<p>The COP values are read off the chart's curves for 55, 45 and 35 °C supply temperature at the outdoor temperatures −3, 2 and 7 °C. \(\text{SCOP} = 20\,000/5720 = 3.5\). For comparison, the Carnot values for the three bands are \(328/58 = 5.7\), \(318/43 = 7.4\) and \(308/28 = 11\).</p>
+<p class="answer">SCOP ≈ 3.5</p></div>
+
+<h3 id="pump-vs-gas">Heat pump versus gas boiler</h3>
+<p>Compare the <b>primary energy</b> (the gas burnt) per unit of heat. A gas boiler with efficiency \(\eta_\text{boiler}\) burns \(1/\eta_\text{boiler}\). A heat pump run on electricity from a gas-fired power plant with efficiency \(\eta\) and grid losses (a fraction \(\eta_\text{grid}\) arrives) burns</p>
+<div class="formula">\[ \frac{1}{\text{SCOP}\cdot\eta_\text{grid}\cdot\eta} \quad\text{per unit of heat; break-even with a 100\,\% boiler at}\quad \eta = \frac{1}{\text{SCOP}\cdot\eta_\text{grid}} \]</div>
+<div class="example"><p class="h">Example: SCOP 3.5, 10 % grid loss (lecture 5 problem 4)</p>
+<p>\(\eta = 1/(3.5\cdot0.90) = 0.32\). Gas power plants reach about 35–40 % (simple gas turbine) up to about 60 % (combined cycle), so the heat pump uses less gas than even a perfect boiler. No thermal power plant comes near 100 %: as a heat engine it is limited by the Carnot efficiency \(1 - T_C/T_H\) (<a href="#second-law">second law</a>), and real plants lose more on top.</p>
+<p class="answer">Break-even plant efficiency η ≈ 32 %</p></div>
+
 <h2 id="pump-review">Repetition: the thermodynamics block in one place (lectures 5a and 13)</h2>
 <p>Lecture 5a and the final repetition (lecture 13) summarise fall lectures 1–4 on a few slides. The table collects them with links to where each is explained.</p>
 <table>

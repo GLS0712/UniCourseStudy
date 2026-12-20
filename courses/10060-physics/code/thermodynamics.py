@@ -675,6 +675,31 @@ def first_law_symbolic():
     return float(sol[0])
 
 
+# %% Seasonal COP, and heat pump vs gas   [compendium: pump-ideal, second-fridge]
+def scop(P_heat, hours, cop):
+    """Seasonal coefficient of performance from a table of periods (heating power, hours, COP).
+
+    Formula: Q = sum P_i t_i,  W_el = sum P_i t_i / COP_i,  SCOP = Q / W_el
+    P_heat list of heating powers (kW), hours list of hours per year, cop list of COPs
+    Returns (SCOP, Q (kWh), W_el (kWh)).
+    Example: scop([6, 4, 2], [1000, 2000, 3000], [2.7, 3.6, 4.7])   # -> (3.50, 20000 kWh, 5721 kWh)
+    """
+    Q = [P * t for P, t in zip(P_heat, hours)]
+    W = [q / k for q, k in zip(Q, cop)]
+    return sum(Q) / sum(W), sum(Q), sum(W)
+
+
+def heat_pump_vs_gas_plant_efficiency(SCOP, grid_efficiency=0.9, boiler_efficiency=1.0):
+    """Power plant efficiency at which a heat pump on gas-made electricity uses as much gas as a gas boiler.
+
+    Formula: heat per gas energy: heat pump eta_plant * eta_grid * SCOP, boiler eta_boiler
+             =>  eta_plant = eta_boiler / (eta_grid * SCOP)
+    Returns eta_plant (0..1); real plants above it make the heat pump the better choice.
+    Example: heat_pump_vs_gas_plant_efficiency(3.5)   # -> 0.317
+    """
+    return boiler_efficiency / (grid_efficiency * SCOP)
+
+
 # %% Worked examples
 if __name__ == "__main__":
     print('=== FIRST LAW ===')
@@ -875,3 +900,14 @@ if __name__ == "__main__":
     dE = dH - pdV
     print(f'V_steam = {V_steam:.2f} m^3, p dV = {pdV / 1e3:.0f} kJ, dH = {dH / 1e3:.0f} kJ, dE = {dE / 1e3:.0f} kJ'
           f'   (compendium answer: 1.70 m^3, 172 kJ, 2260 kJ, 2088 kJ)')
+
+    print('\n--- Heat pump problems (lecture 5), problem 1: Carnot heat pump 263 K -> 308 K delivering 10 kW ---')
+    K_C = carnot_cop_heat_pump(263, 308)
+    print(f'K_P = {K_C:.2f}, P_el = {10 / K_C:.2f} kW, P_C = {10 - 10 / K_C:.2f} kW')
+
+    print('\n--- Heat pump problems, problem 3: SCOP (COP read from the graph: about 2.7, 3.6, 4.7) ---')
+    S, Q_year, W_year = scop([6, 4, 2], [1000, 2000, 3000], [2.7, 3.6, 4.7])
+    print(f'Q = {Q_year:.0f} kWh, W_el = {W_year:.0f} kWh, SCOP = {S:.2f}')
+
+    print('\n--- Heat pump problems, problem 4: SCOP 3.5, 10 % grid loss, 100 % gas boiler ---')
+    print(f'break-even power plant efficiency = {heat_pump_vs_gas_plant_efficiency(3.5):.3f} (gas plants: about 0.4-0.6)')

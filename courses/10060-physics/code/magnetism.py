@@ -508,6 +508,56 @@ def B_toroid(N, I, r):
     return mu_0 * N * I / (2 * np.pi * r)
 
 
+# %% More charge and loop set-ups (EM exercises weeks 3-5)   [compendium: magforce-circle, magforce-dipole, magfield-wire]
+def B_for_circle_from_kinetic_energy(K, m, q, r):
+    """Field that keeps a charge with kinetic energy K on a circle of radius r (synchrotron, cyclotron).
+
+    Formula: r = m v / (q B),  K = (1/2) m v^2  =>  B = sqrt(2 m K) / (q r)
+    K kinetic energy (J; eV * e), m mass (kg), q charge size (C), r radius (m)
+    Returns B (T).
+    Example: B_for_circle_from_kinetic_energy(2.0e6 * e, m_p, e, 0.50)   # -> 0.409 T
+    """
+    return np.sqrt(2 * m * K) / (abs(q) * r)
+
+
+def work_to_rotate_dipole(mu, B, phi1_deg, phi2_deg):
+    """Work needed to turn a magnetic dipole (current loop) from angle phi1 to phi2 with the field.
+
+    Formula: U = -mu B cos(phi)  =>  W = U2 - U1 = mu B (cos(phi1) - cos(phi2))
+             (180 deg from aligned: W = 2 mu B)
+    mu dipole moment N I A (A m^2), B field (T), angles between the moment and B (deg)
+    Returns W (J), positive if work must be done on the loop.
+    Example: work_to_rotate_dipole(1.41e-26, 7.54e-3, 0, 180)   # -> 2.13e-28 J
+    """
+    return mu * B * (np.cos(np.radians(phi1_deg)) - np.cos(np.radians(phi2_deg)))
+
+
+def force_on_charge_near_wire(q, v, I, r):
+    """Magnetic force on a charge moving parallel to a long straight wire.
+
+    Formula: B = mu_0 I / (2 pi r),  F = |q| v B
+             (moving along the current, a positive charge is pulled towards the wire; an electron is pushed away)
+    q charge (C), v speed (m/s), I current (A), r distance from the wire (m)
+    Returns F (N).
+    Example: force_on_charge_near_wire(e, 3.5e6, 2.7, 0.12)   # -> 2.52e-18 N
+    """
+    return abs(q) * v * mu_0 * I / (2 * np.pi * r)
+
+
+def B_for_orbit_around_charge(Q, q, m, v, r):
+    """Field needed for a charge q to go in a circle of radius r round an opposite point charge Q.
+
+    Formula: towards the centre: m v^2 / r = k_e |Q q| / r^2 + F_B,  F_B = |q| v B
+             F_B < 0: the magnetic force must point OUTWARDS (that fixes the direction of B)
+    Q, q charges (C), m mass of q (kg), v speed (m/s), r radius (m)
+    Returns (F_B towards the centre (N), B (T)).
+    Example: B_for_orbit_around_charge(0.1e-9, -e, m_e, 1e6, 0.04)   # -> (-6.72e-17 N, 4.19e-4 T)
+    """
+    F_E = k_e * abs(Q * q) / r**2
+    F_B = m * v**2 / r - F_E
+    return F_B, abs(F_B) / (abs(q) * v)
+
+
 if __name__ == "__main__":
     print('--- Lecture 9: alpha particle in B = 1.5 T along +z ---')
     for label, v in [('(a) +x', [5.0e4, 0, 0]), ('(b) -y', [0, -5.0e4, 0]), ('(c) +z', [0, 0, 5.0e4])]:
@@ -597,3 +647,26 @@ if __name__ == "__main__":
     print('\n--- Exam December 2024, Q24: current loop hanging from pulleys ---')
     print('I l B = 2 m g  =>  I = 2mg/(Bl)   (compendium answer B)')
     print(f'e.g. m = 0.10 kg, B = 0.50 T, l = 0.20 m: I = {current_loop_hanging_from_pulleys(0.10, 0.50, 0.20):.2f} A')
+
+    print('\n--- EM week 3, exercise 2: 2.0 MeV protons on a circle with r = 50 cm ---')
+    print(f'B = {B_for_circle_from_kinetic_energy(2.0e6 * e, m_p, e, 0.50):.2f} T   (answer C: 0.41 T)')
+
+    print('\n--- EM week 3, exercise 3: rectangle a = 20 cm, b = 10 cm, I = 10 A, B = 0.154 T ---')
+    mu_rect = magnetic_dipole_moment(1, 10.0, 0.20 * 0.10)
+    print(f'F (long sides) = {10.0 * 0.20 * 0.154:.3f} N, F (short sides) = {10.0 * 0.10 * 0.154:.3f} N, '
+          f'mu = {mu_rect:.2f} A m^2, work to flip it 180 deg = {work_to_rotate_dipole(mu_rect, 0.154, 0, 180):.3f} J')
+
+    print('\n--- EM week 3, exercise 6: electron (v = 1e6 m/s) round Q = 0.1 nC with r = 0.04 m ---')
+    F_B, B = B_for_orbit_around_charge(0.1e-9, -e, m_e, 1e6, 0.04)
+    print(f'F_B = {F_B:.3g} N (outwards), B = {B:.3g} T')
+
+    print('\n--- EM week 4, exercise 4: electron at 3.5e6 m/s, 12 cm from a wire with 2.7 A ---')
+    print(f'F = {force_on_charge_near_wire(e, 3.5e6, 2.7, 0.12):.2g} N   (answer B or F: 2.5e-18 N)')
+
+    print('\n--- EM week 4, exercise 5: electron circles with f = 1.0e7 Hz, 1.0 cm from a wire ---')
+    B_needed = 2 * np.pi * 1.0e7 * m_e / e
+    print(f'B = 2 pi f m/e = {B_needed:.3g} T, I = 2 pi d B / mu_0 = {2 * np.pi * 0.01 * B_needed / mu_0:.1f} A   (answer: 17.9 A)')
+
+    print('\n--- EM week 5, exercise 2: proton dipole (1.41e-26 J/T) flipped in a coil, n = 500/m, I = 12.0 A ---')
+    B_coil = B_solenoid(500, 1.0, 12.0)
+    print(f'B = {B_coil:.3g} T, E_A - E_B = 2 mu B = {work_to_rotate_dipole(1.41e-26, B_coil, 0, 180):.3g} J   (answer: 2.13e-28 J, sign from the figure)')

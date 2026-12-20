@@ -587,6 +587,66 @@ def resistors_parallel(R_list):
     return 1 / sum(1 / R_i for R_i in R_list)
 
 
+# %% Stopping, closest approach and power lines (EM exercises weeks 1-2)   [compendium: circuit-voltage, efield-energy, circuit-resistance]
+def field_to_stop_charge(m, v0, d, q=e):
+    """Uniform field that stops a charge with speed v0 over a distance d (E points against v for q > 0).
+
+    Formula: q E d = (1/2) m v0^2  =>  E = m v0^2 / (2 q d)
+    m mass (kg), v0 speed (m/s), d stopping distance (m), q charge size (C)
+    Returns E (V/m).
+    Example: field_to_stop_charge(2 * 1.67e-27, 1e5, 0.10)   # -> 1.04e3 V/m (deuterium ion)
+    """
+    return m * v0**2 / (2 * abs(q) * d)
+
+
+def closest_approach(q1, q2, r_min, m):
+    """Kinetic energy (far apart) needed to bring two like charges to the distance r_min, head on.
+
+    Formula: K = k_e q1 q2 / r_min;  one shot at a fixed charge: K = (1/2) m v^2;
+             two equal masses with equal speeds towards each other: K = 2 (1/2) m v^2 = m v^2
+    q1, q2 charges (C), r_min closest distance (m), m mass of the moving one / of each (kg)
+    Returns (K (J), v if one moves (m/s), v of each if both move (m/s)).
+    Example: closest_approach(e, e, 1e-15, 2 * 1.67e-27)   # -> (2.31e-13 J, 1.18e7 m/s, 8.31e6 m/s)
+    """
+    K = k_e * q1 * q2 / r_min
+    return K, np.sqrt(2 * K / m), np.sqrt(K / m)
+
+
+def carrier_density(Z, rho_m, M):
+    """Number of conduction electrons per m^3 in a metal.
+
+    Formula: n = Z rho_m N_A / M
+    Z conduction electrons per atom, rho_m mass density (kg/m^3), M molar mass (kg/mol)
+    Returns n (1/m^3).
+    Example: carrier_density(1, 8.80e3, 0.0635)   # -> 8.35e28 per m^3 (copper)
+    """
+    return Z * rho_m * N_A / M
+
+
+def transmission_line(P0, V, L, rho, d=None, loss_fraction=None, rho_m=None):
+    """Two cables of length L carry the power P0 at the voltage V: current, loss, diameter, mass.
+
+    Formula: I = P0/V;  one cable R = rho L / (pi d^2/4);  P_loss = 2 I^2 R;  fraction = P_loss/P0
+             (for a given fraction: R = fraction P0 / (2 I^2), then d);  mass = 2 rho_m (pi d^2/4) L
+    P0 power (W), V voltage (V), L line length (m), rho resistivity (Ohm m)
+    d cable diameter (m)  OR  loss_fraction (e.g. 0.05)
+    rho_m mass density of the metal (kg/m^3), for the mass (optional)
+    Returns dict: I, R (one cable), d, dV (drop over one cable), P_loss, fraction, mass.
+    Example: transmission_line(1e9, 800e3, 1000e3, 1.68e-8, loss_fraction=0.05)['d']   # -> 0.0366 m
+    """
+    I = P0 / V
+    if d is None:
+        R = loss_fraction * P0 / (2 * I**2)
+        d = np.sqrt(4 * rho * L / (np.pi * R))
+    A = np.pi * d**2 / 4
+    R = rho * L / A
+    P_loss = 2 * I**2 * R
+    out = {'I': I, 'R': R, 'd': d, 'dV': I * R, 'P_loss': P_loss, 'fraction': P_loss / P0}
+    if rho_m is not None:
+        out['mass'] = 2 * rho_m * A * L
+    return out
+
+
 if __name__ == "__main__":
     print('--- Coulomb: +2.0 uC and -3.0 uC, 0.10 m apart ---')
     print(f'F = {coulomb_force(2.0e-6, -3.0e-6, 0.10):.2f} N   (compendium: 5.4 N, attractive)')
@@ -666,3 +726,16 @@ if __name__ == "__main__":
     print(f'I = {I * 1e3:.1f} mA, P_R = {electric_power(V=20.0, R=10e3) * 1e3:.0f} mW, '
           f'P_battery = {electric_power(V=20.0, I=I) * 1e3:.0f} mW   (compendium: 2 mA, 40 mW, 40 mW)')
     print(f'P = {electric_power(V=4.0, R=2000) * 1e3:.1f} mW   (compendium: 8.0 mW)')
+
+    print('\n--- EM week 1, exercise 3: stop a deuterium ion (v = 1e5 m/s) within 10 cm ---')
+    print(f'E = {field_to_stop_charge(2 * 1.67e-27, 1e5, 0.10):.0f} V/m, opposite to v   (answer D: 1042 V/m)')
+
+    print('\n--- EM week 1, exercise 7: two deuterons head on to r = 1e-15 m ---')
+    K, v_one, v_each = closest_approach(e, e, 1e-15, 2 * 1.67e-27)
+    print(f'v = {v_each:.3g} m/s each   (answer D: 8.31e6 m/s)')
+
+    print('\n--- EM week 2, exercises 3-4: HVDC line, P0 = 1.00 GW, V = 800 kV, L = 1000 km, loss 5 % ---')
+    for name, rho_el, rho_m in [('Cu', 1.68e-8, 8.80e3), ('Al', 2.65e-8, 2.70e3)]:
+        r = transmission_line(1e9, 800e3, 1000e3, rho_el, loss_fraction=0.05, rho_m=rho_m)
+        print(f"{name}: I = {r['I']:.0f} A, d = {r['d'] * 100:.2f} cm, mass = {r['mass'] / 1e3:.0f} t")
+    print(f'n(Cu) = {carrier_density(1, 8.80e3, 0.0635):.3g} per m^3, n(Al) = {carrier_density(3, 2.70e3, 0.0270):.3g} per m^3')

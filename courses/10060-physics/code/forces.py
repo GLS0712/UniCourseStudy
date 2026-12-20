@@ -844,6 +844,95 @@ def vertical_circle_min_speed_top(R, g=g):
     return np.sqrt(g * R)
 
 
+# %% More pulling and pushing set-ups (chapter 5-6 problems)   [compendium: force-atwood, force-incline, force-friction, force-circ]
+def blocks_in_a_row(F, masses, mu=0.0, angle_deg=0.0):
+    """Blocks tied in a row by ropes, the first one pulled by F (on a floor, up a slope, or lifted).
+
+    Formula: (sum m) a = F - (sum m) g (sin(phi) + mu cos(phi));
+             rope behind block i: T = F * (mass behind it) / (sum m)   (the same for any mu and phi)
+    F          pull on the first block (N)
+    masses     list of masses, the pulled one first (kg)
+    mu         kinetic friction, the same for all (0 for a smooth surface)
+    angle_deg  direction of motion above horizontal: 0 floor, slope angle, 90 lifted straight up
+    Returns (a, [tensions between block 1-2, 2-3, ...]).
+    Example: blocks_in_a_row(30.0, [3.0, 2.0], angle_deg=90)   # -> (-3.82 m/s^2, [12.0 N])
+    """
+    M = sum(masses)
+    phi = np.radians(angle_deg)
+    a = F / M - g * (np.sin(phi) + mu * np.cos(phi))
+    tensions = [F * sum(masses[i + 1:]) / M for i in range(len(masses) - 1)]
+    return a, tensions
+
+
+def horizontal_push_on_slope(m, F, theta_deg, mu=0.0):
+    """Block on a slope pushed by a HORIZONTAL force F (towards the slope), moving up the slope.
+
+    Formula: n = m g cos(theta) + F sin(theta);  m a = F cos(theta) - m g sin(theta) - mu n
+             (holding it still on a smooth slope: F = m g tan(theta))
+    m mass (kg), F horizontal push (N), theta slope angle (deg), mu kinetic friction (0 smooth)
+    Returns (a up the slope (m/s^2), n (N)).
+    Example: horizontal_push_on_slope(2.0, 20.0, 30, mu=0.1)   # -> (2.40 m/s^2, 27.0 N)
+    """
+    th = np.radians(theta_deg)
+    n = m * g * np.cos(th) + F * np.sin(th)
+    a = (F * np.cos(th) - m * g * np.sin(th) - mu * n) / m
+    return a, n
+
+
+def slope_and_hanging_mass(M, m, theta_deg, mu=0.0):
+    """Block M on a slope, rope over a pulley at the top to a hanging block m.
+
+    Formula: M slides down: (M + m) a = M g sin(theta) - m g - mu M g cos(theta),  T = m (g + a)
+             m falls:       (M + m) a = m g - M g sin(theta) - mu M g cos(theta),  T = m (g - a)
+    Only the case with a > 0 happens; if both are negative nothing moves.
+    M block on the slope (kg), m hanging (kg), theta (deg), mu kinetic friction on the slope
+    Returns (direction, a (m/s^2), T (N)); direction 'M down', 'm down' or 'at rest'.
+    Example: slope_and_hanging_mass(5.0, 1.0, 30, mu=0.1)   # -> ('M down', 1.75 m/s^2, 11.6 N)
+    """
+    th = np.radians(theta_deg)
+    a_down = (M * g * np.sin(th) - m * g - mu * M * g * np.cos(th)) / (M + m)
+    a_up = (m * g - M * g * np.sin(th) - mu * M * g * np.cos(th)) / (M + m)
+    if a_down > 0:
+        return 'M down', a_down, m * (g + a_down)
+    if a_up > 0:
+        return 'm down', a_up, m * (g - a_up)
+    return 'at rest', 0.0, m * g
+
+
+def min_pull_force(m, mu):
+    """Smallest rope force that pulls a box at constant speed on a rough floor, and its angle.
+
+    Formula: F (cos(a) + mu sin(a)) = mu m g  is smallest for tan(a) = mu:  F_min = mu m g / sqrt(1 + mu^2)
+    m mass (kg), mu kinetic friction
+    Returns (angle above horizontal (deg), F_min (N)).
+    Example: min_pull_force(20.0, 0.5)   # -> (26.6 deg, 87.8 N)
+    """
+    return np.degrees(np.arctan(mu)), mu * m * g / np.sqrt(1 + mu**2)
+
+
+def spring_circle_unstretched_length(m, k, R, T):
+    """A mass on a spring going round in a horizontal circle: the spring's unstretched length.
+
+    Formula: k (R - L0) = m omega^2 R,  omega = 2 pi / T   =>  L0 = R - m omega^2 R / k
+    m mass (kg), k spring constant (N/m), R radius of the circle (m), T period (s)
+    Returns L0 (m).
+    Example: spring_circle_unstretched_length(0.200, 5.0, 1.0, 3.14)   # -> 0.840 m
+    """
+    omega = 2 * np.pi / T
+    return R - m * omega**2 * R / k
+
+
+def turntable_slip_period(mu_s, r):
+    """Shortest period of a turntable before a coin at distance r starts to slide.
+
+    Formula: m omega^2 r = mu_s m g  =>  T = 2 pi sqrt(r / (mu_s g))
+    mu_s static friction, r distance from the axis (m)
+    Returns T (s).
+    Example: turntable_slip_period(0.5, 0.10)   # -> 0.897 s
+    """
+    return 2 * np.pi * np.sqrt(r / (mu_s * g))
+
+
 # %% Worked examples
 if __name__ == "__main__":
     print('--- Lecture 5 quiz: man (80 kg) pushes dog (40 kg) with 100 N ---')
@@ -958,3 +1047,17 @@ if __name__ == "__main__":
     eq_radial = sp.Eq(n2 * sp.cos(th), m * v**2 / R)                 # G
     solve_newton_symbolic([eq_vertical, eq_radial], [n1, n2])
     print('   (compendium: C and G are the two equations above)')
+
+    print('\n--- Chapter 5, problem 2: F = 30.0 N lifts m_A = 3.00 kg with m_B = 2.00 kg hanging below ---')
+    a, (T,) = blocks_in_a_row(30.0, [3.0, 2.0], angle_deg=90)
+    print(f'a = {a:.2f} m/s^2 (negative: F < (m_A + m_B) g, so it cannot lift them), T = {T:.1f} N')
+    print('Chapter 5, problem 6: three blocks on a smooth floor, e.g. F = 30 N, 3, 2 and 1 kg:')
+    a, (T_AB, T_BC) = blocks_in_a_row(30.0, [3.0, 2.0, 1.0])
+    print(f'a = {a:.2f} m/s^2, T_AB = {T_AB:.1f} N, T_BC = {T_BC:.1f} N')
+
+    print('\n--- Chapter 6, problem 6: 200 g on a spring (k = 5.0 N/m) going round, T = 3.14 s, R = 1.0 m ---')
+    print(f'L0 = {spring_circle_unstretched_length(0.200, 5.0, 1.0, 3.14):.2f} m   (answer C: 0.84 m)')
+
+    print('\n--- Chapter 6, problem 1: smallest pull at constant speed, e.g. m = 20 kg, mu_k = 0.5 ---')
+    ang, F = min_pull_force(20.0, 0.5)
+    print(f'tan(theta) = mu: theta = {ang:.1f} deg, F_min = {F:.1f} N')

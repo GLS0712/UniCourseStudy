@@ -1081,6 +1081,61 @@ def flywheel_materials_table():
     return out
 
 
+# %% A rod turning about one end; pulling a rolling body   [compendium: rot-energy, rot-conservation, rot-rolling]
+def rod_swing_down(M, L, theta_deg):
+    """Thin rod pivoted at one end, released from rest horizontally: speed at angle theta from the vertical.
+
+    Formula: I = M L^2/3;  (1/2) I omega^2 = M g (L/2) cos(theta)  =>  omega^2 = 3 g cos(theta)/L
+             v_cm = omega L/2,  v_end = omega L
+    M mass (kg), L length (m), theta angle from the vertical (deg; 0 = hanging straight down)
+    Returns (omega (rad/s), v_cm (m/s)).
+    Example: rod_swing_down(6.0, 2.0, 0)   # -> (3.84 rad/s, 3.84 m/s)
+    """
+    omega = np.sqrt(3 * g * np.cos(np.radians(theta_deg)) / L)
+    return omega, omega * L / 2
+
+
+def rod_hits_block(M, L, m, omega1):
+    """Rod (pivot at one end) hits a small block with its free end, and the block sticks.
+
+    Formula: angular momentum about the pivot: (M L^2/3) omega1 = (M L^2/3 + m L^2) omega2
+    M rod mass (kg), L length (m), m block (kg), omega1 just before (rad/s)
+    Returns omega2 (rad/s).
+    Example: rod_hits_block(6.0, 1.0, 1.0, 5.43)   # -> 3.62 rad/s
+    """
+    I = M * L**2 / 3
+    return I * omega1 / (I + m * L**2)
+
+
+def gymnast_catches_bar(L, h):
+    """Horizontal rod (gymnast) falls h and catches a bar with one end: spin just after, and the rise.
+
+    Formula: v^2 = 2 g h;  about the bar: M v (L/2) = (M L^2/3) omega  =>  omega = 3 v / (2 L)
+             then (1/2)(M L^2/3) omega^2 = M g dy  =>  dy = L^2 omega^2/(6 g) = 3 h / 4
+             Handstand (cm from the bar level to L/2 above it): dy = L/2  =>  h = 2L/3
+    L length (m), h fall height (m)
+    Returns (omega (rad/s), dy rise of the centre of mass above the bar (m)).
+    Example: gymnast_catches_bar(2.0, 2.0 * 2 / 3)   # -> (3.84 rad/s, 1.00 m = L/2: a handstand)
+    """
+    v = np.sqrt(2 * g * h)
+    omega = 3 * v / (2 * L)
+    return omega, L**2 * omega**2 / (6 * g)
+
+
+def pull_rolling_body(F, M, R, y=0.0, c=0.5):
+    """Horizontal force F on a body that rolls without slipping, applied y above the centre.
+
+    Formula: F - f = M a,  F y + f R = c M R a   =>  a = F (1 + y/R) / (M (1 + c)),  f = F - M a
+    F force (N), M mass (kg), R radius (m)
+    y  height of the force above the centre (0 at the axle, R at the top) (m)
+    c  shape factor, I = c M R^2 (0.5 solid cylinder)
+    Returns (a (m/s^2), f (N), friction pointing backwards if positive).
+    Example: pull_rolling_body(10.0, 2.0, 0.10, y=0.10)   # -> (6.67 m/s^2, -3.33 N: forwards)
+    """
+    a = F * (1 + y / R) / (M * (1 + c))
+    return a, F - M * a
+
+
 if __name__ == "__main__":
     m, L, u = symbols('m L u', positive=True)
 
@@ -1230,3 +1285,21 @@ if __name__ == "__main__":
     print('\n--- Lecture 13: maximum energy density of flywheel materials ---')
     flywheel_materials_table()
     print('(compendium: steel 125 MJ/m^3, 16 J/g, 179 m/s; carbon fibre 800 MJ/m^3, 460 J/g, 956 m/s)')
+
+    print('\n--- Chapter 10, problem 3: rod 6M, length 2L, pivot at one end, released horizontally (M = 1 kg, L = 1 m) ---')
+    w1, vcm1 = rod_swing_down(6.0, 2.0, 0)
+    print(f'omega_1 = {w1:.2f} rad/s = sqrt(3g/(2L)); at 60 deg: v_cm = {rod_swing_down(6.0, 2.0, 60)[1]:.2f} m/s')
+
+    print('\n--- Chapter 11, problem 5: rod 6m, length L, hits a block m at the bottom (m = 1 kg, L = 1 m) ---')
+    w1 = rod_swing_down(6.0, 1.0, 0)[0]
+    print(f'omega_1 = {w1:.2f} rad/s = sqrt(3g/L), omega_2 = {rod_hits_block(6.0, 1.0, 1.0, w1):.2f} rad/s = (2/3) omega_1')
+
+    print('\n--- Chapter 11, problem 6: gymnast (rod L) falls h, catches the bar with the hands ---')
+    L_g = 2.0
+    w, dy = gymnast_catches_bar(L_g, 2 * L_g / 3)
+    print(f'h = 2L/3: omega = 3 sqrt(2gh)/(2L) = {w:.2f} rad/s, rises {dy:.2f} m = L/2 (handstand)')
+
+    print('\n--- Chapter 10, problem 5: cylinder pulled at the axle vs at the top (F = 10 N, M = 2 kg, R = 0.1 m, L = 1 m) ---')
+    for y in (0.0, 0.10):
+        a, f = pull_rolling_body(10.0, 2.0, 0.10, y=y)
+        print(f'y = {y:.2f} m: a = {a:.2f} m/s^2, f = {f:+.2f} N, omega after 1 m = {np.sqrt(2 * a * 1.0) / 0.10:.1f} rad/s')

@@ -59,6 +59,22 @@
 <p>Data: \(k = 1.2, 1.5, 2.2, 2.4, 3.4\) and \(T = 2.56, 2.29, 1.89, 1.81, 1.52\). <code>np.polyfit(np.log(k), np.log(T), 1)</code> gives slope \(-0.501\) and intercept 1.03.</p>
 <p class="answer">α = −0.50 (T ∝ 1/√k)</p></div>
 
+<h3 id="exp-fit-check">Fits with error bars, testing parameters, choosing the model</h3>
+<p><b>Known uncertainties on y.</b> If every point has its own uncertainty \(\delta y_i\), points with small error bars should count more. Least squares then minimises \(\chi^2 = \sum\big((y_i - f(x_i))/\delta y_i\big)^2\). In python:</p>
+<div class="tip"><p><code>param, cov = curve_fit(f, x, y, sigma=dy, absolute_sigma=True)</code>. <code>absolute_sigma=True</code> says the \(\delta y_i\) are real uncertainties in the units of \(y\); then the parameter uncertainties come from them. Without it, only the relative sizes of <code>dy</code> are used, and the overall scale is taken from the scatter of the data.</p></div>
+<p>A good model with honest error bars gives \(\chi^2 \approx N - p\) (number of points minus number of parameters). Much larger: the model is wrong or the error bars too small. Much smaller: the error bars are too generous.</p>
+<p><b>Is a parameter a simple number?</b> Compare it with that number by the <a href="#exp-compare">standard score</a> \(|A - A_0|/\delta A\). A parameter whose uncertainty is larger than its value is consistent with zero: try the model without that term.</p>
+<p><b>Which model?</b> Fit the candidates (a polynomial, a sine, ...) and compare residuals: the right model leaves residuals that scatter randomly; a wrong one leaves a pattern. Prefer the model with fewest parameters that does this, and whose parameters mean something physically.</p>
+<div class="example"><p class="h">Example: straight line with and without error bars (problem set experiments, P1)</p>
+<p>Fitting \(x = A + Bt\) to the 20 points: \(A = 1.99 \pm 0.07\), \(B = 3.02 \pm 0.05\). Standard scores against 2 and 3 are 0.1 and 0.4: the parameters could well be the integers 2 and 3. With the given \(\delta x\) (<code>sigma=dx, absolute_sigma=True</code>): \(A = 1.98 \pm 0.14\), \(B = 3.03 \pm 0.09\), and \(\chi^2 = 5.3\) for 18 degrees of freedom, so the stated uncertainties are larger than the actual scatter.</p>
+<p class="answer">A ≈ 2, B ≈ 3 within the uncertainties</p></div>
+<div class="example"><p class="h">Example: g from a dropped ball (problem set experiments, P4)</p>
+<p>\(y = A + Bt + Ct^2\) gives \(A = 9.92 \pm 0.11\) m, \(B = -0.21 \pm 0.36\) m/s, \(C = -4.76 \pm 0.24\) m/s². \(B\) is smaller than its uncertainty: the ball was dropped from rest, so remove the term. \(y = A + Ct^2\) gives \(C = -4.89 \pm 0.06\) m/s², and since \(y = h - \tfrac12gt^2\), \(g = -2C = 9.79 \pm 0.12\) m/s². Standard score against 9.82: \(0.03/0.12 = 0.25\).</p>
+<p class="answer">g = 9.79 ± 0.12 m/s², in agreement with 9.82 m/s²; dropping B halves the uncertainty</p></div>
+<div class="example"><p class="h">Example: pendulum period against amplitude (problem set experiments, P5)</p>
+<p>On a plot from 0 to 1 s the period looks constant, and a constant fit gives \(T = 0.5043 \pm 0.0006\) s. But zoomed in, the residuals form a clear U: \(T\) grows with the amplitude. \(T = A + C\theta_0^2\) fits well: \(A = 0.50124\) s, \(C = 0.0318\) s, so \(C/A = 0.064\). Theory for a pendulum gives \(T \approx T_0\big(1 + \theta_0^2/16\big)\), i.e. \(C/A = 0.0625\).</p>
+<p class="answer">T = T₀(1 + θ₀²/16): the small-angle period plus a quadratic correction</p></div>
+
 <h2 id="exp-scales">Natural scales and dimensionless quantities</h2>
 <p>Suppose the period of a pendulum depends on mass, \(g\), length and amplitude: \(T = f(m, g, l, A)\). Measuring 10 values of each of 4 parameters needs \(10^4 = 10\,000\) experiments. Natural scales give a systematic way to need far fewer.</p>
 <p>The idea: instead of measuring in SI units, measure each quantity in units built from the problem itself: a characteristic mass \(\mu\), length \(\lambda\) and time \(\tau\). Then the units disappear from the equation, and the variables combine into a few <strong>dimensionless groups</strong>.</p>

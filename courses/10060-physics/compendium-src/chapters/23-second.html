@@ -176,6 +176,20 @@
 <p class="answer">ΔS_ice ≈ 76 J/K, ΔS_universe ≈ +4.7 J/K</p></div>
 <p class="src">The slide shows 76.3, −71.7 and 4.6 J/K; the small differences come from rounding (the slide writes 273 K and 293 K).</p>
 
+<h3 id="second-entropy-mixing">Entropy when temperatures change: mixing and ideal gases</h3>
+<p>When a body's temperature changes, add up \(dQ/T\) along the way. Two cases cover most tasks:</p>
+<div class="formula">\[ \text{solid or liquid: } \Delta S = mc\ln\frac{T_2}{T_1}, \qquad \text{ideal gas: } \Delta S = nC_V\ln\frac{T_2}{T_1} + nR\ln\frac{V_2}{V_1} \]</div>
+<p>The gas formula follows from \(dQ = nC_V\,dT + p\,dV\) with \(p = nRT/V\). Because \(S\) is a state variable, it holds for <b>any</b> process between the two states, also an irreversible one. Checks: isothermal gives \(nR\ln(V_2/V_1)\) as above; isochoric gives \(nC_V\ln(T_2/T_1)\); a reversible adiabatic process gives \(\Delta S = 0\) (it is isentropic).</p>
+<p><b>Mixing hot and cold.</b> First find the final temperature by calorimetry (<a href="#heat-calorimetry">heat lost = heat gained</a>), then the entropy change of each part with its own \(T_1\) and the common \(T_f\), and add. The cold part gains more entropy than the hot part loses, because it receives the heat at a lower temperature.</p>
+<div class="example"><p class="h">Example: mixing 1 kg of water at 20 °C with 1 kg at 80 °C</p>
+<p>Equal masses, so \(T_f = 50\) °C = 323.15 K. With \(c = 4190\) J/(kg·K):</p>
+<p>Cold water: \(\Delta S = 4190\ln\dfrac{323.15}{293.15} = +408\) J/K. Hot water: \(\Delta S = 4190\ln\dfrac{323.15}{353.15} = -372\) J/K.</p>
+<p class="answer">ΔS_total = +36 J/K &gt; 0: mixing is irreversible</p></div>
+<div class="example"><p class="h">Example: heating a monatomic gas at constant volume</p>
+<p>1.00 mol of a monatomic ideal gas (\(C_V = \tfrac32R\)) is heated from 300 K to 600 K at constant volume: \(\Delta S = \tfrac32\cdot8.314\cdot\ln2 = 8.64\) J/K. At constant pressure the volume doubles too, and \(\Delta S = nC_V\ln2 + nR\ln2 = nC_p\ln2 = 14.4\) J/K.</p>
+<p class="answer">8.64 J/K (constant V); 14.4 J/K (constant p)</p></div>
+<div class="note"><p>Use kelvin inside the logarithm. And never use \(\Delta S = Q/T\) with \(Q\) from calorimetry and one temperature when \(T\) changes a lot: that is only an estimate (with the average temperature).</p></div>
+
 <h2 id="second-ts">The TS-diagram</h2>
 <p>A process can also be drawn with \(T\) against \(S\). Since \(dQ = T\,dS\) for a reversible process, the <b>area under a curve in the TS-diagram is the heat</b>, just as the area under a curve in the \(pV\)-diagram is the work. A Carnot cycle is a <b>rectangle</b>: the isotherms are horizontal lines, and the adiabats (\(Q = 0\), so \(\Delta S = 0\), <i>isentropic</i>) are vertical lines.</p>
 <div class="example"><p class="h">Example: Carnot cycle in a TS-diagram (lecture 5b recap, problem 61)</p>
@@ -199,4 +213,5 @@
 <tr><td>Entropy</td><td>\(\Delta S = Q/T\) (isothermal), \(\Delta S = \int dQ/T\) (reversible)</td></tr>
 <tr><td>Ideal gas, isothermal</td><td>\(\Delta S = nR\ln(V_b/V_a)\)</td></tr>
 <tr><td>Heating without phase change</td><td>\(\Delta S = mc\ln(T_2/T_1)\)</td></tr>
+<tr><td>Ideal gas, any process</td><td>\(\Delta S = nC_V\ln(T_2/T_1) + nR\ln(V_2/V_1)\)</td></tr>
 </table>
