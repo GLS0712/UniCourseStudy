@@ -5,7 +5,7 @@ Study tools for my university courses, in one page. Pick a course with **Change 
 | Course | Study tools |
 | --- | --- |
 | 02132 Computer systems | Flashcards: 323 cards from the 2026 lecture slides and past exams (2009 to 2025) |
-| 10060 Physics | Flashcards: 294 cards from the spring and fall lecture slides and past exams (2017 to 2025), 66 of them calculations. Compendium: a 249-page PDF with the theory, formulas and examples from the slides and all six past exams solved; every card links to the section that explains it. Solver: calculators for every topic that pick the formula from what you fill in, with units, constants, a unit converter and a Danish–English glossary, and the Python library (about 610 functions) as a second view you can read, change and run |
+| 10060 Physics | Flashcards: 294 cards from the spring and fall lecture slides and past exams (2017 to 2025), 66 of them calculations. Compendium: a 249-page PDF with the theory, formulas and examples from the slides and all six past exams solved; every card links to the section that explains it. Solver: calculators for every topic that pick the formula from what you fill in, with units, constants, a unit converter and a Danish–English glossary, and the Python library (about 610 functions) as a second view you can read, change and run. Exam calculator: the Excel workbook `10060_Fysik_Eksamensberegner.xlsx`, in the page and as the file |
 
 ## Use it
 
@@ -39,6 +39,15 @@ Physics has a **Solver** tab (made from `Physics_solver.html`). Pick a topic on 
 - The solver is `courses/10060-physics/solver.js` (the page, its calculators and the compendium sections of each), the formula calculators are `courses/10060-physics/formulas.js`, the subcategories are `courses/10060-physics/solver-groups.js`, and the tool around them is `features/solver/` (`formulas.js` there is the engine that solves the formula cards; its first lines describe how to write one).
 - **Adding a calculator to a subcategory.** In `solver-groups.js`, each topic has a list of groups `{ id, title, note, items }`; put the new card in the `items` of the group it belongs to: a formula card by its `id` from `formulas.js` (`'kin-braking'`), a hand-written card in `solver.js` by its `data-card="..."` key (`'suvat'`). The order of `items` is the order on the page. A card that is in no group still shows, under "More calculators" at the end of its topic, and `npm run check` lists it (and any unknown item) until it has a group. The compendium's "Solver: Topic › Subcategory › Calculator" references come from the same file. It remembers the topic, the view and g you used last. `npm run check` checks the formula cards too: names, equations, compendium sections, Python functions and that each example works.
 
+## Exam calculator
+
+Physics has an **Exam calculator** tab with the Excel workbook `courses/10060-physics/10060_Fysik_Eksamensberegner.xlsx`: seven sheets (overview & constants, units & uncertainty, kinematics & dynamics, energy/momentum/rotation, thermodynamics & gases, gravitation, electromagnetism).
+
+- **Open in Excel** downloads the `.xlsx` itself, so you get the real workbook with its formulas, layout and Ctrl+F across sheets. The file in the course folder is the original; the tab never changes it.
+- The tab also shows the same sheets in the page, with the workbook's colours: type in the **yellow** cells and the **green** ones are worked out as you type, with the same formulas as Excel. Enter moves to the next yellow cell. Click a cell to see its formula in the bar above the sheet; the cells it uses get a blue frame. On the first sheet, the "Faneblad 2: ..." lines open that sheet.
+- What you type is saved in the browser, per sheet. **Reset sheet** goes back to the values in the file.
+- After changing the `.xlsx` (save it in Excel, so its values are calculated), run `npm run build-sheet` to update the page's copy (`exam-calculator.js`). It needs Python with `openpyxl` (`pip install openpyxl`). `npm run check` tells you when you forgot, and checks that the page works out every formula to the same value as Excel. The page's formula engine (`features/sheet/sheet.js`) knows the usual maths functions (`SQRT`, `SIN`, `RADIANS`, `PI`, `IF`, `AVERAGE`, `STDEV`, `COUNT`, ...); a formula with one it doesn't know shows `#NAME?` and is reported by the check.
+
 ## Code
 
 The Physics **Solver** tab has a **Python code** view with a Python library for every calculation in the course: the code from the course notebooks, and new code in the same style for the topics that had none (momentum, rotation, heat, gases, thermodynamics, gravitation, electric and magnetic fields, induction). There is one file per topic, in course order, in `courses/10060-physics/code/`:
@@ -61,10 +70,11 @@ style.css               Shared look (colours, buttons, header, menu, tabs)
 app/app.js              Loads the chosen course and starts its study tools
 courses/courses.js      The list of courses and which tools each one has
 courses/<course>/       A course's own data: flashcard decks, images, ...
-features/<tool>/        One study tool: its .js and .css (flashcards, compendium, code, solver)
+features/<tool>/        One study tool: its .js and .css (flashcards, compendium, code, solver, sheet)
 scripts/check.mjs       Checks courses and decks for mistakes (npm run check)
 scripts/build-code.mjs  Bundles a course's .py files for the code view (npm run build-code)
 scripts/solver-links.mjs  Where each compendium section is in the Solver (for the compendium PDF)
+scripts/build-sheet.py  Copies an Excel workbook into the app's Spreadsheet tool (npm run build-sheet)
 ```
 
 Course data and tools are separate, so a tool such as flashcards can be reused by any course with its own deck, and a new tool can be added for the courses where it's useful.

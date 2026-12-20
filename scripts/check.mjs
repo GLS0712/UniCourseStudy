@@ -1,17 +1,19 @@
 // Checks courses/courses.js and every flashcard deck for mistakes: run `npm run check`.
 import { readFileSync, existsSync, readdirSync } from 'node:fs';
+import { createHash } from 'node:crypto';
 import { fileURLToPath } from 'node:url';
 import { dirname, join } from 'node:path';
 import vm from 'node:vm';
 
 const root = join(dirname(fileURLToPath(import.meta.url)), '..');
 // document: a stand-in, for data files that read a setting from the page when a value is asked for.
-const ctx = vm.createContext({ DECKS: {}, FEATURES: {}, COMPENDIA: {}, CODELIBS: {}, SOLVERS: {}, document: { getElementById: () => null } });
+const ctx = vm.createContext({ DECKS: {}, FEATURES: {}, COMPENDIA: {}, CODELIBS: {}, SOLVERS: {}, SHEETS: {}, document: { getElementById: () => null } });
 const run = file => vm.runInContext(readFileSync(join(root, file), 'utf8'), ctx, { filename: file });
 run('features/solver/formulas.js');   // FORMULAS and FormulaCards, for checking formula cards
+run('features/sheet/sheet.js');       // the spreadsheet formula engine, for checking workbooks
 
 const errors = [];
-const known = ['flashcards', 'compendium', 'code', 'solver'];
+const known = ['flashcards', 'compendium', 'code', 'solver', 'sheet'];
 run('courses/courses.js');
 const COURSES = vm.runInContext('COURSES', ctx);
 const seen = new Set();
@@ -33,6 +35,7 @@ for (const c of COURSES) {
     if (f.compendium) checkCompendium(at, f);
     if (f.type === 'code' || (f.type === 'solver' && f.library)) checkCode(at, f);
     if (f.type === 'solver') checkSolver(at, f);
+    if (f.type === 'sheet') checkSheet(at, f);
   }
 }
 
@@ -76,6 +79,29 @@ function checkCompendium(at, f) {
     if (DECK) { const [, t, n] = id.match(/^(.*?)(\d+)$/) || []; if (!DECK[t] || !DECK[t][1][n - 1]) errors.push(`${f.compendium}: card ${id} is not in deck ${f.deck}`); }
   }
   if (DECK) for (const t in DECK) DECK[t][1].forEach((_, i) => { if (!C.cards[t + (i + 1)]) errors.push(`${f.compendium}: card ${t}${i + 1} has no compendium section`); });
+}
+
+// A spreadsheet: its .xlsx is there and unchanged since npm run build-sheet, and the page works out every
+// formula to the same value Excel saved in the file.
+function checkSheet(at, f) {
+  const B = ctx.SHEETS[f.sheet];
+  if (!B) { errors.push(`${at}: spreadsheet "${f.sheet}" is not set by any of its scripts`); return; }
+  const file = join(root, B.file);
+  if (!existsSync(file)) { errors.push(`${at}: ${B.file} not found`); return; }
+  if (createHash('sha256').update(readFileSync(file)).digest('hex') !== B.sha256) errors.push(`${at}: ${B.file} changed since the last build. Run npm run build-sheet.`);
+  const S = ctx.FEATURES.sheet;
+  for (const sh of B.sheets) {
+    const vals = {};
+    for (const [ref, c] of Object.entries(sh.cells)) if (!c.f && c.v !== undefined) vals[ref] = c.v;
+    let res;
+    try { res = S.calc(sh, vals); } catch (e) { errors.push(`${at}: ${sh.name}: ${e.message}`); continue; }
+    for (const [ref, c] of Object.entries(sh.cells)) {
+      if (!c.f || c.v === undefined) continue;
+      const a = res[ref], b = c.v;
+      const same = typeof a === 'number' && typeof b === 'number' ? Math.abs(a - b) <= 1e-9 * Math.max(1, Math.abs(b)) : a === b;
+      if (!same) errors.push(`${at}: ${sh.name}!${ref} =${c.f} gives ${a} in the page but ${b} in Excel`);
+    }
+  }
 }
 
 // A code library: loaded, and the same as the .py files in its folder (else run `npm run build-code`).

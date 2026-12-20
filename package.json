@@ -6,6 +6,7 @@
   "scripts": {
     "check": "node scripts/check.mjs",
     "build-code": "node scripts/build-code.mjs",
+    "build-sheet": "python scripts/build-sheet.py",
     "start": "npx --yes http-server -c-1 -o"
   }
 }
