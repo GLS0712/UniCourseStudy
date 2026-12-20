@@ -5,7 +5,7 @@
 // name      Course name.
 // color     Optional page colour for this course: [light mode, dark mode].
 // features  The study tools this course has, in tab order. Each one:
-//             type     Which tool, from the features/ folder: "flashcards", "compendium", "solver" or "code".
+//             type     Which tool, from the features/ folder: "flashcards", "compendium", "solver", "code" or "sheet".
 //             label    Optional tab name. Defaults to the tool's own name.
 //             scripts  Data files to load before the tool starts.
 //             ...      Any other settings the tool reads (see that tool's section in README.md).
@@ -59,6 +59,14 @@ const COURSES = [
         compendium: '10060',
         // The code view keeps the saved console and file of the old Code tab.
         codeStorageKey: 'ucs:10060:code',
+      },
+      {
+        // The exam calculator workbook (10060_Fysik_Eksamensberegner.xlsx), in the page and as the Excel file.
+        type: 'sheet',
+        id: 'calculator',
+        label: 'Exam calculator',
+        scripts: ['courses/10060-physics/exam-calculator.js'],
+        sheet: '10060',
       },
     ],
   },

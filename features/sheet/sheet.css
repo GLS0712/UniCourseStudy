@@ -1,0 +1,36 @@
+/* Spreadsheet tool: an Excel workbook in the page. The sheet keeps the workbook's own colours (white paper,
+   yellow inputs, green results) in light and dark mode, like Excel does. */
+.xl-head{display:flex;flex-wrap:wrap;gap:12px 20px;align-items:center;justify-content:space-between;margin-bottom:14px}
+.xl-head p{margin:0;max-width:70ch}
+.xl-head mark{padding:0 .3em;border-radius:4px;color:#14532d}
+.xl-head mark.in{background:#fff9c4;color:#0f172a}
+.xl-head mark.out{background:#dcfce7}
+.xl-act{display:flex;gap:10px;flex-wrap:wrap}
+.xl-act .btn{display:inline-flex;align-items:center;gap:8px;text-decoration:none}
+.xl-act .btn svg{width:20px;fill:none;stroke:currentColor;stroke-width:2;stroke-linejoin:round;stroke-linecap:round}
+.xl-tabs{display:flex;gap:4px;flex-wrap:wrap;margin-bottom:-2px;position:relative}
+.xl-tabs button{padding:8px 14px;min-height:40px;border:2px solid var(--line);border-bottom:0;border-radius:8px 8px 0 0;background:var(--code);font-size:14px;font-weight:600}
+.xl-tabs button[aria-selected=true]{background:#fff;color:#1b365d;position:relative;z-index:1}
+.xl-tabs button:hover:not([aria-selected=true]){background:var(--card)}
+.xl-bar{display:flex;align-items:stretch;border:2px solid var(--line);border-radius:0 8px 0 0;background:#fff;color:#1e293b;font-size:14px;min-height:36px}
+.xl-bar .nm{min-width:64px;padding:6px 10px;border-right:1px solid #cbd5e1;font-weight:600;font-variant-numeric:tabular-nums}
+.xl-bar .fx{padding:6px 10px;border-right:1px solid #cbd5e1;color:#64748b;font-style:italic;font-family:Georgia,serif}
+.xl-bar .f{flex:1;padding:6px 10px;background:none;border-radius:0;font-size:14px;white-space:pre-wrap;overflow-wrap:anywhere}
+.xl-grid{overflow:auto;border:2px solid var(--line);border-top:0;border-radius:0 0 8px 8px;background:#fff;max-height:max(420px,calc(100vh / var(--zoom,1) - 240px))}
+.xl table{border-collapse:collapse;table-layout:fixed;font-family:Calibri,Carlito,"Segoe UI",Figtree,sans-serif;color:#1e293b;font-size:15px}
+.xl col.rh{width:40px}
+.xl th{position:sticky;background:#f1f5f9;color:#64748b;font-size:12px;font-weight:500;border:1px solid #d4d9e0;padding:0 4px}
+.xl thead th{top:0;z-index:3;height:22px}
+.xl tbody th{left:0;z-index:2;text-align:center}
+.xl thead th.corner{left:0;z-index:4}
+.xl td{height:20px;padding:1px 4px;border:1px solid #e5e7eb;white-space:nowrap;overflow:hidden;text-overflow:clip;vertical-align:middle;line-height:1.25}
+.xl td.res{font-variant-numeric:tabular-nums}
+.xl td .run{display:block;position:relative;z-index:1;overflow:hidden}
+.xl td:has(.run){overflow:visible}
+.xl td.inp{padding:0;text-align:right}
+.xl td.inp input{width:100%;height:100%;min-height:22px;border:0;background:transparent;color:inherit;font:inherit;text-align:inherit;padding:1px 4px;font-variant-numeric:tabular-nums}
+.xl td.inp input:focus{outline:none}
+.xl td.sel{outline:2px solid #107c41;outline-offset:-2px}
+.xl td.prec{box-shadow:inset 0 0 0 2px #2563eb}
+.xl td .go{all:unset;cursor:pointer;color:#1d4ed8;text-decoration:underline;text-underline-offset:2px}
+.xl td .go:focus-visible{outline:2px solid #e8590c}
