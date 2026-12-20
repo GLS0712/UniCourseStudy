@@ -82,6 +82,16 @@
 <div class="example"><p class="h">Exam type: T-shaped pendulum (May 2017, Q8)</p>
 <p>A vertical rod (\(m\), \(L\)) hangs from its top end A. A horizontal rod (\(m\), \(L\)) is fixed at its middle to the lower end. Vertical rod about its end: \(\tfrac13mL^2 = \tfrac4{12}mL^2\). Horizontal rod: its centre is \(L\) below A, so \(\tfrac1{12}mL^2 + mL^2 = \tfrac{13}{12}mL^2\). Add (same axis).</p>
 <p class="answer">I_A = 17mL²/12 (option C). Without the mL² term you get 5mL²/12.</p></div>
+<h3 id="rot-composite">Composite bodies and bodies with a hole</h3>
+<p>Moments of inertia about the <b>same axis</b> add. So split the body into pieces you know, move each to the common axis with the parallel-axis theorem, and add. A hole is a piece with negative mass: compute the full body, then subtract what the hole would have had.</p>
+<div class="example"><p class="h">Example: revolving door (problem set ch. 10, P1)</p>
+<p>Three thin wings (each mass \(M\), length \(R\)) are joined at the axis. Each is a rod about its end: \(\tfrac13MR^2\). Three of them: \(I = 3\cdot\tfrac13MR^2\).</p>
+<p class="answer">I = MR²</p></div>
+<div class="example"><p class="h">Example: disc with a hole (problem set ch. 10, P2)</p>
+<p>A thin disc of radius \(6R\) and mass \(M\) (before drilling) gets a hole of radius \(R\) whose centre is \(5R\) from the disc's centre (the hole touches the rim). The mass per area is \(M/(36\pi R^2)\), so the removed piece has \(m = M/36\).</p>
+<p>Full disc: \(\tfrac12M(6R)^2 = 18MR^2\). Removed piece about the disc's axis (parallel axis, \(d = 5R\)): \(\tfrac12mR^2 + m(5R)^2 = \tfrac{25.5}{36}MR^2\). Subtract: \(I = \big(18 - \tfrac{25.5}{36}\big)MR^2 = \tfrac{648 - 25.5}{36}MR^2\).</p>
+<p class="answer">I = 415/24 MR² ≈ 17.3 MR²</p></div>
+<div class="note"><p>Use the parallel-axis term for the hole: it sits off-centre. And read whether \(M\) is the mass before or after drilling; here it is the mass of the full disc.</p></div>
 
 <h2 id="rot-energy">Rotational kinetic energy and energy conservation</h2>
 <p>A body rotating about a fixed axis has kinetic energy (rotationsenergi)</p>
@@ -110,6 +120,13 @@
 <div class="formula">\[ v = \sqrt{\frac{2mgh}{m + M/2}} = \sqrt{\frac{2gh}{1 + M/(2m)}} \]</div>
 <p>Numbers: \(m = 2.0\) kg, \(M = 4.0\) kg, \(h = 1.5\) m: \(v = \sqrt{2\cdot9.82\cdot1.5/2} = 3.84\) m/s. In free fall it would be \(\sqrt{2gh} = 5.43\) m/s: part of the energy goes into spinning the pulley. \(R\) cancels: only the mass of the pulley and its shape factor matter.</p>
 <p class="answer">v = 3.84 m/s (free fall: 5.43 m/s)</p></div>
+<h3 id="rot-falling-rod">A rod falling about one end</h3>
+<p>A uniform rod (mass \(m\), length \(\ell\)) pivoted at one end is released from horizontal. When it has turned to the angle \(\theta\) from the vertical, its centre of mass has dropped \(\tfrac{\ell}{2}\cos\theta\). Energy with \(I = \tfrac13m\ell^2\):</p>
+<div class="formula">\[ mg\frac{\ell}{2}\cos\theta = \frac12\cdot\frac13m\ell^2\omega^2 \;\Rightarrow\; \omega = \sqrt{\frac{3g\cos\theta}{\ell}}, \qquad v_\text{cm} = \frac{\ell}{2}\,\omega, \qquad v_\text{tip} = \ell\omega \]</div>
+<p>At the vertical (\(\theta = 0\)): \(\omega = \sqrt{3g/\ell}\). The tip then moves at \(\sqrt{3g\ell}\), faster than a stone dropped from the same height (\(\sqrt{2g\ell}\)).</p>
+<div class="example"><p class="h">Example: rod of mass 6M and length 2L (problem set ch. 10, P3)</p>
+<p>\(\ell = 2L\), so \(\omega_1 = \sqrt{3g/(2L)}\) when vertical, and at angle \(\theta\) from the vertical \(v_\text{cm} = L\,\omega = \sqrt{\tfrac32gL\cos\theta}\). The mass does not enter.</p>
+<p class="answer">ω₁ = √(3g/(2L)); v_cm = √(3gL cos θ / 2)</p></div>
 
 <h2 id="rot-torque">Torque</h2>
 <p>Whether a force turns a body depends not only on its size, but on <b>where</b> and in <b>which direction</b> it acts. The turning effect is the <b>torque</b> (kraftmoment):</p>
@@ -158,6 +175,17 @@
 <div class="example"><p class="h">Exam type: angular acceleration at the turning point (May 2017, Q12)</p>
 <p>A bullet of mass \(m_2\) sits on the rim of a cylinder (\(m_1\), \(R\)) and has swung up to angle \(\theta\) from the bottom, where \(\omega = 0\). The torque is not zero: the bullet's weight has lever arm \(R\sin\theta\), and turns it back. \(\alpha = \dfrac{\tau}{I} = -\dfrac{m_2gR\sin\theta}{(\tfrac12m_1 + m_2)R^2}\).</p>
 <p class="answer">α_max = −m₂g sin θ / (R(½m₁ + m₂)) (option A)</p></div>
+<h3 id="rot-brake">Braking torque and constant angular acceleration</h3>
+<p>A constant torque gives a constant \(\alpha = \tau/I\), and then the rotation versions of the constant-acceleration equations hold: \(\omega = \omega_0 + \alpha t\), \(\omega^2 = \omega_0^2 + 2\alpha\Delta\theta\). A friction force \(f = \mu n\) at the rim of a wheel gives the braking torque \(\tau = \mu nR\).</p>
+<div class="example"><p class="h">Example: sharpening an axe on a grinding wheel (problem set ch. 11, P2)</p>
+<p>Solid cylinder, 40 kg, \(R = 0.50\) m, 180 rpm; the axe presses with 120 N, \(\mu = 0.60\). \(I = \tfrac12\cdot40\cdot0.50^2 = 5.0\) kg·m², \(\omega_0 = 2\pi\cdot180/60 = 18.8\) rad/s, \(\tau = 0.60\cdot120\cdot0.50 = 36\) N·m. Time to stop: \(t = I\omega_0/\tau = 5.0\cdot18.8/36\).</p>
+<p class="answer">t = 2.6 s</p></div>
+<div class="example"><p class="h">Example: torque to start a revolving door (problem set ch. 11, P1)</p>
+<p>\(I = 112.5\) kg·m² must reach 1.50 rad/s in 1.00 s: \(\tau = I\alpha = I\omega/\Delta t = 112.5\cdot1.50/1.00\).</p>
+<p class="answer">τ = 169 N·m</p></div>
+<div class="example"><p class="h">Example: two cylinders, same mass, same α (problem set ch. 11, P3)</p>
+<p>A tangential force \(F\) at the rim of a solid cylinder gives \(FR = \tfrac12mR^2\alpha\), so \(F = \tfrac12mR\alpha\propto R\). The cylinder with radius \(2r\) needs twice the force of the one with radius \(r\).</p>
+<p class="answer">F₁ = 2F₂ (F₁ on the 2r cylinder)</p></div>
 <h3 id="rot-yoyo">The yo-yo: which way does it roll?</h3>
 <p>A yo-yo (outer radius \(R\), axle radius \(r\)) stands on a rough table and rolls without slipping when the string is pulled. Take torques about the <b>contact point P</b> with the table: friction and the normal force act at P and drop out, so only the string force decides. If its line of action passes so that it turns the yo-yo clockwise about P, the yo-yo rolls to the right; counter-clockwise: to the left.</p>
 <div class="example"><p class="h">Quiz: yo-yo pulled to the right / pulled up (lecture 12)</p>
@@ -200,10 +228,25 @@
 <div class="example"><p class="h">Quiz: race between rolling balls and bodies (lecture 11)</p>
 <p>(1) A small light ball and a big heavy ball, both homogeneous: same \(c = 2/5\), and \(M\), \(R\) cancel. (2) A solid sphere, a hollow cylinder and a solid cylinder with the same radius: \(c = 2/5\) &lt; \(1/2\) &lt; \(1\).</p>
 <p class="answer">(1) They arrive together (C). (2) The solid sphere is first (B), then the solid cylinder, then the hollow cylinder.</p></div>
+<div class="example"><p class="h">Example: which body is it? (problem set ch. 10, P4)</p>
+<p>A round body rolls from rest down \(H = 1.8\) m and arrives with \(4.40\) to \(4.70\) m/s. Solve \(v^2 = 2gH/(1 + c)\) for the shape factor: \(c = 2gH/v^2 - 1\). For 4.40 m/s: \(c = 0.83\); for 4.70 m/s: \(c = 0.60\). Candidates: thin ring \(c = 1\) (no), thick ring with inner radius \(R/2\): \(c = \tfrac12(1 + \tfrac14) = 0.625\) (yes), solid cylinder 0.5 (no), solid sphere 0.4 (no), thin spherical shell \(\tfrac23 = 0.67\) (yes). Mass and radius are not needed.</p>
+<p class="answer">The thick ring or the hollow sphere</p></div>
 <p><b>With forces.</b> Static friction \(f\) acts up the slope at the contact point. Translation: \(Mg\sin\theta - f = Ma\). Rotation about the centre: \(fR = I_\text{cm}\alpha = I_\text{cm}a/R\). Together: \(a = g\sin\theta/(1 + c)\) and \(f = \dfrac{c}{1+c}Mg\sin\theta\). Friction is needed to make the body spin; on a frictionless slope it would slide without turning.</p>
 <div class="example"><p class="h">Exam type: block pulling a rolling cylinder up a slope (training exam, Q11)</p>
 <p>A 1.00 kg block hangs on a rope that runs over a massless pulley to the axle of a solid cylinder (also 1.00 kg, \(r = 8\) cm) on a 30° slope. Released from rest; speed after the block has fallen \(d = 10\) cm? Energy: the block loses \(mgd\), the cylinder gains \(mgd\sin30°\), net \(\tfrac12mgd\). Kinetic: block \(\tfrac12mv^2\), rolling cylinder \(\tfrac12(1 + \tfrac12)mv^2 = \tfrac34mv^2\); total \(\tfrac54mv^2\). \(v = \sqrt{2gd/5} = \sqrt{2\cdot9.82\cdot0.10/5}\).</p>
 <p class="answer">v = 0.63 m/s (option C); the radius cancels</p></div>
+<h3 id="rot-force-point">Where the force acts on a rolling body</h3>
+<p>For a body that rolls without slipping, write N2 for the centre of mass and \(\tau = I\alpha\) about the centre, with an unknown static friction \(f\) at the contact point, and use \(a = R\alpha\). The answer depends on <b>where</b> the force acts.</p>
+<div class="example long"><p class="h">Example: cylinder pulled at the axle or at the top (problem set ch. 10, P5)</p>
+<p>A solid cylinder (\(M\), \(R\), \(I = \tfrac12MR^2\)) on a rough floor is pulled horizontally by \(F\) from rest.</p>
+<p><b>At the axle.</b> \(F - f = Ma\) and \(fR = \tfrac12MR^2\cdot a/R\), so \(f = \tfrac12Ma\) (backwards) and \(a = \dfrac{2F}{3M}\). Energy gives the same: \(F\) acts at the centre, which moves \(L\): \(FL = \tfrac12(1 + \tfrac12)Mv^2\), so \(v = \sqrt{4FL/(3M)}\) and \(\omega = v/R\).</p>
+<p><b>At the top.</b> Now \(F\) also has a torque: \(F + f = Ma\) and \((F - f)R = \tfrac12MRa\). Adding: \(2F = \tfrac32Ma\), so \(a = \dfrac{4F}{3M}\), twice as much, and \(f = F/3\) points <b>forwards</b>. With energy: the top of a rolling wheel moves twice as fast as the centre, so the force acts over \(2L\): \(2FL = \tfrac34Mv^2\).</p>
+<p class="answer">At the axle: ω = (1/R)√(4FL/(3M)); at the top: ω = (1/R)√(8FL/(3M))</p></div>
+<div class="example long"><p class="h">Example: paint roller pushed up a wall (problem set ch. 11, P4)</p>
+<p>A rod pushes the axle of the roller (solid cylinder, \(m\), \(R\)) with \(F\) at angle \(\theta\) above the horizontal, against a vertical wall; it rolls up without slipping. Forces: \(F\) at the axle, \(mg\), the wall's normal force \(n\) and static friction \(f\) at the contact point. Only \(f\) has a torque about the axle.</p>
+<p>Horizontal: \(n = F\cos\theta\). Rotation: the roller must spin up the way it rolls, and only friction can do it, so friction points <b>down</b> with \(fR = \tfrac12mR^2\cdot a/R\), i.e. \(f = \tfrac12ma\). Vertical: \(F\sin\theta - mg - \tfrac12ma = ma\).</p>
+<div class="formula">\[ a = \frac{2(F\sin\theta - mg)}{3m}, \qquad f = \frac{F\sin\theta - mg}{3} \le \mu_sF\cos\theta \;\Rightarrow\; \mu_s \ge \frac{F\sin\theta - mg}{3F\cos\theta} \]</div>
+<p class="answer">a = 2(F sin θ − mg)/(3m); no slipping if μₛ ≥ (F sin θ − mg)/(3F cos θ)</p></div>
 <h3 id="rot-sliding">Sliding before rolling: the bowling ball</h3>
 <p>The rolling condition \(v = R\omega\) is <b>not</b> automatic. A bowling ball thrown with speed \(v_0\) and no spin slides at first: the contact point moves forward relative to the lane, so <b>kinetic friction</b> \(f = \mu_kMg\) acts backwards. It does two things at once: it slows the centre of mass down (\(a = -\mu_kg\)) and its torque \(fR\) spins the ball up (\(\alpha = fR/I_\text{cm} = \tfrac52\mu_kg/R\) for a solid sphere). Sliding stops when \(v = R\omega\):</p>
 <div class="formula">\[ v_0 - \mu_kgt = \tfrac52\mu_kg\,t \;\Rightarrow\; t = \frac{2v_0}{7\mu_kg}, \qquad v_\text{roll} = \tfrac57v_0 \]</div>
@@ -268,6 +311,17 @@
 <p>d) Swinging up, energy is conserved. The person rises \(h\) and the rod's centre of mass (in its middle) rises \(h/2\): \(\tfrac12\big(\tfrac13M + m\big)l^2\omega_0^2 = mgh + Mg\tfrac h2\), so \(h = \dfrac{(\tfrac13M + m)\,l^2\omega_0^2}{(2m + M)\,g}\).</p>
 <p>Numbers: \(m = 60\) kg, \(v_0 = 3.0\) m/s, \(H = 2.0\) m, \(M = 30\) kg, \(l = 4.0\) m: \(v = 6.95\) m/s, \(L = 720\) kg·m²/s, \(I = 1120\) kg·m², \(\omega_0 = 0.643\) rad/s, \(h = 0.31\) m.</p>
 <p class="answer">ω₀ = 3mv₀/((M+3m)l) = 0.643 rad/s; h = 0.31 m</p></div>
+<h3 id="rot-catch">A falling rod that hits or catches something</h3>
+<p>Same two stages as the grabbing person above: energy until the impact, angular momentum about the pivot across the impact, energy again afterwards. A body that moves without rotating has angular momentum \(\sum m_iv_ir_{\perp,i}\) about a point; for a rod falling flat with speed \(v\), measured about one of its ends, that is \(Mv\cdot\tfrac{L}{2}\) (the whole mass at the centre of mass).</p>
+<div class="example"><p class="h">Example: falling rod hits a block (problem set ch. 11, P5)</p>
+<p>A rod (\(6m\), length \(L\), pivot at one end) is released from horizontal and, when vertical, sticks to a small block \(m\) at its tip. Before: \(I_1 = \tfrac13\cdot6mL^2 = 2mL^2\) and \(\omega_1 = \sqrt{3g/L}\) (see <a href="#rot-falling-rod">the falling rod</a>). Across the impact: \(2mL^2\omega_1 = (2mL^2 + mL^2)\omega_2\).</p>
+<p class="answer">ω₁ = √(3g/L), ω₂ = ⅔ω₁</p></div>
+<div class="example long"><p class="h">Example: gymnast catching a bar (problem set ch. 11, P6)</p>
+<p>A gymnast (a rod of mass \(M\), length \(L\)) falls flat, without rotating, a height \(h\) and catches a bar with the hands at one end. Speed at the catch: \(v = \sqrt{2gh}\).</p>
+<p>a) Angular momentum about the bar just before: \(Mv\,L/2\). Just after: \(\tfrac13ML^2\omega\). So \(\omega = \dfrac{3v}{2L} = \dfrac{3\sqrt{2gh}}{2L}\).</p>
+<p>b) To end in a handstand at rest, the centre of mass must rise \(L/2\) above the bar: \(\tfrac12\cdot\tfrac13ML^2\omega^2 = Mg\tfrac L2\). Inserting \(\omega\): \(\tfrac38Mv^2 = \tfrac12MgL\), so \(v^2 = \tfrac43gL = 2gh\).</p>
+<p class="answer">ω = 3√(2gh)/(2L); h = 2L/3</p></div>
+<div class="note"><p>Do not use energy across the catch: a quarter of the kinetic energy is lost there (\(\tfrac38Mv^2\) remains of \(\tfrac12Mv^2\)).</p></div>
 
 <h2 id="rot-summary">Summary: translation and rotation side by side</h2>
 <table>

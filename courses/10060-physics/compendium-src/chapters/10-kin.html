@@ -108,6 +108,24 @@
 <p>\(d = \tfrac12 \cdot T \cdot \tfrac{2aT}{3} = \tfrac{aT^2}{3}.\)</p>
 <p class="answer">d = aT²/3</p></div>
 <div class="tip"><p>For several phases, sketch the v–t graph. Distances are areas of simple triangles and rectangles, which is usually quicker than using the equations phase by phase.</p></div>
+<div class="example"><p class="h">Example: fastest trip with a speed limit (problem set ch. 3, P9)</p>
+<p>A RC car must cover 500 m, starting and ending at rest. It accelerates at 1.00 m/s², brakes at 2.00 m/s², and its top speed is 10 m/s. The v–t graph is a trapezoid: speeding up takes \(10/1.00 = 10\) s (50 m, the triangle area), braking takes \(10/2.00 = 5\) s (25 m). The remaining \(500 - 75 = 425\) m are driven at 10 m/s, which takes 42.5 s.</p>
+<p class="answer">t = 10 + 42.5 + 5 = 57.5 s</p></div>
+
+<h3 id="kin-oncoming">Two cars braking towards each other; reaction time</h3>
+<p>When two cars drive towards each other and both brake, each one stops after its own braking distance \(v_0^2/(2a)\). They do not crash if the <b>sum</b> of the two stopping distances is less than the gap; then the distance left between them is the gap minus the sum. If they do crash, find the time when the positions are equal (each car's \(x(t)\) in one coordinate system), and check that both are still moving at that time. With a reaction time \(t_r\), the car first drives \(v_0t_r\) at full speed, and only the rest of the distance is braking:</p>
+<div class="formula">\[ d_\text{stop} = v_0t_r + \frac{v_0^2}{2a}, \qquad v^2 = v_0^2 - 2a\,(D - v_0t_r)\ \text{ when it reaches an obstacle at distance } D \]</div>
+<div class="example"><p class="h">Example: two cars 100 m apart (problem set ch. 3, P4 and P5)</p>
+<p>Both drive at 50.0 km/h = 13.89 m/s and brake at 5.00 m/s² when 100 m apart. Each stops after \(13.89^2/(2\cdot5.00) = 19.3\) m and \(13.89/5.00 = 2.78\) s. Together 38.6 m &lt; 100 m, so they stop \(100 - 38.6 = 61.4\) m apart.</p>
+<p>Same idea at 88 km/h = 24.4 m/s with 8 m/s², 85 m apart: \(2\cdot24.4^2/16 = 74.7\) m &lt; 85 m, so no crash; they stop 10.3 m apart.</p>
+<p class="answer">61.4 m apart after 2.78 s; (88 km/h case) 10.3 m apart</p></div>
+<div class="example"><p class="h">Example: pedestrian 60 m ahead (problem set ch. 3, P6)</p>
+<p>95 km/h = 26.4 m/s, reaction time 1.5 s, braking 8.0 m/s². During the reaction the car drives \(26.4\cdot1.5 = 39.6\) m, so only \(60 - 39.6 = 20.4\) m are left for braking. Speed at the pedestrian: \(v = \sqrt{26.4^2 - 2\cdot8.0\cdot20.4} = 19.2\) m/s.</p>
+<p class="answer">v ≈ 69 km/h when it reaches the pedestrian</p></div>
+<div class="example"><p class="h">Example: the same acceleration, started later (problem set ch. 3, P8)</p>
+<p>Car 1 starts at \(t = 0\), car 2 at \(t = T/2\), both with acceleration \(a\). At \(t = T\): \(x_1 = \tfrac12aT^2\) and \(x_2 = \tfrac12a(T/2)^2 = \tfrac18aT^2\).</p>
+<p class="answer">L = x₁ − x₂ = 3aT²/8</p></div>
+<div class="note"><p>Same acceleration does not mean constant distance: car 1 is always faster by \(a\cdot T/2\), so the gap keeps growing.</p></div>
 
 <h2 id="kin-free-fall">Free fall and vertical throws</h2>
 <p>Near the Earth's surface every object in free fall (frit fald, only gravity acting, no air resistance) has the same constant acceleration \(g \approx 9.82\ \text{m/s}^2\), pointing straight down. This is just the constant-acceleration case with \(a = \pm g\). The sign depends on the axis you choose:</p>
@@ -136,6 +154,14 @@
 <p class="answer">After 2.0 s, at 80.4 m</p></div>
 <div class="tip"><p>When two objects both fall freely, gravity drops out of their relative motion. Seen from one ball, the other moves in a straight line at constant velocity.</p></div>
 
+<h3 id="kin-hang">Hang time and bounces</h3>
+<p>Why does a jumper seem to hang in the air at the top? Take a vertical jump to height \(h\). Measured from the top, the fall is \(y = \tfrac12gt^2\), so the time to fall from the top to height \(h/2\) is \(\sqrt{h/g}\), while the whole way down takes \(\sqrt{2h/g}\). By symmetry the same holds on the way up, so the fraction of the flight spent in the upper half is</p>
+<div class="formula">\[ \frac{\sqrt{h/g}}{\sqrt{2h/g}} = \frac{1}{\sqrt2} \approx 0.71 \]</div>
+<p>The jumper spends 71 % of the time in the top half of the jump, because the speed is smallest there.</p>
+<div class="example"><p class="h">Example: ball thrown down onto the floor (problem set ch. 3, P10)</p>
+<p>A ball is thrown straight down at \(v_0\) from height \(h_0\), bounces without losing energy and rises to \(h_1\). It leaves the floor with the speed it arrived with, \(v^2 = v_0^2 + 2gh_0\), and rises \(h_1 = v^2/(2g)\). So \(2gh_1 = v_0^2 + 2gh_0\).</p>
+<p class="answer">v₀ = √(2g(h₁ − h₀))</p></div>
+
 <h2 id="kin-varying-acc">Motion with varying acceleration</h2>
 <p>When the acceleration is not constant, the four equations above do <strong>not</strong> hold. Go back to the definitions and integrate:</p>
 <div class="formula">\[ v(t) = v_0 + \int_0^t a(t')\,dt' \qquad x(t) = x_0 + \int_0^t v(t')\,dt' \]</div>
@@ -152,6 +178,20 @@
 <p>\(v(t) = 10 + \int_0^t (2.0 - 0.10t')\,dt' = 10 + 2.0t - 0.05t^2\).</p>
 <p>The velocity is largest when \(a = 0\), at \(t = 20\) s: \(v = 10 + 40 - 20 = 30\) m/s, after which it decreases. This is the parabola on the slide. Integrating once more gives \(x(t) = 10t + t^2 - \tfrac{0.05}{3}t^3\) (with \(x_0 = 0\)); for example \(x(30\ \text{s}) = 750\) m.</p>
 <p class="answer">v(t) = 10 + 2.0t − 0.05t² m/s, maximum 30 m/s at t = 20 s</p></div>
+
+<h3 id="kin-tunnel">Acceleration that depends on position: the tunnel through the Earth</h3>
+<p>When \(a\) is given as a function of \(x\), the chain rule turns the time derivative into a position derivative:</p>
+<div class="formula">\[ a = \frac{dv}{dt} = \frac{dv}{dx}\frac{dx}{dt} = v\frac{dv}{dx} \quad\Longrightarrow\quad a\,dx = v\,dv \quad\Longrightarrow\quad \int_{x_0}^{x}a(x)\,dx = \tfrac12v^2 - \tfrac12v_0^2 \]</div>
+<p>Integrate each side with its own limits (positions on the left, speeds on the right). This is the work–energy theorem per unit mass.</p>
+<div class="example long"><p class="h">Example: a stone dropped into a tunnel from pole to pole (problem set ch. 3, P12; simulation problem 1)</p>
+<p>A tunnel runs through the centre of the Earth (\(R = 6370\) km). The x-axis goes along the tunnel with \(x = 0\) at the centre and \(x = R\) at the North Pole, where the stone is dropped from rest.</p>
+<p>a) If gravity were constant \(g\) all the way: \(v^2 = 2gR\), so \(v = \sqrt{2\cdot9.82\cdot6.37\cdot10^6} = 11.2\) km/s at the centre.</p>
+<p>b) Inside the Earth the acceleration falls linearly to zero at the centre (<a href="#grav-inside">gravity inside a planet</a>): \(a = -\dfrac{g}{R}x\). Then</p>
+<p>\(\displaystyle\int_R^0 -\frac gRx\,dx = \tfrac12v^2 - 0 \;\Rightarrow\; \frac{g}{2R}R^2 = \tfrac12v^2 \;\Rightarrow\; v = \sqrt{gR} = 7.91\) km/s,</p>
+<p>a factor \(\sqrt2\) less than with constant \(g\), and exactly the speed of a satellite in a low circular orbit.</p>
+<p>c) Time: \(\ddot x = -(g/R)x\) is the spring equation with \(\omega = \sqrt{g/R}\), so \(x = R\cos(\omega t)\). The stone reaches the centre after a quarter period, \(\tfrac{\pi}{2}\sqrt{R/g} = 1265\) s = 21.1 min, and is back at the North Pole after a full period, \(2\pi\sqrt{R/g} = 84.3\) min. A simulation with <code>solve_ivp</code> (see <a href="#eom-solve-ivp">equations of motion</a>) gives the same.</p>
+<p>d) With quadratic air resistance \(-\alpha|v|v\) added, the amplitude shrinks every swing. In a phase plot (\(v\) against \(x\)) the closed ellipse of the frictionless motion becomes an inward spiral that ends at \(x = 0\), \(v = 0\).</p>
+<p class="answer">v = √(gR) = 7.91 km/s at the centre (11.2 km/s with constant g); 21.1 min to the centre, 84.3 min back</p></div>
 
 <h3 id="kin-ball-race">Which ball arrives first?</h3>
 <p>Lecture 1 opens and closes with a race: two balls start together with the same speed; ball 1 rolls on a straight horizontal track, ball 2 on a track that dips down and comes back up to the same height. Ball 2 arrives first. In the dip it goes faster (it gains speed on the way down and loses it again on the way up), so its average horizontal speed is higher, and the slightly longer path does not make up for that. Both end with the same speed (energy conservation), but ball 2 got there sooner. The point: the time depends on the whole \(v(t)\), i.e. on the integral \(\int v\,dt\), not just on the start and end speeds.</p>
@@ -208,6 +248,38 @@
 <h3 id="kin-ramp">Concept: motorcycle jump</h3>
 <p>A motorcycle leaves a ramp at 30° and lands on a lower ramp 20 m away and 3 m lower. Which graph shows \(v_y(t)\) in the air? \(v_y\) starts positive (the jump goes upward), falls linearly with slope \(-g\), crosses zero at the top and continues negative until landing: a straight, falling line that crosses the t-axis. (To land there the launch speed must be \(v_0 = 13.4\) m/s; the flight takes 1.72 s.)</p>
 
+<h3 id="kin-proj-more">More projectile set-ups (problem sets ch. 4, 7 and 8)</h3>
+<p>Most projectile tasks are one of a few patterns. Write \(x(t)\) and \(y(t)\) with the launch point as origin and turn each sentence of the text into one equation:</p>
+<table>
+<tr><th>The text says</th><th>Equation</th></tr>
+<tr><td>"just clears" a point \((x_P, y_P)\) (a wall, a net, a step corner)</td><td>the path passes through it: \(y_P = x_P\tan\theta_0 - \dfrac{gx_P^2}{2v_0^2\cos^2\theta_0}\)</td></tr>
+<tr><td>"just touches the ceiling", "reaches height \(H\)"</td><td>\(v_{0y}^2 = 2gH\) (top of the path)</td></tr>
+<tr><td>"thrown horizontally"</td><td>\(v_{0y} = 0\), fall time \(\sqrt{2h/g}\)</td></tr>
+<tr><td>"lands \(h\) below the launch"</td><td>\(y = -h\) at the landing time (take the positive root)</td></tr>
+<tr><td>"with the smallest possible speed" over a distance \(L\) (same height)</td><td>\(\theta_0 = 45°\), \(v_0 = \sqrt{gL}\); it also arrives with \(\sqrt{gL}\)</td></tr>
+</table>
+<div class="example"><p class="h">Example: launch speed from range, angle and height (problem set ch. 7, P7: shot put)</p>
+<p>The shot leaves the hand \(h = 2.2\) m above the ground at 43° and lands \(L = 20\) m away. Insert the landing point \((L, -h)\) in the path equation and solve for \(v_0\):</p>
+<div class="formula">\[ v_0 = \sqrt{\frac{gL^2}{2\cos^2\theta_0\,(L\tan\theta_0 + h)}} = \sqrt{\frac{9.82\cdot20^2}{2\cos^243°\,(20\tan43° + 2.2)}} = 13.3\ \text{m/s} \]</div>
+<p>The work done on the 7.0 kg shot (picked up from the ground) is \(\tfrac12mv_0^2 + mgh = 616 + 151 = 767\) J.</p>
+<p class="answer">v₀ = 13.3 m/s; W ≈ 0.77 kJ</p></div>
+<div class="example"><p class="h">Example: free kick over the wall and into the goal (problem set ch. 4, P10)</p>
+<p>Kick at 15°, wall 2.0 m high at 10.0 m, goal (2.44 m high) at 30.0 m. From the path equation, the speed needed to pass through \((x, y)\) is \(v_0 = \sqrt{\dfrac{gx^2}{2\cos^2\theta_0\,(x\tan\theta_0 - y)}}\).</p>
+<p>Just over the wall \((10, 2.0)\): \(v_0 = 27.8\) m/s. At the goal line: under the bar \((30, 2.44)\) needs \(v_0 \le 29.1\) m/s; landing exactly on the goal line \((30, 0)\) needs 24.3 m/s, but that ball hits the wall.</p>
+<p class="answer">27.8 m/s ≤ v₀ ≤ 29.1 m/s</p></div>
+<div class="example"><p class="h">Example: hitting a picture below the ceiling (problem set ch. 4, P5)</p>
+<p>Launch and target at the same height, ceiling 0.30 m above, room 10 m long. Top of the path at 0.30 m: \(v_{0y} = \sqrt{2\cdot9.82\cdot0.30} = 2.43\) m/s, flight time \(2v_{0y}/g = 0.494\) s, so \(v_{0x} = 10/0.494 = 20.2\) m/s.</p>
+<p class="answer">v₀ = 20.4 m/s at 6.8° above horizontal, flight 0.49 s</p></div>
+<div class="example"><p class="h">Example: diver from a 3 m board (problem set ch. 4, P6)</p>
+<p>Top 2.5 m above the board: \(v_{0y} = \sqrt{2g\cdot2.5} = 7.01\) m/s, 0.714 s up. Then a free fall of \(2.5 + 3.0 = 5.5\) m: \(\sqrt{2\cdot5.5/g} = 1.058\) s. Total 1.77 s, so \(v_{0x} = 2.8/1.77 = 1.58\) m/s.</p>
+<p class="answer">v₀x = 1.58 m/s, v₀y = 7.01 m/s, 77° above horizontal, 1.77 s in the air</p></div>
+<div class="example"><p class="h">Example: sled off a horizontal ramp (problem set ch. 8, P3)</p>
+<p>10 m/s horizontally from a 3 m high ramp: fall time \(\sqrt{2\cdot3/9.82} = 0.782\) s, distance \(10\cdot0.782\).</p>
+<p class="answer">x = 7.8 m</p></div>
+<div class="example"><p class="h">Example: cannon in a moving shopping cart (problem set ch. 4, P7)</p>
+<p>The cart moves at constant \(v\); the cannon shoots straight up <b>relative to the cart</b> with speed \(v\). Horizontally the projectile keeps the cart's speed, so it lands back in the cannon. Flight time \(2v/g\), so the cart moves \(L = v\cdot2v/g\).</p>
+<p class="answer">v = √(gL/2)</p></div>
+
 <h2 id="kin-circ">Circular motion</h2>
 <p>An object moving in a circle of radius \(r\) always changes direction, so it always accelerates, even at constant speed. The velocity is tangent to the circle, with size</p>
 <div class="formula">\[ v = \frac{2\pi r}{T} = r\omega, \qquad \omega = \frac{2\pi}{T} = 2\pi f \]</div>
@@ -228,6 +300,16 @@
 <div class="example"><p class="h">Example: centrifuge radius (exam June 2025, Q7)</p>
 <p>A centrifuge spins at 10 000 rpm and the rim acceleration is 8500 g. Find the radius. \(\omega = 2\pi\cdot10000/60 = 1047\) rad/s, \(a = 8500\cdot9.82 = 8.35\cdot10^4\) m/s², and from \(a = \omega^2 r\): \(r = a/\omega^2 = 8.35\cdot10^4/1047^2 = 0.0761\) m.</p>
 <p class="answer">r = 7.6 cm</p></div>
+
+<h3 id="kin-circ-speedup">Speeding up on a circle: tangential and radial together</h3>
+<p>A car starts from rest on a circular track of radius \(R\) with constant tangential acceleration \(a_0\). Along the track it is ordinary 1D motion with the arc length \(s\): \(v = a_0t\) and \(v^2 = 2a_0s\). The radial part grows with the speed:</p>
+<div class="formula">\[ a_\text{rad} = \frac{v^2}{R} = \frac{2a_0s}{R}, \qquad a = \sqrt{a_0^2 + a_\text{rad}^2} \]</div>
+<div class="example"><p class="h">Example: one lap from rest (problem set ch. 4, P11)</p>
+<p>After one lap \(s = 2\pi R\), so \(a_\text{rad} = 2a_0\cdot2\pi R/R = 4\pi a_0\) (the radius cancels) and \(a = a_0\sqrt{1 + 16\pi^2} = 12.6\,a_0\), almost all radial.</p>
+<p class="answer">a = a₀√(1 + 16π²) ≈ 12.6 a₀</p></div>
+<div class="example"><p class="h">Example: standing on the equator (problem set ch. 4, P3)</p>
+<p>The Earth turns once in a day (86 400 s; strictly the sidereal day 86 164 s): \(a = \omega^2R = (2\pi/86\,400)^2\cdot6.37\cdot10^6 = 0.034\) m/s², 0.3 % of \(g\). You would be weightless if \(\omega^2R = g\), i.e. with a period \(T = 2\pi\sqrt{R/g} = 84\) min, the period of a low orbit.</p>
+<p class="answer">a = 0.034 m/s²; weightless at T ≈ 84 min</p></div>
 
 <h2 id="kin-relative">Relative motion</h2>
 <p>Velocities depend on who measures them. If \(P\) moves with velocity \(\vec v_{P/S'}\) relative to frame \(S'\), and \(S'\) moves with \(\vec v_{S'/S}\) relative to frame \(S\), then (Galilean transformation):</p>

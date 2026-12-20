@@ -77,6 +77,9 @@
 <p>The ISS orbits 400 km above the surface: \(r = 6.37\cdot10^{6} + 4.00\cdot10^{5} = 6.77\cdot10^{6}\) m.</p>
 <p>\(v = \sqrt{GM_\oplus/r} = 7.67\cdot10^{3}\) m/s, \(T = 2\pi\sqrt{r^3/GM_\oplus} = 5.55\cdot10^{3}\) s ≈ 92 min.</p>
 <p class="answer">v = 7.67 km/s, T = 5.55·10³ s (just over 90 minutes)</p></div>
+<div class="example"><p class="h">Example: check the ISS right now (problem set gravitation, ISS)</p>
+<p>A live tracker shows \(h = 427.63\) km, \(v = 7.65\) km/s, \(T = 93\) min. From the altitude alone: \(r = 6.37\cdot10^6 + 4.2763\cdot10^5 = 6.798\cdot10^6\) m, \(v = \sqrt{GM_\oplus/r} = 7.65\) km/s, \(T = 2\pi r/v = 5.58\cdot10^3\) s.</p>
+<p class="answer">v = 7.65 km/s and T = 93.0 min, matching the tracker</p></div>
 
 <h3 id="grav-period">Finding the orbit radius from the period</h3>
 <p>Square the period formula and solve for \(r\):</p>
@@ -113,6 +116,39 @@
 <p>A satellite's elliptical orbit is shown with the velocity arrows at six times, and five candidate points A–E: the centre C, two points B and D on the long axis, and A and E on the short axis.</p>
 <p>By the 1st law the Earth is in a focus, which lies on the long axis, so B or D. By the 2nd law the satellite moves fastest nearest the Earth: pick the focus at the end where the velocity arrows are longest.</p>
 <p class="answer">The Earth is in the focus nearest the part of the orbit where the satellite moves fastest.</p></div>
+
+<h2 id="grav-orbit-energy">Orbital energy, elliptical orbits and angular momentum</h2>
+<p>For anything moving under gravity from one central body, <b>two</b> quantities are conserved: the mechanical energy (gravity is conservative) and the angular momentum about the centre of the planet (gravity points along \(\vec r\), so it has no torque; see <a href="#grav-kepler2">Kepler's 2nd law</a>):</p>
+<div class="formula">\[ \tfrac12mv_1^2 - \frac{GMm}{r_1} = \tfrac12mv_2^2 - \frac{GMm}{r_2}, \qquad m\,v_1r_{\perp1} = m\,v_2r_{\perp2} \]</div>
+<p>\(r_\perp = r\sin\phi\) is the distance from the centre to the line of the velocity (the lever arm). At the closest and farthest points of an ellipse (perigee and apogee) the velocity is perpendicular to \(\vec r\), so there simply \(v_pr_p = v_ar_a\). Two equations, so two unknowns can be found.</p>
+<p>Useful results (with \(a\) the semi-major axis, \(a = (r_p + r_a)/2\)):</p>
+<div class="formula">\[ \text{circular: } K = \frac{GMm}{2r} = -\tfrac12U, \quad E = -\frac{GMm}{2r}; \qquad \text{ellipse: } E = -\frac{GMm}{2a}, \quad v_p = \sqrt{\frac{2GM\,r_a}{r_p(r_p + r_a)}} \]</div>
+<p>\(E &lt; 0\): bound (circle or ellipse). \(E = 0\): just escapes (parabola). \(E &gt; 0\): escapes with speed to spare (hyperbola).</p>
+<div class="example"><p class="h">Example: launched tangentially, reaching 2R (problem set gravitation, elliptic orbit)</p>
+<p>An object leaves the surface (\(r = R\)) horizontally with \(v_1\) and reaches the far side of its ellipse at B, a distance \(3R\) from the launch point, i.e. \(r = 2R\) from the centre. At both points the velocity is perpendicular to \(\vec r\): \(v_1R = v_2\cdot2R\).</p>
+<p>Energy then fixes the launch speed: \(\tfrac12v_1^2 - \dfrac{GM}{R} = \tfrac18v_1^2 - \dfrac{GM}{2R}\), so \(v_1 = \sqrt{\dfrac{4GM}{3R}} = 9.13\) km/s for the Earth (between the orbit speed 7.91 km/s and the escape speed 11.2 km/s, as it must be).</p>
+<p class="answer">v₂ = v₁/2</p></div>
+<div class="example long"><p class="h">Example: an object that just grazes the Earth (problem set gravitation, energy and angular momentum)</p>
+<p>Far away, an object moves with \(v_1\) along a straight line that passes \(3R\) from the Earth's centre. It is pulled in and hits the surface tangentially with \(v_2\). Far away \(r_\perp = 3R\) and \(U \approx 0\); at the surface \(r_\perp = R\).</p>
+<p>Angular momentum: \(v_1\cdot3R = v_2R\), so \(v_2 = 3v_1\). Energy: \(\tfrac12v_1^2 = \tfrac12v_2^2 - \dfrac{GM}{R} = \tfrac92v_1^2 - \dfrac{GM}{R}\), so \(4v_1^2 = GM/R\).</p>
+<p class="answer">v₁ = ½√(GM/R) = 3.95 km/s, v₂ = 3v₁ = 11.9 km/s</p></div>
+<div class="note"><p>Do not use \(L = mvr\) with the full distance when the velocity is not perpendicular to \(\vec r\). Far away the distance is huge, but the lever arm is only \(3R\).</p></div>
+
+<h3 id="grav-two-bodies">Escape from between two bodies</h3>
+<p>Potential energies from several masses add (they are scalars, like electric potentials). An object at distances \(r_1\) and \(r_2\) from masses \(M_1\) and \(M_2\) has \(U = -\dfrac{GM_1m}{r_1} - \dfrac{GM_2m}{r_2}\). To escape from both (reach infinity with \(v = 0\)), \(\tfrac12mv_e^2 + U = 0\):</p>
+<div class="formula">\[ v_e = \sqrt{2G\left(\frac{M_1}{r_1} + \frac{M_2}{r_2}\right)} \]</div>
+<p>The direction does not matter (energy is a scalar), as long as the object does not hit one of the bodies on the way. The speeds do <b>not</b> add: \(v_e^2 = v_{e1}^2 + v_{e2}^2\).</p>
+
+<h3 id="grav-inside">Gravity inside a planet</h3>
+<p>Inside a uniform spherical planet only the mass closer to the centre than you pulls on you (the shell outside cancels). That mass is \(M(r/R)^3\), so</p>
+<div class="formula">\[ g(r) = \frac{GM(r/R)^3}{r^2} = \frac{GM}{R^3}\,r = g\,\frac{r}{R} \qquad (r \le R) \]</div>
+<p>The pull grows linearly from zero at the centre to \(g\) at the surface, and then falls as \(1/r^2\) outside. A body in a tunnel through the centre therefore feels a spring-like force and oscillates with \(T = 2\pi\sqrt{R/g} = 84\) min, the same as the period of a low circular orbit; see <a href="#kin-tunnel">the tunnel through the Earth</a>.</p>
+
+<h3 id="grav-dimless">Simulating an orbit in dimensionless form</h3>
+<p>The equations of motion of a satellite, \(m\ddot{\vec r} = -GMm\,\vec r/r^3\), become free of constants with the natural scales length \(R\), time \(\sqrt{R^3/GM}\) and speed \(\sqrt{GM/R}\) (see <a href="#exp-scales">natural scales</a>). With \(X = x/R\), \(T = t/\sqrt{R^3/GM}\) and \(V = v/\sqrt{GM/R}\):</p>
+<div class="formula">\[ \frac{dV_X}{dT} = -\frac{X}{(X^2 + Y^2)^{3/2}}, \qquad \frac{dV_Y}{dT} = -\frac{Y}{(X^2 + Y^2)^{3/2}}, \qquad E = \tfrac12V^2 - \frac{1}{\sqrt{X^2 + Y^2}} \]</div>
+<p>For the Earth the units are 6370 km, 806 s and 7.91 km/s. At distance \(X\) a circular orbit needs \(V = 1/\sqrt X\) and escape needs \(V \ge \sqrt{2/X}\). Starting at \(X = 2\): circular for \(V_Y = 0.707\); \(V_Y = 1\) gives \(E = 0\), exactly the escape limit (a parabola), so any \(V_Y \ge 1\) escapes and anything below 1 gives a closed ellipse.</p>
+<div class="tip"><p>In a simulation, check the energy \(E\) along the computed orbit: it must stay constant. If it drifts, reduce the step size (<code>max_step</code> or <code>rtol</code> in <code>solve_ivp</code>).</p></div>
 
 <h2 id="grav-einstein">Beyond Newton: black holes</h2>
 <p>Newton's theory works for everyday speeds and fields. Einstein's general theory of relativity describes gravity as curved space-time and is needed for very strong fields. One of its predictions is the black hole (<i>sort hul</i>): nothing inside the Schwarzschild radius ever gets out.</p>

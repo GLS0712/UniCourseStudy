@@ -337,6 +337,43 @@ def schwarzschild_radius(M, G=G, c=c):
     return R_S
 
 
+# %% Coming in from far away; between two planets   [compendium: grav-energy, grav-kepler2, grav-escape]
+def flyby_speeds(M, b, r):
+    """Body coming from far away on a straight line a distance b from the centre, reaching distance r
+    where its velocity is tangential (e.g. it just grazes the surface).
+
+    Formula: angular momentum: v1 b = v2 r;  energy (U = 0 far away): v1^2/2 = v2^2/2 - G M/r
+             =>  v1^2 = 2 G M r / (b^2 - r^2),   v2 = v1 b / r
+    M central mass (kg), b distance of the far-away path from the centre (m), r closest distance (m)
+    Returns (v1 far away, v2 at r) (m/s).
+    Example: flyby_speeds(M_earth, 3 * R_earth, R_earth)   # -> (3.95e3 m/s, 1.19e4 m/s)
+    """
+    v1 = np.sqrt(2 * G * M * r / (b**2 - r**2))
+    return v1, v1 * b / r
+
+
+def escape_speed_between_planets(M1, r1, M2, r2):
+    """Escape speed from a point at distance r1 from planet 1 and r2 from planet 2 (both pull on it).
+
+    Formula: (1/2) v^2 - G M1/r1 - G M2/r2 = 0  =>  v_e = sqrt(2 G (M1/r1 + M2/r2))
+    M1, M2 masses (kg), r1, r2 distances from their centres (m)
+    Returns v_e (m/s).
+    Example: escape_speed_between_planets(M_earth, 3.0e8, M_moon, 0.844e8)   # -> 1.67e3 m/s
+    """
+    return np.sqrt(2 * G * (M1 / r1 + M2 / r2))
+
+
+def zero_gravity_point(M1, M2, d):
+    """Point on the line between two bodies where their gravity cancels.
+
+    Formula: G M1/x^2 = G M2/(d - x)^2  =>  x = d / (1 + sqrt(M2/M1))   (from body 1)
+    M1, M2 masses (kg), d distance between the centres (m)
+    Returns x from body 1 (m).
+    Example: zero_gravity_point(M_earth, M_moon, 3.84e8)   # -> 3.46e8 m
+    """
+    return d / (1 + np.sqrt(M2 / M1))
+
+
 if __name__ == "__main__":
     print('--- Lecture 6 (fall): g on the Earth ---')
     print(f'g = {surface_gravity(M_earth, R_earth):.2f} m/s^2   (compendium: 9.81 with G = 6.67e-11; course uses 9.82)')
@@ -374,3 +411,17 @@ if __name__ == "__main__":
 
     print('\n--- Symbolic energy conservation ---')
     gravity_energy_symbolic()
+
+    print('\n--- Problems in Gravitation: ISS at h = 427.63 km ---')
+    r_iss = R_earth + 427.63e3
+    v_iss = np.sqrt(G * M_earth / r_iss)
+    print(f'v = {v_iss:.0f} m/s, T = {2 * np.pi * r_iss / v_iss / 60:.1f} min   (web page: 7.65 km/s, 93 min)')
+
+    print('\n--- Problems in Gravitation: straight path 3R above the centre, hits the Earth tangentially ---')
+    v1, v2 = flyby_speeds(M_earth, 3 * R_earth, R_earth)
+    print(f'v1 = sqrt(GM/(4R)) = {v1:.0f} m/s, v2 = 3 v1 = {v2:.0f} m/s')
+
+    print('\n--- Problems in Gravitation: escape speed from between two planets (e.g. Earth and Moon) ---')
+    x0 = zero_gravity_point(M_earth, M_moon, 3.84e8)
+    print(f'gravity cancels {x0:.3e} m from the Earth; v_e there = '
+          f'{escape_speed_between_planets(M_earth, x0, M_moon, 3.84e8 - x0):.0f} m/s')

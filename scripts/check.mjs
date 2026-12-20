@@ -120,6 +120,48 @@ function checkSolver(at, f) {
     ids.forEach(id => sec(`${at}: "${start}"`, id));
   }
   if (f.formulas) checkFormulas(at, f, S, L, sec);
+  checkGroups(at, f, S);
+}
+
+// Subcategories (S.groups, from solver-groups.js): known topics and cards, and every card of a topic in a group.
+function checkGroups(at, f, S) {
+  if (!S.groups) return;
+  const FD = f.formulas && vm.runInContext('typeof FORMULAS != "undefined" ? FORMULAS : {}', ctx)[f.formulas];
+  const fcards = FD?.cards || [];
+  const mods = [...S.html.matchAll(/<section class="module[^"]*" id="([\w-]+)"/g)];
+  const keysOf = {};
+  mods.forEach((m, i) => {
+    const part = S.html.slice(m.index, i + 1 < mods.length ? mods[i + 1].index : S.html.length);
+    keysOf[m[1]] = [...part.matchAll(/data-card="([^"]+)"/g)].map(x => x[1]);
+  });
+  const all = Object.values(keysOf).flat();
+  for (const k of new Set(all)) {
+    if (all.indexOf(k) !== all.lastIndexOf(k)) errors.push(`${at}: data-card="${k}" is used by more than one solver card`);
+    if (fcards.some(c => c.id === k)) errors.push(`${at}: data-card="${k}" is also the id of a formula card; give one of them another name`);
+  }
+  const where = 'solver-groups.js';
+  for (const [mod, groups] of Object.entries(S.groups)) {
+    if (!keysOf[mod]) { errors.push(`${where}: topic ${mod} is not in the solver`); continue; }
+    if (!Array.isArray(groups)) { errors.push(`${where}: ${mod} must be a list of groups`); continue; }
+    const known = new Set([...keysOf[mod], ...fcards.filter(c => c.mod === mod).map(c => c.id)]);
+    const ids = new Set(), placed = new Set();
+    for (const g of groups) {
+      const w = `${where}: ${mod} › ${g.id || '?'}`;
+      if (!g.id || !/^[\w-]+$/.test(g.id) || ids.has(g.id) || ['all', 'more', 'sheet'].includes(g.id)) errors.push(`${w}: needs an id of its own (letters, digits, - and _; not all, more or sheet)`);
+      ids.add(g.id);
+      if (!g.title) errors.push(`${w}: needs a title`);
+      if (!Array.isArray(g.items) || !g.items.length) { errors.push(`${w}: needs a list of items`); continue; }
+      for (const k of g.items) {
+        if (placed.has(k)) errors.push(`${w}: "${k}" is in more than one group`);
+        placed.add(k);
+        if (!known.has(k)) {
+          const fc = fcards.find(c => c.id === k), other = Object.keys(keysOf).find(m => keysOf[m].includes(k));
+          errors.push(`${w}: unknown item "${k}"${fc ? ` (formula card ${k} is in topic ${fc.mod})` : other ? ` (that card is in topic ${other})` : ' (not a data-card key in this topic or a formula card id)'}`);
+        }
+      }
+    }
+    for (const k of known) if (!placed.has(k)) errors.push(`${where}: ${mod}: "${k}" is in no group (it is shown under "More calculators"); add it to a group's items`);
+  }
 }
 
 // Formula cards: names that aren't constants, every variable in an equation, the equations compile, the links

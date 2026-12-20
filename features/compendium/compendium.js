@@ -9,7 +9,8 @@ FEATURES.compendium = {
   label: 'Compendium',
   // The browser's own PDF viewer jumps to a heading with #nameddest=<id> (the PDF has a named destination for
   // every heading id). A new frame each time, because changing only the # of a loaded PDF doesn't move it in every browser.
-  at: (file, id) => file + (id ? '#nameddest=' + encodeURIComponent(id) : ''),
+  // zoom=page-width (Firefox) and view=FitH (Chrome, Edge) open the PDF scaled to the frame's width, so it fills the space.
+  at: (file, id) => file + '#zoom=page-width&view=FitH' + (id ? '&nameddest=' + encodeURIComponent(id) : ''),
   frame(file, id) {
     const f = document.createElement('iframe');
     f.src = this.at(file, id);
@@ -41,10 +42,21 @@ FEATURES.compendium = {
     const code = id => LIB && LIB.links[id] ? LIB.links[id] : [];
     const CODE_IC = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 7l-5 5 5 5M16 7l5 5-5 5M14 4l-4 16"/></svg>';
     el.innerHTML = `<div class="cmp">
-<nav aria-label="Contents"><div class="head"><h3>Contents</h3><a target="_blank" rel="noopener" href="${esc(data.file)}">Open in a new tab</a></div>
+<nav aria-label="Contents"><div class="head"><h3>Contents</h3><a target="_blank" rel="noopener" href="${esc(data.file)}">Open in a new tab</a><button class="tog" aria-expanded="true" title="Hide the contents, to give the PDF more room"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg></button></div>
 <ol>${secs.filter(([, [n]]) => n).map(([id, [n, t, p]]) =>
       `<li class="${n.includes('.') ? 's' : 'c'}"><button data-id="${esc(id)}"><span>${esc(n)}</span>${esc(t)}<small>${p}</small></button>${code(id).length ? `<button class="cd" data-code="${esc(id)}" title="Python code: ${esc(code(id).map(l => l.file + ' › ' + l.title).join(', '))}" aria-label="Python code for ${esc(n)} ${esc(t)}">${CODE_IC}</button>` : ''}</li>`).join('')}</ol></nav>
 <div class="frame"></div></div>`;
+    // Hide or show the contents beside the PDF; remembered for next time.
+    const box = el.querySelector('.cmp'), tog = el.querySelector('.tog'), KEY = 'ucs:cmp-closed';
+    const setClosed = c => {
+      box.classList.toggle('closed', c);
+      tog.setAttribute('aria-expanded', !c);
+      tog.title = c ? 'Show the contents' : 'Hide the contents, to give the PDF more room';
+      try { localStorage.setItem(KEY, c ? '1' : ''); } catch {}
+    };
+    let closed = false; try { closed = !!localStorage.getItem(KEY); } catch {}
+    setClosed(closed);
+    tog.addEventListener('click', () => setClosed(!box.classList.contains('closed')));
     const frame = el.querySelector('.frame');
     const go = id => frame.replaceChildren(this.frame(data.file, id));
     el.querySelector('ol').addEventListener('click', e => {

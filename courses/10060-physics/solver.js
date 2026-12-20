@@ -170,7 +170,7 @@ const SOLVER_HTML = `
 
       <div class="grid-2">
         <!-- SUVAT 1D WITH UNITS -->
-        <div class="card">
+        <div class="card" data-card="suvat">
           <div class="card-head">
             <h2 class="card-title">1D Constant Acceleration (SUVAT) Solver (Unit-Aware)</h2>
             <span class="card-sub">Leave unknowns blank — enter any 3 of (Δx, v₀, v, a, t) in any units!</span>
@@ -206,7 +206,7 @@ const SOLVER_HTML = `
         </div>
 
         <!-- Piecewise Graph Integrator (a(t)->v(t)->x(t) AND v(t)->x(t)!) -->
-        <div class="card">
+        <div class="card" data-card="graph-integrator">
           <div class="card-head">
             <h2 class="card-title">Piecewise Graph Integrator — a(t) → v(t) &amp; Distance x, or v(t) → x</h2>
             <span class="card-sub">Supports step jumps (repeat t) &amp; ramps — solves Dec 2025 Q2 &amp; Dec 2024 Q1!</span>
@@ -242,7 +242,7 @@ const SOLVER_HTML = `
       </div>
 
       <!-- Two-Object 1D Catch-Up / Meeting Solver (June 2026 Q2 & June 2025 Q4) -->
-      <div class="card" style="margin-top:16px">
+      <div class="card" data-card="catch-up" style="margin-top:16px">
         <div class="card-head">
           <h2 class="card-title">Two-Object 1D Catch-Up / Meeting Solver (x₁(t) = x₂(t))</h2>
           <span class="card-sub">Solves bike vs motorcycle (June 2026 Q2) &amp; two-ball vertical throw/drop (June 2025 Q4)!</span>
@@ -264,7 +264,7 @@ const SOLVER_HTML = `
 
       <div class="grid-2" style="margin-top:16px">
         <!-- 2D Projectile -->
-        <div class="card">
+        <div class="card" data-card="projectile">
           <div class="card-head">
             <h2 class="card-title">2D Projectile Motion (Arbitrary Launch &amp; Landing Height)</h2>
             <span class="card-sub">No air drag (for drag, use L7 ODE Solver)</span>
@@ -285,7 +285,7 @@ const SOLVER_HTML = `
         </div>
 
         <!-- Circular & Relative Motion -->
-        <div class="card">
+        <div class="card" data-card="circular-relative">
           <div class="card-head">
             <h2 class="card-title">Circular Motion &amp; 2D Relative Velocity</h2>
           </div>
@@ -337,7 +337,7 @@ const SOLVER_HTML = `
         <span class="mod-lectures">Spring L3 &amp; L4 • Exam Q2 &amp; Q3</span>
       </div>
 
-      <div class="card">
+      <div class="card" data-card="error-propagation">
         <div class="card-head">
           <h2 class="card-title">General Error Propagation Engine (Supports <code>%</code> &amp; Unknown Values <code>?</code>!)</h2>
           <span class="card-sub">Independent (quadrature) &amp; Dependent (worst-case) + Relative % + Error Components + DTU 1-2-3 Rounding</span>
@@ -365,7 +365,7 @@ A = ?, 2%</textarea>
 
       <!-- NEW: Multi-Instrument Reading & Uncertainty Comparator (Dec 2025 Q5!) -->
       <div class="grid-2" style="margin-top:16px">
-        <div class="card">
+        <div class="card" data-card="instruments">
           <div class="card-head">
             <h2 class="card-title">Multi-Instrument Reading &amp; Uncertainty Comparator</h2>
             <span class="card-sub">Compare random (s) vs systematic (bias) across instruments — Solves Dec 2025 Q5!</span>
@@ -387,7 +387,7 @@ C: 1.05, 2.2, 0.40, 1.25, 0.60, 0.50, 1.7</textarea>
         </div>
 
         <!-- NEW: Power-Law & Linear Regression Curve Fitter (June 2025 Q3!) -->
-        <div class="card">
+        <div class="card" data-card="curve-fit">
           <div class="card-head">
             <h2 class="card-title">Power-Law (y = A·xᵖ) &amp; Linear (y = m·x + b) Data Fitter</h2>
             <span class="card-sub">Finds scaling exponent p via log-log regression — Solves June 2025 Q3!</span>
@@ -405,7 +405,7 @@ C: 1.05, 2.2, 0.40, 1.25, 0.60, 0.50, 1.7</textarea>
 
       <div class="grid-2" style="margin-top:16px">
         <!-- Measurement Series & Z-Score -->
-        <div class="card">
+        <div class="card" data-card="measurement-series">
           <div class="card-head">
             <h2 class="card-title">Measurement Series (Mean, Std, SDOM) &amp; Instrument Error</h2>
           </div>
@@ -436,7 +436,7 @@ C: 1.05, 2.2, 0.40, 1.25, 0.60, 0.50, 1.7</textarea>
         </div>
 
         <!-- Dimensional Analysis & Natural Scales (Exam Q3!) -->
-        <div class="card">
+        <div class="card" data-card="dimensions">
           <div class="card-head">
             <h2 class="card-title">Dimensional Analysis &amp; Natural Scales Solver</h2>
             <span class="card-sub">Check expression units &amp; solve dimensional matrix [M, L, T]</span>
@@ -502,7 +502,7 @@ C: 1.05, 2.2, 0.40, 1.25, 0.60, 0.50, 1.7</textarea>
 
       <div class="grid-2">
         <!-- Inclined Plane -->
-        <div class="card">
+        <div class="card" data-card="incline">
           <div class="card-head">
             <h2 class="card-title">Inclined Plane with Static &amp; Kinetic Friction</h2>
           </div>
@@ -518,7 +518,7 @@ C: 1.05, 2.2, 0.40, 1.25, 0.60, 0.50, 1.7</textarea>
         </div>
 
         <!-- Table-Pulley & Atwood & Elevator -->
-        <div class="card">
+        <div class="card" data-card="pulley-atwood">
           <div class="card-head">
             <h2 class="card-title">Table-Pulley, Atwood Machine &amp; Elevator</h2>
             <span class="card-sub">Directly explains Exam Q5 (reversing friction) &amp; Q6</span>
@@ -542,7 +542,7 @@ C: 1.05, 2.2, 0.40, 1.25, 0.60, 0.50, 1.7</textarea>
 
       <div class="grid-2" style="margin-top:16px">
         <!-- Drag & Terminal Velocity -->
-        <div class="card">
+        <div class="card" data-card="drag">
           <div class="card-head">
             <h2 class="card-title">Air/Fluid Drag &amp; Terminal Velocity</h2>
             <span class="card-sub">Quadratic (½ρC_D A v²) &amp; Stokes (6πηrv)</span>
@@ -560,7 +560,7 @@ C: 1.05, 2.2, 0.40, 1.25, 0.60, 0.50, 1.7</textarea>
         </div>
 
         <!-- Conical Pendulum / Rotor / Springs -->
-        <div class="card">
+        <div class="card" data-card="conical-springs">
           <div class="card-head">
             <h2 class="card-title">Conical Pendulum, Rotor Wall &amp; Springs</h2>
           </div>
@@ -611,7 +611,7 @@ C: 1.05, 2.2, 0.40, 1.25, 0.60, 0.50, 1.7</textarea>
 
       <div class="grid-2">
         <!-- 1D / Rotational 2nd-order ODE Solver -->
-        <div class="card">
+        <div class="card" data-card="ode-solver">
           <div class="card-head">
             <h2 class="card-title">2nd-Order ODE Solver (RK4 + Period &amp; Event Finder)</h2>
             <span class="card-sub">Solves y'' = f(t, y, v) — exact large-angle period!</span>
@@ -646,7 +646,7 @@ C: 1.05, 2.2, 0.40, 1.25, 0.60, 0.50, 1.7</textarea>
 
         <!-- Harmonic Oscillator & 2D Drag Projectile -->
         <div class="stack">
-          <div class="card">
+          <div class="card" data-card="oscillator">
             <div class="card-head">
               <h2 class="card-title">Harmonic Oscillator &amp; Physical Pendulum Quick Calc</h2>
             </div>
@@ -661,7 +661,7 @@ C: 1.05, 2.2, 0.40, 1.25, 0.60, 0.50, 1.7</textarea>
             <div class="out-box" id="oscOut"></div>
           </div>
 
-          <div class="card">
+          <div class="card" data-card="projectile-drag">
             <div class="card-head">
               <h2 class="card-title">2D Projectile with Air Drag &amp; Wind (RK4 Simulator)</h2>
               <span class="card-sub">F_drag = −D·|v_rel|·v_rel (Lecture 7)</span>
@@ -705,7 +705,7 @@ C: 1.05, 2.2, 0.40, 1.25, 0.60, 0.50, 1.7</textarea>
 
       <div class="grid-2">
         <!-- Work-Energy Conservation -->
-        <div class="card">
+        <div class="card" data-card="energy-conservation">
           <div class="card-head">
             <h2 class="card-title">Mechanical Energy Conservation (Gravity + Spring + Friction)</h2>
             <span class="card-sub">½mv₁² + mgy₁ + ½kx₁² + W_other = ½mv₂² + mgy₂ + ½kx₂²</span>
@@ -725,7 +725,7 @@ C: 1.05, 2.2, 0.40, 1.25, 0.60, 0.50, 1.7</textarea>
         </div>
 
         <!-- 1D Collisions (Elastic, Inelastic, Docking, 2-Block) -->
-        <div class="card">
+        <div class="card" data-card="collision-1d">
           <div class="card-head">
             <h2 class="card-title">1D Collision &amp; Docking Solver</h2>
             <span class="card-sub">Solves Elastic, Completely Inelastic (Exam Q8), and Partial (e)</span>
@@ -758,7 +758,7 @@ C: 1.05, 2.2, 0.40, 1.25, 0.60, 0.50, 1.7</textarea>
       </div>
 
       <!-- Lennard-Jones Potential (L9) -->
-      <div class="card" style="margin-top:16px">
+      <div class="card" data-card="lennard-jones" style="margin-top:16px">
         <div class="card-head">
           <h2 class="card-title">Lennard-Jones Potential Explorer (Lecture 9)</h2>
           <span class="card-sub">U(x) = 4U₀[(x₀/x)¹² − (x₀/x)⁶] &nbsp;|&nbsp; F(x) = −dU/dx</span>
@@ -798,7 +798,7 @@ C: 1.05, 2.2, 0.40, 1.25, 0.60, 0.50, 1.7</textarea>
 
       <div class="grid-2">
         <!-- Composite Moment of Inertia & Parallel Axis Builder -->
-        <div class="card">
+        <div class="card" data-card="inertia-builder">
           <div class="card-head">
             <h2 class="card-title">Composite Moment of Inertia &amp; Hole-Subtraction Builder</h2>
             <span class="card-sub">I = Σ (I_cm + M·d²) — use NEGATIVE mass for drilled holes!</span>
@@ -835,7 +835,7 @@ C: 1.05, 2.2, 0.40, 1.25, 0.60, 0.50, 1.7</textarea>
 
         <!-- Rolling Without Slipping + Hinged Rod + Angular Momentum Conservation -->
         <div class="stack">
-          <div class="card">
+          <div class="card" data-card="rolling-race">
             <div class="card-head">
               <h2 class="card-title">Rolling Without Slipping Down Incline (Race Solver)</h2>
               <span class="card-sub">a = g·sinθ / (1 + c), where I_cm = c·MR²</span>
@@ -859,7 +859,7 @@ C: 1.05, 2.2, 0.40, 1.25, 0.60, 0.50, 1.7</textarea>
             <div class="out-box" id="rollOut"></div>
           </div>
 
-          <div class="card">
+          <div class="card" data-card="angmom-conservation">
             <div class="card-head">
               <h2 class="card-title">Angular Momentum Conservation (I₁ω₁ = I₂ω₂)</h2>
             </div>
@@ -876,7 +876,7 @@ C: 1.05, 2.2, 0.40, 1.25, 0.60, 0.50, 1.7</textarea>
 
       <div class="grid-2" style="margin-top:16px">
         <!-- Multi-Particle Angular Momentum Comparator (Exam Q10!) -->
-        <div class="card">
+        <div class="card" data-card="angmom-particles">
           <div class="card-head">
             <h2 class="card-title">Particle Angular Momentum L = r × (m·v) Comparator</h2>
             <span class="card-sub">Ranks multiple particles — directly solves Exam Q10!</span>
@@ -896,7 +896,7 @@ D, 1, 1, -1, 0, 1.41421356, 1.41421356, 0</textarea>
         </div>
 
         <!-- Flywheel Energy Storage & Material Stress (Lecture 13 Sustainability) -->
-        <div class="card">
+        <div class="card" data-card="flywheel">
           <div class="card-head">
             <h2 class="card-title">Flywheel Energy Storage &amp; Stress (Lecture 13 Sustainability)</h2>
             <span class="card-sub">Rim stress σ = ρR²ω² • Max energy density E/m = K·σ/ρ</span>
@@ -952,7 +952,7 @@ D, 1, 1, -1, 0, 1.41421356, 1.41421356, 0</textarea>
 
       <div class="grid-2">
         <!-- Ideal Gas Law Universal Solver (Exam Q12!) -->
-        <div class="card">
+        <div class="card" data-card="ideal-gas">
           <div class="card-head">
             <h2 class="card-title">Ideal Gas Law Solver (pV = nRT = Nk_B T)</h2>
             <span class="card-sub">Leave ONE variable blank to solve — auto converts atm, bar, L, °C!</span>
@@ -1008,7 +1008,7 @@ D, 1, 1, -1, 0, 1.41421356, 1.41421356, 0</textarea>
 
         <!-- Calorimetry, Phase Changes & Thermal Equilibrium -->
         <div class="stack">
-          <div class="card">
+          <div class="card" data-card="water-heating">
             <div class="card-head">
               <h2 class="card-title">Multi-Phase Water Heating / Freezing (With Freezer COP!)</h2>
               <span class="card-sub">Q = mcΔT ± mL, time = |Q| / (P·COP) — Solves Dec 2025 Q10 &amp; Dec 2024 Q11!</span>
@@ -1030,7 +1030,7 @@ D, 1, 1, -1, 0, 1.41421356, 1.41421356, 0</textarea>
             <div class="out-box" id="calOut"></div>
           </div>
 
-          <div class="card">
+          <div class="card" data-card="expansion-transfer">
             <div class="card-head">
               <h2 class="card-title">Thermal Expansion &amp; Heat Transfer (Conduction / Series Rod / Radiation)</h2>
             </div>
@@ -1082,7 +1082,7 @@ D, 1, 1, -1, 0, 1.41421356, 1.41421356, 0</textarea>
       </div>
 
       <!-- NEW DEDICATED TOOL: Curved & Open/Closed pV-Diagram Process Builder! -->
-      <div class="card" style="margin-bottom:16px">
+      <div class="card" data-card="pv-builder" style="margin-bottom:16px">
         <div class="card-head">
           <h2 class="card-title">Curved &amp; Open/Closed pV-Diagram Process Builder (Graph Ideal-Gas Solver!)</h2>
           <span class="card-sub">Draws exact curves (Isobaric, Isochoric, Isothermal p∝1/V, Adiabatic p∝1/V^γ, Linear) — branching open paths OR closed cycles + exact W, ΔE, Q &amp; ΔS!</span>
@@ -1118,7 +1118,7 @@ A -> D, adiabatic, V=3.0</textarea>
 
       <div class="grid-2">
         <!-- 4 Thermodynamic Processes Solver (Exam Q15!) -->
-        <div class="card">
+        <div class="card" data-card="gas-process">
           <div class="card-head">
             <h2 class="card-title">Single Ideal-Gas Process Solver (Isobaric / Isochoric / Isothermal / Adiabatic)</h2>
             <span class="card-sub">Solves Dec 2024 Q15 &amp; all 4 process types</span>
@@ -1155,7 +1155,7 @@ A -> D, adiabatic, V=3.0</textarea>
         </div>
 
         <!-- Polygon pV-Cycle Diagram & W/Q/ΔS Sign Analyzer (Exam 2024 Q14 & 2025 Q15!) -->
-        <div class="card">
+        <div class="card" data-card="pv-cycle">
           <div class="card-head">
             <h2 class="card-title">Polygon pV-Cycle Diagram &amp; W / Q / ΔS Sign Analyzer</h2>
             <span class="card-sub">Now includes System Entropy Change ΔS per leg! Solves 2025 Q15 &amp; 2024 Q14</span>
@@ -1188,7 +1188,7 @@ D, 2, 2</textarea>
 
       <div class="grid-2" style="margin-top:16px">
         <!-- Heat Engines, Carnot, Refrigerators, Heat Pumps & Cascaded Engines (Q13, Q16, Q17) -->
-        <div class="card">
+        <div class="card" data-card="engines">
           <div class="card-head">
             <h2 class="card-title">Heat Engines, Refrigerators, Heat Pumps &amp; Carnot</h2>
             <span class="card-sub">Solves Exam Q13 (Freezer vs Carnot), Q16 (Combined), Q17 (K_P ↔ K_R)</span>
@@ -1224,7 +1224,7 @@ D, 2, 2</textarea>
         </div>
 
         <!-- Entropy Calculator (Exam Q18!) -->
-        <div class="card">
+        <div class="card" data-card="entropy">
           <div class="card-head">
             <h2 class="card-title">Entropy Change ΔS &amp; Second Law Checker</h2>
             <span class="card-sub">System, Surroundings &amp; Universe (Explains Exam Q18!)</span>
@@ -1276,7 +1276,7 @@ D, 2, 2</textarea>
       </div>
 
       <div class="grid-2">
-        <div class="card">
+        <div class="card" data-card="central-body">
           <div class="card-head">
             <h2 class="card-title">Central Body, Circular Orbit, Escape &amp; Black Hole Solver</h2>
           </div>
@@ -1299,7 +1299,7 @@ D, 2, 2</textarea>
           <div class="out-box" id="grOut"></div>
         </div>
 
-        <div class="card">
+        <div class="card" data-card="elliptical-orbit">
           <div class="card-head">
             <h2 class="card-title">Elliptical Orbit (Kepler's Laws &amp; Vis-Viva) &amp; Period↔Radius</h2>
             <span class="card-sub">Explains Exam Q9 (fastest at perigee → focus closest to longest arrows!)</span>
@@ -1340,7 +1340,7 @@ D, 2, 2</textarea>
 
       <div class="grid-2">
         <!-- Point Charge Superposition -->
-        <div class="card">
+        <div class="card" data-card="point-charges">
           <div class="card-head">
             <h2 class="card-title">3D Point-Charge Superposition &amp; Assembly Energy</h2>
             <span class="card-sub">Computes E(P), V(P), F on q₀, and W = ½k Σ qᵢqⱼ/rᵢⱼ</span>
@@ -1359,7 +1359,7 @@ D, 2, 2</textarea>
         </div>
 
         <!-- Continuous Distributions + Particle Acceleration + Q20 String Tension -->
-        <div class="card">
+        <div class="card" data-card="field-shapes">
           <div class="card-head">
             <h2 class="card-title">Infinite Line, Plane, Parallel Plates &amp; Potential Drop ΔV</h2>
             <span class="card-sub">Also solves Charged Pendulum / String in Uniform E (Exam Q20!)</span>
@@ -1386,7 +1386,7 @@ D, 2, 2</textarea>
       </div>
 
       <!-- NEW: Charged Particle Falling in Uniform E-Field + Gravity (Dec 2025 Q16, Q17, Q18 & June 2025 Q20!) -->
-      <div class="card" style="margin-top:16px">
+      <div class="card" data-card="charged-ball" style="margin-top:16px">
         <div class="card-head">
           <h2 class="card-title">Charged Ball Falling in Uniform E-Field + Gravity</h2>
           <span class="card-sub">Solves Dec 2025 Q16–Q18 (a, v, direction of E, and |E| = m|g − a|/|q|) &amp; June 2025 Q20!</span>
@@ -1407,7 +1407,7 @@ D, 2, 2</textarea>
 
       <div class="grid-2" style="margin-top:16px">
         <!-- Resistance Ratio (Exam Q19!), Geometry & Temp Dependence -->
-        <div class="card">
+        <div class="card" data-card="resistance">
           <div class="card-head">
             <h2 class="card-title">Resistance R = ρL/A, Ratio R_A/R_B (Exam Q19!) &amp; Temp</h2>
           </div>
@@ -1440,7 +1440,7 @@ D, 2, 2</textarea>
         </div>
 
         <!-- Ohm's Law, Power & Resistor Combinations -->
-        <div class="card">
+        <div class="card" data-card="ohm">
           <div class="card-head">
             <h2 class="card-title">Ohm's Law, Electric Power &amp; Series / Parallel Resistors</h2>
           </div>
@@ -1487,7 +1487,7 @@ D, 2, 2</textarea>
 
       <div class="grid-2">
         <!-- 3D Right-Hand Rule & Cross Product Workbench (Q21, Q24, Q25!) -->
-        <div class="card">
+        <div class="card" data-card="right-hand-rule">
           <div class="card-head">
             <h2 class="card-title">3D Right-Hand Rule &amp; Cross-Product Solver</h2>
             <span class="card-sub">Handles q &lt; 0 electrons automatically! Solves Exam Q21 &amp; Q25</span>
@@ -1532,7 +1532,7 @@ D, 2, 2</textarea>
         </div>
 
         <!-- Velocity Selector, Cyclotron, Mass Spec & Hall Effect (Exam Q23!) -->
-        <div class="card">
+        <div class="card" data-card="velocity-selector">
           <div class="card-head">
             <h2 class="card-title">Velocity Selector (Crossed E &amp; B), Cyclotron &amp; Hall Probe</h2>
             <span class="card-sub">Full ΔV → v → E → B pipeline! Solves Exam Q23 in 1 click</span>
@@ -1562,7 +1562,7 @@ D, 2, 2</textarea>
 
       <div class="grid-2" style="margin-top:16px">
         <!-- Magnetic Fields from Currents (Wire, Loop, Solenoid, Toroid, Coaxial Q22, Dipole Flip) -->
-        <div class="card">
+        <div class="card" data-card="b-fields">
           <div class="card-head">
             <h2 class="card-title">B-Fields from Currents, Core Materials &amp; Dipole Flip Work</h2>
             <span class="card-sub">Wire, Parallel Wires, Loop on Axis, Solenoid (χ), Toroid, Rep p.42</span>
@@ -1593,7 +1593,7 @@ D, 2, 2</textarea>
         </div>
 
         <!-- Faraday's Law, Interactive Lenz's Law Matrix (Q26!), Motional EMF & Generators -->
-        <div class="card">
+        <div class="card" data-card="lenz-faraday">
           <div class="card-head">
             <h2 class="card-title">Interactive Lenz's Law Checker (Q26!), Faraday &amp; Generators</h2>
           </div>
@@ -1645,7 +1645,7 @@ D, 2, 2</textarea>
 
       <!-- NEW: 4-Wire Square Zero-B Solver (Dec 2025 Q20) & Square Loop near Long Wire (Training 2025 Q19) -->
       <div class="grid-2" style="margin-top:16px">
-        <div class="card">
+        <div class="card" data-card="four-wires">
           <div class="card-head">
             <h2 class="card-title">4-Wire Square Center B-Field &amp; Zero-Field Solver (Dec 2025 Q20!)</h2>
             <span class="card-sub">Equidistant left, right, top &amp; bottom long straight wires → finds Wire #4 for B_center = 0!</span>
@@ -1662,7 +1662,7 @@ D, 2, 2</textarea>
           <div class="out-box" id="sqWOut"></div>
         </div>
 
-        <div class="card">
+        <div class="card" data-card="loop-near-wire">
           <div class="card-head">
             <h2 class="card-title">Square Current Loop Near Long Straight Wire (Training 2025 Q19)</h2>
             <span class="card-sub">Net force F = (μ₀ I i a / 2π) · (1/h − 1/(h + a))</span>
@@ -4493,14 +4493,14 @@ const EXAM_QS = [
   { q: 20, cat: 'em', title: 'Charged block (+q) on string length l swings 90° in uniform E-field → tension T when parallel to E?', ans: 'C) T = 3qE',
     steps: 'Like a pendulum released horizontally in gravity g_eff = qE/m! Energy: ½mv² = qEl ⇒ mv²/l = 2qE. Radial Newton 2nd law when parallel to E: T − qE = mv²/l = 2qE ⇒ T = 3qE.',
     trap: 'Don\'t forget the static electric force qE pulling outward in addition to the centripetal term 2qE!',
-    load: () => { switchMod('mod-elec'); } },
+    card: 'efield-uniform', load: () => { switchMod('mod-elec'); } },
   { q: 21, cat: 'em', title: 'Electron (−e) in CCW uniform circular motion around C — which fields can cause it?', ans: 'B) Fixed positive point charge in C  AND  F) Homogeneous B out of plane',
     steps: 'Centripetal force must point radially INWARD toward C. (1) Fixed +Q at C attracts −e inward (B). (2) At rightmost point, v is UP (+y), need F LEFT (−x). Since q = −e < 0, need v × B = +x ⇒ (+y) × (+z) = +x ⇒ B points OUT of plane (F).',
     trap: 'Multiple correct answers (B and F)! Watch the minus sign on the electron charge!',
     load: () => { switchMod('mod-mag'); presetQ21(); } },
   { q: 22, cat: 'em', title: 'Two coaxial solenoids with opposite current arrows I₁ and I₂ — total B at midpoint?', ans: 'E) Direction depends on the ratio between I₁ and I₂',
     steps: 'By right-hand rule, the two loops carry currents circulating in OPPOSITE directions around the x-axis, producing opposite axial B-fields (+x and −x) at the midpoint. Without knowing whether I₁ > I₂ or I₁ < I₂, the net direction depends on I₁/I₂.',
-    load: () => { switchMod('mod-mag'); } },
+    card: 'mag-coils', load: () => { switchMod('mod-mag'); } },
   { q: 23, cat: 'em', title: 'Proton accelerated across 200 V enters velocity selector (±1.00×10⁻⁶ C/m² plates) → B?', ans: 'D) B = 0.577 T',
     steps: 'Speed: v = √(2e·200 / 1.67×10⁻²⁷) = 1.9590×10⁵ m/s. Field between TWO opposite plates: E = σ/ε₀ = 10⁻⁶ / 8.8542×10⁻¹² = 1.1294×10⁵ V/m. Straight-line condition qE = qvB ⇒ B = E/v = 0.5765 T ≈ 0.577 T.',
     trap: 'Using σ/(2ε₀) (single plate!) gives 0.288 T (distractor B)! Two opposite plates ADD to σ/ε₀!',
@@ -4508,7 +4508,7 @@ const EXAM_QS = [
   { q: 24, cat: 'em', title: 'Mass m balanced via 3 pulleys by square current loop (side l) in B-field → current I?', ans: 'B) I = 2mg / (Bl)',
     steps: 'Hanging mass m sets string tension T = mg. The lower movable pulley holding the loop has TWO vertical string segments pulling UP (total upward force = 2T = 2mg). Magnetic force pulls bottom wire DOWN: F_mag = IlB. Equilibrium: IlB = 2mg ⇒ I = 2mg/(Bl).',
     trap: 'Count the two upward strings on the movable pulley! Missing the factor of 2 gives distractor A.',
-    load: () => { switchMod('mod-mag'); } },
+    card: 'mag-wire-loop', load: () => { switchMod('mod-mag'); } },
   { q: 25, cat: 'em', title: 'Electron shoots UP (+y), curves RIGHT (+x) in inward spiral in time-varying B', ans: 'D) B is INTO the screen  AND  G) |B| is INCREASING with time',
     steps: 'At entry, v = +y, force curves electron RIGHT (+x). For q = −e < 0, need v × B = −x ⇒ (+y) × (−z) = −x ⇒ B points INTO screen (D). Cyclotron radius r = mv/(eB) shrinks with time ⇒ B must be INCREASING (G).',
     load: () => { switchMod('mod-mag'); presetQ25(); } },
@@ -4529,7 +4529,7 @@ const EXAM_2025 = [
   { q: 3, cat: 'mech', title: 'Direction of average acceleration when velocity turns from right (+x) to down (−y) at constant speed', ans: 'F) Down-left (↙, 225°)',
     steps: 'Average acceleration points along Δv = v₂ − v₁ = (0, −v) − (v, 0) = (−v, −v), which points diagonally DOWN-LEFT (45° below −x axis → arrow F).',
     trap: 'Acceleration is v₂ − v₁ (NOT v₂ + v₁, which points down-right)!',
-    load: () => { switchMod('mod-kinematics'); } },
+    card: 'kin-average', load: () => { switchMod('mod-kinematics'); } },
   { q: 4, cat: 'mech', title: 'Relative uncertainty of wire resistance R = ρ·l / A with unknown nominal values (δρ/ρ=1%, δl/l=2%, δA/A=2%)', ans: 'C) 3%',
     steps: 'For pure products/quotients R = ρ·l·A⁻¹, relative uncertainties add in quadrature: δR/R = √((δρ/ρ)² + (δl/l)² + (δA/A)²) = √(1² + 2² + 2²) = √9 = 3%! Unknown nominal values cancel out completely (putting ? sets each nominal value to 1).',
     trap: 'Do NOT add linearly (1%+2%+2%=5%, distractor E) because ρ, l, A are measured independently!',
@@ -4549,11 +4549,11 @@ const EXAM_2025 = [
   { q: 8, cat: 'mech', title: 'Work done by wind on 70 kg cyclist riding up 5.0 m hill as speed drops from 45 km/h to 30 km/h', ans: 'A) 399 J',
     steps: 'v₁ = 45/3.6 = 12.50 m/s, v₂ = 30/3.6 = 8.3333 m/s. ΔK = ½(70)(8.3333² − 12.50²) = −3038.2 J. ΔU = mgh = 70 × 9.82 × 5.0 = +3437.0 J. By energy conservation, W_wind = ΔK + ΔU = −3038.2 + 3437.0 = +398.8 J ≈ 399 J (tailwind!).',
     trap: 'Because ΔU > |ΔK|, mechanical energy INCREASED (+399 J), meaning the wind did POSITIVE work (pushing from behind)!',
-    load: () => { switchMod('mod-energy'); } },
+    card: 'energy-conservation', load: () => { switchMod('mod-energy'); } },
   { q: 9, cat: 'mech', title: 'Compare net torque magnitudes of force pairs applied to a circular disk of radius R', ans: 'B, D, E, H (all give max torque τ = 2RF)',
     steps: 'Torque τ = r·F·sinθ. Tangential force F at rim gives RF; two opposing rim forces adding in same sense give 2RF (B, E, H). A force √2·F at 45° to radius has tangential component (√2·F)·sin45° = F ⇒ pair gives 2RF (D)!',
     trap: 'Check sin(45°) = 1/√2 so √2·F at 45° gives the exact same torque as F tangentially!',
-    load: () => { switchMod('mod-rotation'); } },
+    card: 'rot-torque', load: () => { switchMod('mod-rotation'); } },
   { q: 10, cat: 'thermo', title: 'Time to cool 1.0 L water from 20 °C to 0 °C AND freeze it in a freezer (P = 150 W, K_R = 2.50)', ans: 'C) 18.6 min',
     steps: 'Heat to remove: Q = mcΔT + mL_f = 1×4186×20 + 1×334,000 = 83,720 + 334,000 = 417,720 J. Freezer cooling rate: Q̇_C = K_R · P = 2.50 × 150 = 375 W. Time t = Q / Q̇_C = 417,720 / 375 = 1113.9 s = 18.57 min ≈ 18.6 min.',
     trap: 'Do NOT divide by P = 150 W directly — multiply by COP K_R = 2.50! And do NOT forget the 334 kJ/kg latent heat of freezing!',
@@ -4660,10 +4660,40 @@ function renderExam(filter = currentExamCat) {
       </div>
       <div style="font-size:13px; color:var(--sv-ink-2); margin-bottom:6px">${q.steps}</div>
       ${q.trap ? `<div class="callout trap" style="padding:7px 10px; margin:6px 0; font-size:12.5px"><strong>Exam Trap:</strong> ${q.trap}</div>` : ''}
-      <button class="btn btn-sm" onclick="${arrName}[${origIdx}].load()">Open in Calculator →</button>
+      <button class="btn btn-sm" onclick="svRunLoad(${arrName}[${origIdx}])">Open in Calculator →</button>
       ${currentExamSet === '2024' ? `<button class="btn btn-sm ref-cmp" type="button" data-cmp="ex-e2412-q${q.q}">Solved in the compendium</button>` : ''}
     </div>`;
   }).join('');
+}
+
+// "Open in Calculator": runs the question's loader, then shows the calculator it filled in (opening its subcategory):
+// q.card if the question names one (a data-card key or a formula card id), else the one svCardForLoad finds.
+function svRunLoad(q) {
+  q.load();
+  const card = (q.card && document.querySelector(`.sv .card[data-card="${q.card}"], .sv .card[data-fc="${q.card}"]`)) || svCardForLoad(q.load);
+  if (card) svHooks.reveal?.(card);
+}
+
+// The calculator a loader fills in: in the topic it switches to, the card with an input it sets ($('id')) or with a
+// button that calls one of the functions it calls (looking one step into those functions too).
+function svCardForLoad(load) {
+  const src = String(load);
+  const mod = $((src.match(/switchMod\('([\w-]+)'\)/) || [])[1] || '');
+  if (!mod) return null;
+  const handlers = [...mod.querySelectorAll('[onclick], [oninput], [onchange]')];
+  const seen = new Set();
+  const look = (code, depth) => {
+    for (const [, id] of code.matchAll(/\$\('([\w-]+)'\)/g)) { const c = $(id)?.closest('.card'); if (c && mod.contains(c)) return c; }
+    for (const [, fn] of code.matchAll(/\b([A-Za-z_]\w*)\(/g)) {
+      if (seen.has(fn) || fn === 'switchMod') continue;
+      seen.add(fn);
+      const h = handlers.find(x => ['onclick', 'oninput', 'onchange'].some(a => (x.getAttribute(a) || '').includes(fn + '(')));
+      if (h?.closest('.card')) return h.closest('.card');
+      if (depth < 1 && typeof window[fn] === 'function') { const c = look(String(window[fn]), depth + 1); if (c) return c; }
+    }
+    return null;
+  };
+  return look(src, 0);
 }
 
 function switchExamSet(set, btn) {
@@ -4682,31 +4712,31 @@ function filterExam(cat, btn) {
 // ---------- NAVIGATION, GLOBAL SEARCH & THEME ----------
 const SEARCH_INDEX = [
   { title: 'Constants, SI Prefixes, Unit Converter & Danish-English Glossary', tags: 'konstanter enheder glossary g R kB eps0 mu0', mod: 'mod-overview', cat: 'Overview' },
-  { title: '1D Kinematics (Unit-Aware SUVAT km/h↔m/s), a(t)→v(t)→x(t) Distance Integrator & Catch-Up', tags: 'kinematik acceleration velocity displacement distance a-t graph area km/h catch up 2025 Q2 Q7', mod: 'mod-kinematics', cat: 'L1–L2' },
-  { title: '2D Projectile Motion, Circular & Relative Velocity', tags: 'skrå kast projektil cirkelbevægelse relativ bevægelse 2025 Q3', mod: 'mod-kinematics', cat: 'L2' },
-  { title: 'Error Propagation (Independent/Dependent, % Relative & Unknown ?) + DTU 1-2-3 Rounding', tags: 'usikkerhed fejlophobning procent percent unknown relative uncertainties 2024 Q2 2025 Q4', mod: 'mod-uncertainty', cat: 'L3' },
-  { title: 'Multi-Instrument Reading Comparator (Random s vs Systematic Bias), Stats & Curve Fitter', tags: 'måleserie sammenlign readings systematic random standardafvigelse power law fit 2025 Q5', mod: 'mod-uncertainty', cat: 'L3–L4' },
-  { title: 'Dimensional Analysis & Natural Scales Matrix Solver', tags: 'naturlige skalaer dimensionsanalyse matrix Q3', mod: 'mod-uncertainty', cat: 'L4' },
-  { title: 'Inclined Plane, Static/Kinetic Friction, Table-Pulley & Atwood', tags: 'kræfter gnidning skråplan trisse newton elevator 2024 Q5 Q6 2025 Q6', mod: 'mod-forces', cat: 'L5–L6' },
-  { title: 'Springs (Hooke Law), Air Drag, Terminal Velocity, Conical Pendulum & Rotor', tags: 'fjeder luftmodstand stokes drag terminal hastighed konisk pendul Q7', mod: 'mod-forces', cat: 'L6' },
-  { title: 'Numerical RK4 / Euler ODE Solver & Nonlinear Physical Pendulum', tags: 'bevægelsesligninger euler solve_ivp pendul svingninger resonans Q4', mod: 'mod-ode', cat: 'L7' },
-  { title: 'Work, Energy Conservation, Lennard-Jones Potential & 1D Collisions', tags: 'arbejde energi impuls stød kollision elastisk uelastisk docking wind cyclist 2024 Q8 2025 Q8', mod: 'mod-energy', cat: 'L8–L10' },
-  { title: 'Composite Moment of Inertia, Parallel-Axis Theorem & Hole Subtraction', tags: 'inertimoment parallelaksesætningen cylinder hul rotation', mod: 'mod-rotation', cat: 'L11' },
-  { title: 'Rolling Without Slipping, Torque, Angular Momentum & Flywheel Stress', tags: 'rulning kraftmoment impulsmoment flywheel svinghjul stress 2024 Q10 2025 Q9', mod: 'mod-rotation', cat: 'L11–L13' },
-  { title: 'Ideal Gas Law (pV=nRT), Combined Gas Law (p₁V₁/T₁=p₂V₂/T₂) & Kinetic Theory', tags: 'idealgas combined snack bag kinetisk gasteori maxwell boltzmann vrms 2024 Q12 2025 Q11 Q12', mod: 'mod-thermo1', cat: 'E1–E2' },
-  { title: 'Multi-Phase Calorimetry + Freezer COP, Expansion, Series Conduction & Radiation', tags: 'temperatur varme faseovergang freezer cop smeltevarme varmeledning stråling 2024 Q11 2025 Q10', mod: 'mod-thermo1', cat: 'E1' },
-  { title: 'Curved & Open/Closed pV-Diagram Process Builder (Isobaric, Isochoric, Isothermal, Adiabatic)', tags: 'curved pv diagram open closed branch isothermal adiabatic carnot training 2025 Q13', mod: 'mod-thermo2', cat: 'E3–E4' },
-  { title: 'Polygon pV-Cycle Diagram with System Entropy Change ΔS & Work/Heat Sign Analyzer', tags: 'kredsproces cyklisk pv diagram arbejde varme entropy entropi delta S 2024 Q14 2025 Q15', mod: 'mod-thermo2', cat: 'E3–E4' },
-  { title: 'Heat Engines, Cascaded Engines, Carnot, Refrigerators, Heat Pumps & Entropy', tags: 'anden hovedsætning varmemaskine kølemaskine varmepumpe carnot entropi cop 2024 Q13 Q16 Q17 Q18 2025 Q14', mod: 'mod-thermo2', cat: 'E4–E5' },
-  { title: 'Gravitation, Escape Velocity, Schwarzschild Black Hole & Kepler Orbits', tags: 'gravitation kredsløb undvigelseshastighed sort hul kepler ellipse Q9', mod: 'mod-grav', cat: 'E6' },
-  { title: 'Electrostatics (3D Superposition), Charged Ball Falling in Uniform E-Field + Gravity', tags: 'coulomb elektrisk felt potential ladning falling ball uniform E 2024 Q20 2025 Q16 Q17 Q18 Q19', mod: 'mod-elec', cat: 'E7–E8' },
-  { title: 'Resistance Ratio, Resistivity R(T), Drift Velocity, Ohm Law & Power', tags: 'modstand resistivitet drifthastighed ohm effekt strøm Q19', mod: 'mod-elec', cat: 'E8' },
-  { title: '3D Right-Hand Rule, Lorentz Force, Velocity Selector, Cyclotron & Hall Probe', tags: 'højrehåndsregel lorentz magnetfelt hall massespektrometer 2024 Q21 Q23 Q24 Q25 2025 Q21 Q22', mod: 'mod-mag', cat: 'E9–E10' },
-  { title: '4-Wire Square Zero-B Solver, Loop Near Wire, Biot-Savart, Core χ & Dipole Flip', tags: 'biot savart 4 wires square loop near wire spole solenoide toroide 2024 Q22 2025 Q20', mod: 'mod-mag', cat: 'E10–E11' },
-  { title: 'Interactive Lenz Law, Faraday Linear B(t) Induction, Motional EMF, Generators & Motors', tags: 'induktion faraday linear lenz generator elektromotor kommutator maxwell 2024 Q26 2025 Q23 Q24', mod: 'mod-mag', cat: 'E11–E12' },
-  ...EXAM_2025.map(q => ({ title: `Dec 2025 Q${q.q}: ${q.title}`, tags: `2025 exam Q${q.q} ${q.ans} ${q.steps}`, mod: 'mod-exam', cat: `2025 Q${q.q}`, action: q.load })),
-  ...EXAM_QS.map(q => ({ title: `Dec 2024 Q${q.q}: ${q.title}`, tags: `2024 exam Q${q.q} ${q.ans} ${q.steps}`, mod: 'mod-exam', cat: `2024 Q${q.q}`, action: q.load })),
-  ...EXAM_PATTERNS.map(q => ({ title: `Pattern ${q.q}: ${q.title}`, tags: `pattern training 2026 2025 ${q.ans} ${q.steps}`, mod: 'mod-exam', cat: `Pattern ${q.q}`, action: q.load }))
+  { title: '1D Kinematics (Unit-Aware SUVAT km/h↔m/s), a(t)→v(t)→x(t) Distance Integrator & Catch-Up', tags: 'kinematik acceleration velocity displacement distance a-t graph area km/h catch up 2025 Q2 Q7', mod: 'mod-kinematics', cat: 'L1–L2', card: 'suvat' },
+  { title: '2D Projectile Motion, Circular & Relative Velocity', tags: 'skrå kast projektil cirkelbevægelse relativ bevægelse 2025 Q3', mod: 'mod-kinematics', cat: 'L2', card: 'projectile' },
+  { title: 'Error Propagation (Independent/Dependent, % Relative & Unknown ?) + DTU 1-2-3 Rounding', tags: 'usikkerhed fejlophobning procent percent unknown relative uncertainties 2024 Q2 2025 Q4', mod: 'mod-uncertainty', cat: 'L3', card: 'error-propagation' },
+  { title: 'Multi-Instrument Reading Comparator (Random s vs Systematic Bias), Stats & Curve Fitter', tags: 'måleserie sammenlign readings systematic random standardafvigelse power law fit 2025 Q5', mod: 'mod-uncertainty', cat: 'L3–L4', card: 'instruments' },
+  { title: 'Dimensional Analysis & Natural Scales Matrix Solver', tags: 'naturlige skalaer dimensionsanalyse matrix Q3', mod: 'mod-uncertainty', cat: 'L4', card: 'dimensions' },
+  { title: 'Inclined Plane, Static/Kinetic Friction, Table-Pulley & Atwood', tags: 'kræfter gnidning skråplan trisse newton elevator 2024 Q5 Q6 2025 Q6', mod: 'mod-forces', cat: 'L5–L6', card: 'incline' },
+  { title: 'Springs (Hooke Law), Air Drag, Terminal Velocity, Conical Pendulum & Rotor', tags: 'fjeder luftmodstand stokes drag terminal hastighed konisk pendul Q7', mod: 'mod-forces', cat: 'L6', card: 'conical-springs' },
+  { title: 'Numerical RK4 / Euler ODE Solver & Nonlinear Physical Pendulum', tags: 'bevægelsesligninger euler solve_ivp pendul svingninger resonans Q4', mod: 'mod-ode', cat: 'L7', card: 'ode-solver' },
+  { title: 'Work, Energy Conservation, Lennard-Jones Potential & 1D Collisions', tags: 'arbejde energi impuls stød kollision elastisk uelastisk docking wind cyclist 2024 Q8 2025 Q8', mod: 'mod-energy', cat: 'L8–L10', card: 'energy-conservation' },
+  { title: 'Composite Moment of Inertia, Parallel-Axis Theorem & Hole Subtraction', tags: 'inertimoment parallelaksesætningen cylinder hul rotation', mod: 'mod-rotation', cat: 'L11', card: 'inertia-builder' },
+  { title: 'Rolling Without Slipping, Torque, Angular Momentum & Flywheel Stress', tags: 'rulning kraftmoment impulsmoment flywheel svinghjul stress 2024 Q10 2025 Q9', mod: 'mod-rotation', cat: 'L11–L13', card: 'rolling-race' },
+  { title: 'Ideal Gas Law (pV=nRT), Combined Gas Law (p₁V₁/T₁=p₂V₂/T₂) & Kinetic Theory', tags: 'idealgas combined snack bag kinetisk gasteori maxwell boltzmann vrms 2024 Q12 2025 Q11 Q12', mod: 'mod-thermo1', cat: 'E1–E2', card: 'ideal-gas' },
+  { title: 'Multi-Phase Calorimetry + Freezer COP, Expansion, Series Conduction & Radiation', tags: 'temperatur varme faseovergang freezer cop smeltevarme varmeledning stråling 2024 Q11 2025 Q10', mod: 'mod-thermo1', cat: 'E1', card: 'water-heating' },
+  { title: 'Curved & Open/Closed pV-Diagram Process Builder (Isobaric, Isochoric, Isothermal, Adiabatic)', tags: 'curved pv diagram open closed branch isothermal adiabatic carnot training 2025 Q13', mod: 'mod-thermo2', cat: 'E3–E4', card: 'pv-builder' },
+  { title: 'Polygon pV-Cycle Diagram with System Entropy Change ΔS & Work/Heat Sign Analyzer', tags: 'kredsproces cyklisk pv diagram arbejde varme entropy entropi delta S 2024 Q14 2025 Q15', mod: 'mod-thermo2', cat: 'E3–E4', card: 'pv-cycle' },
+  { title: 'Heat Engines, Cascaded Engines, Carnot, Refrigerators, Heat Pumps & Entropy', tags: 'anden hovedsætning varmemaskine kølemaskine varmepumpe carnot entropi cop 2024 Q13 Q16 Q17 Q18 2025 Q14', mod: 'mod-thermo2', cat: 'E4–E5', card: 'engines' },
+  { title: 'Gravitation, Escape Velocity, Schwarzschild Black Hole & Kepler Orbits', tags: 'gravitation kredsløb undvigelseshastighed sort hul kepler ellipse Q9', mod: 'mod-grav', cat: 'E6', card: 'central-body' },
+  { title: 'Electrostatics (3D Superposition), Charged Ball Falling in Uniform E-Field + Gravity', tags: 'coulomb elektrisk felt potential ladning falling ball uniform E 2024 Q20 2025 Q16 Q17 Q18 Q19', mod: 'mod-elec', cat: 'E7–E8', card: 'point-charges' },
+  { title: 'Resistance Ratio, Resistivity R(T), Drift Velocity, Ohm Law & Power', tags: 'modstand resistivitet drifthastighed ohm effekt strøm Q19', mod: 'mod-elec', cat: 'E8', card: 'resistance' },
+  { title: '3D Right-Hand Rule, Lorentz Force, Velocity Selector, Cyclotron & Hall Probe', tags: 'højrehåndsregel lorentz magnetfelt hall massespektrometer 2024 Q21 Q23 Q24 Q25 2025 Q21 Q22', mod: 'mod-mag', cat: 'E9–E10', card: 'right-hand-rule' },
+  { title: '4-Wire Square Zero-B Solver, Loop Near Wire, Biot-Savart, Core χ & Dipole Flip', tags: 'biot savart 4 wires square loop near wire spole solenoide toroide 2024 Q22 2025 Q20', mod: 'mod-mag', cat: 'E10–E11', card: 'four-wires' },
+  { title: 'Interactive Lenz Law, Faraday Linear B(t) Induction, Motional EMF, Generators & Motors', tags: 'induktion faraday linear lenz generator elektromotor kommutator maxwell 2024 Q26 2025 Q23 Q24', mod: 'mod-mag', cat: 'E11–E12', card: 'lenz-faraday' },
+  ...EXAM_2025.map(q => ({ title: `Dec 2025 Q${q.q}: ${q.title}`, tags: `2025 exam Q${q.q} ${q.ans} ${q.steps}`, mod: 'mod-exam', cat: `2025 Q${q.q}`, action: () => svRunLoad(q) })),
+  ...EXAM_QS.map(q => ({ title: `Dec 2024 Q${q.q}: ${q.title}`, tags: `2024 exam Q${q.q} ${q.ans} ${q.steps}`, mod: 'mod-exam', cat: `2024 Q${q.q}`, action: () => svRunLoad(q) })),
+  ...EXAM_PATTERNS.map(q => ({ title: `Pattern ${q.q}: ${q.title}`, tags: `pattern training 2026 2025 ${q.ans} ${q.steps}`, mod: 'mod-exam', cat: `Pattern ${q.q}`, action: () => svRunLoad(q) }))
 ];
 
 SEARCH_INDEX.push(
@@ -4758,7 +4788,10 @@ function runSearch() {
         const hit = hits[idx];
         box.classList.remove('open');
         $('globalSearch').value = '';
-        if (hit.action) hit.action(); else switchMod(hit.mod);
+        const card = hit.card && document.querySelector(`.sv .card[data-card="${hit.card}"]`);
+        if (hit.action) hit.action();
+        else if (card && svHooks.reveal) svHooks.reveal(card);
+        else switchMod(hit.mod);
       });
     });
   }

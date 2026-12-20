@@ -70,6 +70,18 @@
 <p>\(g\) contributes least: it is known to 0.1 %, whereas \(h\) is known to 3 % and \(v_0\) to 1.2 %.</p>
 <p class="answer">t = 1.141 ± 0.011 s; g contributes least</p></div>
 <div class="tip"><p>At the exam (computer allowed): <code>from uncertainties import ufloat</code>, define each input as a <code>ufloat</code>, compute the formula with <code>uncertainties.umath</code> functions (<code>sin</code>, <code>sqrt</code>), and print the result. <code>result.error_components()</code> lists the contribution of each input.</p></div>
+<h3 id="unc-contrib">Contributions in practice: a formula with several inputs</h3>
+<p>Two ways to get \(\delta z\) for a longer formula. <b>By hand or with sympy:</b> write the formula, differentiate with respect to each input (<code>sympy.diff</code>), insert values with <code>.subs({...})</code>, multiply each derivative by its uncertainty and add in quadrature. <b>With the uncertainties package:</b> make each input a <code>ufloat</code> (with a tag, <code>ufloat(15.3, 0.1, 'v0')</code>, to recognise it later) and compute; <code>error_components()</code> gives the contributions.</p>
+<div class="example"><p class="h">Example: range of a projectile (problem set uncertainty, P3)</p>
+<p>\(v_0 = 15.3 \pm 0.1\) m/s, \(\theta = 30 \pm 1°\), \(g = 9.82\) exact. \(R = v_0^2\sin2\theta/g = 20.64\) m.</p>
+<p>From \(v_0\): \(\dfrac{\partial R}{\partial v_0}\delta v_0 = \dfrac{2v_0\sin2\theta}{g}\delta v_0 = 0.27\) m. From \(\theta\) (in radians, \(1° = 0.01745\)): \(\dfrac{2v_0^2\cos2\theta}{g}\delta\theta = 0.42\) m. Total \(\sqrt{0.27^2 + 0.42^2} = 0.50\) m.</p>
+<p>With \(\delta v_0 = 0.2\) m/s only the first contribution changes (it doubles): \(\sqrt{0.54^2 + 0.42^2} = 0.68\) m. The share of the variance from \(v_0\) goes from 30 % to 63 %.</p>
+<p class="answer">R = 20.6 ± 0.5 m (20.6 ± 0.7 m with δv₀ = 0.2 m/s)</p></div>
+<div class="example"><p class="h">Example: energy of a spring oscillator (problem set uncertainty, P7)</p>
+<p>\(E = \tfrac12mv^2 + \tfrac12kx^2\). The derivatives are \(\partial E/\partial m = \tfrac12v^2\), \(\partial E/\partial v = mv\), \(\partial E/\partial k = \tfrac12x^2\), \(\partial E/\partial x = kx\), so</p>
+<div class="formula">\[ \delta E = \sqrt{\big(\tfrac12v^2\delta m\big)^2 + (mv\,\delta v)^2 + \big(\tfrac12x^2\delta k\big)^2 + (kx\,\delta x)^2} \]</div>
+<p>With \(m = 0.20 \pm 0.01\) kg, \(v = 5.24 \pm 0.02\) m/s, \(k = 30.0 \pm 0.5\) N/m, \(x = 0.231 \pm 0.005\) m: \(E = 2.746 + 0.800 = 3.546\) J; contributions 0.137, 0.021, 0.013 and 0.035 J; \(\delta E = 0.144\) J. The 5 % uncertainty on the mass dominates.</p>
+<p class="answer">E = 3.55 ± 0.14 J</p></div>
 
 <h3 id="unc-dependent-example">A dependent case from the exam</h3>
 <div class="example"><p class="h">Example: average of two speeds over the same length (exam December 2024, Q2)</p>

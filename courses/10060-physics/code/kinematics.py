@@ -1081,6 +1081,47 @@ def boat_speed_from_up_down_times(T_down, T_up):
     return (T_up + T_down) / (T_up - T_down)
 
 
+# %% Braking towards an obstacle, and accelerate-cruise-brake   [compendium: kin-braking, kin-two-phase]
+def speed_at_obstacle(v0, t_r, a_brake, D):
+    """Speed when the car reaches an obstacle D ahead (reaction time first, then braking).
+
+    Formula: v^2 = v0^2 - 2 a (D - v0 t_r)   (0 if the car stops before the obstacle)
+    v0       speed before braking (m/s)
+    t_r      reaction time (s)
+    a_brake  braking deceleration, size (m/s^2)
+    D        distance to the obstacle when the driver sees it (m)
+    Returns v (m/s) at the obstacle; 0 if it stops in time (it also prints where it stops).
+    Example: speed_at_obstacle(95 / 3.6, 1.5, 8.0, 60)   # -> 19.2 m/s (69 km/h)
+    """
+    s_brake = D - v0 * t_r                      # distance left for braking
+    if s_brake <= 0:
+        return v0                               # hits it before braking starts
+    v2 = v0**2 - 2 * a_brake * s_brake
+    if v2 <= 0:
+        print(f'stops {s_brake - v0**2 / (2 * a_brake):.2f} m before the obstacle')
+        return 0.0
+    return np.sqrt(v2)
+
+
+def accelerate_cruise_brake(D, a1, a2, v_max):
+    """Fastest way over a distance D from rest to rest with a top speed (trapezoid v-t graph).
+
+    Formula: t1 = v_max/a1, d1 = v_max^2/(2 a1);  t3 = v_max/a2, d3 = v_max^2/(2 a2);
+             d2 = D - d1 - d3 at top speed, t2 = d2/v_max;  T = D/v_max + v_max/(2 a1) + v_max/(2 a2)
+    If d2 < 0 the top speed is never reached: then it is a triangle (see accelerate_then_brake).
+    D distance (m), a1 acceleration (m/s^2), a2 braking (size, m/s^2), v_max top speed (m/s)
+    Returns dict with t1, t2, t3, d1, d2, d3, T.
+    Example: accelerate_cruise_brake(500, 1.0, 2.0, 10)['T']   # -> 57.5 s
+    """
+    t1, d1 = v_max / a1, v_max**2 / (2 * a1)
+    t3, d3 = v_max / a2, v_max**2 / (2 * a2)
+    d2 = D - d1 - d3
+    if d2 < 0:
+        print('top speed is never reached: use accelerate_then_brake (triangle)')
+    t2 = d2 / v_max
+    return {'t1': t1, 't2': t2, 't3': t3, 'd1': d1, 'd2': d2, 'd3': d3, 'T': t1 + t2 + t3}
+
+
 # %% Worked examples
 if __name__ == "__main__":
     print('--- Lecture 1: braking distance from 25 m/s at 5.0 m/s^2 ---')
@@ -1186,3 +1227,11 @@ if __name__ == "__main__":
 
     print('\n--- Exam June 2025, Q5: boat L downstream in T, upstream in 2T ---')
     print(f'v = {boat_speed_from_up_down_times(1.0, 2.0):.1f} v0   (compendium: v = 3 v0)')
+
+    print('\n--- Chapter 3, problem 6: 95 km/h, reaction 1.5 s, brakes 8.0 m/s^2, pedestrian 60 m ahead ---')
+    v = speed_at_obstacle(95 / 3.6, 1.5, 8.0, 60)
+    print(f'v = {v:.1f} m/s = {v * 3.6:.0f} km/h when it reaches the pedestrian   (answer B: 69 km/h)')
+
+    print('\n--- Chapter 3, problem 9: RC car, 500 m, a = 1.00 and -2.00 m/s^2, v_max = 10 m/s ---')
+    r = accelerate_cruise_brake(500, 1.0, 2.0, 10)
+    print(f"t1 = {r['t1']:.1f} s, t2 = {r['t2']:.1f} s, t3 = {r['t3']:.1f} s, T = {r['T']:.1f} s")

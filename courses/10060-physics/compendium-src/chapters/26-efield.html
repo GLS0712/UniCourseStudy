@@ -28,6 +28,19 @@
 <p class="answer">F = 4.08·10⁻¹⁴ N, pointing up and to the left, 58° above the −x-axis</p></div>
 <div class="tip"><p>Method for several charges: (1) draw each force with its direction from attract/repel, (2) compute each size with \(|q_1q_2|\), (3) split into x and y components and add. Never add the sizes directly.</p></div>
 
+<h3 id="efield-equilibrium">Where is the force zero? Charges in equilibrium on a line</h3>
+<p>A charge on the line through two other charges feels zero force where the two Coulomb forces are equal in size and opposite in direction. Sizes: \(|q_1|/r_1^2 = |q_2|/r_2^2\). Directions decide the signs, so draw the two arrows first.</p>
+<ul>
+<li><b>Outside</b> two charges (beyond both), the forces can only cancel if the charges have <b>opposite</b> signs, and the point lies nearer the smaller charge.</li>
+<li><b>Between</b> two charges, they cancel only if the charges have the <b>same</b> sign.</li>
+<li>The size of the test charge, and its sign, do not matter for where the force is zero.</li>
+</ul>
+<div class="example"><p class="h">Example: which q₂ holds the electron still? (problem set EM week 1, exercise 2)</p>
+<p>An electron sits on a line 1 cm to the left of \(q_1 = 1\) nC; \(q_2\) is 2 cm further right, so 3 cm from the electron. \(q_1\) attracts the electron to the right, so \(q_2\) must push it to the left: \(q_2\) repels the electron, so \(q_2\) is negative. Sizes: \(\dfrac{1\ \text{nC}}{(1\ \text{cm})^2} = \dfrac{|q_2|}{(3\ \text{cm})^2}\).</p>
+<p class="answer">q₂ = −9 nC</p></div>
+<div class="example"><p class="h">Example: three charges all in equilibrium (problem set EM week 2, exercise 2)</p>
+<p>\(+Q\) at \(x = 0\), \(-q\) at \(d\), \(+Q\) at \(2d\). The middle charge is balanced by symmetry. The left \(+Q\) is pulled right by \(-q\) at distance \(d\) and pushed left by the other \(+Q\) at \(2d\): \(\dfrac{kQq}{d^2} = \dfrac{kQ^2}{(2d)^2}\).</p>
+<p class="answer">Q = 4q (the zero points of the potential for this arrangement are in <a href="#circuit-zero-potential">the potential section</a>)</p></div>
 <h2 id="efield-compare">Gravity and electrostatics compared</h2>
 <table>
 <tr><th></th><th>Gravitation</th><th>Electrostatics</th></tr>
@@ -68,6 +81,22 @@
 <p><b>Field midway between the +q charges:</b> their fields cancel; the field from −q points towards −q, i.e. <b>straight up</b>.</p>
 <p><b>Zero potential:</b> \(V\) goes to \(-\infty\) near −q and to \(+\infty\) near each +q, so somewhere between them inside the triangle \(V = 0\).</p>
 <p class="answer">True: force on −q is straight down; field at the midpoint is straight up; there are zero points of V inside the triangle. U is negative.</p></div>
+<h3 id="efield-stopping">Energy tasks: stopping a charge, head-on approach, assembling nuclei</h3>
+<p>Three standard energy calculations; all are \(K_1 + U_1 = K_2 + U_2\) (or the work theorem):</p>
+<div class="formula">\[ \text{stopped by a uniform field over } d:\ |q|Ed = \tfrac12mv^2 \;\Rightarrow\; E = \frac{mv^2}{2|q|d} \]
+\[ \text{two equal charges from far apart, each with speed } v:\ 2\cdot\tfrac12mv^2 = \frac{kq^2}{r_\text{min}} \]
+\[ \text{several charges brought together from far apart: } K_i = U_\text{final} = \sum_\text{pairs}\frac{kq_iq_j}{r_{ij}} \]</div>
+<p>To slow a positive charge, the field must point <b>against</b> its velocity (for a negative charge, along it).</p>
+<div class="example"><p class="h">Example: stopping a deuterium ion (problem set EM week 1, exercise 3)</p>
+<p>\(m = 2\cdot1.67\cdot10^{-27}\) kg, \(v = 10^5\) m/s, stopped over 10 cm: \(E = \dfrac{3.34\cdot10^{-27}\cdot(10^5)^2}{2\cdot1.602\cdot10^{-19}\cdot0.10}\).</p>
+<p class="answer">E = 1042 V/m, opposite to the velocity</p></div>
+<div class="example"><p class="h">Example: two deuterons approaching head-on (problem set EM week 1, exercise 7)</p>
+<p>Both move with \(v\) towards each other from far apart, and must come within \(r = 10^{-15}\) m. At closest approach both are at rest (equal masses, equal and opposite momenta): \(mv^2 = \dfrac{ke^2}{r}\), so \(v = \sqrt{\dfrac{ke^2}{mr}} = \sqrt{\dfrac{8.99\cdot10^9\cdot(1.602\cdot10^{-19})^2}{3.34\cdot10^{-27}\cdot10^{-15}}}\).</p>
+<p class="answer">v = 8.31·10⁶ m/s for each</p></div>
+<div class="example"><p class="h">Example: the triple-alpha process (problem set EM week 1, exercise 8)</p>
+<p>Three alpha particles (charge \(2e\), radius \(1.68\cdot10^{-15}\) m) must just touch, so every pair is \(2R\) apart. Three pairs: \(K_i = 3\cdot\dfrac{k(2e)^2}{2R} = 3\cdot\dfrac{8.99\cdot10^9\cdot(3.204\cdot10^{-19})^2}{3.36\cdot10^{-15}}\).</p>
+<p class="answer">K_i = 8.24·10⁻¹³ J = 0.824 pJ</p></div>
+<div class="note"><p>Count every pair once: 3 charges have 3 pairs, 4 charges have 6. The centres of touching spheres are \(2R\) apart, not \(R\).</p></div>
 
 <h2 id="efield-field">The electric field and field lines</h2>
 <p>The electric field \(\vec E\) is a vector at every point in space. It is the force per charge on a small positive test charge:</p>
@@ -110,6 +139,12 @@
 <p><b>Force on the left \(+q\) (charge 1):</b> pushed left by the other \(+q\) (distance \(\sqrt2 a\)): \(\frac{kq^2}{2a^2}\). Pulled towards each \(-q\) (distance \(a\)): the vertical parts cancel, the horizontal parts add to \(2\cdot\frac{kq^2}{a^2}\cos45° = 1.41\frac{kq^2}{a^2}\) to the right. Net: parallel to the x-axis, pointing <b>right</b> (inwards). By the same argument the force on each \(-q\) points inwards along the y-axis.</p>
 <p><b>Potential energy:</b> 4 side pairs (+−) at distance \(a\) give \(-4\frac{kq^2}{a}\); 2 diagonal pairs (++ and −−) at \(\sqrt2a\) give \(+\frac{2}{\sqrt2}\frac{kq^2}{a}\). Sum \(= -2.59\,kq^2/a &lt; 0\).</p>
 <p class="answer">E = 0 at (0,0); the force on charge 1 points right along the x-axis; U is negative.</p></div>
+<div class="example long"><p class="h">Example: field at the midpoint of a side of a square (problem set EM week 1, exercise 5)</p>
+<p>Square with side \(s = 0.50\) m: \(-q_1\) top left, \(+q_1\) top right, \(+q_1\) bottom left, \(-q_1\) bottom right, \(q_1 = 100\) nC. Point A is the middle of the left side.</p>
+<p>1. The two left charges are \(s/2 = 0.25\) m from A. The field from \(+q_1\) (below) points away from it: up. The field from \(-q_1\) (above) points towards it: up. They add: \(2\cdot\dfrac{kq_1}{0.25^2} = 2\cdot1.44\cdot10^4 = 2.88\cdot10^4\) N/C up.</p>
+<p>2. The two right charges are \(\sqrt{0.50^2 + 0.25^2} = 0.559\) m away, each giving \(kq_1/0.559^2 = 2.88\cdot10^3\) N/C. \(+q_1\) (top right) pushes A down-left; \(-q_1\) (bottom right) pulls A down-right. The horizontal parts cancel; the vertical parts add to \(2\cdot2.88\cdot10^3\cdot\dfrac{0.25}{0.559} = 2.57\cdot10^3\) N/C down.</p>
+<p>3. Total: \(2.88\cdot10^4 - 0.26\cdot10^4\).</p>
+<p class="answer">E = 2.6·10⁴ N/C, pointing up (towards the −q₁ corner on the same side)</p></div>
 <div class="tip"><p>Symmetry is the fastest tool: equal charges at equal distances on opposite sides of a point cancel each other's field there.</p></div>
 
 <h2 id="efield-dist">Fields from charge distributions</h2>

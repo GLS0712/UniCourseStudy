@@ -76,7 +76,7 @@
 .sv .grid-2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}
 .sv .grid-3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
 .sv .stack{display:flex;flex-direction:column;gap:20px}
-.sv .card{background:var(--card);border:2px solid var(--line);border-radius:12px;padding:14px 16px 16px;min-width:0}
+.sv .card{background:var(--card);border:1.5px solid color-mix(in srgb,var(--line) 30%,transparent);border-radius:14px;padding:18px 20px 20px;min-width:0}
 .sv .card-head{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:4px 10px;margin-bottom:12px}
 .sv .card-title{margin:0;font-size:18px;font-weight:700;line-height:1.25;letter-spacing:-.01em}
 .sv .card-sub{font-size:13.5px;color:var(--soft)}
@@ -184,7 +184,7 @@
 .sv .fc-py details{margin-top:10px;font-size:13px}
 .sv .fc-py summary{cursor:pointer;color:var(--soft);font-weight:600;width:max-content;max-width:100%}
 .sv .fc-py details>div{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
-.sv .ref-cmp,.sv .ref-py{display:inline-flex;align-items:center;gap:5px;min-height:28px;max-width:100%;padding:0 10px;border:2px solid var(--line);border-radius:999px;background:var(--card);color:var(--ink);font-size:12.5px;font-weight:600;text-align:left}
+.sv .ref-cmp,.sv .ref-py{display:inline-flex;align-items:center;gap:5px;min-height:28px;max-width:100%;padding:0 10px;border:1.5px solid color-mix(in srgb,var(--line) 40%,transparent);border-radius:999px;background:var(--card);color:var(--ink);font-size:12.5px;font-weight:600;text-align:left}
 .sv .mod-cmp .ref-cmp{min-height:32px;font-size:13px}
 .sv .ref-py{font-family:"JetBrains Mono",ui-monospace,monospace;font-size:12px}
 .sv .ref-cmp:hover,.sv .ref-py:hover{background:var(--reg)}
@@ -206,6 +206,43 @@
 .sv .fc-need,.sv .fc-bad,.sv .fc-post{margin:6px 0 0;font-size:13.5px}
 .sv .fc-bad{font-weight:600}
 .sv .fc-post{font-weight:600}
-.sv .fcard.flash{animation:fc-flash 1.6s ease-out}
+.sv .card.flash{animation:fc-flash 1.6s ease-out}
 @keyframes fc-flash{0%,30%{box-shadow:0 0 0 4px var(--go)}100%{box-shadow:0 0 0 4px transparent}}
-@media (prefers-reduced-motion:reduce){.sv .fcard.flash{animation:none;outline:3px solid var(--go)}}
+@media (prefers-reduced-motion:reduce){.sv .card.flash{animation:none;outline:3px solid var(--go)}}
+
+/* Subcategories inside a topic (solver-groups.js): buttons under the header, one group shown at a time */
+.sv .sg-nav{display:flex;flex-wrap:wrap;gap:8px;margin:-4px 0 30px}
+.sv .sg-nav button{display:inline-flex;align-items:center;gap:8px;min-height:36px;padding:0 14px;border:1.5px solid color-mix(in srgb,var(--line) 35%,transparent);border-radius:999px;background:var(--card);color:var(--ink);font-size:14px;font-weight:600}
+.sv .sg-nav button:hover{background:var(--code)}
+.sv .sg-nav button[aria-pressed=true]{background:var(--go);color:var(--goink);border-color:var(--go)}
+.sv .sg-nav .sg-n{font-size:12px;font-weight:600;color:var(--soft);font-variant-numeric:tabular-nums}
+.sv .sg-nav button[aria-pressed=true] .sg-n{color:inherit;opacity:.75}
+.sv .sg-nav .sg-all-btn{border-style:dashed}
+.sv .sg[hidden]{display:none}
+.sv .sg+.sg{margin-top:64px}
+.sv .sg-head{margin:0 0 22px}
+.sv .sg-h{margin:0;font-size:21px;font-weight:700;letter-spacing:-.01em}
+.sv .sg-head p{margin:4px 0 0;color:var(--soft);font-size:14.5px;max-width:75ch}
+.sv .sg-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,430px),1fr));gap:32px 28px;align-items:start}
+.sv .sg-grid>.sg-wide{grid-column:1/-1}
+.sv .sg-all .sg+.sg{padding-top:40px;border-top:1.5px solid color-mix(in srgb,var(--line) 25%,transparent)}
+.sv .sg-next{margin-top:36px;display:flex;justify-content:flex-end}
+.sv .sg-next button{min-height:40px;padding:0 16px;border:1.5px solid color-mix(in srgb,var(--line) 35%,transparent);border-radius:999px;background:var(--card);color:var(--ink);font-size:14px;font-weight:600}
+.sv .sg-next button:hover{background:var(--code)}
+.sv .sg-all .sg-next{display:none}
+.sv .sg-sheet details.note-block{margin-top:0}
+.sv .module:has(.sg-nav) .mod-header{border-bottom-width:1.5px;border-bottom-color:color-mix(in srgb,var(--line) 30%,transparent);margin-bottom:22px}
+/* The same list under the open topic in the sidebar */
+.sv .nav-sub{display:none;flex-direction:column;gap:1px;margin:2px 0 8px 14px;padding-left:8px;border-left:1.5px solid color-mix(in srgb,var(--line) 30%,transparent)}
+.sv .nav-btn.active+.nav-sub{display:flex}
+.sv .nav-sub button{text-align:left;background:none;border:0;padding:4px 8px;border-radius:6px;font-size:13.5px;line-height:1.3;color:var(--soft);font-weight:500}
+.sv .nav-sub button:hover{background:var(--code);color:var(--ink)}
+.sv .nav-sub button[aria-pressed=true]{color:var(--ink);font-weight:700}
+@media(max-width:860px){
+  .sv .sg-nav{gap:6px;margin-bottom:24px}
+  .sv .sg-nav button{min-height:34px;padding:0 12px;font-size:13.5px}
+  .sv .sg+.sg{margin-top:48px}
+  .sv .sg-grid{gap:24px}
+  .sv .card{padding:16px}
+}
+.sv .card,.sv .sg-nav{scroll-margin-top:16px}

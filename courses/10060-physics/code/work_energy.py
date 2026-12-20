@@ -931,6 +931,50 @@ def wind_turbine_power_betz(v, R_rotor, efficiency=16 / 27, rho=rho_air):
     return efficiency * 0.5 * rho * A * v**3
 
 
+# %% Loop-the-loop, falling off a round track, pendulum and nail   [compendium: work-conservation, force-circ]
+def loop_speed_and_normal_force(H, R, theta_deg, m=1.0):
+    """Block released from rest at height H above the bottom of a smooth circular loop of radius R.
+
+    Formula: v^2 = 2 g (H - R (1 - cos(theta)));  n = m v^2/R + m g cos(theta)
+    theta is measured from the bottom of the loop (0 bottom, 90 side, 180 top).
+    Also a pendulum (H = L(1 - cos(theta0)), R = L): n is then the string tension.
+    H start height (m), R radius (m), theta (deg), m mass (kg)
+    Returns (v (m/s), n (N)); n < 0 means it has already lost contact.
+    Example: loop_speed_and_normal_force(1.0, 0.5, 90, m=0.1)   # -> (3.13 m/s, 1.96 N)
+    """
+    th = np.radians(theta_deg)
+    v2 = 2 * g * (H - R * (1 - np.cos(th)))
+    n = m * v2 / R + m * g * np.cos(th)
+    return np.sqrt(max(v2, 0.0)), n
+
+
+def loop_lose_contact_angle(H, R):
+    """Angle (from the bottom) where a block on the inside of a smooth loop loses contact.
+
+    Formula: n = 0:  v^2 = -g R cos(theta)  with  v^2 = 2 g (H - R + R cos(theta))
+             =>  cos(theta_c) = (2 - 2 H/R) / 3     (only for R < H < 2.5 R)
+    H start height above the bottom (from rest) (m), R radius (m)
+    Returns theta_c (deg), or None if it gets round (H >= 2.5 R) or never passes the side (H <= R).
+    Example: loop_lose_contact_angle(1.0, 0.5)   # -> 131.8 deg (H = 2R)
+    """
+    if H >= 2.5 * R or H <= R:
+        return None
+    return np.degrees(np.arccos((2 - 2 * H / R) / 3))
+
+
+def pendulum_nail_min_distance(L, theta0_deg=90.0):
+    """Smallest distance d below the pivot a nail must be for the pendulum to go all the way round it.
+
+    Formula: radius round the nail r = L - d; it needs H >= 2.5 r with H = L (1 - cos(theta0))
+             =>  d_min = L - L (1 - cos(theta0)) / 2.5      (= 3L/5 when released horizontally)
+    L string length (m), theta0 release angle from the vertical (deg)
+    Returns d_min (m).
+    Example: pendulum_nail_min_distance(1.0)   # -> 0.600 m
+    """
+    H = L * (1 - np.cos(np.radians(theta0_deg)))
+    return L - H / 2.5
+
+
 if __name__ == "__main__":
     print('--- Exam August 2017, Q5: water barrel with a hole (Torricelli) ---')
     h1 = torricelli_equilibrium_height(3.2e-4, 0.0050)
@@ -1033,3 +1077,17 @@ if __name__ == "__main__":
 
     print('\n--- Symbolic energy helper: speed after 1.5 m drop with friction work -5 J (m = 2 kg) ---')
     energy_equation_symbolic('m*g*h + W', 'm*v**2/2', 'v', {'m': 2.0, 'g': 9.82, 'h': 1.5, 'W': -5})
+
+    print('\n--- Chapter 8, problem 4: released from the height of the top of the loop (H = 2R) ---')
+    R_loop = 0.50
+    print(f'theta_c = {loop_lose_contact_angle(2 * R_loop, R_loop):.1f} deg from the bottom '
+          f'(cos(theta_c) = -2/3: it falls off before the top)')
+    v, n = loop_speed_and_normal_force(2 * R_loop, R_loop, 90, m=0.1)
+    print(f'at theta = 90 deg: v = {v:.2f} m/s, n = {n:.2f} N')
+
+    print('\n--- Chapter 8, problem 7: tension at the bottom of a pendulum released at 60 deg (m = 1 kg, L = 1 m) ---')
+    v, T = loop_speed_and_normal_force(1.0 * (1 - np.cos(np.radians(60))), 1.0, 0, m=1.0)
+    print(f'v = {v:.2f} m/s, T = {T:.2f} N = m g (3 - 2 cos(theta)) = {g * (3 - 2 * 0.5):.2f} N')
+
+    print('\n--- Chapter 8, problem 8: nail below the pivot, released horizontally ---')
+    print(f'd_min = {pendulum_nail_min_distance(1.0):.2f} L   (= 3L/5)')

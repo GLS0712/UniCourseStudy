@@ -56,6 +56,19 @@
 <p class="answer">ε = 5.9 V, 4.6 V, 0.040 V; I = 0.59 A, 0.46 A, 4.0 mA; counterclockwise</p>
 <p class="src">The slide rounds the flux to 1.2 Wb first and gets 6.0 V, 4.7 V and 0.60 A, 0.47 A.</p></div>
 
+<h3 id="induct-changing-b">A field that changes in time: B(t) given, or made by another loop</h3>
+<p>Recipe: write the flux as a function of time, \(\Phi(t) = B(t)A\cos\theta\), differentiate, and divide by the resistance. If the field comes from a current in another circuit (a big loop, a coil), first write \(B\) at the small loop in terms of that current, e.g. \(B = \mu_0I/(2R)\) at the centre of a loop of radius \(R\). The flux through the small loop is then proportional to the other current; the constant \(M = \Phi/I\) is called the mutual inductance (<i>gensidig induktans</i>).</p>
+<div class="example"><p class="h">Example: a field that switches on smoothly (problem set EM week 5, exercise 3)</p>
+<p>A ring (\(a = 20.0\) cm, \(R_0 = 10.0\) Ω) sits in a field out of the page that grows as \(B(t) = B_0(1 - e^{-t/t_0})\) for \(t \ge 0\). \(\Phi = \pi a^2B_0(1 - e^{-t/t_0})\), so</p>
+<div class="formula">\[ I(t) = \frac{1}{R_0}\frac{d\Phi}{dt} = \frac{\pi a^2B_0}{R_0t_0}\,e^{-t/t_0} \]</div>
+<p>With \(B_0 = 0.1\) T and \(t_0 = 2.00\) ms: \(I(0) = \pi\cdot0.200^2\cdot0.1/(10.0\cdot0.002) = 0.628\) A, falling to 37 % after 2 ms. Direction: the outward flux grows, so the induced field points in: <b>clockwise</b>. A decreasing field would give counterclockwise.</p>
+<p class="answer">I(t) = 0.628 A · e^(−t/2.00 ms), clockwise</p></div>
+<div class="example long"><p class="h">Example: small ring at the centre of a loop with AC current (problem set EM week 5, exercise 4)</p>
+<p>Big loop: radius \(R = 1.00\) m, current \(I(t) = I_0\cos\omega t\) with \(I_0 = 10\) A, \(\omega = 2\pi\cdot50\ \text{s}^{-1}\). Small ring at its centre: \(r = 1.00\) cm, resistance \(R_0 = 0.1\) Ω.</p>
+<p>a) \(\Phi = \pi r^2\cdot\dfrac{\mu_0I_0\cos\omega t}{2R}\), so \(\varepsilon = -\dfrac{d\Phi}{dt} = \dfrac{\pi r^2\mu_0I_0\omega}{2R}\sin\omega t\), with amplitude \(6.2\cdot10^{-7}\) V.</p>
+<p>b) \(I_\text{ind} = \varepsilon/R_0\): amplitude \(6.2\cdot10^{-6}\) A, a sine where \(I(t)\) is a cosine: a quarter period behind (largest when \(I\) passes zero).</p>
+<p>c) The induced current's own field at the centre is \(\mu_0I_\text{ind}/(2r) = 3.9\cdot10^{-10}\) T, against \(\mu_0I_0/(2R) = 6.3\cdot10^{-6}\) T from the big loop: 0.006 %, so neglecting it was fine. It would fail for a ring with very small resistance (a superconductor) or at very high frequency, where the ring's own field (self-induction) opposes the change strongly.</p>
+<p class="answer">ε = (πr²μ₀I₀ω/2R) sin ωt, amplitude 0.62 μV; I_ind amplitude 6.2 μA</p></div>
 <h2 id="induct-lenz">Lenz's law: the direction of the induced current</h2>
 <p>Lenz's law (<i>Lenz's lov</i>): the induced emf drives a current in a direction such that the magnetic field of the induced current <b>opposes the change in flux</b> that caused it. It is the minus sign in Faraday's law.</p>
 <div class="tip"><p><b>Recipe.</b> (1) Which way does the outside field point through the loop? (2) Is the flux through the loop growing or shrinking? (3) The induced field points <b>against</b> the outside field if the flux grows, and <b>along</b> it if the flux shrinks. (4) Find the current from the induced field with the right-hand rule: curl the fingers along the current, the thumb gives the field inside the loop. Field out of the page ⇔ counterclockwise current; into the page ⇔ clockwise.</p></div>
@@ -143,6 +156,29 @@
 <p class="answer">ε_max = NBAω = 94 V (ε = 94 V · sin(314 t))</p></div>
 <div class="note"><p>Remember \(\omega = 2\pi f\). Using \(f = 50\) directly instead of \(\omega\) gives 15 V, a factor \(2\pi\) too small.</p></div>
 
+<h3 id="induct-generator-load">A generator with a load: current, braking torque and power</h3>
+<p>Connect the generator coil to a resistance \(R_0\) (and neglect self-induction and the coil's own resistance). Then the current follows the emf, and the current in the field gives a torque on the coil (<a href="#magforce-dipole">torque on a loop</a>, \(\tau = NIAB\sin\omega t\)) that <b>opposes</b> the rotation (Lenz):</p>
+<div class="formula">\[ I(t) = \frac{NBA\omega}{R_0}\sin\omega t, \qquad \tau(t) = \frac{(NBA)^2\omega}{R_0}\sin^2\omega t, \qquad P(t) = \tau\omega = \frac{\varepsilon^2}{R_0}, \qquad \bar P = \frac{(NBA\omega)^2}{2R_0} \]</div>
+<ul>
+<li>The mechanical power the shaft must deliver, \(\tau\omega\), equals the electrical power in the load: energy conservation.</li>
+<li>The torque is not constant: it swings between 0 (coil plane perpendicular to \(\vec B\)) and twice its average. A wind turbine delivers a nearly constant torque, so a single coil would make the rotation jerky. Real generators use several coils shifted in angle (three-phase: \(\sin^2\) of three phases 120° apart add up to a constant), plus the inertia of the rotor.</li>
+<li>It does not matter whether the coil turns in a fixed field or the magnets turn around a fixed coil: the flux through the coil, \(NBA\cos\omega t\), is the same, and so are the emf, current and torque (now acting on the magnets). In practice the coils are kept still, so the current does not have to pass sliding contacts.</li>
+<li>To raise the emf: more turns, a larger area, a stronger field (NdFeB magnets, iron cores) or a higher \(\omega\) (a gearbox between the slow blades and the generator).</li>
+</ul>
+<div class="example"><p class="h">Example: the lecture generator with a 10 Ω load (method of problem set EM week 6, exercise 1)</p>
+<p>\(N = 100\), \(A = 0.020\ \text{m}^2\), \(B = 0.15\) T, 50 rev/s: \(\varepsilon_{\max} = 94\) V, \(I_{\max} = 9.4\) A, \(\bar P = 94^2/20 = 444\) W. Average torque \(\bar P/\omega = 444/314 = 1.41\) N·m, peaking at 2.83 N·m.</p>
+<p class="answer">P̄ = 0.44 kW; τ between 0 and 2.8 N·m</p></div>
+
+<h3 id="induct-bike">Estimating an induced voltage: the magnet bicycle light</h3>
+<p>For an order-of-magnitude estimate, replace \(d\Phi/dt\) by the total change over the time it takes: \(|\varepsilon| \approx N\Delta\Phi/\Delta t\).</p>
+<div class="example long"><p class="h">Example: magnet passing a coil (problem set EM week 6, exercise 2)</p>
+<p>A coil (\(N = 1000\), diameter 1 cm) on the frame; a cylindrical NdFeB magnet (\(d_M = 1\) cm, \(h = 0.5\) cm, \(M = 1000\) kA/m) on the wheel passes it at \(v = 18\) km/h = 5 m/s, \(z = 2.5\) mm away. The given on-axis field of the magnet,</p>
+<div class="formula">\[ B(z) = \frac{\mu_0Mhd_M^2}{8\big[(d_M/2)^2 + (h/2 + z)^2\big]^{3/2}} = \frac{4\pi\cdot10^{-7}\cdot10^6\cdot0.005\cdot0.01^2}{8\,(2.5\cdot10^{-5} + 2.5\cdot10^{-5})^{3/2}} = 0.22\ \text{T} \]</div>
+<p>rises from 0 to this value while the magnet moves its own diameter, \(\Delta t = 0.01/5 = 2\) ms. Flux change \(N\Delta\Phi = 1000\cdot\pi\cdot0.005^2\cdot0.22 = 0.017\) Wb, so \(\varepsilon \approx 0.017/0.002 = 8.7\) V.</p>
+<p>b) Two diodes in series need 2·2.5 V = 5 V at 20 mA. The coil's resistance may use the rest: \(R \le (8.7 - 5)/0.020 = 186\) Ω. Wire length \(N\pi d_S = 31\) m of copper: \(A \ge \rho L/R = 1.68\cdot10^{-8}\cdot31.4/186 = 2.8\cdot10^{-9}\ \text{m}^2\), so \(d \ge 0.06\) mm.</p>
+<p class="answer">ε ≈ 9 V; wire diameter at least about 0.06 mm</p></div>
+<div class="note"><p>The estimate is only as good as its inputs: a magnet on the spokes near the hub moves much slower than the bicycle, and a 2.5 mm gap is tight. Halving the speed halves \(\varepsilon\); doubling the gap to 5 mm roughly halves \(B\) (and far from the magnet \(B\) falls as \(1/z^3\)).</p></div>
+
 <h2 id="induct-motors">Electric motors</h2>
 <p>To make something rotate you need a torque. A magnetic dipole in a field feels (see <a href="#magforce-dipole">current loops</a>)</p>
 <div class="formula">\[ \vec\tau = \vec\mu\times\vec B, \qquad \tau = \mu B\sin\phi, \qquad \vec\mu = NIA\,\hat n \]</div>
@@ -206,6 +242,7 @@
 <tr><td>Sliding rod</td><td>\(\varepsilon = Blv\), \(I = Blv/R\), \(F = B^2l^2v/R\)</td><td>force brakes the rod</td></tr>
 <tr><td>Rotating rod</td><td>\(\varepsilon = \tfrac12Br^2\omega\)</td><td>sector area \(\tfrac12r^2\theta\)</td></tr>
 <tr><td>Generator</td><td>\(\varepsilon = NBA\omega\sin\omega t\), \(\varepsilon_{\max} = NBA\omega\)</td><td>\(\omega = 2\pi f\)</td></tr>
+<tr><td>Generator with load</td><td>\(\tau = (NBA)^2\omega\sin^2\omega t/R_0\), \(\bar P = (NBA\omega)^2/(2R_0)\)</td><td>torque opposes the rotation</td></tr>
 <tr><td>Motor torque</td><td>\(\vec\tau = \vec\mu\times\vec B\), \(\mu = NIA\)</td><td>commutator / rotating field</td></tr>
 <tr><td>Induced E field</td><td>\(\oint\vec E\cdot d\vec l = -d\Phi/dt\)</td><td>not conservative</td></tr>
 <tr><td>Light</td><td>\(c = 1/\sqrt{\epsilon_0\mu_0}\)</td><td>3.00·10⁸ m/s</td></tr>

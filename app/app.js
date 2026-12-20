@@ -83,6 +83,29 @@ const COMPENDIA = {};
     }
   }
 
+  // Page size: text/layout zoom and full width or a centred column, saved for every course.
+  const VIEW = 'ucs:view', ZOOMS = [0.7, 0.8, 0.9, 1, 1.1, 1.25, 1.4, 1.6, 1.8, 2];
+  const view = { zoom: 1, full: true };
+  try { Object.assign(view, JSON.parse(localStorage.getItem(VIEW))); } catch {}
+  function applyView() {
+    if (!ZOOMS.includes(view.zoom)) view.zoom = 1;
+    const root = document.documentElement.style;
+    root.setProperty('--zoom', view.zoom);
+    root.setProperty('--page-max', view.full ? 'none' : '1180px');
+    $('zoom-reset').textContent = Math.round(view.zoom * 100) + '%';
+    $('zoom-out').disabled = view.zoom === ZOOMS[0];
+    $('zoom-in').disabled = view.zoom === ZOOMS.at(-1);
+    $('width').setAttribute('aria-pressed', view.full);
+    $('width').querySelector('span').textContent = view.full ? 'Full width' : 'Centred';
+    try { localStorage.setItem(VIEW, JSON.stringify(view)); } catch {}
+  }
+  const step = d => { view.zoom = ZOOMS[Math.min(ZOOMS.length - 1, Math.max(0, ZOOMS.indexOf(view.zoom) + d))]; applyView(); };
+  $('zoom-out').addEventListener('click', () => step(-1));
+  $('zoom-in').addEventListener('click', () => step(1));
+  $('zoom-reset').addEventListener('click', () => { view.zoom = 1; applyView(); });
+  $('width').addEventListener('click', () => { view.full = !view.full; applyView(); });
+  applyView();
+
   // Close the course menu after choosing, and when choosing the course you're already on.
   $('courses').addEventListener('click', e => { if (e.target.closest('a')) $('course-menu').hidePopover?.(); });
   addEventListener('hashchange', show);

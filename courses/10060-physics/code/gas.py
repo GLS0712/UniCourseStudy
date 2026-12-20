@@ -297,6 +297,33 @@ def fraction_in_speed_range(v1, v2, T, m):
     return value
 
 
+def fraction_in_speed_range_exact(v1, v2, T, m):
+    """Fraction of molecules with speed between v1 and v2, exact (with the error function).
+
+    Formula: with x = v / v_mp, v_mp = sqrt(2 k_B T / m):
+             fraction below v = erf(x) - (2/sqrt(pi)) x exp(-x^2);  fraction = F(v2) - F(v1)
+    v1, v2 speeds (m/s), T temperature (K), m molecule mass (kg)
+    Returns fraction (0..1).
+    Example: fraction_in_speed_range_exact(100, 150, 250, 0.032 / N_A)   # -> 0.0336
+    """
+    from scipy.special import erf
+    v_mp = np.sqrt(2 * k_B * T / m)
+    F = lambda v: erf(v / v_mp) - 2 / np.sqrt(np.pi) * v / v_mp * np.exp(-(v / v_mp)**2)
+    return F(v2) - F(v1)
+
+
+def fraction_in_speed_range_trapezoid(v1, v2, T, m, n=101):
+    """Fraction of molecules with speed between v1 and v2 by the trapezoid rule (scipy.integrate).
+
+    Formula: fraction = integral from v1 to v2 of f(v) dv, f = maxwell_boltzmann; n points
+    Returns fraction (0..1).
+    Example: fraction_in_speed_range_trapezoid(100, 150, 250, 0.032 / N_A)   # -> 0.0336
+    """
+    from scipy.integrate import trapezoid
+    v = np.linspace(v1, v2, n)
+    return trapezoid(maxwell_boltzmann(v, T, m), v)
+
+
 def plot_maxwell_boltzmann(T_list, m, v_max=None):
     """Plot f(v) for several temperatures, with v_mp, v_av and v_rms marked.
 
@@ -454,3 +481,10 @@ if __name__ == "__main__":
 
     print('\n--- Maxwell-Boltzmann: fraction of N2 molecules slower than v_rms at 300 K ---')
     print(f'fraction = {fraction_in_speed_range(0, v_rms_gas(300, m=m_N2), 300, m_N2):.3f}')
+
+    print('\n--- Thermodynamics 2, problem 7 type: O2 (32.0 g/mol) at 250 K, speeds 100-150 m/s ---')
+    m_O2 = 0.032 / N_A
+    print(f'trapezoid: {fraction_in_speed_range_trapezoid(100, 150, 250, m_O2):.4f}, '
+          f'quad: {fraction_in_speed_range(100, 150, 250, m_O2):.4f}, '
+          f'exact (erf): {fraction_in_speed_range_exact(100, 150, 250, m_O2):.4f}, '
+          f'f(125) * 50 = {maxwell_boltzmann(125, 250, m_O2) * 50:.4f}')

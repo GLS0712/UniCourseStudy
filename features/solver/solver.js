@@ -68,15 +68,6 @@ FEATURES.solver = {
           runs.push(FormulaCards.attach(cardEl, C, esc, () => FD.scope().g));
         }
       }
-      S.search?.(FD.cards.map(card => ({
-        title: card.title, tags: `formula calculator ${Object.values(card.v).map(x => x.split('|').slice(0, 2).join(' ')).join(' ')} ${(card.py || []).map(x => x.split(':')[1]).join(' ')}`,
-        mod: card.mod, cat: 'Calculator',
-        action: () => {
-          solverEl.querySelector(`.nav-btn[data-mod="${CSS.escape(card.mod)}"]`)?.click();
-          const c = solverEl.querySelector(`#fc-${CSS.escape(card.id)}`);
-          if (c) { c.scrollIntoView({ block: 'start', behavior: 'smooth' }); c.classList.remove('flash'); void c.offsetWidth; c.classList.add('flash'); c.querySelector('input')?.focus({ preventScroll: true }); }
-        },
-      })));
     }
 
     // ---- Buttons in each topic's header: its compendium chapters and its Python files ----
@@ -99,6 +90,120 @@ FEATURES.solver = {
       const b = e.target.closest('.mod-code button, .ref-py');
       if (b) view('code', b.dataset.file, b.dataset.fn);
     });
+    // ---- Subcategories: each topic's calculators in named groups (S.groups, e.g. solver-groups.js) ----
+    // One group is shown at a time (or all of them), picked with the buttons under the topic's header or under the
+    // topic in the sidebar; the choice per topic is remembered. Cards in no group go in "More calculators".
+    const GROUPS = S.groups || {};
+    saved.groups ||= {};
+    const topicName = mod => solverEl.querySelector(`.nav-btn[data-mod="${CSS.escape(mod)}"] span`)?.textContent.trim() || mod;
+    const cardKey = c => c.dataset.card || c.dataset.fc;
+    for (const m of solverEl.querySelectorAll('.module')) {
+      const list = GROUPS[m.id]; if (!list?.length) continue;
+      const head = m.querySelector('.mod-header');
+      const cards = new Map([...m.querySelectorAll('.card[data-card], .card[data-fc]')].map(c => [cardKey(c), c]));
+      const wide = new Set([...cards.values()].filter(c => c.parentElement === m));   // full-width cards stay full width
+      const used = new Set();
+      const groups = list.map(g => ({ ...g, cards: (g.items || []).map(k => { const c = !used.has(k) && cards.get(k); if (c) used.add(k); return c; }).filter(Boolean) }));
+      const rest = [...cards.keys()].filter(k => !used.has(k));
+      if (rest.length) groups.push({ id: 'more', title: 'More calculators', note: 'Not sorted into a subcategory yet.', cards: rest.map(k => cards.get(k)) });
+      const wrap = document.createElement('div');
+      wrap.className = 'sg-wrap';
+      groups.forEach((g, i) => {
+        if (!g.cards.length) return;
+        const sec = document.createElement('section');
+        sec.className = 'sg'; sec.id = `sg-${m.id}-${g.id}`; sec.dataset.group = g.id;
+        sec.setAttribute('aria-labelledby', `${sec.id}-h`);
+        sec.innerHTML = `<header class="sg-head"><h2 class="sg-h" id="${esc(sec.id)}-h">${esc(g.title)}</h2>${g.note ? `<p>${esc(g.note)}</p>` : ''}</header><div class="sg-grid"></div>`;
+        const grid = sec.querySelector('.sg-grid');
+        for (const c of g.cards) { c.style.removeProperty('margin-top'); c.style.removeProperty('margin-bottom'); c.classList.toggle('sg-wide', wide.has(c)); grid.append(c); }
+        wrap.append(sec);
+      });
+      // What is left in the topic (its formula sheet, notes and traps) goes in a last group of its own.
+      const left = [...m.children].filter(x => x !== head && !x.matches('.fc-sec'));
+      m.querySelector('.fc-sec')?.remove();
+      for (const x of left) if (!x.textContent.trim() && !x.querySelector('canvas, input, img')) x.remove();
+      const sheet = [...m.children].filter(x => x !== head);
+      if (sheet.length) {
+        const sec = document.createElement('section');
+        sec.className = 'sg sg-sheet'; sec.id = `sg-${m.id}-sheet`; sec.dataset.group = 'sheet';
+        sec.setAttribute('aria-labelledby', `${sec.id}-h`);
+        sec.innerHTML = `<header class="sg-head"><h2 class="sg-h" id="${esc(sec.id)}-h">Formula sheet &amp; traps</h2></header>`;
+        sec.append(...sheet);
+        sec.querySelectorAll('details.note-block').forEach(d => { d.open = true; });
+        wrap.append(sec);
+      }
+      const secs = [...wrap.children];
+      // "Next" at the end of each group, so you can read through a topic without going back to the top.
+      secs.forEach((sec, i) => { if (secs[i + 1]) sec.insertAdjacentHTML('beforeend', `<div class="sg-next"><button type="button" class="sg-btn-next" data-g="${esc(secs[i + 1].dataset.group)}">Next: ${esc(secs[i + 1].querySelector('.sg-h').textContent)} <span aria-hidden="true">→</span></button></div>`); });
+      const count = sec => sec.querySelectorAll('.sg-grid > .card').length;
+      const chips = secs.map(sec => `<button type="button" data-g="${esc(sec.dataset.group)}">${esc(sec.querySelector('.sg-h').textContent)}${count(sec) ? ` <span class="sg-n">${count(sec)}</span>` : ''}</button>`).join('');
+      head.insertAdjacentHTML('afterend', `<nav class="sg-nav" aria-label="Subcategories of ${esc(topicName(m.id))}">${chips}<button type="button" data-g="all" class="sg-all-btn">Show all</button></nav>`);
+      m.append(wrap);
+      // The same list under the topic in the sidebar (shown for the open topic).
+      solverEl.querySelector(`.nav-btn[data-mod="${CSS.escape(m.id)}"]`)?.insertAdjacentHTML('afterend', `<div class="nav-sub" data-mod="${esc(m.id)}">${secs.map(sec =>
+        `<button type="button" data-g="${esc(sec.dataset.group)}">${esc(sec.querySelector('.sg-h').textContent)}</button>`).join('')}</div>`);
+      showGroup(m.id, saved.groups[m.id], true);
+    }
+    // Shows one group of a topic ('all' for every group). quiet: don't save or redraw.
+    function showGroup(mod, g, quiet) {
+      const m = solverEl.querySelector(`#${CSS.escape(mod)}`); if (!m) return;
+      const secs = [...m.querySelectorAll('.sg')]; if (!secs.length) return;
+      if (g !== 'all' && !secs.some(s => s.dataset.group === g)) g = secs[0].dataset.group;
+      m.classList.toggle('sg-all', g === 'all');
+      for (const s of secs) s.hidden = g !== 'all' && s.dataset.group !== g;
+      const mark = b => b.setAttribute('aria-pressed', String(b.dataset.g === g));
+      m.querySelectorAll('.sg-nav button').forEach(mark);
+      solverEl.querySelectorAll(`.nav-sub[data-mod="${CSS.escape(mod)}"] button`).forEach(mark);
+      if (quiet) return;
+      saved.groups[mod] = g; save();
+      S.redraw?.();   // plots in a group that was hidden have no size yet
+    }
+    const openTopic = mod => { const b = solverEl.querySelector(`.nav-btn[data-mod="${CSS.escape(mod)}"]`); if (b && !b.classList.contains('active')) b.click(); };
+    // Opens the topic and the group a card is in, then scrolls to the card and marks it.
+    function reveal(card, focus) {
+      const m = card?.closest('.module'); if (!m) return;
+      openTopic(m.id);
+      const sec = card.closest('.sg');
+      if (sec?.hidden) showGroup(m.id, sec.dataset.group);
+      requestAnimationFrame(() => {
+        card.scrollIntoView({ block: 'start', behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
+        card.classList.remove('flash'); void card.offsetWidth; card.classList.add('flash');
+        if (focus) card.querySelector('input')?.focus({ preventScroll: true });
+      });
+    }
+    solverEl.addEventListener('click', e => {
+      const b = e.target.closest('.sg-nav button, .nav-sub button, .sg-btn-next'); if (!b) return;
+      const mod = b.closest('.module, .nav-sub').dataset.mod || b.closest('.module').id;
+      openTopic(mod);
+      showGroup(mod, b.dataset.g);
+      // From the sidebar or a Next button: go to the top of the group.
+      if (!b.closest('.sg-nav')) solverEl.querySelector(`#${CSS.escape(mod)} .sg-nav`)?.scrollIntoView({ block: 'start' });
+    });
+
+    // ---- Search: every calculator (also in a hidden group) and every subcategory ----
+    const searchItems = [];
+    if (FD) for (const card of FD.cards) searchItems.push({
+      title: card.title, tags: `formula calculator ${Object.values(card.v).map(x => x.split('|').slice(0, 2).join(' ')).join(' ')} ${(card.py || []).map(x => x.split(':')[1]).join(' ')}`,
+      mod: card.mod, cat: 'Calculator',
+      action: () => reveal(solverEl.querySelector(`#fc-${CSS.escape(card.id)}`), true),
+    });
+    solverEl.querySelectorAll('.card[data-card]').forEach(c => {
+      const m = c.closest('.module');
+      searchItems.push({
+        title: c.querySelector('.card-title')?.textContent.trim() || c.dataset.card,
+        tags: `calculator ${c.querySelector('.card-sub')?.textContent.trim() || ''} ${c.closest('.sg')?.querySelector('.sg-h').textContent || ''}`,
+        mod: m.id, cat: 'Calculator', action: () => reveal(c),
+      });
+    });
+    solverEl.querySelectorAll('.sg').forEach(sec => {
+      const mod = sec.closest('.module').id;
+      searchItems.push({
+        title: `${topicName(mod)} › ${sec.querySelector('.sg-h').textContent}`, tags: `subcategory ${sec.querySelector('.sg-head p')?.textContent || ''}`,
+        mod, cat: 'Section', action: () => { openTopic(mod); showGroup(mod, sec.dataset.group); solverEl.querySelector(`#${CSS.escape(mod)} .sg-nav`)?.scrollIntoView({ block: 'start' }); },
+      });
+    });
+    S.search?.(searchItems);
+
     // The sidebar's g changes the formula cards' results too.
     solverEl.querySelector('#globalG')?.addEventListener('change', () => runs.forEach(r => r()));
 
@@ -109,6 +214,7 @@ FEATURES.solver = {
       switched: id => { saved.module = id; save(); },
       gChanged: g => { saved.g = g; save(); },
       scrollTop: () => { if (el.getBoundingClientRect().top < 0) el.scrollIntoView({ block: 'start' }); },
+      reveal,
     });
 
     // ---- Solver / Python code switch ----
