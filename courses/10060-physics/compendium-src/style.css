@@ -49,4 +49,4 @@ figcaption { font-size: 8.8pt; color: #5b6673; margin-top: 2pt; }
 .katex-display { margin: 6pt 0; }
 .cols { display: grid; grid-template-columns: 1fr 1fr; gap: 0 14pt; }
 .coderef { font-size: 8.6pt; color: #5b6673; margin: -3pt 0 6pt; break-before: avoid; }
-.coderef .file { font-family: 'JetBrains Mono', monospace; font-size: 8pt; color: var(--navy); }
+.coderef .file { font-weight: 600; color: var(--navy); }

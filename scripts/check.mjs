@@ -5,11 +5,13 @@ import { dirname, join } from 'node:path';
 import vm from 'node:vm';
 
 const root = join(dirname(fileURLToPath(import.meta.url)), '..');
-const ctx = vm.createContext({ DECKS: {}, FEATURES: {}, COMPENDIA: {}, CODELIBS: {} });
+// document: a stand-in, for data files that read a setting from the page when a value is asked for.
+const ctx = vm.createContext({ DECKS: {}, FEATURES: {}, COMPENDIA: {}, CODELIBS: {}, SOLVERS: {}, document: { getElementById: () => null } });
 const run = file => vm.runInContext(readFileSync(join(root, file), 'utf8'), ctx, { filename: file });
+run('features/solver/formulas.js');   // FORMULAS and FormulaCards, for checking formula cards
 
 const errors = [];
-const known = ['flashcards', 'compendium', 'code'];
+const known = ['flashcards', 'compendium', 'code', 'solver'];
 run('courses/courses.js');
 const COURSES = vm.runInContext('COURSES', ctx);
 const seen = new Set();
@@ -29,7 +31,8 @@ for (const c of COURSES) {
     }
     if (f.type === 'flashcards') checkDeck(at, f);
     if (f.compendium) checkCompendium(at, f);
-    if (f.type === 'code') checkCode(at, f);
+    if (f.type === 'code' || (f.type === 'solver' && f.library)) checkCode(at, f);
+    if (f.type === 'solver') checkSolver(at, f);
   }
 }
 
@@ -79,7 +82,7 @@ function checkCompendium(at, f) {
 function checkCode(at, f) {
   const L = ctx.CODELIBS[f.library];
   if (!L) { errors.push(`${at}: code library "${f.library}" is not set by any of its scripts`); return; }
-  const dir = join(root, (f.scripts?.[0] || '').replace(/\.js$/, ''));
+  const dir = join(root, ((f.scripts || []).find(s => s.endsWith('code.js')) || '').replace(/\.js$/, ''));
   if (!existsSync(dir)) return;
   const onDisk = readdirSync(dir).filter(n => n.endsWith('.py'));
   const inData = L.files.map(x => x.name);
@@ -92,6 +95,67 @@ function checkCode(at, f) {
   // Every `[compendium: ...]` tag and worked exam question must name a section the compendium has.
   const C = f.compendium && ctx.COMPENDIA[f.compendium];
   if (C) for (const [id, ls] of Object.entries(L.links || {})) if (!C.sections[id]) errors.push(`${at}: ${ls[0].file} line ${ls[0].line} links to unknown compendium section "${id}"`);
+}
+
+// A solver: loaded, and every Python file its topics link to is in the code library.
+function checkSolver(at, f) {
+  const S = ctx.SOLVERS[f.solver];
+  if (!S) { errors.push(`${at}: solver "${f.solver}" is not set by any of its scripts`); return; }
+  if (typeof S.html !== 'string' || typeof S.init !== 'function') errors.push(`${at}: solver "${f.solver}" needs html and init`);
+  const L = f.library && ctx.CODELIBS[f.library];
+  if (L) for (const [mod, files] of Object.entries(S.code || {})) {
+    if (!S.html.includes(`id="${mod}"`)) errors.push(`${at}: solver topic ${mod} (in its code list) is not in the page`);
+    for (const n of files) if (!L.files.some(x => x.name === n)) errors.push(`${at}: solver topic ${mod} links to ${n}, which is not in the code library`);
+  }
+  // Compendium links: known sections, topics that exist, calculator titles that exist.
+  const C = f.compendium && ctx.COMPENDIA[f.compendium];
+  const sec = (where, id) => { if (C && !C.sections[id]) errors.push(`${where}: unknown compendium section "${id}"`); };
+  for (const [mod, ids] of Object.entries(S.cmp?.modules || {})) {
+    if (!S.html.includes(`id="${mod}"`)) errors.push(`${at}: solver topic ${mod} (in cmp.modules) is not in the page`);
+    ids.forEach(id => sec(`${at}: ${mod}`, id));
+  }
+  const titles = [...S.html.matchAll(/class="card-title"[^>]*>([\s\S]*?)<\/h2>/g)].map(m => m[1].replace(/<[^>]+>/g, '').replace(/&amp;/g, '&').trim());
+  for (const [start, ids] of S.cmp?.cards || []) {
+    if (!titles.some(t => t.startsWith(start))) errors.push(`${at}: no solver calculator's title starts with "${start}" (cmp.cards)`);
+    ids.forEach(id => sec(`${at}: "${start}"`, id));
+  }
+  if (f.formulas) checkFormulas(at, f, S, L, sec);
+}
+
+// Formula cards: names that aren't constants, every variable in an equation, the equations compile, the links
+// point at real sections and functions, and the example gives no contradiction.
+function checkFormulas(at, f, S, L, sec) {
+  const FD = vm.runInContext('FORMULAS', ctx)[f.formulas];
+  if (!FD || !Array.isArray(FD.cards) || typeof FD.scope !== 'function') { errors.push(`${at}: formulas "${f.formulas}" is not set by any of its scripts (needs {cards, scope})`); return; }
+  const FC = vm.runInContext('FormulaCards', ctx);
+  const constants = new Set(Object.keys(FD.scope()));
+  const ids = new Set();
+  for (const card of FD.cards) {
+    const w = `formula card ${card.id}`;
+    if (!card.id || ids.has(card.id)) errors.push(`${w}: needs an id of its own`);
+    ids.add(card.id);
+    if (!S.html.includes(`id="${card.mod}"`)) errors.push(`${w}: topic ${card.mod} is not in the solver`);
+    for (const [n, spec] of Object.entries(card.v || {})) {
+      if (constants.has(n)) errors.push(`${w}: variable "${n}" is also a constant; give it another name`);
+      if (String(spec).split('|').length !== 3) errors.push(`${w}: variable "${n}" should be 'symbol|label|unit'`);
+    }
+    for (const k of ['def', 'ex', 'lim']) for (const n of Object.keys(card[k] || {})) if (!(n in card.v)) errors.push(`${w}: ${k} names "${n}", which is not a variable`);
+    let C;
+    try { C = FC.compile(card, FD.scope); } catch (e) { errors.push(`${w}: ${e.message}`); continue; }
+    const used = new Set(C.eqs.flatMap(e => e.used));
+    for (const v of C.vars) if (!used.has(v.name)) errors.push(`${w}: variable "${v.name}" is in no equation`);
+    for (const e of C.eqs) if (!e.used.length) errors.push(`${w}: "${e.text}" has no variable`);
+    (card.cmp || []).forEach(id => sec(w, id));
+    for (const ref of card.py || []) {
+      const [file, fn] = ref.split(':');
+      if (L && !L.files.some(x => x.name === file && x.source.includes(`def ${fn}(`))) errors.push(`${w}: no function ${fn} in ${file}`);
+    }
+    if (card.ex) {
+      const r = FC.solve(C, { ...(card.def || {}), ...card.ex });
+      if (r.bad.length) errors.push(`${w}: the example contradicts ${r.bad.map(e => e.text).join('; ')}`);
+      if (!Object.keys(r.vals).some(n => !(n in card.ex) && !(n in (card.def || {})))) errors.push(`${w}: the example calculates nothing`);
+    }
+  }
 }
 
 if (errors.length) {

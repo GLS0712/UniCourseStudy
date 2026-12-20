@@ -1,0 +1,211 @@
+/* Solver tool. Everything is inside .sv (and .sv-bar, the Solver / Python code switch) so it can't affect other tools.
+   The solver's own colour names (--sv-...) are set from the app's colours in style.css. */
+.sv{
+  --sv-surface:var(--card);--sv-surface-2:var(--code);--sv-bg:var(--bg);--sv-bg-subtle:var(--code);
+  --sv-border:color-mix(in srgb,var(--line) 22%,transparent);--sv-border-strong:var(--line);
+  --sv-ink:var(--ink);--sv-ink-2:var(--ink);--sv-ink-muted:var(--soft);
+  --sv-accent:light-dark(#0b5cad,#7cc4ff);--sv-accent-hover:var(--sv-accent);--sv-accent-soft:var(--reg);--sv-accent-border:var(--line);
+  --sv-ok:light-dark(#2f5d12,#cfe3b4);--sv-ok-soft:var(--ok);--sv-ok-border:var(--line);
+  --sv-warn:light-dark(#8a4b00,#fbd3b4);--sv-warn-soft:var(--reg);--sv-warn-border:var(--line);
+  --sv-err:light-dark(#a3140c,#ff9d94);--sv-err-soft:var(--no);--sv-err-border:var(--line);
+  --sv-code-bg:var(--code);--sv-shadow-sm:none;--sv-shadow-md:0 10px 30px #0003;
+  --sv-canvas-bg:var(--card);--sv-canvas-grid:light-dark(#dbe6ea,#24505c);--sv-canvas-axis:var(--soft);
+  --sv-plot-1:light-dark(#0b5cad,#7cc4ff);--sv-plot-2:light-dark(#2f7d1f,#a9cf7c);--sv-plot-3:light-dark(#c05a00,#fbbf24);--sv-plot-4:light-dark(#b3125a,#ff8fc0);
+  font-size:15px;line-height:1.5
+}
+.sv .mono,.sv .num,.sv pre{font-family:"JetBrains Mono",ui-monospace,monospace;font-variant-numeric:tabular-nums}
+.sv h1,.sv h2,.sv h3{text-wrap:balance}
+
+/* Solver / Python code switch above the tool */
+.sv-bar{display:flex;flex-wrap:wrap;align-items:center;gap:8px 16px;margin:-4px 0 18px}
+.sv-seg{display:inline-flex;border:2px solid var(--line);border-radius:10px;background:var(--card);padding:3px;gap:3px}
+.sv-seg button{min-height:38px;padding:0 16px;border:0;border-radius:7px;background:none;font-weight:600;font-size:15px}
+.sv-seg button[aria-pressed=true]{background:var(--go);color:var(--goink)}
+.sv-seg button:hover:not([aria-pressed=true]){background:var(--code)}
+.sv-bar p{margin:0;font-size:14px;color:var(--soft)}
+
+/* Layout: topics on the left, the calculators on the right */
+.sv .app-shell{display:grid;grid-template-columns:270px minmax(0,1fr);gap:20px;align-items:start}
+.sv .sidebar{background:var(--card);border:2px solid var(--line);border-radius:12px;padding:12px;position:sticky;top:12px;max-height:calc(100vh - 24px);display:flex;flex-direction:column;gap:10px}
+.sv .sidebar nav{overflow:auto;flex:1;margin:0 -6px;padding:0 6px}
+.sv .sidebar>.btn{min-height:40px;font-size:15px}
+.sv .search-wrap{position:relative}
+.sv .search-wrap label{display:block;font-size:14px;font-weight:600;margin-bottom:4px}
+.sv .search-input{width:100%;min-height:42px;font:inherit;font-size:15px;padding:0 58px 0 10px;border:2px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink)}
+.sv .search-input:focus-visible{outline:3px solid #e8590c;outline-offset:2px}
+.sv .search-kbd{position:absolute;right:8px;bottom:11px;font-size:11px;color:var(--soft);border:1.5px solid currentColor;border-radius:5px;padding:0 5px;pointer-events:none}
+.sv .search-results{position:absolute;top:calc(100% + 6px);left:0;width:min(560px,calc(100vw - 40px));z-index:60;background:var(--card);border:2px solid var(--line);border-radius:10px;box-shadow:0 10px 30px #0003;max-height:420px;overflow-y:auto;display:none;padding:4px}
+.sv .search-results.open{display:block}
+.sv .sr-item{padding:8px 10px;border-radius:6px;cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:10px}
+.sv .sr-item:hover,.sv .sr-item.active{background:var(--reg)}
+.sv .sr-title{font-weight:600;font-size:14px}
+.sv .sr-meta{font-size:12.5px;color:var(--soft)}
+.sv .sr-tag{font-size:12px;font-weight:600;padding:1px 8px;border-radius:999px;border:1.5px solid var(--line);white-space:nowrap}
+.sv .nav-group{font-size:12px;text-transform:uppercase;letter-spacing:.04em;color:var(--soft);font-weight:600;margin:12px 0 2px 6px}
+.sv .nav-group:first-child{margin-top:2px}
+.sv .nav-btn{width:100%;text-align:left;background:none;border:0;padding:6px 8px;border-radius:6px;display:flex;align-items:center;justify-content:space-between;gap:8px;font-size:14.5px;font-weight:500;line-height:1.3}
+.sv .nav-btn:hover{background:var(--code)}
+.sv .nav-btn.active{background:var(--reg);font-weight:700}
+.sv .nav-code{font-size:12px;font-weight:600;color:var(--soft);font-variant-numeric:tabular-nums;flex:none}
+.sv .nav-btn.active .nav-code{color:var(--ink)}
+.sv .g-toggle-box{padding-top:10px;border-top:2px solid var(--line);font-size:14px}
+.sv .g-toggle-box label{display:flex;justify-content:space-between;gap:8px;font-weight:600;margin-bottom:4px}
+.sv .g-toggle-box select{width:100%;min-height:40px;font-size:14px}
+
+/* A topic */
+.sv .sv-main{min-width:0}
+.sv .module{display:none}
+.sv .module.active{display:block}
+.sv .mod-header{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:10px 16px;padding-bottom:14px;margin-bottom:18px;border-bottom:2px solid var(--line)}
+.sv .mod-header h1{margin:0;font-size:clamp(22px,2.6vw,28px);line-height:1.15;font-weight:700;letter-spacing:-.02em}
+.sv .mod-header p{margin:6px 0 0;color:var(--soft);font-size:15px;max-width:75ch}
+.sv .mod-side{display:flex;flex-wrap:wrap;align-items:center;gap:8px}
+.sv .mod-lectures{font-size:13px;font-weight:600;padding:2px 10px;border:2px solid var(--line);border-radius:999px;white-space:nowrap}
+.sv .mod-code{display:flex;flex-wrap:wrap;gap:6px}
+.sv .mod-code button{display:inline-flex;align-items:center;gap:6px;min-height:32px;padding:0 12px;border:2px solid var(--line);border-radius:999px;background:var(--card);font-size:13px;font-weight:600;font-family:"JetBrains Mono",ui-monospace,monospace}
+.sv .mod-code button:hover{background:var(--reg)}
+.sv .mod-code svg{width:14px;fill:none;stroke:currentColor;stroke-width:2;stroke-linejoin:round}
+
+.sv .subtabs{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:14px}
+.sv .subtab,.sv .pill-btn{border:2px solid var(--line);background:var(--card);border-radius:999px;font-weight:600}
+.sv .subtab{min-height:38px;padding:0 14px;font-size:14px}
+.sv .pill-btn{min-height:28px;padding:0 10px;font-size:13px}
+.sv .subtab:hover,.sv .pill-btn:hover{background:var(--reg)}
+.sv .subtab.active,.sv .pill-btn.active{background:var(--go);color:var(--goink);border-color:var(--go)}
+
+.sv .grid-2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}
+.sv .grid-3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.sv .stack{display:flex;flex-direction:column;gap:20px}
+.sv .card{background:var(--card);border:2px solid var(--line);border-radius:12px;padding:14px 16px 16px;min-width:0}
+.sv .card-head{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:4px 10px;margin-bottom:12px}
+.sv .card-title{margin:0;font-size:18px;font-weight:700;line-height:1.25;letter-spacing:-.01em}
+.sv .card-sub{font-size:13.5px;color:var(--soft)}
+
+/* Inputs */
+.sv .form-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:10px 12px}
+.sv .field{display:flex;flex-direction:column;gap:4px;min-width:0}
+.sv .field label{font-size:13.5px;font-weight:600;display:flex;flex-wrap:wrap;align-items:baseline;gap:4px}
+.sv .field label .unit{color:var(--soft);font-weight:500;margin-left:auto}
+.sv .field input,.sv .field select,.sv .field textarea{width:100%;min-width:0;min-height:40px;padding:6px 10px;border:2px solid var(--line);border-radius:8px;background:var(--card);color:var(--ink);font:14px/1.4 "JetBrains Mono",ui-monospace,monospace}
+.sv .field select{font-family:Figtree,system-ui,sans-serif}
+.sv .field textarea{font-size:13px;resize:vertical}
+.sv .field input:focus-visible,.sv .field select:focus-visible,.sv .field textarea:focus-visible{outline:3px solid #e8590c;outline-offset:1px}
+.sv .field input::placeholder{color:var(--soft);opacity:.8}
+.sv .input-unit-row{display:flex;gap:5px}
+.sv .input-unit-row input{flex:1}
+.sv .input-unit-row select{width:84px;flex:none;padding:0 4px;font-size:13px}
+.sv .btn-row{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px;align-items:center}
+.sv .btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:40px;padding:0 14px;font-size:14px;white-space:nowrap}
+.sv .btn:hover{background:var(--code)}
+.sv .btn-primary,.sv .btn.main{background:var(--go);color:var(--goink);border-color:var(--go)}
+.sv .btn-primary:hover,.sv .btn.main:hover{background:var(--go);opacity:.88}
+.sv .btn-sm{min-height:32px;padding:0 10px;font-size:13px;font-weight:600}
+.sv .btn-ghost{border-color:transparent}
+
+/* Results */
+.sv .out-box{margin-top:14px;padding:12px 14px;border-radius:8px;background:var(--code);overflow-x:auto}
+.sv .out-box:empty{display:none}
+.sv .out-box.ok{background:var(--ok)}
+.sv .out-box.warn{background:var(--reg)}
+.sv .out-box.err{background:var(--no);color:var(--ink)}
+.sv .res-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:8px}
+.sv .res-item{background:var(--card);border:1.5px solid color-mix(in srgb,var(--line) 30%,transparent);border-radius:8px;padding:7px 10px}
+.sv .res-label{font-size:12.5px;color:var(--soft);font-weight:600}
+.sv .res-val{font-size:15.5px;font-weight:700;margin-top:1px;overflow-wrap:anywhere}
+.sv .res-item.hi{border:2px solid var(--line);background:var(--card)}
+.sv .res-item.hi .res-val{color:var(--sv-ok)}
+.sv .out-box.ok .res-item.hi{background:var(--card)}
+.sv .callout{padding:10px 14px;border-radius:8px;font-size:14px;margin:10px 0;border-left:4px solid var(--line);background:var(--code)}
+.sv .callout.trap{background:var(--reg)}
+.sv .callout.ok{background:var(--ok)}
+.sv .callout strong{margin-right:4px}
+
+.sv .formula-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:10px}
+.sv .f-card{background:var(--code);border-radius:8px;padding:10px 12px}
+.sv .f-name{font-size:13px;font-weight:700;margin-bottom:4px}
+.sv .f-eq{font:600 13.5px/1.5 "JetBrains Mono",ui-monospace,monospace;color:var(--sv-accent);background:var(--card);border-radius:6px;padding:5px 8px;margin:4px 0;overflow-x:auto}
+.sv .f-note{font-size:13px;color:var(--soft)}
+
+.sv table.data-tbl{width:100%;border-collapse:collapse;font-size:14px}
+.sv table.data-tbl th,.sv table.data-tbl td{padding:6px 8px;border-bottom:1.5px solid color-mix(in srgb,var(--line) 20%,transparent);text-align:left;vertical-align:top}
+.sv table.data-tbl th{font-size:12.5px;font-weight:600;color:var(--soft);text-transform:uppercase;letter-spacing:.03em;border-bottom:2px solid var(--line)}
+.sv table.data-tbl td.note{color:var(--soft);font-size:13.5px}
+.sv table.data-tbl tbody tr:hover{background:color-mix(in srgb,var(--code) 70%,transparent)}
+.sv .tbl-wrap{width:100%;overflow-x:auto}
+.sv canvas.plot{width:100%;height:240px;display:block;background:var(--card);border:2px solid var(--line);border-radius:8px;margin-top:12px}
+
+.sv details.note-block{border:2px solid var(--line);border-radius:10px;background:var(--card);margin-top:12px;overflow:hidden}
+.sv details.note-block summary{padding:10px 14px;font-weight:700;cursor:pointer;list-style:none;display:flex;justify-content:space-between;align-items:center}
+.sv details.note-block summary::-webkit-details-marker{display:none}
+.sv details.note-block summary::after{content:"+";font-size:18px;font-weight:700;color:var(--soft)}
+.sv details.note-block[open] summary::after{content:"−"}
+.sv details.note-block summary:hover{background:var(--code)}
+.sv details.note-block .note-body{padding:12px 16px;border-top:2px solid var(--line);font-size:14.5px}
+
+.sv .exam-q{border:2px solid var(--line);border-radius:12px;background:var(--card);padding:12px 16px;margin-bottom:12px}
+.sv .exam-q-head{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:6px 10px;margin-bottom:6px}
+.sv .exam-ans{display:inline-block;padding:1px 10px;border-radius:999px;background:var(--ok);font-weight:700;font-size:13.5px}
+
+/* Constants, units & glossary */
+.sv .ov-filter{display:flex;flex-wrap:wrap;align-items:center;gap:6px 12px;margin:0 0 16px}
+.sv .ov-filter span{font-weight:600}
+.sv .ov-filter input{flex:1;min-width:220px;max-width:460px;min-height:44px;font:inherit;padding:0 12px;border:2px solid var(--line);border-radius:8px;background:var(--card);color:var(--ink)}
+.sv .ov-filter input:focus-visible{outline:3px solid #e8590c;outline-offset:2px}
+.sv .ov-filter small{color:var(--soft);font-size:14px}
+.sv #ucOut{font-weight:700;font-size:16px;font-variant-numeric:tabular-nums}
+.sv .uc-all{display:flex;flex-wrap:wrap;gap:4px 14px;margin-top:10px;font-size:13.5px;color:var(--soft)}
+.sv .uc-all b{color:var(--ink);font-weight:600}
+.sv #glossaryTable td:first-child{min-width:12em}
+.sv #constantsTable td:nth-child(3),.sv #constantsTable td:nth-child(4){white-space:nowrap}
+
+/* The calculator drawer */
+.sv .drawer-backdrop{position:fixed;inset:0;background:#0006;z-index:70;display:none}
+.sv .drawer-backdrop.open{display:block}
+.sv .drawer{position:fixed;top:0;right:0;bottom:0;width:440px;max-width:95vw;background:var(--card);border-left:2px solid var(--line);box-shadow:0 10px 30px #0003;z-index:80;transform:translateX(100%);visibility:hidden;transition:transform .2s ease,visibility .2s;display:flex;flex-direction:column}
+.sv .drawer.open{transform:none;visibility:visible}
+.sv .drawer-head{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;padding:14px 16px;border-bottom:2px solid var(--line)}
+.sv .drawer-head strong{font-size:18px}
+.sv .drawer-sub{font-size:13px;color:var(--soft)}
+.sv .drawer-body{padding:14px 16px;overflow-y:auto;flex:1;display:flex;flex-direction:column;gap:14px}
+.sv .pills{display:flex;flex-wrap:wrap;gap:5px}
+.sv .scr-history{display:flex;flex-direction:column;gap:6px;font-size:14px}
+.sv .scr-history .out-box{margin:0}
+
+@media(max-width:1100px){.sv .grid-2,.sv .grid-3{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:860px){
+  .sv .app-shell{grid-template-columns:minmax(0,1fr)}
+  .sv .sidebar{position:static;max-height:none}
+  .sv .sidebar nav{max-height:260px}
+}
+
+/* Links to the compendium and to Python functions */
+.sv .mod-cmp,.sv .card-refs,.sv .fc-refs{display:flex;flex-wrap:wrap;gap:6px}
+.sv .card-refs{flex-basis:100%;margin-top:4px}
+.sv .fc-py details{margin-top:10px;font-size:13px}
+.sv .fc-py summary{cursor:pointer;color:var(--soft);font-weight:600;width:max-content;max-width:100%}
+.sv .fc-py details>div{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.sv .ref-cmp,.sv .ref-py{display:inline-flex;align-items:center;gap:5px;min-height:28px;max-width:100%;padding:0 10px;border:2px solid var(--line);border-radius:999px;background:var(--card);color:var(--ink);font-size:12.5px;font-weight:600;text-align:left}
+.sv .mod-cmp .ref-cmp{min-height:32px;font-size:13px}
+.sv .ref-py{font-family:"JetBrains Mono",ui-monospace,monospace;font-size:12px}
+.sv .ref-cmp:hover,.sv .ref-py:hover{background:var(--reg)}
+.sv .ref-cmp svg,.sv .ref-py svg{width:14px;flex:none;fill:none;stroke:currentColor;stroke-width:2;stroke-linejoin:round}
+
+/* Formula cards */
+.sv .fc-sec{margin-top:28px}
+.sv .fc-h{margin:0 0 14px;font-size:20px;font-weight:700;letter-spacing:-.01em;display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 12px}
+.sv .fc-h span{font-size:14px;font-weight:500;color:var(--soft)}
+.sv .f-eqs{display:flex;flex-wrap:wrap;gap:6px;margin:-4px 0 12px}
+.sv .f-eqs code{padding:3px 8px;border-radius:6px;background:var(--code);font:13px/1.4 "JetBrains Mono",ui-monospace,monospace}
+.sv .fcard .field label .sym{font-family:"JetBrains Mono",ui-monospace,monospace}
+.sv .fcard .field label{font-weight:500}
+.sv .fcard .field label .sym{font-weight:700}
+.sv .fcard input.calc{background:var(--ok);border-color:var(--ok);font-weight:700}
+.sv .fc-line{display:flex;flex-wrap:wrap;align-items:baseline;gap:2px 10px;padding:3px 0;font-family:"JetBrains Mono",ui-monospace,monospace;font-size:14px}
+.sv .fc-line small{color:var(--soft);font-size:12px}
+.sv .fc-line .alt{font-weight:500;font-size:12.5px}
+.sv .fc-need,.sv .fc-bad,.sv .fc-post{margin:6px 0 0;font-size:13.5px}
+.sv .fc-bad{font-weight:600}
+.sv .fc-post{font-weight:600}
+.sv .fcard.flash{animation:fc-flash 1.6s ease-out}
+@keyframes fc-flash{0%,30%{box-shadow:0 0 0 4px var(--go)}100%{box-shadow:0 0 0 4px transparent}}
+@media (prefers-reduced-motion:reduce){.sv .fcard.flash{animation:none;outline:3px solid var(--go)}}

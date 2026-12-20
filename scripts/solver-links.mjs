@@ -1,0 +1,59 @@
+// Where a compendium section is in a course's Solver, for the references under the compendium's headings
+// (and for scripts/check.mjs). Loads the solver's data files in a sandbox, the way the page would.
+//
+// solverLinks(files, solverId, formulasId, codeLinks) returns {section id: ['Topic › Calculator', ...]}:
+//   - a topic's chapters (SOLVERS[id].cmp.modules) link to the topic,
+//   - a section named by a calculator (SOLVERS[id].cmp.cards, or a formula card's cmp) links to that calculator,
+//   - a worked exam question links to the Past exams topic (Dec 2024),
+//   - any other section with Python code (codeLinks) links to the topic that file belongs to.
+import { readFileSync } from 'node:fs';
+import vm from 'node:vm';
+
+export function loadSolver(files) {
+  const ctx = { FEATURES: {}, console, Math, JSON, Object, Array, String, Number, RegExp, Set, Map };
+  vm.createContext(ctx);
+  // const/let at the top of a classic script are not properties of the context: expose the ones needed.
+  const src = files.map(f => readFileSync(f, 'utf8')).join('\n;\n') +
+    '\n;this.__out = {SOLVERS: typeof SOLVERS != "undefined" ? SOLVERS : {}, FORMULAS: typeof FORMULAS != "undefined" ? FORMULAS : {}, EXAM_QS: typeof EXAM_QS != "undefined" ? EXAM_QS : []};';
+  vm.runInContext('var SOLVERS = {}; var FORMULAS = {};\n' + src, ctx, { filename: 'solver-data.js' });
+  return ctx.__out;
+}
+
+const plain = s => s.replace(/<[^>]+>/g, '').replace(/&amp;/g, '&').replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/\s+/g, ' ').trim();
+
+export function solverLinks(files, solverId, formulasId, codeLinks = {}) {
+  const { SOLVERS, FORMULAS, EXAM_QS } = loadSolver(files);
+  const S = SOLVERS[solverId], F = FORMULAS[formulasId];
+  if (!S) throw new Error(`No SOLVERS['${solverId}'] in ${files.join(', ')}`);
+  const html = S.html;
+  // Topic names from the sidebar, and each topic's calculator titles.
+  const topic = {};
+  for (const m of html.matchAll(/data-mod="([\w-]+)"><span>([\s\S]*?)<\/span>/g)) topic[m[1]] = plain(m[2]);
+  const titles = {};
+  const mods = [...html.matchAll(/<section class="module[^"]*" id="([\w-]+)"/g)];
+  mods.forEach((m, i) => {
+    const part = html.slice(m.index, i + 1 < mods.length ? mods[i + 1].index : html.length);
+    titles[m[1]] = [...part.matchAll(/class="card-title"[^>]*>([\s\S]*?)<\/h2>/g)].map(x => plain(x[1]));
+  });
+  const out = {};
+  const add = (id, text) => { (out[id] ||= []).includes(text) || out[id].push(text); };
+  for (const [mod, ids] of Object.entries(S.cmp?.modules || {})) for (const id of ids) add(id, topic[mod]);
+  for (const [start, ids] of S.cmp?.cards || []) {
+    const mod = Object.keys(titles).find(m => titles[m].some(t => t.startsWith(start)));
+    if (!mod) throw new Error(`No solver calculator's title starts with "${start}"`);
+    const t = titles[mod].find(x => x.startsWith(start));
+    for (const id of ids) add(id, `${topic[mod]} › ${t}`);
+  }
+  for (const c of F?.cards || []) for (const id of c.cmp || []) add(id, `${topic[c.mod]} › ${c.title}`);
+  // Worked exam questions.
+  const ex = topic['mod-exam'];
+  for (const q of EXAM_QS) add(`ex-e2412-q${q.q}`, `${ex} › Dec 2024 Q${q.q}`);
+  const fileMod = {};
+  for (const [mod, fs] of Object.entries(S.code || {})) for (const f of fs) fileMod[f] ||= mod;
+  // Any other section that had Python code: the topic its file belongs to.
+  for (const [id, ls] of Object.entries(codeLinks)) {
+    if (out[id]) continue;
+    for (const l of ls) if (fileMod[l.file]) add(id, topic[fileMod[l.file]]);
+  }
+  return { links: out, topics: topic, titles };
+}
