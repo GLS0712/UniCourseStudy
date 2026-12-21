@@ -7,13 +7,14 @@ import vm from 'node:vm';
 
 const root = join(dirname(fileURLToPath(import.meta.url)), '..');
 // document: a stand-in, for data files that read a setting from the page when a value is asked for.
-const ctx = vm.createContext({ DECKS: {}, FEATURES: {}, COMPENDIA: {}, CODELIBS: {}, SOLVERS: {}, SHEETS: {}, document: { getElementById: () => null } });
+const ctx = vm.createContext({ DECKS: {}, FEATURES: {}, COMPENDIA: {}, CODELIBS: {}, SOLVERS: {}, SHEETS: {}, DIAGRAMS: {}, document: { getElementById: () => null } });
 const run = file => vm.runInContext(readFileSync(join(root, file), 'utf8'), ctx, { filename: file });
 run('features/solver/formulas.js');   // FORMULAS and FormulaCards, for checking formula cards
 run('features/sheet/sheet.js');       // the spreadsheet formula engine, for checking workbooks
+run('features/compendium/search.js'); // CMP_SEARCH, for checking the compendium search
 
 const errors = [];
-const known = ['flashcards', 'compendium', 'code', 'solver', 'sheet'];
+const known = ['flashcards', 'compendium', 'code', 'solver', 'sheet', 'diagrams'];
 run('courses/courses.js');
 const COURSES = vm.runInContext('COURSES', ctx);
 const seen = new Set();
@@ -36,6 +37,7 @@ for (const c of COURSES) {
     if (f.type === 'code' || (f.type === 'solver' && f.library)) checkCode(at, f);
     if (f.type === 'solver') checkSolver(at, f);
     if (f.type === 'sheet') checkSheet(at, f);
+    if (f.type === 'diagrams') checkDiagrams(at, f);
   }
 }
 
@@ -79,6 +81,14 @@ function checkCompendium(at, f) {
     if (DECK) { const [, t, n] = id.match(/^(.*?)(\d+)$/) || []; if (!DECK[t] || !DECK[t][1][n - 1]) errors.push(`${f.compendium}: card ${id} is not in deck ${f.deck}`); }
   }
   if (DECK) for (const t in DECK) DECK[t][1].forEach((_, i) => { if (!C.cards[t + (i + 1)]) errors.push(`${f.compendium}: card ${t}${i + 1} has no compendium section`); });
+  // The search data (compendium-search.js): every section has its text, and searching a section's title finds it.
+  if (f.type === 'compendium' && C.search) {
+    for (const id in C.sections) if (!C.search.docs[id]) errors.push(`${f.compendium}: section "${id}" has no search data; run "npm run search" in compendium-src`);
+    const ix = vm.runInContext('CMP_SEARCH', ctx).create(C), ids = Object.keys(C.sections);
+    const lost = ids.filter(id => !ix.find(ix.title(id), 5).some(h => h.id === id));
+    // A few titles are shared ("Summary"), so allow some; many lost means the search broke.
+    if (lost.length > ids.length * 0.05) errors.push(`${f.compendium}: searching for their title doesn't find ${lost.length} sections, e.g. ${lost.slice(0, 5).join(', ')}`);
+  }
 }
 
 // A spreadsheet: its .xlsx is there and unchanged since npm run build-sheet, and the page works out every
@@ -102,6 +112,16 @@ function checkSheet(at, f) {
       if (!same) errors.push(`${at}: ${sh.name}!${ref} =${c.f} gives ${a} in the page but ${b} in Excel`);
     }
   }
+}
+
+// A diagram studio: every sketchpad is in the page, and every function its buttons and menus name exists.
+function checkDiagrams(at, f) {
+  const D = ctx.DIAGRAMS[f.diagrams];
+  if (!D) { errors.push(`${at}: diagram studio "${f.diagrams}" is not set by any of its scripts`); return; }
+  for (const [id] of D.panes) if (!D.html.includes(`id="${id}"`)) errors.push(`${f.diagrams}: sketchpad ${id} is not in its html`);
+  const src = D.setup.toString();
+  for (const [, names] of D.html.matchAll(/data-(?:act|change)="([^"]*)"/g))
+    for (const n of names.split(/\s+/)) if (!src.includes(`function ${n}(`) || !new RegExp(`actions: \\{[^}]*\\b${n}\\b`).test(src)) errors.push(`${f.diagrams}: a button runs ${n}, which is not one of its actions`);
 }
 
 // A code library: loaded, and the same as the .py files in its folder (else run `npm run build-code`).

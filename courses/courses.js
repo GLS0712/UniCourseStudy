@@ -5,7 +5,8 @@
 // name      Course name.
 // color     Optional page colour for this course: [light mode, dark mode].
 // features  The study tools this course has, in tab order. Each one:
-//             type     Which tool, from the features/ folder: "flashcards", "compendium", "solver", "code" or "sheet".
+//             type     Which tool, from the features/ folder: "flashcards", "compendium", "solver", "code",
+//                      "sheet" or "diagrams".
 //             label    Optional tab name. Defaults to the tool's own name.
 //             scripts  Data files to load before the tool starts.
 //             ...      Any other settings the tool reads (see that tool's section in README.md).
@@ -43,7 +44,8 @@ const COURSES = [
       {
         type: 'compendium',
         id: 'compendium',
-        scripts: ['courses/10060-physics/compendium.js', 'courses/10060-physics/code.js'],
+        // compendium-search.js: the text and search words of each section, for the search bar (after compendium.js).
+        scripts: ['courses/10060-physics/compendium.js', 'courses/10060-physics/compendium-search.js', 'courses/10060-physics/code.js'],
         compendium: '10060',
         library: '10060',
       },
@@ -51,9 +53,10 @@ const COURSES = [
         // The solver, with the Python code library as its second view (Solver / Python code switch).
         type: 'solver',
         id: 'solver',
-        scripts: ['courses/10060-physics/solver.js', 'courses/10060-physics/solver-groups.js', 'courses/10060-physics/formulas.js', 'courses/10060-physics/code.js', 'courses/10060-physics/compendium.js'],
+        scripts: ['courses/10060-physics/solver.js', 'courses/10060-physics/solver-groups.js', 'courses/10060-physics/formulas.js', 'courses/10060-physics/formulas-basics.js', 'courses/10060-physics/code.js', 'courses/10060-physics/compendium.js'],
         solver: '10060',
-        // Extra fill-in-what-you-know calculators for the Python functions the solver didn't have.
+        // Extra fill-in-what-you-know calculators for the Python functions the solver didn't have, and the general
+        // building-block formulas of each topic (formulas-basics.js).
         formulas: '10060',
         library: '10060',
         compendium: '10060',
@@ -67,6 +70,13 @@ const COURSES = [
         label: 'Exam calculator',
         scripts: ['courses/10060-physics/exam-calculator.js'],
         sheet: '10060',
+      },
+      {
+        // Diagram Studio: sketchpads for the questions you answer by drawing (charges, wires, forces, orbits, B(t), ...).
+        type: 'diagrams',
+        id: 'diagrams',
+        scripts: ['courses/10060-physics/diagrams.js'],
+        diagrams: '10060',
       },
     ],
   },
