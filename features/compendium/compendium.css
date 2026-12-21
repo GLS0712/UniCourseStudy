@@ -1,7 +1,7 @@
 /* Compendium tool and the pop-up other tools open it in. */
 /* The PDF takes all the width the contents leave, and the height down to the bottom of the window
-   (190px is roughly the header and tabs above it; vh is scaled by the page zoom, hence the division). */
-.cmp{--cmp-h:max(480px,calc(100vh / var(--zoom,1) - 190px));display:grid;grid-template-columns:clamp(240px,22vw,320px) minmax(0,1fr);gap:16px;align-items:start}
+   (256px is roughly the header, tabs and search bar above it; vh is scaled by the page zoom, hence the division). */
+.cmp{--cmp-h:max(480px,calc(100vh / var(--zoom,1) - 256px));display:grid;grid-template-columns:clamp(240px,22vw,320px) minmax(0,1fr);gap:16px;align-items:start}
 .cmp.closed{grid-template-columns:48px minmax(0,1fr)}
 .cmp nav{background:var(--card);border:2px solid var(--line);border-radius:12px;padding:12px 8px 12px 12px;max-height:var(--cmp-h);overflow:auto;position:sticky;top:12px}
 .cmp.closed nav{padding:4px;overflow:hidden}
@@ -45,3 +45,26 @@
 .fc .read button{display:inline-flex;align-items:center;gap:6px;min-height:36px;padding:4px 12px;border:2px solid var(--line);border-radius:999px;background:none;font-size:14px;font-weight:500;text-align:left}
 .fc .read button:hover{background:var(--code)}
 .fc .read svg{width:16px;flex:none;fill:none;stroke:currentColor;stroke-width:2;stroke-linejoin:round}
+
+/* The search bar above the contents and the PDF, and its suggestions */
+.cmp-find{position:relative;display:flex;align-items:center;gap:10px;margin-bottom:12px;padding:0 12px;min-height:52px;background:var(--card);border:2px solid var(--line);border-radius:12px}
+.cmp-find:focus-within{outline:3px solid #e8590c;outline-offset:2px}
+.cmp-find .ic{display:grid;place-items:center;color:var(--soft)}
+.cmp-find .ic svg{width:20px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round}
+.cmp-find input{flex:1;min-height:48px;border:0;background:none;color:inherit;font:inherit;font-size:16px;outline:none}
+.cmp-find input::placeholder{color:var(--soft)}
+.cmp-find kbd{font:500 13px "JetBrains Mono",monospace;color:var(--soft);border:1px solid color-mix(in srgb,var(--line) 40%,transparent);border-radius:5px;padding:1px 7px}
+.cmp-find:focus-within kbd{display:none}
+.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.cmp-find ol{position:absolute;z-index:20;top:calc(100% + 6px);left:-2px;right:-2px;max-width:860px;max-height:min(70vh,620px);overflow:auto;list-style:none;margin:0;padding:6px;background:var(--card);border:2px solid var(--line);border-radius:12px;box-shadow:0 14px 34px #0004}
+.cmp-find li{display:grid;grid-template-columns:3.2em minmax(0,1fr) auto;gap:4px 10px;align-items:baseline;padding:9px 10px;border-radius:8px;cursor:pointer}
+.cmp-find li[aria-selected=true]{background:var(--code)}
+.cmp-find li:first-child:not(.none){border-left:4px solid var(--go);padding-left:6px}
+.cmp-find li .n{font-variant-numeric:tabular-nums;color:var(--soft);font-size:14px}
+.cmp-find li .t{display:flex;flex-direction:column;gap:2px}
+.cmp-find li b{font-weight:600;font-size:15.5px}
+.cmp-find li small{font-size:13px;color:var(--soft)}
+.cmp-find li .snip{color:var(--ink);opacity:.85;line-height:1.4}
+.cmp-find li .p{font-variant-numeric:tabular-nums;white-space:nowrap}
+.cmp-find li mark{background:var(--reg);color:inherit;border-radius:3px;padding:0 1px}
+.cmp-find li.none{display:block;cursor:default;color:var(--soft)}

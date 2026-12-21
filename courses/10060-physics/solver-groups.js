@@ -11,8 +11,11 @@
 // To add a calculator, put its key or id in the items of the group it belongs to. A card that is in no group
 // is still shown, in "More calculators" at the end of its topic, and `npm run check` lists it until it has a
 // group. Topics with no entry here (Constants, Past exams) are shown as they are.
+// The first group of each topic, "Building blocks", holds the general formulas from formulas-basics.js.
 SOLVERS['10060'].groups = {
   'mod-kinematics': [
+    { id: 'basics', title: 'Building blocks', note: 'General formulas, one idea each: chain them to solve a question in any form.',
+      items: ['bb-const-acc', 'bb-projectile-t', 'bb-vector', 'bb-circle-kin'] },
     { id: 'motion-1d', title: '1D motion & constant acceleration', note: 'SUVAT, graphs of a(t) and v(t), averages, free fall.',
       items: ['suvat', 'graph-integrator', 'kin-average', 'kin-vertical'] },
     { id: 'braking', title: 'Braking, two phases & catching up', note: 'Stopping distances, accelerate-then-brake, two objects meeting.',
@@ -33,6 +36,8 @@ SOLVERS['10060'].groups = {
       items: ['curve-fit', 'dimensions'] },
   ],
   'mod-forces': [
+    { id: 'basics', title: 'Building blocks', note: 'General formulas, one idea each: chain them to solve a question in any form.',
+      items: ['bb-newton2', 'bb-weight-slope', 'bb-friction', 'bb-hooke', 'bb-centripetal', 'bb-drag'] },
     { id: 'newton', title: "Newton's 2nd law & bodies in contact", note: 'Forces at angles, boxes pushed together or stacked.',
       items: ['force-two', 'force-boxes', 'force-stacked', 'force-train'] },
     { id: 'friction-slopes', title: 'Friction & slopes', note: 'Inclines, angled ropes on a floor, stopping on friction.',
@@ -45,6 +50,8 @@ SOLVERS['10060'].groups = {
       items: ['drag', 'force-drag-quad', 'force-drag-lin'] },
   ],
   'mod-ode': [
+    { id: 'basics', title: 'Building blocks', note: 'General formulas, one idea each: chain them to solve a question in any form.',
+      items: ['bb-shm', 'bb-pendulum'] },
     { id: 'numerical', title: 'Numerical solvers (Euler & RK4)',
       items: ['ode-solver', 'ode-euler'] },
     { id: 'oscillations', title: 'Oscillations & pendulums',
@@ -53,6 +60,8 @@ SOLVERS['10060'].groups = {
       items: ['projectile-drag', 'ode-lin-drag', 'ode-tunnel'] },
   ],
   'mod-energy': [
+    { id: 'basics', title: 'Building blocks', note: 'General formulas, one idea each: chain them to solve a question in any form.',
+      items: ['bb-work', 'bb-energies', 'bb-energy-balance', 'bb-power', 'bb-momentum', 'bb-collision'] },
     { id: 'work-power', title: 'Work, power & kinetic energy', note: 'Work done by a force, power, the work–energy theorem, hydro and wind power.',
       items: ['work-power', 'work-theorem', 'work-hydro-wind'] },
     { id: 'conservation', title: 'Energy conservation', note: 'Drops, pendulums, bungee jumps, and energy lost to friction.',
@@ -65,6 +74,8 @@ SOLVERS['10060'].groups = {
       items: ['collision-1d', 'mom-ballistic', 'mom-2d'] },
   ],
   'mod-rotation': [
+    { id: 'basics', title: 'Building blocks', note: 'General formulas, one idea each: chain them to solve a question in any form.',
+      items: ['bb-rot-link', 'bb-inertia', 'bb-parallel-axis', 'bb-torque', 'bb-rot-energy', 'bb-rolling'] },
     { id: 'rot-motion', title: 'Rotational motion & energy', note: 'Constant angular acceleration, points on a turning body, swings.',
       items: ['rot-const-alpha', 'rot-point', 'rot-swing'] },
     { id: 'inertia-torque', title: 'Moment of inertia & torque', note: 'Building I, torque, pulleys and drums with mass, yo-yos.',
@@ -77,6 +88,8 @@ SOLVERS['10060'].groups = {
       items: ['flywheel', 'rot-flywheel-energy', 'store-stress', 'store-hoop'] },
   ],
   'mod-thermo1': [
+    { id: 'basics', title: 'Building blocks', note: 'General formulas, one idea each: chain them to solve a question in any form.',
+      items: ['bb-heat', 'bb-ideal-gas', 'bb-kinetic', 'bb-expansion', 'bb-heat-flow'] },
     { id: 'heat', title: 'Heat, phase changes & mixing', note: 'Heat capacity, latent heat, calorimetry.',
       items: ['water-heating', 'heat-q', 'heat-mix', 'heat-ice'] },
     { id: 'transfer', title: 'Expansion & heat transfer', note: 'Thermal expansion, conduction and radiation.',
@@ -85,6 +98,8 @@ SOLVERS['10060'].groups = {
       items: ['ideal-gas', 'gas-molecules', 'gas-dof', 'gas-vdw', 'gas-maxwell'] },
   ],
   'mod-thermo2': [
+    { id: 'basics', title: 'Building blocks', note: 'General formulas, one idea each: chain them to solve a question in any form.',
+      items: ['bb-first-law', 'bb-process-work', 'bb-adiabatic', 'bb-engine', 'bb-fridge', 'bb-entropy'] },
     { id: 'first-law', title: 'First law & gas processes', note: 'ΔE = Q − W, isobaric, isochoric, isothermal and adiabatic processes.',
       items: ['first-law', 'gas-process', 'first-adiabatic', 'first-work'] },
     { id: 'pv-diagrams', title: 'pV diagrams & cycles',
@@ -95,12 +110,16 @@ SOLVERS['10060'].groups = {
       items: ['entropy', 'second-entropy-gas'] },
   ],
   'mod-grav': [
+    { id: 'basics', title: 'Building blocks', note: 'General formulas, one idea each: chain them to solve a question in any form.',
+      items: ['bb-grav', 'bb-orbit', 'bb-grav-energy'] },
     { id: 'gravity', title: 'Gravity & potential energy', note: 'Force between masses, g on a planet, lifting far from the surface.',
       items: ['grav-force', 'grav-planet', 'grav-energy'] },
     { id: 'orbits', title: 'Orbits & escape',
       items: ['central-body', 'elliptical-orbit', 'grav-orbit-energy', 'grav-flyby', 'grav-two-planets'] },
   ],
   'mod-elec': [
+    { id: 'basics', title: 'Building blocks', note: 'General formulas, one idea each: chain them to solve a question in any form.',
+      items: ['bb-coulomb', 'bb-charge-field', 'bb-ohm', 'bb-resistors', 'bb-resistivity'] },
     { id: 'charges', title: 'Point charges & superposition',
       items: ['point-charges', 'efield-coulomb'] },
     { id: 'fields', title: 'Fields, potential & charges in fields', note: 'Lines, planes and plates; charges accelerated, thrown or falling in a field.',
@@ -109,6 +128,8 @@ SOLVERS['10060'].groups = {
       items: ['circuit-current', 'resistance', 'ohm', 'circuit-transmission'] },
   ],
   'mod-mag': [
+    { id: 'basics', title: 'Building blocks', note: 'General formulas, one idea each: chain them to solve a question in any form.',
+      items: ['bb-lorentz', 'bb-wire-force', 'bb-b-sources', 'bb-dipole', 'bb-faraday', 'bb-motional'] },
     { id: 'force-charges', title: 'Magnetic force on moving charges', note: 'Right-hand rule, circles and helices, velocity selector, mass spectrometer.',
       items: ['right-hand-rule', 'mag-charge', 'velocity-selector', 'mag-spectrometer', 'mag-orbit-charge'] },
     { id: 'wires-loops', title: 'Forces on wires & loops',

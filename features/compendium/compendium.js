@@ -3,6 +3,8 @@
 //   compendium  Which entry of COMPENDIA to use (the data file sets COMPENDIA['<id>'] = {file, title, sections, cards}).
 //   library     Optional: which entry of CODELIBS to link to. Sections that have Python code then get a code button
 //               in the contents, which shows that code in a pop-up.
+// If the data file also has search data (COMPENDIA['<id>'].search, from the course's compendium-src/search_index.mjs),
+// a search bar above the PDF suggests sections as you type (features/compendium/search.js ranks them).
 // Other tools open it at a section with FEATURES.compendium.open(data, sectionId, label), which shows the PDF
 // in a pop-up over the page, so you can read and then carry on where you were.
 FEATURES.compendium = {
@@ -41,7 +43,12 @@ FEATURES.compendium = {
     const LIB = config.library && typeof CODELIBS != 'undefined' ? CODELIBS[config.library] : null;
     const code = id => LIB && LIB.links[id] ? LIB.links[id] : [];
     const CODE_IC = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 7l-5 5 5 5M16 7l5 5-5 5M14 4l-4 16"/></svg>';
-    el.innerHTML = `<div class="cmp">
+    const SEARCH_IC = '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5L21 21"/></svg>';
+    el.innerHTML = (data.search && typeof CMP_SEARCH != 'undefined' ? `<div class="cmp-find" role="search">
+<label for="cmp-q" class="ic">${SEARCH_IC}<span class="vh">Search the compendium</span></label>
+<input id="cmp-q" type="search" autocomplete="off" spellcheck="false" placeholder="Search the compendium: a topic, a formula or a question, in English or Danish" role="combobox" aria-expanded="false" aria-controls="cmp-hits" aria-autocomplete="list">
+<kbd title="Press / to search">/</kbd>
+<ol id="cmp-hits" role="listbox" aria-label="Suggested sections" hidden></ol></div>` : '') + `<div class="cmp">
 <nav aria-label="Contents"><div class="head"><h3>Contents</h3><a target="_blank" rel="noopener" href="${esc(data.file)}">Open in a new tab</a><button class="tog" aria-expanded="true" title="Hide the contents, to give the PDF more room"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg></button></div>
 <ol>${secs.filter(([, [n]]) => n).map(([id, [n, t, p]]) =>
       `<li class="${n.includes('.') ? 's' : 'c'}"><button data-id="${esc(id)}"><span>${esc(n)}</span>${esc(t)}<small>${p}</small></button>${code(id).length ? `<button class="cd" data-code="${esc(id)}" title="Python code: ${esc(code(id).map(l => l.file + ' › ' + l.title).join(', '))}" aria-label="Python code for ${esc(n)} ${esc(t)}">${CODE_IC}</button>` : ''}</li>`).join('')}</ol></nav>
@@ -71,5 +78,68 @@ FEATURES.compendium = {
       go(b.dataset.id);
     });
     go();
+    if (el.querySelector('.cmp-find')) return this.search(el, data, esc, id => {
+      // Show it in the PDF, and mark it (or the numbered section it's in) in the contents.
+      go(id);
+      const ps = [id, ...this.index(data).parents[id].slice().reverse()];
+      const b = ps.map(p => el.querySelector(`ol button[data-id="${CSS.escape(p)}"]`)).find(Boolean);
+      el.querySelectorAll('[aria-current]').forEach(x => x.removeAttribute('aria-current'));
+      if (b) { b.setAttribute('aria-current', 'true'); b.scrollIntoView({ block: 'nearest' }); }
+    });
+  },
+  // The search index of a compendium, built the first time it's needed.
+  index(data) { return data._index ||= CMP_SEARCH.create(data); },
+  // The search bar: suggestions as you type, best first. Arrow keys move, Enter opens, Escape closes; / focuses it.
+  search(el, data, esc, open) {
+    const box = el.querySelector('.cmp-find'), q = box.querySelector('input'), list = box.querySelector('ol');
+    let hits = [], active = 0, timer = 0;
+    // The words of a text that matched, highlighted.
+    const mark = (text, terms) => text.split(/([\p{L}\p{N}]+)/u).map((w, i) => i % 2 && this.index(data).marks(w, terms) ? `<mark>${esc(w)}</mark>` : esc(w)).join('');
+    const show = () => {
+      const has = hits.length > 0 || q.value.trim().length > 0;
+      list.hidden = !has; q.setAttribute('aria-expanded', has);
+      list.querySelectorAll('li').forEach((li, i) => li.setAttribute('aria-selected', i === active));
+      const cur = list.children[active];
+      if (cur && cur.id) { q.setAttribute('aria-activedescendant', cur.id); cur.scrollIntoView({ block: 'nearest' }); } else q.removeAttribute('aria-activedescendant');
+    };
+    const run = () => {
+      const text = q.value;
+      if (!text.trim()) { hits = []; list.innerHTML = ''; show(); return; }
+      const ix = this.index(data);
+      hits = ix.find(text, 6);
+      active = 0;
+      list.innerHTML = hits.length ? hits.map((h, i) => {
+        const [n, , p] = data.sections[h.id];
+        const path = ix.parents[h.id].map(x => { const [pn] = data.sections[x]; return (pn ? pn + ' ' : '') + ix.title(x); }).join(' › ');
+        const snip = ix.snippet(h.id, h.terms);
+        return `<li role="option" id="cmp-hit-${i}" data-id="${esc(h.id)}"><span class="n">${esc(n || '')}</span><span class="t"><b>${mark(ix.title(h.id), h.terms)}</b>${path ? `<small class="path">${esc(path)}</small>` : ''}${snip ? `<small class="snip">${mark(snip, h.terms)}</small>` : ''}</span><small class="p">p. ${p}</small></li>`;
+      }).join('') : '<li class="none">Nothing in the compendium matches that. Try other words, or the Danish or English term.</li>';
+      show();
+    };
+    const choose = i => {
+      const h = hits[i]; if (!h) return;
+      list.hidden = true; q.setAttribute('aria-expanded', 'false');
+      open(h.id);
+    };
+    q.addEventListener('input', () => { clearTimeout(timer); timer = setTimeout(run, 60); });
+    q.addEventListener('focus', () => { if (q.value.trim()) { run(); } });
+    q.addEventListener('keydown', e => {
+      if (e.key === 'ArrowDown' || e.key === 'ArrowUp') {
+        if (list.hidden) { run(); } else if (hits.length) active = (active + (e.key === 'ArrowDown' ? 1 : hits.length - 1)) % hits.length;
+        show(); e.preventDefault();
+      } else if (e.key === 'Enter') { clearTimeout(timer); if (list.hidden || !hits.length) run(); choose(active); e.preventDefault(); }
+      else if (e.key === 'Escape') { if (!list.hidden) { list.hidden = true; q.setAttribute('aria-expanded', 'false'); e.preventDefault(); e.stopPropagation(); } }
+    });
+    // mousedown, so the choice is made before the input loses focus.
+    list.addEventListener('mousedown', e => { const li = e.target.closest('li[data-id]'); if (!li) return; e.preventDefault(); choose([...list.children].indexOf(li)); });
+    list.addEventListener('mousemove', e => { const li = e.target.closest('li[data-id]'); if (!li) return; const i = [...list.children].indexOf(li); if (i !== active) { active = i; show(); } });
+    q.addEventListener('blur', () => setTimeout(() => { if (document.activeElement !== q) { list.hidden = true; q.setAttribute('aria-expanded', 'false'); } }, 100));
+    // / anywhere on the page (outside a text box) jumps to the search.
+    const key = e => {
+      if (e.key !== '/' || e.ctrlKey || e.metaKey || e.altKey || e.target.closest('input,textarea,select,[contenteditable]')) return;
+      e.preventDefault(); q.focus(); q.select();
+    };
+    document.addEventListener('keydown', key);
+    return () => document.removeEventListener('keydown', key);
   },
 };

@@ -627,10 +627,10 @@ C: 1.05, 2.2, 0.40, 1.25, 0.60, 0.50, 1.7</textarea>
           </div>
           <div class="form-grid" style="margin-top:8px">
             <div class="field"><label>Initial y₀ <span class="unit">(rad or m)</span></label><input id="odeY0" type="number" step="any" value="0.7853981633974483" /></div>
-            <div class="field"><label>OR y₀ in degrees <span class="unit">auto-converts</span></label><input id="odeDeg" type="number" step="any" value="45" oninput="document.getElementById('odeY0').value=(parseFloat(this.value||0)*Math.PI/180).toFixed(10)" /></div>
+            <div class="field"><label>OR y₀ in degrees <span class="unit">auto-converts</span></label><input id="odeDeg" type="number" step="any" value="45" data-nounc oninput="document.getElementById('odeY0').value=(parseFloat(this.value||0)*Math.PI/180).toFixed(10)" /></div>
             <div class="field"><label>Initial v₀ = y'(0)</label><input id="odeV0" type="number" step="any" value="0" /></div>
-            <div class="field"><label>t_end <span class="unit">s</span></label><input id="odeTend" type="number" step="any" value="6" /></div>
-            <div class="field"><label>Step dt <span class="unit">s</span></label><input id="odeDt" type="number" step="any" value="0.001" /></div>
+            <div class="field"><label>t_end <span class="unit">s</span></label><input id="odeTend" type="number" step="any" value="6" data-nounc /></div>
+            <div class="field"><label>Step dt <span class="unit">s</span></label><input id="odeDt" type="number" step="any" value="0.001" data-nounc /></div>
             <div class="field"><label>Method</label>
               <select id="odeMethod">
                 <option value="rk4" selected>RK4 (4th-order — high accuracy)</option>
@@ -1501,7 +1501,7 @@ D, 2, 2</textarea>
                 <option value="torque">Mech Torque: τ = r × F</option>
               </select>
             </div>
-            <div class="field"><label>Scalar q or I <span class="unit">(−1 for electron!)</span></label><input id="rhrS" type="number" step="any" value="-1" /></div>
+            <div class="field"><label>Scalar q or I <span class="unit">(−1 for electron!)</span></label><input id="rhrS" type="number" step="any" value="-1" data-nounc /></div>
             <div class="field"><label>Vector A (v, l, μ, r)</label>
               <select id="rhrA">
                 <option value="0,1,0" selected>+y (Up ↑)</option>
@@ -1796,11 +1796,13 @@ const $ = id => document.getElementById(id);
 const num = id => {
   const s = ($(id)?.value ?? '').trim();
   if (s === '') return NaN;
-  return Number(s);
+  const x = Number(s);
+  return UNC.mode ? uncRead(id, x) : x;
 };
 const isNum = x => typeof x === 'number' && Number.isFinite(x);
 
 function fmt(x, sig = 5) {
+  if (UNC.mode && !UNC.mute) { const t = uncTape(x); if (t !== undefined) return t; }
   if (!Number.isFinite(x)) return '—';
   if (x === 0) return '0';
   const ax = Math.abs(x);
@@ -1815,6 +1817,8 @@ function resGrid(items) {
 }
 
 function setOut(id, html, cls = '') {
+  if (UNC.mode === 'rec' || UNC.mode === 'nudge') return;   // a silent pass of the uncertainty propagation
+  if (UNC.mode === 'show') UNC.outs.push(id);               // the ± note goes under the box the function wrote to
   const el = $(id);
   el.className = 'out-box' + (cls ? ' ' + cls : '');
   el.innerHTML = html;
@@ -1836,6 +1840,133 @@ function formatDTU(val, unc) {
     return `(${(rVal / Math.pow(10, exp)).toFixed(sig - 1)} ± ${(rUnc / Math.pow(10, exp)).toFixed(sig - 1)}) × 10^${exp}`;
   }
   return `${rVal.toFixed(decimals)} ± ${rUnc.toFixed(decimals)}`;
+}
+
+// ---------- UNCERTAINTIES (the ± Uncertainties switch at the top of the solver) ----------
+// With the switch on, every number input of a card gets a σ box (id = the input's id + '_unc', in the same unit as
+// the input). Every calc*/run* function is wrapped by uncWrap: if a σ box of an input it reads with num() is filled
+// in, it is run again, silently, with that input nudged a little up and down, and every number it shows with fmt()
+// gets its propagated uncertainty (independent inputs, linear: σ_f = √Σ(∂f/∂x·σₓ)²), written with the course's
+// 1-2-3 rounding rule. So a card gets uncertainties for free if it
+//   - reads its inputs with num('id') (not parseFloat($('id').value)), and
+//   - shows its results with fmt(x), and does the same steps for nearby inputs (same number of fmt calls).
+// data-nounc on an <input> (or on a whole card) gives it no σ box: use it for counts, indices and settings.
+// A calc function can also call uncSigma('id') and uncOn() itself for a result it shows another way.
+const UNC = { on: false, mode: null, mute: 0, tape: null, sig: null, idx: 0, read: null, nudge: null, owner: new Map(), cur: null, ran: new Set(), outs: [] };
+const uncOn = () => UNC.on;
+// σ typed in the box next to input id (NaN when empty or the switch is off).
+function uncSigma(id) {
+  if (!UNC.on) return NaN;
+  const el = $(id + '_unc'); if (!el) return NaN;
+  const s = el.value.trim().replace(',', '.'); if (!s) return NaN;
+  const x = Math.abs(Number(s));
+  return x > 0 ? x : NaN;
+}
+// Called by num() during a wrapped run: remembers which inputs were read, and nudges the one being varied.
+function uncRead(id, x) {
+  if (UNC.cur) UNC.owner.set(id, UNC.cur);
+  if (!Number.isFinite(x)) return x;
+  if (UNC.read && !UNC.read.has(id)) UNC.read.set(id, x);
+  return UNC.nudge && UNC.nudge.id === id ? x + UNC.nudge.h : x;
+}
+// Called by fmt(): records the number shown (silent passes), or shows it with its uncertainty (last pass).
+function uncTape(x) {
+  if (UNC.mode === 'rec' || UNC.mode === 'nudge') { UNC.tape.push(x); return undefined; }
+  if (UNC.mode !== 'show') return undefined;
+  const s = UNC.sig[UNC.idx++];
+  if (!(s > 0) || !Number.isFinite(x) || s <= 1e-9 * Math.abs(x)) return undefined;
+  return uncFmt(x, s);
+}
+// x ± σ with the course's rounding (from the formula cards, features/solver/formulas.js).
+function uncFmt(x, s) {
+  return typeof FormulaCards != 'undefined' ? FormulaCards.roundUnc(x, s) : formatDTU(x, s);
+}
+function uncWrap(f, name) {
+  const w = function (...args) {
+    if (UNC.mode || !UNC.on) {   // switched off, or called from inside another wrapped run: just run it
+      const prev = UNC.cur; if (!UNC.mode) { UNC.cur = w; UNC.mode = 'plain'; }
+      try { return f.apply(this, args); } finally { if (UNC.mode === 'plain' && UNC.cur === w) UNC.mode = null; UNC.cur = prev; }
+    }
+    UNC.ran.add(w);
+    UNC.cur = w;
+    const pass = (mode, nudge) => {
+      UNC.mode = mode; UNC.tape = []; UNC.nudge = nudge || null; UNC.read = mode === 'rec' ? new Map() : null;
+      try { f.apply(this, args); } catch { UNC.tape = null; } finally { UNC.mode = null; UNC.nudge = null; }
+      return UNC.tape;
+    };
+    let base, inputs = [];
+    try {
+      base = pass('rec');
+      if (base) inputs = [...UNC.read].map(([id, x]) => ({ id, x, s: uncSigma(id) })).filter(v => v.s > 0);
+    } finally { UNC.read = null; }
+    if (!base || !inputs.length) {
+      UNC.mode = 'plain';
+      try { return f.apply(this, args); } finally { UNC.mode = null; UNC.cur = null; }
+    }
+    const sig2 = base.map(() => 0), failed = [];
+    for (const v of inputs) {
+      const h = Math.max(v.s * 1e-4, Math.abs(v.x) * 1e-9, 1e-300);
+      const up = pass('nudge', { id: v.id, h }), dn = pass('nudge', { id: v.id, h: -h });
+      if (!up || !dn || up.length !== base.length || dn.length !== base.length) { failed.push(v); continue; }
+      base.forEach((_, k) => { const d = (up[k] - dn[k]) / (2 * h) * v.s; if (Number.isFinite(d)) sig2[k] += d * d; });
+    }
+    UNC.mode = 'show'; UNC.sig = sig2.map(Math.sqrt); UNC.idx = 0; UNC.outs = [];
+    try { return f.apply(this, args); }
+    finally {
+      UNC.mode = null; UNC.sig = null; UNC.cur = null;
+      uncNote(inputs, failed);
+    }
+  };
+  w.uncName = name;
+  return w;
+}
+// A line under the card's result: which σ were used (and which could not be propagated).
+function uncNote(inputs, failed) {
+  const card = $(inputs[0].id)?.closest('.card'); if (!card) return;
+  const outs = [...card.querySelectorAll('.out-box')]; if (!outs.length) return;
+  const wrote = UNC.outs.map(id => $(id)).filter(o => o && o.innerHTML.trim());
+  const label = id => {
+    const f = $(id)?.closest('.field')?.querySelector('label');
+    const t = f ? [...f.childNodes].filter(n => n.nodeType === 3 || !n.classList?.contains('unit')).map(n => n.textContent).join('').trim() : '';
+    return t || id;
+  };
+  const ok = inputs.filter(v => !failed.includes(v));
+  let h = `± from ${ok.map(v => `${label(v.id)} ± ${fmt(v.s, 3)}`).join(', ') || 'nothing'}: independent uncertainties, σ = √Σ(∂f/∂x·σₓ)², rounded with the 1-2-3 rule.`;
+  if (failed.length) h += ` Could not propagate ${failed.map(v => label(v.id)).join(', ')}: the calculation changes form near that value.`;
+  // setOut replaces a box's content, so only boxes written now lose their old note; the note goes under the last.
+  const out = wrote.at(-1) || outs.find(o => o.innerHTML.trim()) || outs[0];
+  out.querySelector(':scope > .unc-note')?.remove();
+  const p = document.createElement('p');
+  p.className = 'unc-note' + (failed.length ? ' warn' : '');
+  p.textContent = h;
+  out.append(p);
+}
+// Adds a σ box next to every number input of the cards (not in the reference, uncertainty and exam parts).
+function uncAddBoxes() {
+  document.querySelectorAll('.sv .module:not(#mod-overview):not(#mod-uncertainty):not(#mod-exam) .card[data-card]:not([data-nounc]) input[type=number][id]:not([data-nounc])').forEach(inp => {
+    if ($(inp.id + '_unc')) return;
+    const box = document.createElement('input');
+    box.type = 'text'; box.inputMode = 'decimal'; box.autocomplete = 'off';
+    box.id = inp.id + '_unc'; box.className = 'unc-in'; box.placeholder = '± uncertainty';
+    const lab = inp.closest('.field')?.querySelector('label')?.textContent.trim();
+    box.setAttribute('aria-label', `Uncertainty of ${lab || inp.id}`);
+    box.title = 'Uncertainty (±), in the same unit as the value';
+    if (inp.parentElement.classList.contains('input-unit-row')) inp.after(box);
+    else { const wrap = document.createElement('div'); wrap.className = 'unc-wrap'; inp.before(wrap); wrap.append(inp, box); }
+  });
+}
+// Wraps every calc*/run* function (they are globals, so the buttons' onclick="calcX()" get the wrapped one).
+function uncWrapAll() {
+  for (const name of Object.keys(globalThis)) {
+    if (!/^(calc|run)[A-Z]/.test(name) || name === 'runSearch' || typeof globalThis[name] != 'function' || globalThis[name].uncName) continue;
+    globalThis[name] = uncWrap(globalThis[name], name);
+  }
+}
+// The switch: show or hide the σ boxes, and work every card out again.
+function uncSet(on) {
+  UNC.on = !!on;
+  for (const w of [...UNC.owner.values()].filter((w, i, a) => a.indexOf(w) === i)) { try { w(); } catch (err) { console.warn('Solver:', w.uncName, err); } }
+  if (!UNC.on) document.querySelectorAll('.sv .unc-note').forEach(p => p.remove());
 }
 
 // Safe math evaluator with physics constants and optional extra scope
@@ -1891,6 +2022,11 @@ function getCanvasColors() {
 }
 
 function drawPlot(canvasId, series, opts = {}) {
+  if (UNC.mode === 'rec' || UNC.mode === 'nudge') return;
+  UNC.mute++;
+  try { drawPlotNow(canvasId, series, opts); } finally { UNC.mute--; }
+}
+function drawPlotNow(canvasId, series, opts) {
   const c = $(canvasId);
   if (!c) return;
   const dpr = window.devicePixelRatio || 1;
@@ -3128,7 +3264,8 @@ function runOde1D() {
   let T_est = NaN;
   if (upCrossings.length >= 2) T_est = upCrossings[upCrossings.length - 1] - upCrossings[upCrossings.length - 2];
   else if (peaks.length >= 2) T_est = peaks[peaks.length - 1] - peaks[peaks.length - 2];
-  else if (peaks.length === 1 && num('odeV0') === 0) T_est = peaks[0];
+  // (the typed v₀, not num(): a nudged v₀ for the ± must not switch this branch)
+  else if (peaks.length === 1 && Number($('odeV0').value) === 0) T_est = peaks[0];
 
   const items = [
     ['Exact Simulated Period T', isNum(T_est) ? `${fmt(T_est, 5)} s` : 'No full cycle in t_end', true],
@@ -3183,13 +3320,20 @@ function runDragProj() {
   const rad = ang * Math.PI / 180;
   let x = 0, y = y0, vx = v0 * Math.cos(rad), vy = v0 * Math.sin(rad), t = 0, dt = 0.005;
   const ptsDrag = [[x, y]];
-  let yMax = y;
+  let yMax = y, prev = null;
   while (y >= 0 && t < 120) {
+    prev = { x, y, vx, vy };
     const vrx = vx - vw, vry = vy, vr = Math.hypot(vrx, vry);
     const ax = -(D / m) * vr * vrx, ay = -g - (D / m) * vr * vry;
     vx += ax * dt; vy += ay * dt; x += vx * dt; y += vy * dt; t += dt;
     if (y > yMax) yMax = y;
     if (Math.round(t / dt) % 4 === 0) ptsDrag.push([x, Math.max(0, y)]);
+  }
+  // With the ± switch on: land exactly at y = 0 (interpolate inside the last step), so range, flight time and impact
+  // speed change smoothly with the inputs instead of in jumps of one step dt (which would give a zero or huge σ).
+  if (uncOn() && prev && y < 0 && prev.y >= 0) {
+    const f = prev.y / (prev.y - y), lerp = (p, q) => p + (q - p) * f;
+    t += (f - 1) * dt; x = lerp(prev.x, x); vx = lerp(prev.vx, vx); vy = lerp(prev.vy, vy);
   }
   // Vacuum comparison
   const tVac = (v0 * Math.sin(rad) + Math.sqrt((v0 * Math.sin(rad)) ** 2 + 2 * g * y0)) / g;
@@ -3304,22 +3448,36 @@ function addMoiPart() {
   const shape = $('moiShape').value, M = num('moiM'), r1 = num('moiR1') || 0, r2 = num('moiR2') || 0, d = num('moiD') || 0;
   if (!isNum(M)) return;
   const I = partInertia(shape, M, r1, r2, d);
-  moiParts.push({ shape, M, r1, r2, d, I });
+  // With the ± switch on: σ of this part's I from the σ boxes (central differences), kept with the part.
+  const x = { M, r1, r2, d }, sx = { M: uncSigma('moiM'), r1: uncSigma('moiR1'), r2: uncSigma('moiR2'), d: uncSigma('moiD') };
+  let sI2 = 0;
+  for (const k in x) {
+    if (!(sx[k] > 0)) continue;
+    const h = Math.max(sx[k] * 1e-4, Math.abs(x[k]) * 1e-9, 1e-300);
+    const up = { ...x, [k]: x[k] + h }, dn = { ...x, [k]: x[k] - h };
+    const dI = (partInertia(shape, up.M, up.r1, up.r2, up.d) - partInertia(shape, dn.M, dn.r1, dn.r2, dn.d)) / (2 * h);
+    sI2 += (dI * sx[k]) ** 2;
+  }
+  moiParts.push({ shape, M, r1, r2, d, I, sM: sx.M > 0 ? sx.M : 0, sI: Math.sqrt(sI2) });
   renderMoi();
 }
 function removeMoiPart(idx) { moiParts.splice(idx, 1); renderMoi(); }
 function clearMoi() { moiParts = []; renderMoi(); }
 function renderMoi() {
+  // σ (if the part was added with the ± switch on and σ boxes filled in): parts taken as independent, summed in quadrature.
+  const pm = (x, s, n) => uncOn() && s > 0 ? uncFmt(x, s) : fmt(x, n);
   const tb = document.querySelector('#moiTable tbody');
   tb.innerHTML = moiParts.map((p, i) =>
-    `<tr class="mono"><td>${p.shape}</td><td>${fmt(p.M, 4)}</td><td>${fmt(p.r1, 3)}${p.r2 ? ',' + fmt(p.r2, 3) : ''}</td><td>${fmt(p.d, 3)}</td><td><strong>${fmt(p.I, 5)}</strong></td><td><button class="btn btn-sm btn-ghost" onclick="removeMoiPart(${i})">✕</button></td></tr>`
+    `<tr class="mono"><td>${p.shape}</td><td>${pm(p.M, p.sM, 4)}</td><td>${fmt(p.r1, 3)}${p.r2 ? ',' + fmt(p.r2, 3) : ''}</td><td>${fmt(p.d, 3)}</td><td><strong>${pm(p.I, p.sI, 5)}</strong></td><td><button class="btn btn-sm btn-ghost" onclick="removeMoiPart(${i})">✕</button></td></tr>`
   ).join('');
   const Itot = moiParts.reduce((s, p) => s + p.I, 0);
   const Mtot = moiParts.reduce((s, p) => s + p.M, 0);
+  const sItot = Math.sqrt(moiParts.reduce((s, p) => s + (p.sI || 0) ** 2, 0));
+  const sMtot = Math.sqrt(moiParts.reduce((s, p) => s + (p.sM || 0) ** 2, 0));
   setOut('moiOut', resGrid([
-    ['Total Moment of Inertia I', `${fmt(Itot, 6)} kg·m²`, true],
-    ['Net Mass ΣM', `${fmt(Mtot, 5)} kg`]
-  ]), 'ok');
+    ['Total Moment of Inertia I', `${pm(Itot, sItot, 6)} kg·m²`, true],
+    ['Net Mass ΣM', `${pm(Mtot, sMtot, 5)} kg`]
+  ]) + (uncOn() && sItot > 0 ? '<p class="unc-note">± from the σ boxes when each part was added: parts independent, σ_I = √Σσ_part², rounded with the 1-2-3 rule.</p>' : ''), 'ok');
 }
 function presetMoiHole() {
   // Repetition p.15: disk mass M=1, radius 6R=6, minus hole mass -1/36, radius R=1 at d=5 => 415/24 = 17.29167
@@ -3491,11 +3649,13 @@ function calcWaterHeating() {
   const cIce = 2100, Lf = 334000, cW = 4186, Lv = 2256000, cS = 2010;
   const dir = T2 >= T1 ? 1 : -1;
   const lo = Math.min(T1, T2), hi = Math.max(T1, T2);
+  // With ± on, an end temperature sitting on 0 °C / 100 °C must not flip the phase steps when nudged (eps = 0 when off)
+  const eps = 1e-3 * Math.max(uncSigma('calT1') || 0, uncSigma('calT2') || 0);
   let Q_ice = 0, Q_melt = 0, Q_liq = 0, Q_boil = 0, Q_stm = 0;
   if (lo < 0) Q_ice = m * cIce * (Math.min(hi, 0) - lo);
-  if ((lo < 0 && hi > 0) || (phase === 'freeze' && lo <= 0 && hi >= 0)) Q_melt = m * Lf;
+  if ((lo < -eps && hi > eps) || (phase === 'freeze' && lo <= eps && hi >= -eps)) Q_melt = m * Lf;
   if (lo < 100 && hi > 0) Q_liq = m * cW * (Math.min(hi, 100) - Math.max(lo, 0));
-  if ((lo < 100 && hi > 100) || (phase === 'boil' && lo <= 100 && hi >= 100)) Q_boil = m * Lv;
+  if ((lo < 100 - eps && hi > 100 + eps) || (phase === 'boil' && lo <= 100 + eps && hi >= 100 - eps)) Q_boil = m * Lv;
   if (hi > 100) Q_stm = m * cS * (hi - Math.max(lo, 100));
   const Qtot = dir * (Q_ice + Q_melt + Q_liq + Q_boil + Q_stm);
   const Qdot = P * cop;
@@ -4809,6 +4969,8 @@ function svRedraw() {
 // Returns a function that removes the page-wide listeners again.
 function svInit(hooks = {}) {
   svHooks = hooks;
+  uncWrapAll();
+  uncAddBoxes();
   if (hooks.g && [...$('globalG').options].some(o => o.value === hooks.g)) $('globalG').value = hooks.g;
   $('gBadge').textContent = `${$('globalG').value} m/s²`;
   renderConstants();
@@ -4866,7 +5028,10 @@ function svInit(hooks = {}) {
     calcGrav, calcElliptical,
     calcCharges, calcFieldDist, calcEFieldFall, calcResRatio, calcWire, calcOhm, calcResNet,
     calcRHR, calcVelSelector, calcBField, calcLenz, calcFaraday, calcFourWires, calcLoopWire];
-  for (const f of all) { try { f(); } catch (err) { console.warn('Solver:', f.name, err); } }
+  for (const f of all) { try { f(); } catch (err) { console.warn('Solver:', f.uncName || f.name, err); } }
+  // A σ box changed: work out again the card that last read its input.
+  const onUnc = e => { const b = e.target.closest?.('.sv .unc-in[id]'); if (!b) return; const w = UNC.owner.get(b.id.slice(0, -4)); if (w) w(); };
+  document.querySelector('.sv')?.addEventListener('input', onUnc);
 
   if (hooks.module && $(hooks.module)) switchMod(hooks.module, true);
 
@@ -4881,6 +5046,7 @@ function svInit(hooks = {}) {
 
 SOLVERS['10060'] = {
   init: svInit,
+  uncertainty: uncSet,
   redraw: svRedraw,
   // The Python files that go with each part of the solver: buttons in each part's header open them in the code view.
   code: {

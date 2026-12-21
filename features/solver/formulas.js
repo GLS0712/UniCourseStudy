@@ -20,6 +20,11 @@
 //   cmp    compendium sections that explain it, ['force-incline', ...]
 //   py     the Python functions it covers, ['forces.py:incline_pull_force', ...]
 //   note   optional one-line hint under the title
+//
+// Uncertainties: with the ± switch of the Solver on (class unc-on on the page), every variable also gets a σ box.
+// Fill in σ for the values you know, and each calculated value gets its uncertainty by linear propagation for
+// independent inputs, σ_f = √Σ(∂f/∂x·σ_x)², with the partial derivatives found numerically by solving again with
+// each input nudged a little up and down (along the same chain of equations, so the same root is followed).
 const FORMULAS = {};
 
 const FormulaCards = (() => {
@@ -132,7 +137,7 @@ const FormulaCards = (() => {
   // Solve: repeat until stuck: take an equation with exactly one unknown, find its roots and pick one
   // (positive first; the one that also fits the other equations; the smallest, or the largest for 'max').
   function solve(C, given) {
-    const vals = { ...given }, how = {}, others = {};
+    const vals = { ...given }, how = {}, others = {}, chain = [];
     let progress = true;
     while (progress) {
       progress = false;
@@ -148,13 +153,75 @@ const FormulaCards = (() => {
         const order = (v.max ? pos.sort((a, b) => b - a) : pos.sort((a, b) => a - b)).concat(zero, v.max ? neg.sort((a, b) => a - b) : neg.sort((a, b) => b - a));
         vals[v.name] = order[0];
         how[v.name] = eq.text;
+        chain.push(v.name);
         if (order.length > 1) others[v.name] = order.slice(1, 4);
         progress = true;
       }
     }
     // Over-determined: a check with a loose tolerance, since typed values are rounded.
     const bad = C.eqs.filter(eq => eq.used.every(n => n in vals) && !holds(eq, vals, 2e-3));
-    return { vals, how, others, bad };
+    return { vals, how, others, bad, chain };
+  }
+
+  // The root of one equation in one unknown closest to x0 (secant steps from x0), or NaN.
+  function near(eq, vals, n, x0) {
+    const f = x => { const r = resid(eq, { ...vals, [n]: x }); return r.ok ? r.d : NaN; };
+    let a = x0, fa = f(a), b = x0 + (Math.abs(x0) * 1e-7 || 1e-12), fb = f(b);
+    for (let i = 0; i < 80 && Number.isFinite(fa) && Number.isFinite(fb); i++) {
+      if (fb === 0 || fb === fa) break;
+      const c = b - fb * (b - a) / (fb - fa);
+      a = b; fa = fb; b = c; fb = f(b);
+      if (Math.abs(b - a) <= 1e-14 * Math.abs(b) + 1e-300) break;
+    }
+    return Number.isFinite(b) && holds(eq, { ...vals, [n]: b }, 1e-9) ? b : NaN;
+  }
+  // Solves again with changed givens, along the chain of equations the first solve used, starting each
+  // unknown at its first value. Returns the values, or null if a step has no root near the old one.
+  function resolve(C, given, r) {
+    const vals = { ...given };
+    for (const n of r.chain) {
+      const eq = C.eqs.find(e => e.text === r.how[n]);
+      const x = near(eq, vals, n, r.vals[n]);
+      if (!Number.isFinite(x)) return null;
+      vals[n] = x;
+    }
+    return vals;
+  }
+  // Linear propagation of independent uncertainties. sig: { name: σ } for given values (SI units).
+  // Returns { unc: { name: σ } for the calculated values, failed: [names of inputs that could not be nudged] }.
+  function propagate(C, given, r, sig) {
+    const unc = {}, failed = [];
+    for (const n of r.chain) unc[n] = 0;
+    for (const [n, s] of Object.entries(sig)) {
+      if (!(s > 0) || !(n in given)) continue;
+      const h = Math.max(s * 1e-4, Math.abs(given[n]) * 1e-9, 1e-300);
+      const up = resolve(C, { ...given, [n]: given[n] + h }, r), dn = resolve(C, { ...given, [n]: given[n] - h }, r);
+      if (!up || !dn) { failed.push(n); continue; }
+      for (const m of r.chain) { const d = (up[m] - dn[m]) / (2 * h) * s; if (Number.isFinite(d)) unc[m] += d * d; }
+    }
+    for (const m of r.chain) unc[m] = Math.sqrt(unc[m]);
+    return { unc, failed };
+  }
+  // The course's rounding rule: the uncertainty to 1 significant digit, or 2 if its first digit is 1, 2 or 3,
+  // and the value to the same decimal place. Returns the text 'x ± σ'.
+  function roundUnc(x, s) {
+    if (!Number.isFinite(x) || !(s > 0)) return fmt(x);
+    let ex = Math.floor(Math.log10(s));
+    const first = Math.floor(s / 10 ** ex + 1e-9);
+    let dec = (first <= 3 ? 1 : 0) - ex;
+    // Rounding σ up can give a new leading digit (0.96 → 1.0): round again with that.
+    const sr = Math.round(s * 10 ** dec) / 10 ** dec;
+    if (Math.floor(Math.log10(sr)) > ex) { ex++; dec = (Math.floor(sr / 10 ** ex + 1e-9) <= 3 ? 1 : 0) - ex; }
+    const r = y => {
+      if (dec >= 0) return (Math.round(y * 10 ** dec) / 10 ** dec).toFixed(dec);
+      const q = 10 ** -dec; return String(Math.round(y / q) * q);
+    };
+    const big = Math.abs(x) >= 1e6 || (Math.abs(x) < 1e-3 && s < 1e-3);
+    if (big) {
+      const p = Math.floor(Math.log10(Math.max(Math.abs(x), s))), k = 10 ** p, d = Math.max(0, dec + p);
+      return `(${(Math.round(x / k * 10 ** d) / 10 ** d).toFixed(d)} ± ${(Math.round(s / k * 10 ** d) / 10 ** d).toFixed(d)})·10^${p}`;
+    }
+    return `${r(x)} ± ${r(s)}`;
   }
 
   // ---- Showing numbers and equations ----
@@ -191,7 +258,7 @@ const FormulaCards = (() => {
     const fields = C.vars.map(v => {
       const u = v.units ? `<select data-u="${esc(v.name)}" aria-label="Unit of ${esc(v.label)}">${v.units.map(([n]) => `<option>${esc(n)}</option>`).join('')}</select>` : '';
       return `<div class="field"><label for="fc-${esc(card.id)}-${esc(v.name)}"><b class="sym">${esc(v.sym)}</b> ${esc(v.label)}${!v.units && v.unit ? `<span class="unit">${esc(v.unit)}</span>` : ''}</label>
-<div class="input-unit-row"><input id="fc-${esc(card.id)}-${esc(v.name)}" data-v="${esc(v.name)}" type="text" inputmode="decimal" autocomplete="off" placeholder="?">${u}</div></div>`;
+<div class="input-unit-row"><input id="fc-${esc(card.id)}-${esc(v.name)}" data-v="${esc(v.name)}" type="text" inputmode="decimal" autocomplete="off" placeholder="?"><input class="unc-in" data-s="${esc(v.name)}" type="text" inputmode="decimal" autocomplete="off" placeholder="± uncertainty" aria-label="Uncertainty of ${esc(v.label)}" title="Uncertainty (±) of ${esc(v.label)}, in the same unit">${u}</div></div>`;
     }).join('');
     return `<div class="card fcard" id="fc-${esc(card.id)}" data-fc="${esc(card.id)}"${card.cmp ? ` data-cmp="${esc(card.cmp.join(' '))}"` : ''}>
 <div class="card-head"><h2 class="card-title">${esc(card.title)}</h2><span class="card-sub">${esc(card.note || 'Fill in what you know; the blanks are calculated.')}</span><div class="card-refs fc-refs"></div></div>
@@ -204,9 +271,12 @@ const FormulaCards = (() => {
   // Wire up one card in the page. getG() gives the g chosen in the sidebar.
   function attach(el, C, esc, getG) {
     const inputs = [...el.querySelectorAll('input[data-v]')];
+    const sigIn = n => el.querySelector(`input[data-s="${n}"]`);
+    const uncOn = () => !!el.closest('.unc-on');
     const unitOf = n => el.querySelector(`select[data-u="${n}"]`)?.value;
     const V = n => C.vars.find(v => v.name === n);
     const parse = s => { s = s.trim().replace(',', '.').replace(/·10\^/g, 'e').replace(/×10\^/g, 'e'); if (!s) return NaN; const x = Number(s); if (Number.isFinite(x)) return x; try { return evalMath(s); } catch { return NaN; } };
+    const x0 = n => parse(inputs.find(i => i.dataset.v === n).value);
     const setValues = (vals = {}) => { for (const [n, x] of Object.entries(vals)) { const i = inputs.find(i => i.dataset.v === n); if (i) i.value = fmt(fromSI(V(n), x, unitOf(n), getG()), 6); } };
     setValues(C.card.def);
     const out = el.querySelector('.fc-out');
@@ -219,8 +289,18 @@ const FormulaCards = (() => {
         if (Number.isFinite(x)) given[i.dataset.v] = toSI(V(i.dataset.v), x, unitOf(i.dataset.v), getG());
       }
       for (const i of inputs) if ('auto' in i.dataset) { i.value = ''; delete i.dataset.auto; i.classList.remove('calc'); }
+      // σ of the given values, in SI units (a σ box next to a calculated value is filled in by us, so it is skipped)
+      const sig = {};
+      for (const i of el.querySelectorAll('input[data-s]')) {
+        const n = i.dataset.s;
+        if ('auto' in i.dataset) { i.value = ''; delete i.dataset.auto; i.classList.remove('calc'); continue; }
+        if (!uncOn() || !(n in given)) continue;
+        const s = Math.abs(parse(i.value));
+        if (s > 0) { const u = unitOf(n), g = getG(); sig[n] = Math.abs(toSI(V(n), x0(n) + s, u, g) - toSI(V(n), x0(n), u, g)); }
+      }
       if (!Object.keys(given).length) { out.innerHTML = ''; return; }
       const r = solve(C, given);
+      const P = Object.keys(sig).length ? propagate(C, given, r, sig) : null;
       const lines = [];
       for (const i of inputs) {
         const n = i.dataset.v;
@@ -228,21 +308,29 @@ const FormulaCards = (() => {
         const v = V(n), u = unitOf(n) || v.unit;
         i.value = fmt(fromSI(v, r.vals[n], unitOf(n), getG()), 6); i.dataset.auto = ''; i.classList.add('calc');
         const alt = r.others[n] ? ` <span class="alt">(other solution${r.others[n].length > 1 ? 's' : ''}: ${r.others[n].map(x => fmt(fromSI(v, x, unitOf(n), getG()))).join(', ')})</span>` : '';
+        const s = P?.unc[n];
+        if (s > 0) {
+          // σ in the unit shown (also right for °C, where only the offset differs)
+          const xs = fromSI(v, r.vals[n], unitOf(n), getG()), su = Math.abs(fromSI(v, r.vals[n] + s, unitOf(n), getG()) - xs);
+          const si = sigIn(n); if (si) { si.value = '± ' + fmt(su, 3); si.dataset.auto = ''; si.classList.add('calc'); }
+          lines.push(`<div class="fc-line"><b>${esc(v.sym)} = ${esc(roundUnc(xs, su))} ${esc(u)}</b>${alt}<small>unrounded ${fmt(xs)} ± ${fmt(su, 3)}, from ${pretty(r.how[n], C, esc)}</small></div>`);
+        } else
         lines.push(`<div class="fc-line"><b>${esc(v.sym)} = ${fmt(fromSI(v, r.vals[n], unitOf(n), getG()))} ${esc(u)}</b>${alt}<small>from ${pretty(r.how[n], C, esc)}</small></div>`);
       }
       const missing = C.vars.filter(v => !(v.name in r.vals));
       let h = lines.join('');
       if (missing.length && missing.length < C.vars.length) h += `<p class="fc-need">${lines.length ? 'To find the rest, fill' : 'Fill'} in more values (not found yet: ${missing.map(v => esc(v.sym)).join(', ')}).</p>`;
+      if (P) h += `<p class="fc-unc">± from ${Object.keys(sig).map(n => esc(V(n).sym)).join(', ')}: independent uncertainties, σ = √Σ(∂f/∂x·σₓ)², rounded with the 1-2-3 rule.${P.failed.length ? ` Could not propagate ${P.failed.map(n => esc(V(n).sym)).join(', ')} (no nearby solution when nudged).` : ''}</p>`;
       if (r.bad.length) h += `<p class="fc-bad">These don't agree with the values you gave: ${r.bad.map(e => pretty(e.text, C, esc)).join('; ')}. Clear one of the values.</p>`;
       if (C.card.post) { try { const p = C.card.post(r.vals, fmt); if (p) h += `<p class="fc-post">${esc(p)}</p>`; } catch {} }
       out.innerHTML = h;
       out.className = 'out-box fc-out' + (r.bad.length ? ' warn' : lines.length ? ' ok' : '');
     }
-    el.addEventListener('input', e => { const i = e.target.closest('input[data-v]'); if (i) { delete i.dataset.auto; i.classList.remove('calc'); run(); } });
+    el.addEventListener('input', e => { const i = e.target.closest('input[data-v], input[data-s]'); if (i) { delete i.dataset.auto; i.classList.remove('calc'); run(); } });
     el.addEventListener('change', e => { if (e.target.closest('select[data-u]')) run(); });
     el.addEventListener('click', e => {
       const b = e.target.closest('button[data-act]'); if (!b) return;
-      for (const i of inputs) { i.value = ''; delete i.dataset.auto; i.classList.remove('calc'); }
+      for (const i of el.querySelectorAll('input[data-v], input[data-s]')) { i.value = ''; delete i.dataset.auto; i.classList.remove('calc'); }
       // Clear goes back to the starting values; Example fills in the example on top of them.
       setValues(C.card.def);
       if (b.dataset.act === 'ex') setValues(C.card.ex);
@@ -252,5 +340,5 @@ const FormulaCards = (() => {
     return run;
   }
 
-  return { UNITS, compile, solve, html, attach, pretty, fmt };
+  return { UNITS, compile, solve, propagate, roundUnc, html, attach, pretty, fmt };
 })();

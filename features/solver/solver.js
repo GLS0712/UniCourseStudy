@@ -12,6 +12,9 @@
 //               each in its topic, with buttons for its compendium sections and its Python functions.
 //   pyodide     Optional: where Python is loaded from (see features/code/code.js).
 // The address #<course>/<tab>/code opens the code view, and #<course>/<tab>/<file>:<line> opens it at that line.
+// The ± Uncertainties switch in the bar shows a σ box next to the inputs (class unc-on on the solver), and the
+// results then carry their propagated uncertainty. The formula cards do this themselves (features/solver/formulas.js);
+// the course's own cards are told with SOLVERS[...].uncertainty(on). The choice is remembered.
 const SOLVERS = {};
 FEATURES.solver = {
   label: 'Solver',
@@ -25,9 +28,10 @@ FEATURES.solver = {
     const deepCode = LIB && (deep === 'code' || /\.py(:\d+)?$/.test(deep));
     let keepLine = deepCode && deep !== 'code';   // leave #.../file.py:line in the address until you switch
 
-    el.innerHTML = `${LIB ? `<div class="sv-bar">
-  <div class="sv-seg" role="group" aria-label="View"><button type="button" data-v="solver">Solver</button><button type="button" data-v="code">Python code</button></div>
-  <p id="sv-hint"></p></div>` : ''}
+    el.innerHTML = `<div class="sv-bar">${LIB ? `
+  <div class="sv-seg" role="group" aria-label="View"><button type="button" data-v="solver">Solver</button><button type="button" data-v="code">Python code</button></div>` : ''}
+  <button type="button" class="sv-unc" aria-pressed="false" title="Show or hide the ± boxes for uncertainties"><span class="sv-unc-sw" aria-hidden="true"></span>± Uncertainties</button>
+  <p id="sv-hint"></p></div>
 <div class="sv" id="sv-solver">${S.html}</div>
 <div id="sv-code" hidden></div>`;
     const solverEl = el.querySelector('#sv-solver'), codeEl = el.querySelector('#sv-code');
@@ -217,6 +221,18 @@ FEATURES.solver = {
       reveal,
     });
 
+    // ---- ± Uncertainties switch ----
+    const uncBtn = el.querySelector('.sv-unc');
+    function setUnc(on, quiet) {
+      solverEl.classList.toggle('unc-on', on);
+      uncBtn.setAttribute('aria-pressed', String(on));
+      try { S.uncertainty?.(on); } catch (err) { console.warn('Solver uncertainty:', err); }
+      runs.forEach(r => r());
+      if (!quiet) { saved.unc = on; save(); }
+    }
+    uncBtn.addEventListener('click', () => setUnc(uncBtn.getAttribute('aria-pressed') !== 'true'));
+    setUnc(!!saved.unc, true);
+
     // ---- Solver / Python code switch ----
     let codeStop = null;
     const codeStore = {
@@ -238,12 +254,12 @@ FEATURES.solver = {
         const f = fn && [...codeEl.querySelectorAll(`#cfiles button[data-f="${CSS.escape(file)}"]`)].find(x => x.textContent === fn);
         if (f) f.click();
       }
-      solverEl.hidden = code; codeEl.hidden = !code;
+      solverEl.hidden = code; codeEl.hidden = !code; uncBtn.hidden = code;
       el.querySelectorAll('.sv-seg button').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.v === v)));
       const hint = el.querySelector('#sv-hint');
       if (hint) hint.textContent = code
         ? 'The course\'s Python files. Search, read and run them, or use Edit a copy to change a function for the question.'
-        : 'Fill in what the question gives and leave the unknowns blank: the solver picks the formula. Units can be changed next to each value.';
+        : 'Fill in what the question gives and leave the unknowns blank: the solver picks the formula. Units can be changed next to each value. Turn on ± Uncertainties to give values as x ± σ.';
       saved.view = v; save();
       // Keep the address in step without reloading the tab.
       const want = `#${encodeURIComponent(course.id)}/${encodeURIComponent(tab || config.id || 'solver')}${code ? '/code' : ''}`;
