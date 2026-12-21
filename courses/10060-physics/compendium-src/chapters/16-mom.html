@@ -3,10 +3,10 @@
 
 <h2 id="mom-momentum">Momentum and Newton's second law</h2>
 <p>The <b>momentum</b> (impuls, bevægelsesmængde) of a body is mass times velocity. It is a <b>vector</b> with the direction of the velocity:</p>
-<div class="formula">\[ \vec p = m\vec v, \qquad [p] = \text{kg·m/s}, \qquad K = \frac{p^2}{2m} \]</div>
+<div class="formula" data-solver="bb-momentum work-theorem">\[ \vec p = m\vec v, \qquad [p] = \text{kg·m/s}, \qquad K = \frac{p^2}{2m} \]</div>
 <p>The last formula follows from \(K = \tfrac12mv^2 = (mv)^2/(2m)\). It is the key to "who gets more kinetic energy" questions: for the same size of momentum, the <b>lighter</b> body has more kinetic energy.</p>
 <p>Newton actually wrote his second law with momentum: the net force is the rate of change of momentum.</p>
-<div class="formula">\[ \sum\vec F = \frac{d\vec p}{dt} \qquad (= m\vec a \text{ when m is constant}) \]</div>
+<div class="formula" data-solver="bb-momentum">\[ \sum\vec F = \frac{d\vec p}{dt} \qquad (= m\vec a \text{ when m is constant}) \]</div>
 <table>
 <tr><th>Danish</th><th>English</th><th>Quantity</th></tr>
 <tr><td>Impuls / bevægelsesmængde</td><td>Momentum</td><td>\(\vec p = m\vec v\)</td></tr>
@@ -19,7 +19,7 @@
 
 <h2 id="mom-impulse">Impulse and average force</h2>
 <p>Integrate \(\sum\vec F = d\vec p/dt\) over the time of a collision. The result is the <b>impulse–momentum theorem</b>:</p>
-<div class="formula">\[ \vec J = \int_{t_1}^{t_2}\Big(\sum\vec F(t)\Big)dt = \Delta\vec p = \vec p_2 - \vec p_1, \qquad \vec F_\text{av}\,\Delta t = \Delta\vec p \]</div>
+<div class="formula" data-solver="bb-momentum mom-impulse">\[ \vec J = \int_{t_1}^{t_2}\Big(\sum\vec F(t)\Big)dt = \Delta\vec p = \vec p_2 - \vec p_1, \qquad \vec F_\text{av}\,\Delta t = \Delta\vec p \]</div>
 <p>The impulse is the area under the F–t curve. The average force is the constant force with the same area over the same time. For a given change in momentum, a <b>longer</b> collision time gives a <b>smaller</b> average force: that is how airbags, crumple zones, bending your knees when landing, and "giving" with your hands when catching a ball work.</p>
 <div class="example"><p class="h">Quiz: crash test into a wall or into gelatine (lecture 10)</p>
 <p>A car is stopped from 90 km/h either by a wall or by a giant tub of gelatine. In both cases \(\Delta p = 0 - mv\), so the impulse is the same. The gelatine stops it over a longer time, so the average force is smaller.</p>
@@ -45,20 +45,20 @@
 <p class="answer">F_av,x ≈ 0.5 kN, F_av,y ≈ 0.1 kN (option A)</p></div>
 <h3 id="mom-wall-angle">A ball bouncing off a wall at an angle</h3>
 <p>A smooth wall can only push perpendicular to itself. So in an elastic bounce the component of the velocity <b>along</b> the wall is unchanged, and the component <b>perpendicular</b> to the wall reverses. If the velocity makes the angle \(\beta\) with the wall:</p>
-<div class="formula">\[ |\Delta\vec p| = 2mv\sin\beta, \qquad F_\text{av} = \frac{2mv\sin\beta}{\Delta t}\quad\text{(perpendicular to the wall)} \]</div>
+<div class="formula" data-solver="bb-wall-bounce">\[ |\Delta\vec p| = 2mv\sin\beta, \qquad F_\text{av} = \frac{2mv\sin\beta}{\Delta t}\quad\text{(perpendicular to the wall)} \]</div>
 <div class="example"><p class="h">Example: ball at 60° to the wall (problem set ch. 9, P4)</p>
 <p>\(m = 0.1\) kg, \(v = 10\) m/s at 60° to the wall, contact \(1.0\cdot10^{-3}\) s. \(F_\text{av} = 2\cdot0.1\cdot10\cdot\sin60°/1.0\cdot10^{-3}\).</p>
 <p class="answer">F_av ≈ 1.7·10³ N, pointing out of the wall</p></div>
 <div class="note"><p>Check which angle the figure gives. Measured from the <b>normal</b> to the wall, the formula has \(\cos\) instead of \(\sin\); with the wrong one you get \(1.0\cdot10^3\) N here.</p></div>
 <h3 id="mom-dk-dp">Change in momentum vs change in kinetic energy</h3>
 <p>The two theorems look alike but integrate the force over different things:</p>
-<div class="formula">\[ K_2 = K_1 + \int_{x_1}^{x_2}F(x)\,dx \quad\text{(force over distance)}, \qquad \vec p_2 = \vec p_1 + \int_{t_1}^{t_2}\vec F\,dt \quad\text{(force over time)} \]</div>
+<div class="formula" data-solver="bb-work-area bb-momentum">\[ K_2 = K_1 + \int_{x_1}^{x_2}F(x)\,dx \quad\text{(force over distance)}, \qquad \vec p_2 = \vec p_1 + \int_{t_1}^{t_2}\vec F\,dt \quad\text{(force over time)} \]</div>
 <p>Catching balls: a light fast ball and a heavy slow ball with the same momentum need the same impulse to stop, but the light one has more kinetic energy (\(K = p^2/2m\)), so it needs more work, i.e. a longer stopping distance for the same force.</p>
 
 <h2 id="mom-conservation">Conservation of momentum</h2>
 <p>Consider two bodies A and B that push on each other (internal forces) and maybe feel external forces. By Newton's third law \(\vec F_{AB} = -\vec F_{BA}\), so the internal forces cancel in the total momentum:</p>
-<div class="formula">\[ \frac{d}{dt}(\vec p_A + \vec p_B) = \vec F_{BA} + \vec F_{AB} + \sum\vec F_\text{ext} = \sum\vec F_\text{ext} \]</div>
-<div class="formula">\[ \sum\vec F_\text{ext} = 0 \;\Longrightarrow\; \vec p_{A1} + \vec p_{B1} = \vec p_{A2} + \vec p_{B2} \]</div>
+<div class="formula" data-solver="bb-collision">\[ \frac{d}{dt}(\vec p_A + \vec p_B) = \vec F_{BA} + \vec F_{AB} + \sum\vec F_\text{ext} = \sum\vec F_\text{ext} \]</div>
+<div class="formula" data-solver="bb-collision">\[ \sum\vec F_\text{ext} = 0 \;\Longrightarrow\; \vec p_{A1} + \vec p_{B1} = \vec p_{A2} + \vec p_{B2} \]</div>
 <p><b>The total momentum of a system is conserved if there is no net external force on it.</b> In a collision the internal forces are huge and short, so external forces like gravity or friction can be neglected during the impact: momentum is conserved in <b>every</b> collision and explosion, elastic or not. It is a vector law: conserve each component separately.</p>
 <div class="example"><p class="h">Quiz: rifle recoil (lecture 10)</p>
 <p>A 3.00 kg rifle fires a 5.00 g bullet at 300 m/s. Total momentum before = 0, so after: \(m_Rv_R + m_Bv_B = 0\).</p>
@@ -89,7 +89,7 @@
 
 <h2 id="mom-inelastic">Completely inelastic collisions</h2>
 <p>The bodies stick together (Velcro in the lecture's figure) and move with one velocity v. Momentum conservation alone gives v:</p>
-<div class="formula">\[ m_Av_{A1} + m_Bv_{B1} = (m_A + m_B)\,v \quad\Longrightarrow\quad v = \frac{m_Av_{A1} + m_Bv_{B1}}{m_A + m_B} \]</div>
+<div class="formula" data-solver="bb-collision collision-1d">\[ m_Av_{A1} + m_Bv_{B1} = (m_A + m_B)\,v \quad\Longrightarrow\quad v = \frac{m_Av_{A1} + m_Bv_{B1}}{m_A + m_B} \]</div>
 <p>This is the velocity of the centre of mass, which a collision cannot change. The kinetic energy lost is \(\Delta K = K_1 - K_2\). If B is at rest: \(K_2/K_1 = m_A/(m_A + m_B)\).</p>
 <div class="example"><p class="h">Exam type: spaceship docking (December 2024, Q8)</p>
 <p>A 7500 kg spaceship at 10 km/h docks with a resting 30 000 kg space station. \(v = \dfrac{7500\cdot 10}{7500 + 30\,000} = \dfrac{75\,000}{37\,500}\). Units can stay in km/h, since both sides have the same unit.</p>
@@ -126,13 +126,13 @@
 
 <h2 id="mom-elastic">Elastic collisions in 1D</h2>
 <p>In an elastic collision (e.g. two carts with a spring bumper) both momentum and kinetic energy are conserved:</p>
-<div class="formula">\[ m_Av_{A1} + m_Bv_{B1} = m_Av_{A2} + m_Bv_{B2} \]
+<div class="formula" data-solver="bb-collision">\[ m_Av_{A1} + m_Bv_{B1} = m_Av_{A2} + m_Bv_{B2} \]
 \[ v_{B2} - v_{A2} = -(v_{B1} - v_{A1}) \]</div>
 <p>The second line replaces the energy equation (it follows from combining the two conservation laws and is linear, so much easier): the relative velocity has the same size but opposite sign after the collision. Solving both gives</p>
-<div class="formula">\[ v_{A2} = \frac{(m_A - m_B)v_{A1} + 2m_Bv_{B1}}{m_A + m_B}, \qquad v_{B2} = \frac{(m_B - m_A)v_{B1} + 2m_Av_{A1}}{m_A + m_B} \]</div>
+<div class="formula" data-solver="bb-collision collision-1d">\[ v_{A2} = \frac{(m_A - m_B)v_{A1} + 2m_Bv_{B1}}{m_A + m_B}, \qquad v_{B2} = \frac{(m_B - m_A)v_{B1} + 2m_Av_{A1}}{m_A + m_B} \]</div>
 <h3 id="mom-elastic-cm">Shortcut: reflect around the centre-of-mass velocity</h3>
 <p>In the frame moving with the centre of mass, an elastic collision just reverses both velocities. Back in the lab frame:</p>
-<div class="formula">\[ v_\text{cm} = \frac{m_Av_{A1} + m_Bv_{B1}}{m_A + m_B}, \qquad v_2 = 2v_\text{cm} - v_1 \text{ for each body} \]</div>
+<div class="formula" data-solver="bb-collision">\[ v_\text{cm} = \frac{m_Av_{A1} + m_Bv_{B1}}{m_A + m_B}, \qquad v_2 = 2v_\text{cm} - v_1 \text{ for each body} \]</div>
 <div class="example"><p class="h">Exam type: elastic head-on collision (August 2017, Q8)</p>
 <p>m moves right at u, 4m moves left at u, elastic. \(v_\text{cm} = (mu - 4mu)/5m = -3u/5\).<br>
 \(v_A = 2(-3u/5) - u = -11u/5\), \(v_B = 2(-3u/5) - (-u) = -u/5\).</p>
@@ -144,7 +144,7 @@
 
 <h2 id="mom-cm">Centre of mass</h2>
 <p>The <b>centre of mass</b> (massemidtpunkt, tyngdepunkt) is the mass-weighted average position:</p>
-<div class="formula">\[ x_\text{cm} = \frac{m_1x_1 + m_2x_2}{m_1 + m_2}, \qquad \vec r_\text{cm} = \frac{\sum m_i\vec r_i}{\sum m_i} \]</div>
+<div class="formula" data-solver="mom-cm">\[ x_\text{cm} = \frac{m_1x_1 + m_2x_2}{m_1 + m_2}, \qquad \vec r_\text{cm} = \frac{\sum m_i\vec r_i}{\sum m_i} \]</div>
 <p>It lies closer to the heavier mass, not halfway. For a homogeneous symmetric body it is at the geometric centre (cube, sphere, cylinder) or on the symmetry axis; it need not be inside the body (a donut, a high jumper arching over the bar).</p>
 <p>Differentiating gives the total momentum: \(\vec P = \sum m_i\vec v_i = M\vec v_\text{cm}\), and \(M\vec a_\text{cm} = \sum\vec F_\text{ext}\). The centre of mass moves as if all mass and all external forces were at that point. With no external force, \(\vec v_\text{cm}\) is constant, even during collisions and explosions; that is why the sticking velocity in a completely inelastic collision equals \(v_\text{cm}\).</p>
 <div class="example"><p class="h">Example: two masses</p>

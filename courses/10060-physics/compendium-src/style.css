@@ -50,3 +50,8 @@ figcaption { font-size: 8.8pt; color: #5b6673; margin-top: 2pt; }
 .cols { display: grid; grid-template-columns: 1fr 1fr; gap: 0 14pt; }
 .coderef { font-size: 8.6pt; color: #5b6673; margin: -3pt 0 6pt; break-before: avoid; }
 .coderef .file { font-weight: 600; color: var(--navy); }
+/* Under a formula box's maths: links that open the Solver's calculator for it (build.mjs, from data-solver). */
+.formula .solver-link { font-size: 8.4pt; line-height: 1.4; color: #5b6673; margin: 4pt 0 0; padding-top: 3pt; border-top: 0.6pt solid #d5dce3; }
+.formula .solver-link > span:first-child { font-weight: 600; color: var(--navy); }
+.formula .solver-link a { color: var(--blue); font-weight: 600; }
+.formula .solver-link .sep { color: #8a95a3; }

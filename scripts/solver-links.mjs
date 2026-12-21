@@ -69,3 +69,25 @@ export function solverLinks(files, solverId, formulasId, codeLinks = {}) {
   }
   return { links: out, topics: topic, titles };
 }
+
+// Every place in the Solver a link can open, for the "Solver:" links under the compendium's formula boxes:
+// {target: {label: 'Topic › Subcategory › Calculator', mod}} for each formula card (by its id), each hand-written
+// calculator (by its data-card key) and each topic (by its id, mod-...). The page opens #<course>/solver/<target> there.
+export function solverTargets(files, solverId, formulasId) {
+  const { SOLVERS, FORMULAS } = loadSolver(files);
+  const S = SOLVERS[solverId], F = FORMULAS[formulasId];
+  if (!S) throw new Error(`No SOLVERS['${solverId}'] in ${files.join(', ')}`);
+  const topic = {};
+  for (const m of S.html.matchAll(/data-mod="([\w-]+)"><span>([\s\S]*?)<\/span>/g)) topic[m[1]] = plain(m[2]);
+  const groupOf = (mod, key) => (S.groups?.[mod] || []).find(g => (g.items || []).includes(key))?.title;
+  const label = (mod, key, title) => [topic[mod], groupOf(mod, key), title].filter(Boolean).join(' › ');
+  const out = {};
+  for (const mod in topic) out[mod] = { label: topic[mod], mod };
+  const mods = [...S.html.matchAll(/<section class="module[^"]*" id="([\w-]+)"/g)];
+  mods.forEach((m, i) => {
+    const part = S.html.slice(m.index, i + 1 < mods.length ? mods[i + 1].index : S.html.length);
+    for (const x of part.matchAll(/data-card="([^"]+)"[\s\S]*?class="card-title"[^>]*>([\s\S]*?)<\/h2>/g)) out[x[1]] ||= { label: label(m[1], x[1], plain(x[2])), mod: m[1] };
+  });
+  for (const c of F?.cards || []) out[c.id] = { label: label(c.mod, c.id, c.title), mod: c.mod };
+  return out;
+}

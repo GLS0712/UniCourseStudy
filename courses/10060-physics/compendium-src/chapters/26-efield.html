@@ -7,12 +7,12 @@
 <li><b>Charge is quantised.</b> The smallest free charge is the elementary charge (<i>elementarladning</i>). A proton has \(+e\), an electron \(-e\), and every free charge is a whole multiple of \(e\).</li>
 <li><b>Charge is conserved.</b> In a closed system the total charge never changes. Rubbing a balloon only moves electrons from one body to another.</li>
 </ul>
-<div class="formula">\[ e = 1.602\cdot10^{-19}\ \text{C} \]</div>
+<div class="formula" data-solver="mod-overview">\[ e = 1.602\cdot10^{-19}\ \text{C} \]</div>
 <div class="tip"><p>1 C is a huge charge: it is \(1/1.602\cdot10^{-19} = 6.24\cdot10^{18}\) elementary charges. Typical lab charges are μC (\(10^{-6}\) C) or nC (\(10^{-9}\) C).</p></div>
 
 <h2 id="efield-coulomb">Coulomb's law</h2>
 <p>Two charges \(q_1\) and \(q_2\) at distance \(r\) act on each other with the electric force. The force <b>from 1 on 2</b> is</p>
-<div class="formula">\[ \vec F_E = \frac{1}{4\pi\epsilon_0}\,\frac{q_1 q_2}{r^2}\,\hat r, \qquad F_E = \frac{1}{4\pi\epsilon_0}\,\frac{|q_1 q_2|}{r^2} \]
+<div class="formula" data-solver="bb-coulomb">\[ \vec F_E = \frac{1}{4\pi\epsilon_0}\,\frac{q_1 q_2}{r^2}\,\hat r, \qquad F_E = \frac{1}{4\pi\epsilon_0}\,\frac{|q_1 q_2|}{r^2} \]
 \[ \epsilon_0 = 8.85\cdot10^{-12}\ \frac{\text{C}^2}{\text{N\,m}^2}, \qquad k = \frac{1}{4\pi\epsilon_0} = 8.99\cdot10^{9}\ \frac{\text{N\,m}^2}{\text{C}^2} \]</div>
 <p>\(\hat r\) points from 1 towards 2. If \(q_1q_2 > 0\) (like charges) the force on 2 points away from 1: they <b>repel</b>. If \(q_1q_2 &lt; 0\) (opposite charges) it points towards 1: they <b>attract</b>. \(\epsilon_0\) is the vacuum permittivity (<i>vakuumpermittivitet</i>).</p>
 <p><b>Superposition.</b> With several charges, the force on one charge is the <b>vector sum</b> of the forces from each of the others. Each pair acts as if the others were not there.</p>
@@ -52,19 +52,19 @@
 <tr><td>Potential energy</td><td>\(U = -G\dfrac{m_1m_2}{r}\) (always \(\le 0\))</td><td>\(U = \dfrac{1}{4\pi\epsilon_0}\dfrac{q_1q_2}{r}\) (either sign)</td></tr>
 </table>
 <p>Both fall off as \(1/r^2\), and the charge plays the same role as the mass. But the electric force is typically much stronger. For two protons, the ratio does not depend on the distance:</p>
-<div class="formula">\[ \frac{F_E}{F_g} = \frac{k e^2}{G m_p^2} = \frac{8.99\cdot10^{9}\cdot(1.602\cdot10^{-19})^2}{6.67\cdot10^{-11}\cdot(1.67\cdot10^{-27})^2} = 1.2\cdot10^{36} \]</div>
+<div class="formula" data-solver="efield-coulomb">\[ \frac{F_E}{F_g} = \frac{k e^2}{G m_p^2} = \frac{8.99\cdot10^{9}\cdot(1.602\cdot10^{-19})^2}{6.67\cdot10^{-11}\cdot(1.67\cdot10^{-27})^2} = 1.2\cdot10^{36} \]</div>
 <p>Gravity still dominates at large scales because planets are almost exactly neutral, so their electric forces cancel, while masses only add up.</p>
 
 <h2 id="efield-energy">Electric potential energy</h2>
 <p>The Coulomb force is conservative, so it has a potential energy. As for gravity, the zero point is at infinite distance:</p>
-<div class="formula">\[ U = \frac{1}{4\pi\epsilon_0}\,\frac{q_1q_2}{r} \]</div>
+<div class="formula" data-solver="bb-coulomb">\[ U = \frac{1}{4\pi\epsilon_0}\,\frac{q_1q_2}{r} \]</div>
 <ul>
 <li>Like charges: \(U > 0\). You must push them together, so energy is stored, and it is released if they fly apart.</li>
 <li>Opposite charges: \(U &lt; 0\), like gravity. You must add energy to separate them.</li>
 <li>For several charges, \(U\) is the sum over <b>every pair</b> (each pair once).</li>
 </ul>
 <p>Use it in energy conservation and in the work theorem:</p>
-<div class="formula">\[ K_1 + U_1 = K_2 + U_2, \qquad W_\text{field} = -\Delta U \]</div>
+<div class="formula" data-solver="bb-elec-energy">\[ K_1 + U_1 = K_2 + U_2, \qquad W_\text{field} = -\Delta U \]</div>
 <div class="example long"><p class="h">Example: assembling four charges (lecture 7)</p>
 <p>How much work must an external agent do to bring +2.0, +3.0, +4.0 and +5.0 μC from infinity to the corners of a square with side 1.0 cm? (2.0 and 3.0 μC on the bottom corners, 4.0 above 3.0, 5.0 above 2.0.)</p>
 <p>Bring them one at a time. The work for each is its potential energy with the charges already in place. The diagonal is \(\sqrt2\cdot1.0\) cm.</p>
@@ -83,7 +83,7 @@
 <p class="answer">True: force on −q is straight down; field at the midpoint is straight up; there are zero points of V inside the triangle. U is negative.</p></div>
 <h3 id="efield-stopping">Energy tasks: stopping a charge, head-on approach, assembling nuclei</h3>
 <p>Three standard energy calculations; all are \(K_1 + U_1 = K_2 + U_2\) (or the work theorem):</p>
-<div class="formula">\[ \text{stopped by a uniform field over } d:\ |q|Ed = \tfrac12mv^2 \;\Rightarrow\; E = \frac{mv^2}{2|q|d} \]
+<div class="formula" data-solver="circuit-accelerate efield-approach">\[ \text{stopped by a uniform field over } d:\ |q|Ed = \tfrac12mv^2 \;\Rightarrow\; E = \frac{mv^2}{2|q|d} \]
 \[ \text{two equal charges from far apart, each with speed } v:\ 2\cdot\tfrac12mv^2 = \frac{kq^2}{r_\text{min}} \]
 \[ \text{several charges brought together from far apart: } K_i = U_\text{final} = \sum_\text{pairs}\frac{kq_iq_j}{r_{ij}} \]</div>
 <p>To slow a positive charge, the field must point <b>against</b> its velocity (for a negative charge, along it).</p>
@@ -100,7 +100,7 @@
 
 <h2 id="efield-field">The electric field and field lines</h2>
 <p>The electric field \(\vec E\) is a vector at every point in space. It is the force per charge on a small positive test charge:</p>
-<div class="formula">\[ \vec E = \frac{\vec F_E}{q} \qquad\Longleftrightarrow\qquad \vec F_E = q\vec E, \qquad [E] = \text{N/C} = \text{V/m} \]</div>
+<div class="formula" data-solver="bb-charge-field">\[ \vec E = \frac{\vec F_E}{q} \qquad\Longleftrightarrow\qquad \vec F_E = q\vec E, \qquad [E] = \text{N/C} = \text{V/m} \]</div>
 <p>A positive charge feels a force <b>along</b> \(\vec E\); a negative charge feels a force <b>opposite</b> to \(\vec E\).</p>
 <h3 id="efield-lines">Field lines</h3>
 <ul>
@@ -123,9 +123,9 @@
 
 <h3 id="efield-point">Field from a point charge</h3>
 <p>Put a test charge \(q\) at distance \(r\) from a charge \(Q\) and divide Coulomb's force by \(q\):</p>
-<div class="formula">\[ \vec E = \frac{1}{4\pi\epsilon_0}\,\frac{Q}{r^2}\,\hat r, \qquad E = \frac{1}{4\pi\epsilon_0}\,\frac{|Q|}{r^2} \]</div>
+<div class="formula" data-solver="bb-coulomb">\[ \vec E = \frac{1}{4\pi\epsilon_0}\,\frac{Q}{r^2}\,\hat r, \qquad E = \frac{1}{4\pi\epsilon_0}\,\frac{|Q|}{r^2} \]</div>
 <p>\(\hat r\) points from \(Q\) to the point. The field points radially outwards for \(Q>0\) and inwards for \(Q&lt;0\). For several charges, add the fields as vectors (superposition):</p>
-<div class="formula">\[ \vec E = \frac{1}{4\pi\epsilon_0}\sum_i \frac{q_i}{r_i^2}\,\hat r_i \]</div>
+<div class="formula" data-solver="point-charges">\[ \vec E = \frac{1}{4\pi\epsilon_0}\sum_i \frac{q_i}{r_i^2}\,\hat r_i \]</div>
 <div class="example"><p class="h">Example: field from a 5.0 nC charge</p>
 <p>At 0.30 m: \(E = 8.99\cdot10^{9}\cdot\dfrac{5.0\cdot10^{-9}}{0.30^2} = 499\) N/C, pointing away from the charge.</p>
 <p class="answer">E = 499 N/C ≈ 5.0·10² N/C</p></div>
@@ -149,13 +149,13 @@
 
 <h2 id="efield-dist">Fields from charge distributions</h2>
 <p>For charge spread out continuously, split it into small pieces \(dq\), treat each as a point charge, and integrate. The charge density tells you \(dq\):</p>
-<div class="formula">\[ \vec E = \frac{1}{4\pi\epsilon_0}\int \frac{dq}{r^2}\,\hat r, \qquad dq = \begin{cases}\lambda\,dl & \text{1D, } \lambda \text{ in C/m}\\ \sigma\,dA & \text{2D, } \sigma \text{ in C/m}^2\\ \rho\,dV & \text{3D, } \rho \text{ in C/m}^3\end{cases} \]</div>
+<div class="formula" data-solver="field-shapes">\[ \vec E = \frac{1}{4\pi\epsilon_0}\int \frac{dq}{r^2}\,\hat r, \qquad dq = \begin{cases}\lambda\,dl & \text{1D, } \lambda \text{ in C/m}\\ \sigma\,dA & \text{2D, } \sigma \text{ in C/m}^2\\ \rho\,dV & \text{3D, } \rho \text{ in C/m}^3\end{cases} \]</div>
 
 <h3 id="efield-plane">Infinite plane: \(E = \sigma/2\epsilon_0\)</h3>
 <p>Find the field at distance \(a\) from an infinite plane with surface charge density \(\sigma\). Use polar coordinates in the plane, \(dA = r\,dr\,d\theta\). By symmetry only the component perpendicular to the plane survives; it carries a factor \(\cos\phi = a/\sqrt{r^2+a^2}\):</p>
-<div class="formula">\[ E = \frac{1}{4\pi\epsilon_0}\int_0^{2\pi}\!\!\int_0^\infty \frac{\sigma\cos\phi}{r^2+a^2}\,r\,dr\,d\theta = \frac{\sigma\,2\pi}{4\pi\epsilon_0}\int_0^\infty\frac{r\,a}{(r^2+a^2)^{3/2}}dr = \frac{\sigma}{2\epsilon_0}\left[-\frac{a}{\sqrt{r^2+a^2}}\right]_0^\infty = \frac{\sigma}{2\epsilon_0} \]</div>
+<div class="formula" data-solver="field-shapes">\[ E = \frac{1}{4\pi\epsilon_0}\int_0^{2\pi}\!\!\int_0^\infty \frac{\sigma\cos\phi}{r^2+a^2}\,r\,dr\,d\theta = \frac{\sigma\,2\pi}{4\pi\epsilon_0}\int_0^\infty\frac{r\,a}{(r^2+a^2)^{3/2}}dr = \frac{\sigma}{2\epsilon_0}\left[-\frac{a}{\sqrt{r^2+a^2}}\right]_0^\infty = \frac{\sigma}{2\epsilon_0} \]</div>
 <p>The distance \(a\) drops out: the field is the <b>same at every distance</b>, perpendicular to the plane, pointing away from it if \(\sigma>0\) and towards it if \(\sigma&lt;0\).</p>
-<div class="formula">\[ E_\text{plane} = \frac{\sigma}{2\epsilon_0}, \qquad E_\text{between two plates } \pm\sigma = \frac{\sigma}{\epsilon_0}, \qquad E_\text{line} = \frac{\lambda}{2\pi\epsilon_0 r} \]</div>
+<div class="formula" data-solver="field-shapes efield-floor">\[ E_\text{plane} = \frac{\sigma}{2\epsilon_0}, \qquad E_\text{between two plates } \pm\sigma = \frac{\sigma}{\epsilon_0}, \qquad E_\text{line} = \frac{\lambda}{2\pi\epsilon_0 r} \]</div>
 <p><b>Two plates</b> with \(+\sigma\) and \(-\sigma\): between them both fields point from + to −, so they add to \(\sigma/\epsilon_0\). Outside they cancel. <b>An infinite line</b> with charge \(\lambda\) per length gives a field that falls as \(1/r\) (on the repetition slide written \(\frac{1}{4\pi\epsilon_0}\frac{2\lambda}{r}\)).</p>
 <div class="note"><p>One plane: \(\sigma/2\epsilon_0\). Two oppositely charged plates (a capacitor or the plates of a velocity selector): \(\sigma/\epsilon_0\). Exams use both; read carefully which one you have.</p></div>
 

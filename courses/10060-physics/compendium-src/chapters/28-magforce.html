@@ -47,7 +47,7 @@
 
 <h2 id="magforce-charge">Magnetic force on a moving charge</h2>
 <p>A charge \(q\) moving with velocity \(\vec v\) in a magnetic field \(\vec B\) feels the magnetic force (Lorentz force, <i>Lorentzkraften</i>):</p>
-<div class="formula">\[ \vec F = q\,\vec v\times\vec B, \qquad F = |q|\,vB\sin\theta \]</div>
+<div class="formula" data-solver="bb-lorentz">\[ \vec F = q\,\vec v\times\vec B, \qquad F = |q|\,vB\sin\theta \]</div>
 <ul>
 <li>\(\theta\) is the angle between \(\vec v\) and \(\vec B\). A charge moving along the field feels no force; a charge at rest feels no force either.</li>
 <li>The force is perpendicular to both \(\vec v\) and \(\vec B\). Use the right-hand rule with thumb along \(\vec v\), index finger along \(\vec B\): the middle finger gives \(\vec F\) for a <b>positive</b> charge.</li>
@@ -66,7 +66,7 @@
 
 <h2 id="magforce-circle">Circles and helices in a uniform field</h2>
 <p>In a uniform field the force has constant size and is always perpendicular to the velocity. That is exactly the condition for uniform circular motion: the magnetic force is the centripetal force.</p>
-<div class="formula">\[ |q|v_\perp B = \frac{m v_\perp^2}{r} \quad\Longrightarrow\quad r = \frac{m v_\perp}{|q|B}, \qquad T = \frac{2\pi r}{v_\perp} = \frac{2\pi m}{|q|B}, \qquad \omega = \frac{|q|B}{m} \]</div>
+<div class="formula" data-solver="bb-lorentz mag-charge">\[ |q|v_\perp B = \frac{m v_\perp^2}{r} \quad\Longrightarrow\quad r = \frac{m v_\perp}{|q|B}, \qquad T = \frac{2\pi r}{v_\perp} = \frac{2\pi m}{|q|B}, \qquad \omega = \frac{|q|B}{m} \]</div>
 <ul>
 <li>\(v_\perp = v\sin\theta\) is the velocity component perpendicular to \(\vec B\).</li>
 <li>The period \(T\) does <b>not</b> depend on the speed: faster particles move in larger circles and need the same time per turn.</li>
@@ -91,7 +91,7 @@
 
 <h3 id="magforce-energy-radius">Radius from the kinetic energy or the accelerating voltage</h3>
 <p>Tasks often give the kinetic energy (in eV) or the voltage the particle was accelerated through, not the speed. Use the momentum \(p = mv = \sqrt{2mK}\):</p>
-<div class="formula">\[ r = \frac{mv}{|q|B} = \frac{\sqrt{2mK}}{|q|B}, \qquad K = |q|\Delta V\ \text{(accelerated from rest)} \;\Rightarrow\; r = \frac1B\sqrt{\frac{2m\Delta V}{|q|}} \]</div>
+<div class="formula" data-solver="bb-accel-circle">\[ r = \frac{mv}{|q|B} = \frac{\sqrt{2mK}}{|q|B}, \qquad K = |q|\Delta V\ \text{(accelerated from rest)} \;\Rightarrow\; r = \frac1B\sqrt{\frac{2m\Delta V}{|q|}} \]</div>
 <p>Accelerated by a uniform field \(E\) over a distance \(L\): \(\Delta V = EL\), so \(v = \sqrt{2|q|EL/m}\).</p>
 <div class="example"><p class="h">Example: protons in a synchrotron (problem set EM week 3, exercise 2)</p>
 <p>\(K = 2.0\) MeV \(= 2.0\cdot10^6\cdot1.602\cdot10^{-19} = 3.20\cdot10^{-13}\) J, \(r = 0.50\) m. \(B = \dfrac{\sqrt{2mK}}{er} = \dfrac{\sqrt{2\cdot1.67\cdot10^{-27}\cdot3.20\cdot10^{-13}}}{1.602\cdot10^{-19}\cdot0.50}\). (The speed is \(1.96\cdot10^7\) m/s, 6.5 % of \(c\), so non-relativistic formulas are fine.)</p>
@@ -102,7 +102,7 @@
 <p class="answer">B = 4.2·10⁻⁴ T (out of the page for a clockwise orbit)</p></div>
 <h2 id="magforce-wire">Force on a current-carrying wire</h2>
 <p>A current is many charges drifting with \(\vec v_d\). Each feels \(q\vec v_d\times\vec B\). A wire of length \(L\) and cross-section \(A\) holds \(N = nAL\) carriers, so the total force is \(nAL\,q\,\vec v_d\times\vec B\). Since \(I = nqv_dA\):</p>
-<div class="formula">\[ \vec F = I\,\vec L\times\vec B, \qquad F = ILB\sin\theta \]</div>
+<div class="formula" data-solver="bb-wire-force">\[ \vec F = I\,\vec L\times\vec B, \qquad F = ILB\sin\theta \]</div>
 <p>\(\vec L\) has the length of the wire in the field and points along the <b>current</b>. Use the right-hand rule with the thumb along the current. You never need to think about the sign of the electrons: the current direction already takes care of it.</p>
 <div class="example"><p class="h">Example: floating a wire (lecture 9)</p>
 <p>A wire of length 50 cm and mass 10 g hangs horizontally from two flexible leads in a 0.50 T field pointing into the page. What current removes the tension in the leads?</p>
@@ -123,7 +123,7 @@
 </ul>
 <p>So the <b>net force is zero</b> in a uniform field, but there is a <b>torque</b>. The couple has lever arm \(a\sin\theta\) in total, so \(\tau = IbB\cdot a\sin\theta = IAB\sin\theta\) with \(A = ab\). This holds for any flat loop shape.</p>
 <p>A current loop is a magnetic dipole. Its magnetic dipole moment (<i>magnetisk dipolmoment</i>) for \(N\) turns (<i>vindinger</i>) is</p>
-<div class="formula">\[ \vec\mu = NIA\,\hat n, \qquad \vec\tau = \vec\mu\times\vec B, \qquad U = -\vec\mu\cdot\vec B = -\mu B\cos\phi \]</div>
+<div class="formula" data-solver="bb-dipole">\[ \vec\mu = NIA\,\hat n, \qquad \vec\tau = \vec\mu\times\vec B, \qquad U = -\vec\mu\cdot\vec B = -\mu B\cos\phi \]</div>
 <figure><svg width="300" height="120" viewBox="0 0 300 120" xmlns="http://www.w3.org/2000/svg" font-family="sans-serif" font-size="11">
 <defs><marker id="mfb" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0 0 L8 4 L0 8 Z" fill="context-stroke"/></marker></defs>
 <circle cx="70" cy="60" r="42" fill="none" stroke="#d9534f" stroke-width="2"/>
@@ -152,7 +152,7 @@
 
 <h3 id="magforce-loop-work">Forces on each side, and the work to turn a loop</h3>
 <p>In a uniform field the forces on the sides of a loop add to zero, but each side feels \(F = ILB\sin\theta\). If \(\vec\mu\) is parallel or antiparallel to \(\vec B\), all the forces lie in the plane of the loop and just stretch (or squeeze) it: no torque. The work needed to turn a dipole from angle \(\phi_1\) to \(\phi_2\) (slowly, by an outside agent) is the change in its energy:</p>
-<div class="formula">\[ W = U_2 - U_1 = -\mu B\cos\phi_2 + \mu B\cos\phi_1, \qquad \text{turning 180° from the stable position: } W = 2\mu B \]</div>
+<div class="formula" data-solver="bb-dipole mag-wire-loop">\[ W = U_2 - U_1 = -\mu B\cos\phi_2 + \mu B\cos\phi_1, \qquad \text{turning 180° from the stable position: } W = 2\mu B \]</div>
 <p>For a flat loop of any shape \(\mu = NIA\): rectangle \(A = ab\), circle \(\pi r^2\), equilateral triangle \(\tfrac{\sqrt3}{4}a^2\).</p>
 <div class="example long"><p class="h">Example: rectangular loop in a field into the page (problem set EM week 3, exercise 3)</p>
 <p>\(I = 10.0\) A clockwise, \(B = 0.154\) T into the page, \(a = 20.0\) cm wide, \(b = 10.0\) cm high.</p>

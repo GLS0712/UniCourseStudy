@@ -5,6 +5,10 @@ const DECKS = {};
 const COMPENDIA = {};
 
 (() => {
+  // A link in the compendium PDF (to the Solver) opens the app inside the PDF's frame in some browsers' PDF viewers
+  // (Firefox, when the app runs from a web server): show it in the whole tab instead. Chrome and Edge open it there
+  // themselves. Reading top.location fails when the page around this one is not the app's, and then nothing happens.
+  try { if (window.top !== window && top.location.href) { top.location.href = location.href; return; } } catch {}
   const $ = id => document.getElementById(id);
   const esc = s => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
   const LAST = 'ucs:last';

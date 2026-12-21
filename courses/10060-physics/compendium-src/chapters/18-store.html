@@ -3,7 +3,7 @@
 
 <h2 id="store-world">Setting the stage: world energy and power</h2>
 <p>The world uses about 570 EJ of primary energy per year (2021, BP Statistical Review). Converted to a power (energy per time):</p>
-<div class="formula">\[ P = \frac{570\cdot10^{18}\,\text{J}}{365.25\cdot24\cdot3600\,\text{s}} = 1.8\cdot10^{13}\,\text{W} = 18\,\text{TW} \]</div>
+<div class="formula" data-solver="none">\[ P = \frac{570\cdot10^{18}\,\text{J}}{365.25\cdot24\cdot3600\,\text{s}} = 1.8\cdot10^{13}\,\text{W} = 18\,\text{TW} \]</div>
 <table>
 <tr><th>Source</th><th>Share of world primary energy (2021)</th></tr>
 <tr><td>Oil</td><td>31.2 %</td></tr>
@@ -36,7 +36,7 @@
 
 <h2 id="store-flywheel">The flywheel: energy as rotation</h2>
 <p>A flywheel stores energy as <b>rotational kinetic energy</b>. A motor spins it up (charging); when energy is needed, the same machine runs as a generator and brakes it (discharging). Flywheels are old (steel flywheels smoothed steam engines around 1890) and new (a 3 MW flywheel stabilises the grid frequency in the Netherlands, 2022).</p>
-<div class="formula">\[ E_\text{kin} = \tfrac12I\omega^2 \]</div>
+<div class="formula" data-solver="bb-rot-energy rot-flywheel-energy">\[ E_\text{kin} = \tfrac12I\omega^2 \]</div>
 <p>The energy grows with \(\omega^2\) but only linearly with \(I\) (and so with the mass). Doubling the speed gives four times the energy; doubling the mass only twice. So a flywheel should spin as fast as possible. The lecture's four questions about such a device:</p>
 <table>
 <tr><th>Question</th><th>Answer</th></tr>
@@ -57,7 +57,7 @@
 
 <h2 id="store-stress">Stress and strain</h2>
 <p>To know how fast a wheel can spin we need to know when it breaks. Pull on a rod with a force \(F\) spread over the cross-section \(A_0\):</p>
-<div class="formula">\[ \sigma = \frac{F}{A_0}\;\;[\text{N/m}^2 = \text{Pa}], \qquad \epsilon = \frac{\Delta L}{L_0}\;\;[\text{dimensionless}] \]</div>
+<div class="formula" data-solver="store-stress">\[ \sigma = \frac{F}{A_0}\;\;[\text{N/m}^2 = \text{Pa}], \qquad \epsilon = \frac{\Delta L}{L_0}\;\;[\text{dimensionless}] \]</div>
 <p><b>Stress</b> (spænding) \(\sigma\) is force per area: the same force is far harder on a thin rod than on a thick one. Stress causes <b>strain</b> (tøjning) \(\epsilon\), the relative stretch. At small stress the material behaves like a spring and the strain is reversible: \(\sigma = Y\epsilon\), with Young's modulus \(Y\) (elasticitetsmodul) as the "spring constant" of the material.</p>
 <p>Above a maximum stress \(\sigma_\text{max}\) the material breaks (a <b>brittle</b> material like carbon fibre) or deforms permanently (a <b>ductile</b> material like most metals, which flow before they break). A flywheel must stay below \(\sigma_\text{max}\) everywhere. For metals one uses the yield strength (flydespænding), for fibres the ultimate (tensile) strength (brudstyrke).</p>
 <table>
@@ -71,7 +71,7 @@
 <div class="example"><p class="h">Exam type: how thick must the carbon fibre be? (Summer 2024, Q14)</p>
 <p>A 50 kg ball on a carbon-fibre rod of length \(R = 1.0\) m spins in a horizontal circle at \(v = 100\) m/s. The fibre breaks above \(\sigma_\text{max} = 1600\) MPa. Smallest diameter?</p>
 <p>The rod must carry the centripetal force: \(F = mv^2/R = 50\cdot100^2/1.0 = 5.0\cdot10^5\) N. The area must be at least \(A = F/\sigma_\text{max} = 5.0\cdot10^5/1.6\cdot10^9 = 3.1\cdot10^{-4}\) m². With \(A = \pi d^2/4\):</p>
-<div class="formula">\[ d = \sqrt{\frac{4A}{\pi}} = \sqrt{\frac{4mv^2}{\pi R\,\sigma_\text{max}}} = 0.020\,\text{m} \]</div>
+<div class="formula" data-solver="none">\[ d = \sqrt{\frac{4A}{\pi}} = \sqrt{\frac{4mv^2}{\pi R\,\sigma_\text{max}}} = 0.020\,\text{m} \]</div>
 <p class="answer">d = 2.0 cm (option A)</p></div>
 <div class="note"><p>\(A = \pi d^2/4 = \pi r^2\). Using \(A = \pi d^2\) gives 1.0 cm (option B). Convert MPa to Pa (\(\times10^6\)) before dividing.</p></div>
 
@@ -89,11 +89,11 @@
 <line x1="150" y1="45" x2="150" y2="85" stroke="#c0392b" stroke-width="1.5" marker-end="url(#stoar)"/><text x="102" y="68">needed</text><text x="102" y="80">inward</text><text x="102" y="92">force</text>
 </svg><figcaption>The upper half of the hoop needs a net force \(mR\omega^2/\pi\) towards the centre. It comes from the tension \(T\) in the material at the two cuts.</figcaption></figure>
 <p><b>Force on half the hoop.</b> Add up the y-components for the upper half (\(\theta\) from 0 to \(\pi\)); the x-components cancel by symmetry:</p>
-<div class="formula">\[ F_y = \int_0^\pi R\omega^2\sin\theta\,\frac{m}{2\pi}\,d\theta = \frac{mR\omega^2}{2\pi}\Big[-\cos\theta\Big]_0^\pi = \frac{mR\omega^2}{\pi} \]</div>
+<div class="formula" data-solver="store-hoop">\[ F_y = \int_0^\pi R\omega^2\sin\theta\,\frac{m}{2\pi}\,d\theta = \frac{mR\omega^2}{2\pi}\Big[-\cos\theta\Big]_0^\pi = \frac{mR\omega^2}{\pi} \]</div>
 <p>Nothing touches the hoop, so this force must come from the material of the other half, pulling through the two cut surfaces. Each cut carries a tension \(T\): \(2T = mR\omega^2/\pi\), so</p>
-<div class="formula">\[ T = \frac{mR\omega^2}{2\pi}, \qquad \sigma = \frac TA = \frac{\rho\,2\pi RA\cdot R\omega^2}{2\pi A} \;\Rightarrow\; \boxed{\sigma = \rho R^2\omega^2 = \rho v^2} \]</div>
+<div class="formula" data-solver="store-hoop">\[ T = \frac{mR\omega^2}{2\pi}, \qquad \sigma = \frac TA = \frac{\rho\,2\pi RA\cdot R\omega^2}{2\pi A} \;\Rightarrow\; \boxed{\sigma = \rho R^2\omega^2 = \rho v^2} \]</div>
 <p>The stress grows with the density, with the <b>square</b> of the radius and with the <b>square</b> of the angular speed. It does not depend on the cross-section: a thicker hoop has more mass to hold, and more material to hold it with. Setting \(\sigma = \sigma_\text{max}\) gives the largest allowed rim speed:</p>
-<div class="formula">\[ v_\text{max} = R\,\omega_\text{max} = \sqrt{\frac{\sigma_\text{max}}{\rho}} \]</div>
+<div class="formula" data-solver="store-hoop">\[ v_\text{max} = R\,\omega_\text{max} = \sqrt{\frac{\sigma_\text{max}}{\rho}} \]</div>
 <div class="example"><p class="h">Example: how fast may a steel hoop spin?</p>
 <p>Structural steel, \(\sigma_\text{max} = 250\) MPa, \(\rho = 7800\) kg/m³, \(R = 0.50\) m. \(v_\text{max} = \sqrt{250\cdot10^6/7800} = 179\) m/s, \(\omega_\text{max} = 179/0.50 = 358\) rad/s = 3420 rpm.</p>
 <p>With a cross-section of 10 cm × 10 cm (\(A = 0.010\) m²): \(m = 7800\cdot2\pi\cdot0.50\cdot0.010 = 245\) kg and \(E = \tfrac12mv^2 = 3.9\) MJ ≈ 1.1 kWh. Check: \(T = \sigma A = 2.5\cdot10^6\) N \(= mR\omega^2/(2\pi)\). ✓</p>
@@ -102,8 +102,8 @@
 
 <h2 id="store-density">The limit: energy per volume and per mass</h2>
 <p>Now relate the energy to the stress. All the hoop's mass moves at \(v = R\omega\):</p>
-<div class="formula">\[ E_\text{kin} = \tfrac12mR^2\omega^2, \qquad \frac{E_\text{kin}}{V} = \tfrac12\rho R^2\omega^2 = \frac{\sigma}{2} \]</div>
-<div class="formula">\[ \frac{E_\text{kin}}{V} \le \frac{\sigma_\text{max}}{2}, \qquad \frac{E_\text{kin}}{m} \le \frac{\sigma_\text{max}}{2\rho} = \tfrac12v_\text{max}^2 \]</div>
+<div class="formula" data-solver="store-hoop">\[ E_\text{kin} = \tfrac12mR^2\omega^2, \qquad \frac{E_\text{kin}}{V} = \tfrac12\rho R^2\omega^2 = \frac{\sigma}{2} \]</div>
+<div class="formula" data-solver="store-hoop">\[ \frac{E_\text{kin}}{V} \le \frac{\sigma_\text{max}}{2}, \qquad \frac{E_\text{kin}}{m} \le \frac{\sigma_\text{max}}{2\rho} = \tfrac12v_\text{max}^2 \]</div>
 <p><b>A remarkable result:</b> the maximum energy per volume depends <b>only</b> on the maximum stress of the material, not on its density, the radius or the speed. Per kilogram, which is what matters in a vehicle or a power bank, it depends on <b>strength over density</b>, \(\sigma_\text{max}/\rho\). So a flywheel should be made of a light, strong material: a light material can spin faster before it breaks, and the energy per kilogram is \(v^2/2\).</p>
 <table>
 <tr><th>Material</th><th>\(E/V\le\sigma_\text{max}/2\)</th><th>\(E/m\le\sigma_\text{max}/2\rho\)</th><th>\(v_\text{max} = \sqrt{\sigma_\text{max}/\rho}\)</th></tr>

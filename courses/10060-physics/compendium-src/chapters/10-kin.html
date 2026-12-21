@@ -3,7 +3,7 @@
 
 <h2 id="kin-basics">Position, velocity and acceleration</h2>
 <p>Put the motion on an axis (the x-axis). The <strong>position</strong> \(x(t)\) is where the object is at time \(t\). The <strong>displacement</strong> (forskydning) over a time interval is the change in position,</p>
-<div class="formula">\[ \Delta x = x_\text{end} - x_\text{start}. \]</div>
+<div class="formula" data-solver="kin-average">\[ \Delta x = x_\text{end} - x_\text{start}. \]</div>
 <p>It is a signed quantity: moving back towards the start gives a negative \(\Delta x\). The distance travelled is something else: it is always positive and counts every metre driven, also back and forth.</p>
 
 <h3 id="kin-avg-inst">Average and instantaneous velocity and acceleration</h3>
@@ -39,12 +39,12 @@
 
 <h2 id="kin-const-acc">Motion with constant acceleration</h2>
 <p>When \(a\) is constant, \(v(t)\) is a straight line, and the four equations below follow. They are the most used formulas in the spring semester.</p>
-<div class="formula">\[ v = v_0 + at \qquad x = x_0 + v_0 t + \tfrac12 a t^2 \]
+<div class="formula" data-solver="bb-const-acc suvat">\[ v = v_0 + at \qquad x = x_0 + v_0 t + \tfrac12 a t^2 \]
 \[ v^2 = v_0^2 + 2a(x - x_0) \qquad x - x_0 = \tfrac12 (v_0 + v)\,t \]</div>
 
 <h3 id="kin-derivation">Where the four equations come from</h3>
 <p>Draw the v–t graph: a straight line starting at \(v_0\) with slope \(a\). The slope gives \(v = v_0 + at\) directly. The displacement is the area under the line, a rectangle \(v_0 t\) plus a triangle \(\tfrac12 t \cdot at\), so \(x - x_0 = v_0 t + \tfrac12 a t^2\). Because the line is straight, the average velocity is the mean of the end values, \(\bar v = \tfrac12 (v_0+v)\), which gives the fourth equation. Finally, eliminate \(t = (v-v_0)/a\) from the fourth equation:</p>
-<div class="formula">\[ x - x_0 = \frac{v_0 + v}{2}\cdot\frac{v - v_0}{a} = \frac{v^2 - v_0^2}{2a} \;\Rightarrow\; v^2 = v_0^2 + 2a(x-x_0). \]</div>
+<div class="formula" data-solver="bb-const-acc">\[ x - x_0 = \frac{v_0 + v}{2}\cdot\frac{v - v_0}{a} = \frac{v^2 - v_0^2}{2a} \;\Rightarrow\; v^2 = v_0^2 + 2a(x-x_0). \]</div>
 <figure><svg width="300" height="150" viewBox="0 0 300 150" xmlns="http://www.w3.org/2000/svg" font-family="sans-serif" font-size="11">
 <polygon points="40,125 230,125 230,95 40,95" fill="#cfe0f3"/>
 <polygon points="40,95 230,95 230,30" fill="#a9c8ea"/>
@@ -77,7 +77,7 @@
 
 <h3 id="kin-braking">Braking distance</h3>
 <p>A car braking from \(v_0\) to rest with deceleration \(a\) (a positive number) has \(v = 0\), so \(0 = v_0^2 - 2ad\):</p>
-<div class="formula">\[ d = \frac{v_0^2}{2a} \qquad\text{or, if the braking time } t \text{ is given,}\qquad d = \tfrac12 v_0 t. \]</div>
+<div class="formula" data-solver="kin-braking">\[ d = \frac{v_0^2}{2a} \qquad\text{or, if the braking time } t \text{ is given,}\qquad d = \tfrac12 v_0 t. \]</div>
 <p>The second form follows from \(x - x_0 = \tfrac12(v_0+v)t\) with \(v = 0\): during constant deceleration to rest the average speed is exactly half the start speed. Note that the braking distance grows with the <em>square</em> of the speed: twice the speed gives four times the distance.</p>
 <div class="example"><p class="h">Example: braking distance (lecture 1)</p>
 <p>A car brakes from 25 m/s to rest with constant deceleration 5.0 m/s². The time is not asked for, so use the time-free equation: \(d = v_0^2/(2a) = 25^2/(2\cdot 5.0) = 625/10\).</p>
@@ -114,7 +114,7 @@
 
 <h3 id="kin-oncoming">Two cars braking towards each other; reaction time</h3>
 <p>When two cars drive towards each other and both brake, each one stops after its own braking distance \(v_0^2/(2a)\). They do not crash if the <b>sum</b> of the two stopping distances is less than the gap; then the distance left between them is the gap minus the sum. If they do crash, find the time when the positions are equal (each car's \(x(t)\) in one coordinate system), and check that both are still moving at that time. With a reaction time \(t_r\), the car first drives \(v_0t_r\) at full speed, and only the rest of the distance is braking:</p>
-<div class="formula">\[ d_\text{stop} = v_0t_r + \frac{v_0^2}{2a}, \qquad v^2 = v_0^2 - 2a\,(D - v_0t_r)\ \text{ when it reaches an obstacle at distance } D \]</div>
+<div class="formula" data-solver="kin-braking">\[ d_\text{stop} = v_0t_r + \frac{v_0^2}{2a}, \qquad v^2 = v_0^2 - 2a\,(D - v_0t_r)\ \text{ when it reaches an obstacle at distance } D \]</div>
 <div class="example"><p class="h">Example: two cars 100 m apart (problem set ch. 3, P4 and P5)</p>
 <p>Both drive at 50.0 km/h = 13.89 m/s and brake at 5.00 m/s² when 100 m apart. Each stops after \(13.89^2/(2\cdot5.00) = 19.3\) m and \(13.89/5.00 = 2.78\) s. Together 38.6 m &lt; 100 m, so they stop \(100 - 38.6 = 61.4\) m apart.</p>
 <p>Same idea at 88 km/h = 24.4 m/s with 8 m/s², 85 m apart: \(2\cdot24.4^2/16 = 74.7\) m &lt; 85 m, so no crash; they stop 10.3 m apart.</p>
@@ -140,7 +140,7 @@
 <h3 id="kin-top-point">The highest point of a vertical throw</h3>
 <p>At the top the velocity is zero for an instant, but the acceleration is still \(g\) downwards: gravity does not switch off. If the acceleration were zero at the top, the ball would stay there. With "up" positive: \(v = 0\) and \(a = -g\) (negative).</p>
 <p>Setting \(v_y = 0\) in the equations gives the time to the top and the maximum height above the start:</p>
-<div class="formula">\[ t_\text{top} = \frac{v_0}{g} \qquad h_\text{max} = \frac{v_0^2}{2g} \]</div>
+<div class="formula" data-solver="kin-vertical">\[ t_\text{top} = \frac{v_0}{g} \qquad h_\text{max} = \frac{v_0^2}{2g} \]</div>
 <p>The motion is symmetric: the way down takes as long as the way up, and the ball passes the start height with speed \(v_0\), now downwards.</p>
 <div class="example"><p class="h">Example: ball thrown up at 15 m/s</p>
 <p>\(t_\text{top} = 15/9.82 = 1.53\) s, \(h_\text{max} = 15^2/(2\cdot9.82) = 11.5\) m. It returns to the hand after \(2\cdot1.53 = 3.06\) s.</p>
@@ -156,7 +156,7 @@
 
 <h3 id="kin-hang">Hang time and bounces</h3>
 <p>Why does a jumper seem to hang in the air at the top? Take a vertical jump to height \(h\). Measured from the top, the fall is \(y = \tfrac12gt^2\), so the time to fall from the top to height \(h/2\) is \(\sqrt{h/g}\), while the whole way down takes \(\sqrt{2h/g}\). By symmetry the same holds on the way up, so the fraction of the flight spent in the upper half is</p>
-<div class="formula">\[ \frac{\sqrt{h/g}}{\sqrt{2h/g}} = \frac{1}{\sqrt2} \approx 0.71 \]</div>
+<div class="formula" data-solver="kin-vertical">\[ \frac{\sqrt{h/g}}{\sqrt{2h/g}} = \frac{1}{\sqrt2} \approx 0.71 \]</div>
 <p>The jumper spends 71 % of the time in the top half of the jump, because the speed is smallest there.</p>
 <div class="example"><p class="h">Example: ball thrown down onto the floor (problem set ch. 3, P10)</p>
 <p>A ball is thrown straight down at \(v_0\) from height \(h_0\), bounces without losing energy and rises to \(h_1\). It leaves the floor with the speed it arrived with, \(v^2 = v_0^2 + 2gh_0\), and rises \(h_1 = v^2/(2g)\). So \(2gh_1 = v_0^2 + 2gh_0\).</p>
@@ -164,7 +164,7 @@
 
 <h2 id="kin-varying-acc">Motion with varying acceleration</h2>
 <p>When the acceleration is not constant, the four equations above do <strong>not</strong> hold. Go back to the definitions and integrate:</p>
-<div class="formula">\[ v(t) = v_0 + \int_0^t a(t')\,dt' \qquad x(t) = x_0 + \int_0^t v(t')\,dt' \]</div>
+<div class="formula" data-solver="graph-integrator">\[ v(t) = v_0 + \int_0^t a(t')\,dt' \qquad x(t) = x_0 + \int_0^t v(t')\,dt' \]</div>
 <p>This is the general rule behind "area under v–t is the displacement" and "area under a–t is the change of velocity". Depending on what the acceleration depends on, use one of three methods:</p>
 <table>
 <tr><th>Acceleration given as</th><th>Method</th><th>Result</th></tr>
@@ -181,7 +181,7 @@
 
 <h3 id="kin-tunnel">Acceleration that depends on position: the tunnel through the Earth</h3>
 <p>When \(a\) is given as a function of \(x\), the chain rule turns the time derivative into a position derivative:</p>
-<div class="formula">\[ a = \frac{dv}{dt} = \frac{dv}{dx}\frac{dx}{dt} = v\frac{dv}{dx} \quad\Longrightarrow\quad a\,dx = v\,dv \quad\Longrightarrow\quad \int_{x_0}^{x}a(x)\,dx = \tfrac12v^2 - \tfrac12v_0^2 \]</div>
+<div class="formula" data-solver="ode-tunnel">\[ a = \frac{dv}{dt} = \frac{dv}{dx}\frac{dx}{dt} = v\frac{dv}{dx} \quad\Longrightarrow\quad a\,dx = v\,dv \quad\Longrightarrow\quad \int_{x_0}^{x}a(x)\,dx = \tfrac12v^2 - \tfrac12v_0^2 \]</div>
 <p>Integrate each side with its own limits (positions on the left, speeds on the right). This is the work–energy theorem per unit mass.</p>
 <div class="example long"><p class="h">Example: a stone dropped into a tunnel from pole to pole (problem set ch. 3, P12; simulation problem 1)</p>
 <p>A tunnel runs through the centre of the Earth (\(R = 6370\) km). The x-axis goes along the tunnel with \(x = 0\) at the centre and \(x = R\) at the North Pole, where the stone is dropped from rest.</p>
@@ -198,7 +198,7 @@
 
 <h2 id="kin-2d">Motion in two and three dimensions</h2>
 <p>In 2D/3D the position is a vector, and velocity and acceleration are found by differentiating each component separately:</p>
-<div class="formula">\[ \vec r(t) = \begin{pmatrix}x(t)\\ y(t)\\ z(t)\end{pmatrix},\qquad
+<div class="formula" data-solver="bb-vector">\[ \vec r(t) = \begin{pmatrix}x(t)\\ y(t)\\ z(t)\end{pmatrix},\qquad
 \vec v = \frac{d\vec r}{dt} = \begin{pmatrix}v_x\\ v_y\\ v_z\end{pmatrix},\qquad
 \vec a = \frac{d\vec v}{dt} = \frac{d^2\vec r}{dt^2} = \begin{pmatrix}a_x\\ a_y\\ a_z\end{pmatrix} \]</div>
 <p>The curve traced by \(\vec r(t)\) is the <strong>path</strong> (banekurve); \(\vec r(t)\) is its parametric form. The average velocity \(\Delta\vec r/\Delta t\) points along the chord between two points; the instantaneous velocity is <strong>always tangent to the path</strong>. The speed is \(|\vec v| = \sqrt{v_x^2+v_y^2+v_z^2}\).</p>
@@ -213,15 +213,15 @@
 
 <h2 id="kin-projectile">Projectile motion</h2>
 <p>A projectile (skråt kast) moves under gravity alone, without air resistance. Then \(\vec a = (0, -g)\) with the y-axis upwards. The key insight: <strong>the horizontal and vertical motions are independent</strong>. Horizontally there is no force, so the velocity is constant; vertically it is a free fall. With launch speed \(v_0\) at angle \(\theta_0\) above horizontal, \(v_{0x} = v_0\cos\theta_0\), \(v_{0y} = v_0\sin\theta_0\), and launch at the origin:</p>
-<div class="formula">\[ x(t) = v_{0x}t \qquad v_x = v_{0x}\ \text{(constant)} \]
+<div class="formula" data-solver="bb-projectile-t projectile">\[ x(t) = v_{0x}t \qquad v_x = v_{0x}\ \text{(constant)} \]
 \[ y(t) = v_{0y}t - \tfrac12 gt^2 \qquad v_y = v_{0y} - gt \qquad v_y^2 = v_{0y}^2 - 2g(y-y_0) \]</div>
 <p>The horizontal velocity component never changes. The vertical one decreases steadily by \(g\) per second, passes through zero at the top, and becomes negative. At the top the velocity is horizontal and the acceleration is straight down, so the angle between them is 90° there (and only there).</p>
 
 <h3 id="kin-proj-formulas">Path, time of flight, height and range</h3>
 <p>Eliminate \(t = x/(v_0\cos\theta_0)\) from \(y(t)\): the path is a parabola,</p>
-<div class="formula">\[ y(x) = y_0 + \tan\theta_0\,x - \frac{g}{2v_0^2\cos^2\theta_0}\,x^2. \]</div>
+<div class="formula" data-solver="kin-target projectile">\[ y(x) = y_0 + \tan\theta_0\,x - \frac{g}{2v_0^2\cos^2\theta_0}\,x^2. \]</div>
 <p>For launch and landing at the <strong>same height</strong>, set \(y = 0\) and \(v_y = 0\) to get:</p>
-<div class="formula">\[ T_\text{tof} = \frac{2v_0\sin\theta_0}{g} \qquad H = \frac{(v_0\sin\theta_0)^2}{2g} \qquad R = \frac{v_0^2\sin 2\theta_0}{g} \]</div>
+<div class="formula" data-solver="bb-proj-range">\[ T_\text{tof} = \frac{2v_0\sin\theta_0}{g} \qquad H = \frac{(v_0\sin\theta_0)^2}{2g} \qquad R = \frac{v_0^2\sin 2\theta_0}{g} \]</div>
 <p>The range follows from \(R = v_{0x}T_\text{tof} = 2v_0^2\sin\theta_0\cos\theta_0/g\) and the identity \(\sin2\theta = 2\sin\theta\cos\theta\). It is largest when \(\sin2\theta_0 = 1\), i.e. at \(\theta_0 = 45°\), giving \(R_\text{max} = v_0^2/g\). Since \(\sin 2\theta_0 = \sin(180° - 2\theta_0)\), complementary angles (30° and 60°, 20° and 70°) give the same range.</p>
 <div class="note"><p>\(T_\text{tof}\), \(H\) and \(R\) above only hold when the landing height equals the launch height. From a cliff or onto a ramp, use the general \(x(t)\), \(y(t)\) equations instead. And the 45° rule fails with air resistance (the best angle is then lower).</p></div>
 <div class="example"><p class="h">Example: kicked ball (lecture 2)</p>
@@ -260,7 +260,7 @@
 </table>
 <div class="example"><p class="h">Example: launch speed from range, angle and height (problem set ch. 7, P7: shot put)</p>
 <p>The shot leaves the hand \(h = 2.2\) m above the ground at 43° and lands \(L = 20\) m away. Insert the landing point \((L, -h)\) in the path equation and solve for \(v_0\):</p>
-<div class="formula">\[ v_0 = \sqrt{\frac{gL^2}{2\cos^2\theta_0\,(L\tan\theta_0 + h)}} = \sqrt{\frac{9.82\cdot20^2}{2\cos^243°\,(20\tan43° + 2.2)}} = 13.3\ \text{m/s} \]</div>
+<div class="formula" data-solver="none">\[ v_0 = \sqrt{\frac{gL^2}{2\cos^2\theta_0\,(L\tan\theta_0 + h)}} = \sqrt{\frac{9.82\cdot20^2}{2\cos^243°\,(20\tan43° + 2.2)}} = 13.3\ \text{m/s} \]</div>
 <p>The work done on the 7.0 kg shot (picked up from the ground) is \(\tfrac12mv_0^2 + mgh = 616 + 151 = 767\) J.</p>
 <p class="answer">v₀ = 13.3 m/s; W ≈ 0.77 kJ</p></div>
 <div class="example"><p class="h">Example: free kick over the wall and into the goal (problem set ch. 4, P10)</p>
@@ -282,12 +282,12 @@
 
 <h2 id="kin-circ">Circular motion</h2>
 <p>An object moving in a circle of radius \(r\) always changes direction, so it always accelerates, even at constant speed. The velocity is tangent to the circle, with size</p>
-<div class="formula">\[ v = \frac{2\pi r}{T} = r\omega, \qquad \omega = \frac{2\pi}{T} = 2\pi f \]</div>
+<div class="formula" data-solver="bb-circle-kin">\[ v = \frac{2\pi r}{T} = r\omega, \qquad \omega = \frac{2\pi}{T} = 2\pi f \]</div>
 <p>where \(T\) is the period (time for one turn), \(f = 1/T\) the frequency and \(\omega\) the angular velocity in rad/s. To convert revolutions per minute: \(\omega = 2\pi\cdot\text{rpm}/60\).</p>
 
 <h3 id="kin-centripetal">Centripetal acceleration</h3>
 <p>For <strong>uniform</strong> circular motion (constant speed), the acceleration points towards the centre and has size</p>
-<div class="formula">\[ a_c = a_\text{rad} = \frac{v^2}{r} = \omega^2 r = v\omega. \]</div>
+<div class="formula" data-solver="bb-circle-kin">\[ a_c = a_\text{rad} = \frac{v^2}{r} = \omega^2 r = v\omega. \]</div>
 <p>Why: in a short time \(\Delta t\) the velocity vector turns through the angle \(\Delta\theta = \omega\Delta t\) while keeping length \(v\). The change \(|\Delta\vec v| \approx v\Delta\theta\) points to the centre, so \(a = v\,\Delta\theta/\Delta t = v\omega = v^2/r\). The derivation with polar unit vectors is in <a href="#force-circ-kin">the forces chapter</a>.</p>
 <p>When the speed also changes (e.g. a vertical loop, or a centrifuge spinning up), there is a tangential part \(a_T = d|\vec v|/dt = r\alpha\) as well. The total acceleration is \(\vec a = \vec a_c + \vec a_T\), with size \(\sqrt{a_c^2 + a_T^2}\). In a vertical loop the speed is lowest at the top and highest at the bottom; on the way up \(a_T\) points backwards, on the way down forwards.</p>
 <div class="note"><p>In uniform circular motion the speed is constant but the velocity is not. The acceleration points to the centre (not along the motion, not outward). The tangential acceleration is zero.</p></div>
@@ -303,7 +303,7 @@
 
 <h3 id="kin-circ-speedup">Speeding up on a circle: tangential and radial together</h3>
 <p>A car starts from rest on a circular track of radius \(R\) with constant tangential acceleration \(a_0\). Along the track it is ordinary 1D motion with the arc length \(s\): \(v = a_0t\) and \(v^2 = 2a_0s\). The radial part grows with the speed:</p>
-<div class="formula">\[ a_\text{rad} = \frac{v^2}{R} = \frac{2a_0s}{R}, \qquad a = \sqrt{a_0^2 + a_\text{rad}^2} \]</div>
+<div class="formula" data-solver="kin-circular">\[ a_\text{rad} = \frac{v^2}{R} = \frac{2a_0s}{R}, \qquad a = \sqrt{a_0^2 + a_\text{rad}^2} \]</div>
 <div class="example"><p class="h">Example: one lap from rest (problem set ch. 4, P11)</p>
 <p>After one lap \(s = 2\pi R\), so \(a_\text{rad} = 2a_0\cdot2\pi R/R = 4\pi a_0\) (the radius cancels) and \(a = a_0\sqrt{1 + 16\pi^2} = 12.6\,a_0\), almost all radial.</p>
 <p class="answer">a = a₀√(1 + 16π²) ≈ 12.6 a₀</p></div>
@@ -313,7 +313,7 @@
 
 <h2 id="kin-relative">Relative motion</h2>
 <p>Velocities depend on who measures them. If \(P\) moves with velocity \(\vec v_{P/S'}\) relative to frame \(S'\), and \(S'\) moves with \(\vec v_{S'/S}\) relative to frame \(S\), then (Galilean transformation):</p>
-<div class="formula">\[ \vec v_{P/S} = \vec v_{P/S'} + \vec v_{S'/S} \qquad \vec a_{P/S} = \vec a_{P/S'} + \vec a_{S'/S} \]</div>
+<div class="formula" data-solver="bb-relative-vel kin-river">\[ \vec v_{P/S} = \vec v_{P/S'} + \vec v_{S'/S} \qquad \vec a_{P/S} = \vec a_{P/S'} + \vec a_{S'/S} \]</div>
 <p>Read the subscripts like fractions that chain together: \(P/S' \cdot S'/S = P/S\). Typical cases: a boat relative to the bank = boat relative to water + water relative to bank; a plane relative to the ground = plane relative to the air + wind relative to the ground. If \(S'\) moves with constant velocity, \(\vec a_{S'/S} = 0\) and both frames measure the same acceleration. Also \(\vec v_{A/B} = -\vec v_{B/A}\).</p>
 <div class="example"><p class="h">Example: plane in a side wind (lecture 2)</p>
 <p>The wind blows 100 km/h towards the east. A plane flies 240 km/h relative to the air and must travel due north relative to the ground. Which heading, and what ground speed?</p>

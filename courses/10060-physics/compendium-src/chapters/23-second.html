@@ -3,7 +3,7 @@
 
 <h2 id="second-engine">Cycles and heat engines</h2>
 <p>In a <b>cyclic process</b> (<i>kredsproces</i>) the system returns to its start state, so every state variable, including \(E\), is back where it started:</p>
-<div class="formula">\[ \Delta E = 0 \quad\Rightarrow\quad W = Q = Q_H + Q_C \]</div>
+<div class="formula" data-solver="bb-engine">\[ \Delta E = 0 \quad\Rightarrow\quad W = Q = Q_H + Q_C \]</div>
 <p>The net work done in one cycle equals the net heat taken in, and it is the <b>area enclosed</b> by the cycle in the \(pV\)-diagram.</p>
 <p>A <b>heat engine</b> (<i>varmemaskine</i>, motor) uses this to turn heat into work. Each cycle it</p>
 <ul>
@@ -27,7 +27,7 @@
 <line x1="390" y1="85" x2="344" y2="85" stroke="#2e8b57" stroke-width="3"/><text x="380" y="78">|W|</text>
 </svg><figcaption>Left: a heat engine moves heat down from hot to cold and takes out work. Right: a refrigerator or heat pump moves heat up from cold to hot and needs work put in.</figcaption></figure>
 <p>The <b>efficiency</b> (<i>effektivitet, virkningsgrad</i>) is what you get (work) divided by what you pay for (heat from the hot side):</p>
-<div class="formula">\[ e = \frac{W}{Q_H} = \frac{Q_H + Q_C}{Q_H} = 1 + \frac{Q_C}{Q_H} = 1 - \frac{|Q_C|}{Q_H} \]</div>
+<div class="formula" data-solver="bb-engine">\[ e = \frac{W}{Q_H} = \frac{Q_H + Q_C}{Q_H} = 1 + \frac{Q_C}{Q_H} = 1 - \frac{|Q_C|}{Q_H} \]</div>
 <p>Since \(Q_C &lt; 0\), \(e &lt; 1\). The heat \(|Q_C|\) thrown away to the cold side is unavoidable (second law, below).</p>
 <div class="example"><p class="h">Example: efficiency from heats (flashcard)</p>
 <p>An engine takes 2500 J from the hot reservoir and gives 1600 J to the cold one each cycle. \(W = 2500 - 1600 = 900\,\text{J}\), \(e = 900/2500\).</p>
@@ -66,11 +66,11 @@
 <ul>
 <li>A <b>refrigerator</b> (<i>kølemaskine</i>, freezer, air conditioner) is used to remove heat from the cold side:</li>
 </ul>
-<div class="formula">\[ K_R = -\frac{Q_C}{W} = \frac{Q_C}{|W|} = -\frac{Q_C}{Q_C + Q_H} = -\frac{1}{1 + Q_H/Q_C} \]</div>
+<div class="formula" data-solver="bb-fridge">\[ K_R = -\frac{Q_C}{W} = \frac{Q_C}{|W|} = -\frac{Q_C}{Q_C + Q_H} = -\frac{1}{1 + Q_H/Q_C} \]</div>
 <ul>
 <li>A <b>heat pump</b> (<i>varmepumpe</i>) is used to deliver heat to the hot side (a house):</li>
 </ul>
-<div class="formula">\[ K_P = \frac{Q_H}{W} = \frac{|Q_H|}{|W|} = \frac{Q_H}{Q_H + Q_C} = \frac{1}{1 + Q_C/Q_H} = K_R + 1 \]</div>
+<div class="formula" data-solver="bb-fridge">\[ K_P = \frac{Q_H}{W} = \frac{|Q_H|}{|W|} = \frac{Q_H}{Q_H + Q_C} = \frac{1}{1 + Q_C/Q_H} = K_R + 1 \]</div>
 <p><b>Why \(K_P = K_R + 1\)?</b> \(|Q_H| = Q_C + |W|\), so \(|Q_H|/|W| = Q_C/|W| + 1\). The heat pump delivers the heat taken from outside <i>plus</i> the work itself, which also ends up as heat. So \(K_P > 1\) always: a heat pump always beats an electric heater (\(K = 1\)).</p>
 <p>Unlike the efficiency, a COP can be (and usually is) larger than 1.</p>
 <div class="example"><p class="h">Example: heat pump used as a refrigerator (exam December 2024, Q17)</p>
@@ -80,7 +80,7 @@
 
 <h2 id="second-law">The second law of thermodynamics</h2>
 <p>The first law forbids machines that create energy. The second law forbids some that would conserve energy but still do not exist ("there are no unicorns"): a 100 % efficient engine, and a refrigerator that runs without work. Two equivalent statements:</p>
-<div class="formula"><p><b>Engine statement (Kelvin–Planck):</b> it is impossible for any system to undergo a process in which it absorbs heat from a reservoir at a single temperature and converts it completely into mechanical work, while ending in the same state as it started.</p>
+<div class="formula" data-solver="none"><p><b>Engine statement (Kelvin–Planck):</b> it is impossible for any system to undergo a process in which it absorbs heat from a reservoir at a single temperature and converts it completely into mechanical work, while ending in the same state as it started.</p>
 <p><b>Refrigerator statement (Clausius):</b> it is impossible for any process to have as its sole result the transfer of heat from a cooler to a hotter object.</p></div>
 <table>
 <tr><th>Version</th><th>Says</th><th>Consequence</th></tr>
@@ -118,9 +118,9 @@
 </table>
 <p>Divide the two adiabat equations: \((V_N/V_M)^{\gamma-1} = (V_O/V_P)^{\gamma-1}\), so \(V_N/V_M = V_O/V_P\). Then \(\ln(V_P/V_O) = -\ln(V_N/V_M)\) and</p>
 <p>\(\dfrac{Q_C}{Q_H} = -\dfrac{T_C}{T_H}\)</p>
-<div class="formula">\[ e_\text{Carnot} = 1 + \frac{Q_C}{Q_H} = 1 - \frac{T_C}{T_H} = \frac{T_H - T_C}{T_H} \]</div>
+<div class="formula" data-solver="bb-engine">\[ e_\text{Carnot} = 1 + \frac{Q_C}{Q_H} = 1 - \frac{T_C}{T_H} = \frac{T_H - T_C}{T_H} \]</div>
 <p>Run backwards, the same reasoning gives the best possible refrigerator and heat pump:</p>
-<div class="formula">\[ K_{R,\text{Carnot}} = \frac{T_C}{T_H - T_C} \qquad K_{P,\text{Carnot}} = \frac{T_H}{T_H - T_C} \]</div>
+<div class="formula" data-solver="bb-fridge">\[ K_{R,\text{Carnot}} = \frac{T_C}{T_H - T_C} \qquad K_{P,\text{Carnot}} = \frac{T_H}{T_H - T_C} \]</div>
 <p>No machine working between \(T_H\) and \(T_C\) can do better (<b>Carnot's theorem</b>); a real machine always does worse. All temperatures must be in <b>kelvin</b>.</p>
 <p>Consequences: an engine is better the hotter the hot side and the colder the cold side. A heat pump or freezer is better the <i>smaller</i> the temperature difference it has to pump across.</p>
 <div class="example"><p class="h">Example: the Carnot engine (lecture 4, OpenStax example 4.2)</p>
@@ -143,14 +143,14 @@
 
 <h2 id="second-entropy">Entropy</h2>
 <p><b>Entropy</b> (<i>entropi</i>) \(S\) is a state variable. For a <b>reversible</b> process at constant temperature \(T\), the change in entropy is the heat divided by the temperature:</p>
-<div class="formula">\[ \Delta S = \frac{Q}{T}\qquad\text{in general}\qquad \Delta S = \int_\text{start}^\text{end}\frac{dQ}{T}\ \ (\text{reversible path}) \]</div>
+<div class="formula" data-solver="bb-entropy">\[ \Delta S = \frac{Q}{T}\qquad\text{in general}\qquad \Delta S = \int_\text{start}^\text{end}\frac{dQ}{T}\ \ (\text{reversible path}) \]</div>
 <p>Unit J/K. Heat in raises the entropy, heat out lowers it. When \(T\) changes along the way, split the process into tiny steps at nearly constant \(T\) and add them up (the integral). For heating without phase change, \(dQ = mc\,dT\) gives \(\Delta S = mc\ln(T_2/T_1)\).</p>
 <p>Because \(S\) is a state variable, \(\Delta S\) depends only on the start and end states. For an <b>irreversible</b> process (like free expansion) you find \(\Delta S\) by inventing any reversible path between the same two states and calculating along it.</p>
 <h3 id="second-entropy-micro">Microscopic meaning</h3>
 <p>Microscopically, entropy measures the <b>disorder</b>, or more precisely the <b>number of microstates</b> (arrangements of the molecules) that give the same macrostate (the same \(p\), \(V\), \(T\)). High entropy = many possible microstates = much uncertainty about the exact configuration. Low entropy = few microstates. A gas spread over the whole box has far more arrangements than a gas squeezed into one half, which is why it never goes back by itself.</p>
 <h3 id="second-entropy-iso">Isothermal expansion of an ideal gas</h3>
 <p>Along an isotherm \(\Delta E = 0\), so \(Q = W = nRT\ln(V_b/V_a)\) and</p>
-<div class="formula">\[ \Delta S = \frac{Q}{T} = \frac{1}{T}\int_{V_a}^{V_b}\frac{nRT}{V}\,dV = nR\ln\frac{V_b}{V_a} \]</div>
+<div class="formula" data-solver="bb-entropy">\[ \Delta S = \frac{Q}{T} = \frac{1}{T}\int_{V_a}^{V_b}\frac{nRT}{V}\,dV = nR\ln\frac{V_b}{V_a} \]</div>
 <p>Positive for an expansion, negative for a compression. The free expansion from \(V_a\) to \(V_b\) has the same start and end states (same \(T\)), so it has the <b>same</b> \(\Delta S = nR\ln(V_b/V_a) > 0\), even though \(Q = 0\) there. (\(\Delta S = Q/T\) holds only along reversible paths.)</p>
 <div class="example"><p class="h">Example: entropy of a gas compressed at constant temperature (training exam, Q14)</p>
 <p>An ideal gas at 20 °C is slowly compressed at constant temperature; 560 J of work is done on it.</p>
@@ -162,7 +162,7 @@
 <p class="answer">The gas's entropy decreases; the total (universe) stays the same</p></div>
 
 <h2 id="second-entropy-law">The second law as an entropy law</h2>
-<div class="formula"><p>When all parts of a system are taken into account (an isolated system, "the universe"), the entropy never decreases:</p>
+<div class="formula" data-solver="entropy"><p>When all parts of a system are taken into account (an isolated system, "the universe"), the entropy never decreases:</p>
 \[ \Delta S_\text{total} \ge 0 \]</div>
 <p>\(\Delta S_\text{total} = 0\) for reversible processes and \(> 0\) for irreversible ones. A <b>part</b> of the system can lose entropy (a gas being compressed and cooled, water freezing in a freezer), but then the surroundings gain at least as much.</p>
 <p>This is the same law as the engine and refrigerator statements. Heat \(Q\) flowing by itself from cold (\(T_C\)) to hot (\(T_H\)) would give \(\Delta S = -Q/T_C + Q/T_H &lt; 0\), which is forbidden. A Carnot engine has \(\Delta S_\text{total} = -Q_H/T_H + |Q_C|/T_C = 0\), which is exactly \(Q_C/Q_H = -T_C/T_H\) again.</p>
@@ -178,7 +178,7 @@
 
 <h3 id="second-entropy-mixing">Entropy when temperatures change: mixing and ideal gases</h3>
 <p>When a body's temperature changes, add up \(dQ/T\) along the way. Two cases cover most tasks:</p>
-<div class="formula">\[ \text{solid or liquid: } \Delta S = mc\ln\frac{T_2}{T_1}, \qquad \text{ideal gas: } \Delta S = nC_V\ln\frac{T_2}{T_1} + nR\ln\frac{V_2}{V_1} \]</div>
+<div class="formula" data-solver="bb-entropy">\[ \text{solid or liquid: } \Delta S = mc\ln\frac{T_2}{T_1}, \qquad \text{ideal gas: } \Delta S = nC_V\ln\frac{T_2}{T_1} + nR\ln\frac{V_2}{V_1} \]</div>
 <p>The gas formula follows from \(dQ = nC_V\,dT + p\,dV\) with \(p = nRT/V\). Because \(S\) is a state variable, it holds for <b>any</b> process between the two states, also an irreversible one. Checks: isothermal gives \(nR\ln(V_2/V_1)\) as above; isochoric gives \(nC_V\ln(T_2/T_1)\); a reversible adiabatic process gives \(\Delta S = 0\) (it is isentropic).</p>
 <p><b>Mixing hot and cold.</b> First find the final temperature by calorimetry (<a href="#heat-calorimetry">heat lost = heat gained</a>), then the entropy change of each part with its own \(T_1\) and the common \(T_f\), and add. The cold part gains more entropy than the hot part loses, because it receives the heat at a lower temperature.</p>
 <div class="example"><p class="h">Example: mixing 1 kg of water at 20 °C with 1 kg at 80 °C</p>

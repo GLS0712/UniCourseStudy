@@ -3,10 +3,10 @@
 
 <h2 id="gas-ideal">Pressure and the ideal gas law</h2>
 <p><b>Pressure</b> (<i>tryk</i>) is force per area on a surface:</p>
-<div class="formula">\[ p = \frac{F}{A}\qquad [p] = \text{Pa} = \text{N/m}^2,\quad 1\,\text{atm} = 1.013\cdot10^5\,\text{Pa} \]</div>
+<div class="formula" data-solver="bb-pressure">\[ p = \frac{F}{A}\qquad [p] = \text{Pa} = \text{N/m}^2,\quad 1\,\text{atm} = 1.013\cdot10^5\,\text{Pa} \]</div>
 <p>In a gas or liquid the pressure acts equally in all directions and always perpendicular to a surface.</p>
 <p>The state of a gas is described by the <b>state variables</b> pressure \(p\), volume \(V\), amount of gas (\(N\) molecules or \(n\) mol) and temperature \(T\). For an <b>ideal gas</b> they are linked by the <b>ideal gas law</b> (<i>idealgasligningen</i>):</p>
-<div class="formula">\[ pV = Nk_BT \qquad\text{or}\qquad pV = nRT \]</div>
+<div class="formula" data-solver="bb-ideal-gas ideal-gas">\[ pV = Nk_BT \qquad\text{or}\qquad pV = nRT \]</div>
 <ul>
 <li>\(k_B = 1.38\cdot10^{-23}\,\text{J/K}\) is Boltzmann's constant (per molecule).</li>
 <li>\(n = N/N_A\) is the amount of substance, with Avogadro's number \(N_A = 6.02\cdot10^{23}\,\text{mol}^{-1}\).</li>
@@ -15,7 +15,7 @@
 <p>Both forms say the same: \(Nk_B = nN_Ak_B = nR\). Use \(N\) and \(k_B\) when you count molecules, \(n\) and \(R\) when you count moles.</p>
 <h3 id="gas-ratios">What changes what</h3>
 <p>Solve for \(p = Nk_BT/V\): if everything else is constant, the pressure rises when you raise \(T\) or add more gas (\(N\)), and falls when you increase \(V\). For a fixed amount of gas \(pV/T = nR\) is constant, so between two states</p>
-<div class="formula">\[ \frac{p_1V_1}{T_1} = \frac{p_2V_2}{T_2} \]</div>
+<div class="formula" data-solver="bb-gas-states">\[ \frac{p_1V_1}{T_1} = \frac{p_2V_2}{T_2} \]</div>
 <p>At constant pressure \(V \propto T\); at constant volume \(p \propto T\); at constant temperature \(pV\) is constant.</p>
 <div class="note"><p>Always use kelvin and SI units: Pa, m³ (1 L = \(10^{-3}\,\text{m}^3\)), mol. The gas law in °C gives nonsense; at 0 °C it would say the volume is zero.</p></div>
 <div class="example"><p class="h">Example: balloon party (lecture 2)</p>
@@ -44,9 +44,9 @@
 <p>So \(dP = \frac12\frac{N}{V}A|v_x|dt\cdot2m|v_x| = \frac{N}{V}Amv_x^2dt\) and</p>
 <p>\(p = \dfrac{F}{A} = \dfrac{1}{A}\dfrac{dP}{dt} = \dfrac{Nm v_x^2}{V}\)</p>
 <p>The molecules have different speeds, so use the average \((v_x^2)_\text{av}\). By symmetry \(v^2 = v_x^2 + v_y^2 + v_z^2\) and no direction is special, so \((v_x^2)_\text{av} = \frac13(v^2)_\text{av}\). Then</p>
-<div class="formula">\[ pV = \tfrac13 Nm(v^2)_\text{av} = \tfrac23 N\left[\tfrac12 m(v^2)_\text{av}\right] \]</div>
+<div class="formula" data-solver="bb-kinetic">\[ pV = \tfrac13 Nm(v^2)_\text{av} = \tfrac23 N\left[\tfrac12 m(v^2)_\text{av}\right] \]</div>
 <p>Compare with \(pV = Nk_BT\):</p>
-<div class="formula">\[ K_\text{tr} = \tfrac12 m(v^2)_\text{av} = \tfrac32 k_BT \]</div>
+<div class="formula" data-solver="bb-kinetic">\[ K_\text{tr} = \tfrac12 m(v^2)_\text{av} = \tfrac32 k_BT \]</div>
 <p>This is the microscopic meaning of temperature: <b>the average translational kinetic energy of a molecule is proportional to the absolute temperature</b>, and does not depend on which gas it is. At 300 K it is \(\frac32\cdot1.38\cdot10^{-23}\cdot300 = 6.2\cdot10^{-21}\,\text{J}\) for every gas.</p>
 <p>The total translational kinetic energy of all molecules is \(N\cdot\frac32k_BT = \frac32nRT = \frac32pV\). For a monatomic gas this is all of the internal energy: \(E_\text{int} = \frac32nRT\).</p>
 <div class="example"><p class="h">Example: kinetic energy of the air in a room (lecture 3 recap, problem 42)</p>
@@ -56,17 +56,17 @@
 
 <h2 id="gas-speeds">Molecular speeds and the Maxwell–Boltzmann distribution</h2>
 <p>The molecules do not all have the same speed. Their speeds follow the <b>Maxwell–Boltzmann distribution</b>:</p>
-<div class="formula">\[ f(v) = 4\pi\left(\frac{m}{2\pi k_BT}\right)^{3/2} v^2 \exp\!\left(-\frac{mv^2}{2k_BT}\right) \]</div>
+<div class="formula" data-solver="gas-maxwell">\[ f(v) = 4\pi\left(\frac{m}{2\pi k_BT}\right)^{3/2} v^2 \exp\!\left(-\frac{mv^2}{2k_BT}\right) \]</div>
 <p>\(f(v)\,dv\) is the fraction of molecules with speed between \(v\) and \(v+dv\). The \(v^2\) factor makes \(f(0) = 0\) (few molecules are nearly at rest), and the exponential kills very high speeds. A higher temperature or a lighter molecule shifts the peak to higher speeds and makes the curve wider and lower.</p>
 <p>Three characteristic speeds are used:</p>
-<div class="formula">\[ v_\text{mp} = \sqrt{\frac{2k_BT}{m}}\qquad v_\text{av} = \sqrt{\frac{8k_BT}{\pi m}}\qquad v_\text{rms} = \sqrt{\frac{3k_BT}{m}} = \sqrt{\frac{3RT}{M}} \]</div>
+<div class="formula" data-solver="gas-molecules">\[ v_\text{mp} = \sqrt{\frac{2k_BT}{m}}\qquad v_\text{av} = \sqrt{\frac{8k_BT}{\pi m}}\qquad v_\text{rms} = \sqrt{\frac{3k_BT}{m}} = \sqrt{\frac{3RT}{M}} \]</div>
 <ul>
 <li><b>Most probable speed</b> \(v_\text{mp}\): the peak of \(f(v)\).</li>
 <li><b>Average speed</b> \(v_\text{av} = \int_0^\infty v f(v)\,dv\).</li>
 <li><b>Root-mean-square speed</b> \(v_\text{rms} = \sqrt{(v^2)_\text{av}}\), straight from \(\frac12m(v^2)_\text{av} = \frac32k_BT\). In the molar form \(M\) is the molar mass in kg/mol.</li>
 </ul>
 <p>In units of \(\sqrt{k_BT/m}\) they are \(\sqrt2 = 1.41\), \(\sqrt{8/\pi} = 1.60\) and \(\sqrt3 = 1.73\), so always</p>
-<div class="formula">\[ v_\text{mp} &lt; v_\text{av} &lt; v_\text{rms} \]</div>
+<div class="formula" data-solver="gas-molecules">\[ v_\text{mp} &lt; v_\text{av} &lt; v_\text{rms} \]</div>
 <p>The distribution has a long tail to the right, which pulls the average above the peak, and squaring weights the fast molecules even more.</p>
 <div class="example"><p class="h">Example: nitrogen at 300 K (flashcard)</p>
 <p>A nitrogen molecule has \(m = 4.65\cdot10^{-26}\,\text{kg}\).</p>
@@ -76,7 +76,7 @@
 <div class="note"><p>\(v_\text{rms} \propto \sqrt{T}\), not \(\propto T\). Doubling the speed needs four times the absolute temperature.</p></div>
 <h3 id="gas-fraction">The fraction of molecules in a speed interval</h3>
 <p>Because \(f(v)\,dv\) is the fraction with speeds in \([v, v + dv]\), the fraction between \(v_1\) and \(v_2\) is the area under \(f\):</p>
-<div class="formula">\[ \text{fraction}(v_1 &lt; v &lt; v_2) = \int_{v_1}^{v_2} f(v)\,dv, \qquad \int_0^\infty f(v)\,dv = 1 \]</div>
+<div class="formula" data-solver="gas-maxwell">\[ \text{fraction}(v_1 &lt; v &lt; v_2) = \int_{v_1}^{v_2} f(v)\,dv, \qquad \int_0^\infty f(v)\,dv = 1 \]</div>
 <p>The integral has no simple closed form, so do it numerically: make a fine array of speeds, evaluate \(f\), and use the trapezoid rule, <code>scipy.integrate.trapezoid(f(v), v)</code> (y first, then x), or <code>scipy.integrate.quad(f, v1, v2)</code>. If the interval is narrow, \(f(\bar v)\,\Delta v\) is a quick estimate.</p>
 <div class="example"><p class="h">Example: oxygen at 250 °C between 100 and 150 m/s</p>
 <p>\(T = 523.15\) K, \(m = M/N_A = 0.0320/6.022\cdot10^{23} = 5.31\cdot10^{-26}\) kg. Here \(v_\text{mp} = \sqrt{2k_BT/m} = 521\) m/s, so 100–150 m/s is far down the left side of the curve, where \(f\) grows as \(v^2\).</p>
@@ -86,7 +86,7 @@
 
 <h2 id="gas-real">Real gases: the van der Waals equation</h2>
 <p>The ideal gas law ignores two things: the molecules attract each other, and they take up some volume themselves. The <b>van der Waals equation</b> corrects for both:</p>
-<div class="formula">\[ \left(p + a\frac{N^2}{V^2}\right)(V - Nb) = Nk_BT \]</div>
+<div class="formula" data-solver="gas-vdw">\[ \left(p + a\frac{N^2}{V^2}\right)(V - Nb) = Nk_BT \]</div>
 <ul>
 <li>\(a\) describes the <b>attraction</b> between molecules. It pulls molecules back from the wall and lowers the pressure, so \(a(N/V)^2\) is added to the measured \(p\).</li>
 <li>\(b\) is the <b>volume of one molecule</b>. The free volume the molecules can move in is \(V - Nb\).</li>
@@ -104,9 +104,9 @@
 </table>
 <p>The heat capacity is not set by the mass of the molecule but by <b>how many atoms it has</b>, because that decides how many ways it can store energy.</p>
 <h3 id="gas-equi-theorem">The equipartition theorem</h3>
-<div class="formula"><p>Each degree of freedom (each independent quadratic term in the energy) has on average \(\tfrac12k_BT\) of energy per molecule, i.e. \(\tfrac12RT\) per mole.</p></div>
+<div class="formula" data-solver="gas-dof"><p>Each degree of freedom (each independent quadratic term in the energy) has on average \(\tfrac12k_BT\) of energy per molecule, i.e. \(\tfrac12RT\) per mole.</p></div>
 <p>"Energy is shared equally between the degrees of freedom." With \(d\) active degrees of freedom the internal energy is \(E = \frac{d}{2}nRT\), so \(dE/dT = \frac{d}{2}nR\) and</p>
-<div class="formula">\[ C_V = \frac{d}{2}R \]</div>
+<div class="formula" data-solver="gas-dof">\[ C_V = \frac{d}{2}R \]</div>
 <table>
 <tr><th>Molecule</th><th>Degrees of freedom \(d\)</th><th>\(C_V\)</th><th>\(C_p = C_V + R\)</th><th>\(\gamma = C_p/C_V\)</th></tr>
 <tr><td>Monatomic (He, Ar)</td><td>3 translation</td><td>\(\frac32R = 12.5\)</td><td>\(\frac52R\)</td><td>\(5/3 \approx 1.67\)</td></tr>

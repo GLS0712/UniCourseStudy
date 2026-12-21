@@ -10,18 +10,18 @@
 <li><b>"Cheap" optimisation</b>: once the simulation runs, you can vary a parameter (angle, speed, height) in a loop and see what happens.</li>
 </ul>
 <p>Newton's second law \(m\ddot x = F(x, v, t)\) is a <b>second-order</b> differential equation (differentialligning): it contains the second derivative \(\ddot x = d^2x/dt^2\). For the spring in the lecture, \(F = -kx\), so</p>
-<div class="formula">\[ m\ddot x + kx = 0 \]</div>
+<div class="formula" data-solver="bb-shm">\[ m\ddot x + kx = 0 \]</div>
 <p>This is a homogeneous, linear, second-order differential equation (the lecture's quiz: "it is a differential equation", "homogeneous", "second order"). Without initial conditions it has infinitely many solutions; with \(x(0)\) and \(v(0)\) given, exactly one.</p>
 
 <h3 id="eom-first-order">Rewriting as first-order equations</h3>
 <p>Numerical solvers (Euler's method, <code>solve_ivp</code>) only handle <b>first-order</b> equations: \(dy/dt = f(t, y)\), where \(y\) may be a list of numbers. So we introduce the velocity as a variable of its own. The state of the system is the pair \((x, v)\), and the one second-order equation becomes two first-order ones:</p>
-<div class="formula">\[ \frac{dx}{dt} = v, \qquad \frac{dv}{dt} = \frac{F(x, v, t)}{m} \]</div>
+<div class="formula" data-solver="ode-solver">\[ \frac{dx}{dt} = v, \qquad \frac{dv}{dt} = \frac{F(x, v, t)}{m} \]</div>
 <p>For the spring: \(\dot x = v\) and \(\dot v = -\frac{k}{m}x\). Every problem in this chapter is written this way. In 2D the state is \((x, y, v_x, v_y)\) with four first-order equations; for rotation it is \((\theta, \omega)\) with \(\dot\theta = \omega\), \(\dot\omega = \tau/I\).</p>
 <div class="tip"><p><b>Recipe.</b> (1) Draw the forces. (2) Write \(m\vec a = \sum \vec F\). (3) Choose the state vector: positions and velocities. (4) Write one first-order equation per state variable. (5) Code the right-hand side as a Python function <code>f(t, z)</code> that returns the list of derivatives in the same order as <code>z</code>.</p></div>
 
 <h2 id="eom-euler">Euler's method</h2>
 <p>The derivative is the slope: \(dx/dt \approx \Delta x/\Delta t\). If we know \(x\) and \(v\) at time \(t\), we can guess them a short time \(\Delta t\) later by assuming the slope stays constant over the step:</p>
-<div class="formula">\[ x(t+\Delta t) \approx x(t) + v(t)\,\Delta t, \qquad v(t+\Delta t) \approx v(t) + a(t)\,\Delta t \]</div>
+<div class="formula" data-solver="ode-euler ode-solver">\[ x(t+\Delta t) \approx x(t) + v(t)\,\Delta t, \qquad v(t+\Delta t) \approx v(t) + a(t)\,\Delta t \]</div>
 <p>Repeating this step N times walks the solution forward from \(t_1\) to \(t_2\) with \(\Delta t = (t_2 - t_1)/N\). Euler's method uses the slope at the <b>start</b> of each step. The error per step is of order \(\Delta t^2\), so the total error shrinks in proportion to \(\Delta t\): halve the step, halve the error.</p>
 <pre style="background:#f4f5f7;padding:6pt 10pt;font-size:8.6pt;border-radius:3pt;line-height:1.35"><code>t1, t2, N = 0.0, 10.0, 1000
 h = (t2 - t1)/N                  # time step
@@ -42,7 +42,7 @@ for i in range(N):
 
 <h3 id="eom-cromer">Modified Euler (Euler–Cromer)</h3>
 <p>A one-word change fixes the energy drift: first update the velocity, then use the <b>new</b> velocity to update the position.</p>
-<div class="formula">\[ v(t+\Delta t) \approx v(t) + a(t)\,\Delta t, \qquad x(t+\Delta t) \approx x(t) + v(t+\Delta t)\,\Delta t \]</div>
+<div class="formula" data-solver="ode-solver">\[ v(t+\Delta t) \approx v(t) + a(t)\,\Delta t, \qquad x(t+\Delta t) \approx x(t) + v(t+\Delta t)\,\Delta t \]</div>
 <p>In the code only the last line changes: <code>x[i+1] = x[i] + v[i+1] * h</code>. The amplitude now stays at 0.10 m for the whole run (the lecture's second plot). Euler–Cromer is still only first-order accurate, but its energy error stays bounded instead of growing.</p>
 
 <h2 id="eom-solve-ivp">scipy's solve_ivp</h2>
@@ -105,7 +105,7 @@ print(sol.t_events[0])         # all times where x has a maximum</code></pre>
 
 <h2 id="eom-osc">Oscillations: damping, forcing and resonance</h2>
 <p>The general oscillator in the lecture is a mass on a spring, with a damping force \(-b\dot x\) and a driving (forcing) force \(A\sin(\omega t)\):</p>
-<div class="formula">\[ m\ddot x + b\dot x + kx = A\sin(\omega t) \quad\Longrightarrow\quad \dot x = v,\quad \dot v = \frac{A\sin(\omega t) - kx - bv}{m} \]</div>
+<div class="formula" data-solver="ode-solver ode-resonance">\[ m\ddot x + b\dot x + kx = A\sin(\omega t) \quad\Longrightarrow\quad \dot x = v,\quad \dot v = \frac{A\sin(\omega t) - kx - bv}{m} \]</div>
 <table>
 <tr><th>Case</th><th>Equation</th><th>Behaviour</th></tr>
 <tr><td>No damping, no forcing</td><td>\(m\ddot x + kx = 0\)</td><td>Harmonic oscillation with constant amplitude and angular frequency \(\omega_0 = \sqrt{k/m}\), period \(T = 2\pi\sqrt{m/k}\).</td></tr>
@@ -131,7 +131,7 @@ for omega in np.linspace(3.0, 6.0, 200):
 
 <h2 id="eom-drag">Projectile and fall with air resistance</h2>
 <p>The quadratic drag force (luftmodstand) from lecture 6 points opposite to the velocity and has size \(f = Dv^2\), with \(D = \tfrac12\rho_\text{luft} C A\). Its components are \(-Dv\,v_x\) and \(-Dv\,v_y\), where \(v = \sqrt{v_x^2 + v_y^2}\). With \(k = D\):</p>
-<div class="formula">\[ \dot x = v_x,\quad \dot y = v_y,\quad \dot v_x = -\frac{k v v_x}{m},\quad \dot v_y = -g - \frac{k v v_y}{m} \]</div>
+<div class="formula" data-solver="projectile-drag">\[ \dot x = v_x,\quad \dot y = v_y,\quad \dot v_x = -\frac{k v v_x}{m},\quad \dot v_y = -g - \frac{k v v_y}{m} \]</div>
 <p>The two directions are now coupled through \(v\), so there is no closed-form solution: a typical case for simulation.</p>
 <pre style="background:#f4f5f7;padding:6pt 10pt;font-size:8.6pt;border-radius:3pt;line-height:1.35"><code>g, m, k, v0 = 9.82, 0.2, 0.002, 15.0
 theta = 57.0*np.pi/180.0
@@ -161,7 +161,7 @@ sol = solve_ivp(f, [0, 5], [0, 0, v0*np.cos(theta), v0*np.sin(theta)],
 
 <h2 id="eom-pendulum">Exam type: period of a non-linear pendulum (December 2024, Q4)</h2>
 <p>A ruler of length \(l = 1.00\) m swings about a horizontal axis through one end with amplitude 45.0°, and \(g = 9.82\) m/s². The task gives the equations</p>
-<div class="formula">\[ \frac{d\theta}{dt} = \omega, \qquad \frac{d\omega}{dt} = -\frac{3g}{2l}\sin\theta \]</div>
+<div class="formula" data-solver="ode-pendulum ode-solver">\[ \frac{d\theta}{dt} = \omega, \qquad \frac{d\omega}{dt} = -\frac{3g}{2l}\sin\theta \]</div>
 <p>They come from \(\tau = I\alpha\) (chapter on rotation): gravity acts at the centre, \(l/2\) from the axis, so \(\tau = -mg\tfrac{l}{2}\sin\theta\), and \(I = \tfrac13 ml^2\) for a rod about its end. Then \(\alpha = \tau/I = -\tfrac{3g}{2l}\sin\theta\).</p>
 <p><b>Why simulate?</b> Because of \(\sin\theta\) the equation is non-linear. For small angles \(\sin\theta \approx \theta\) and it becomes a harmonic oscillator with \(\omega_0^2 = 3g/(2l)\), so \(T = 2\pi\sqrt{2l/(3g)}\). At 45° this small-angle formula is only approximate: the restoring torque grows more slowly than \(\theta\), so the true period is longer.</p>
 <div class="example"><p class="h">Example: ruler pendulum at 45° (December 2024, Q4)</p>

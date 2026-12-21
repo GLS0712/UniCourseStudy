@@ -8,20 +8,20 @@
 <h3 id="heat-equilibrium">Thermal contact and equilibrium</h3>
 <p>Two bodies are in <b>thermal contact</b> when they can exchange energy freely. They are in <b>thermal equilibrium</b> (<i>termisk ligevægt</i>) when the net exchange has stopped, which means they have the <b>same temperature</b>.</p>
 <h3 id="heat-zeroth">The zeroth law of thermodynamics</h3>
-<div class="formula"><p>If A and B are each in thermal equilibrium with a third system C, then A and B are in thermal equilibrium with each other.</p></div>
+<div class="formula" data-solver="none"><p>If A and B are each in thermal equilibrium with a third system C, then A and B are in thermal equilibrium with each other.</p></div>
 <p>This is what makes a thermometer work: the thermometer plays the role of C. If it shows the same reading in A and in B, then A and B have the same temperature, even if they never touched.</p>
 <div class="tip"><p>Do not mix up the laws: zeroth law = thermal equilibrium is transitive. First law = energy conservation, \(\Delta E = Q - W\). Second law = entropy never decreases. "Absolute zero cannot be reached" is the third law, which the course does not use.</p></div>
 
 <h2 id="heat-scales">Thermometers and temperature scales</h2>
 <p>A <b>thermometer</b> measures a physical property of a material that changes with temperature: the length of a liquid column (thermal expansion), the electrical resistance of a wire, the pressure of a gas at constant volume, the colour of emitted light, and so on. Not every thermometer contains a material that expands.</p>
 <p>On the <b>absolute temperature scale</b> the temperature \(T_K\) is measured in kelvin (K). It is related to the Celsius temperature \(T_C\) by</p>
-<div class="formula">\[ T_K = T_C + 273.15 \]</div>
+<div class="formula" data-solver="mod-overview">\[ T_K = T_C + 273.15 \]</div>
 <p>The absolute zero is \(T = 0\,\text{K} = -273.15\,^\circ\text{C}\). One degree Celsius is exactly as large as one kelvin.</p>
 <div class="note"><p><b>When do °C and K give the same answer?</b> A <i>temperature difference</i> \(\Delta T\) is the same in both units: 20 °C → 30 °C is \(\Delta T = 10\,\text{K}\). So \(Q = mc\Delta T\), \(\Delta L = \alpha L\Delta T\) and \(P = kA\Delta T/d\) work with either. A <i>temperature itself</i> must be in kelvin whenever it is multiplied or divided: the gas law \(pV = nRT\), radiation \(T^4\), Carnot \(1 - T_c/T_h\), entropy \(Q/T\), adiabats \(TV^{\gamma-1}\).</p></div>
 
 <h2 id="heat-expansion">Thermal expansion</h2>
 <p>When the temperature changes, most materials expand or contract (<i>termisk ekspansion</i>). For a change \(\Delta T\) that is not too large, the change is proportional to the original size and to \(\Delta T\):</p>
-<div class="formula">\[ \Delta L = \alpha L \Delta T \qquad \Delta A = 2\alpha A \Delta T \qquad \Delta V = \beta V \Delta T,\quad \beta = 3\alpha \]</div>
+<div class="formula" data-solver="bb-expansion">\[ \Delta L = \alpha L \Delta T \qquad \Delta A = 2\alpha A \Delta T \qquad \Delta V = \beta V \Delta T,\quad \beta = 3\alpha \]</div>
 <p>\(\alpha\) is the <b>coefficient of linear expansion</b> (unit 1/K or 1/°C) and \(\beta\) the <b>coefficient of volume expansion</b>. \(L\), \(A\) and \(V\) are the original length, area and volume.</p>
 <p><b>Why 2α and 3α?</b> A square of side \(L\) becomes \(L(1+\alpha\Delta T)\) on each side, so its area becomes \(L^2(1+\alpha\Delta T)^2 \approx L^2(1 + 2\alpha\Delta T)\), because \(\alpha\Delta T\) is tiny (about \(10^{-4}\)) and its square can be dropped. A cube in the same way gives \((1+\alpha\Delta T)^3 \approx 1 + 3\alpha\Delta T\). For liquids only \(\beta\) is used, since a liquid has no fixed length.</p>
 <table>
@@ -47,7 +47,7 @@
 
 <h2 id="heat-heat">Heat and heat capacity</h2>
 <p>When heat \(Q\) is added to a body of mass \(m\) and it does <b>not</b> change phase, its temperature rises by \(\Delta T\):</p>
-<div class="formula">\[ Q = mc\Delta T = nC\Delta T \]</div>
+<div class="formula" data-solver="bb-heat heat-q">\[ Q = mc\Delta T = nC\Delta T \]</div>
 <p>\(c\) is the <b>specific heat capacity</b> (<i>specifik varmekapacitet</i>), in J/(kg·K): the heat needed to warm 1 kg by 1 K. \(C\) is the <b>molar heat capacity</b> in J/(mol·K), used with the amount of substance \(n\) in mol. \(Q > 0\) means heat is added, \(Q &lt; 0\) heat is removed.</p>
 <p>In a \(T\)–\(Q\) graph the line has slope \(\Delta T/Q = 1/(mc)\): a body with a large \(mc\) warms slowly.</p>
 <table>
@@ -67,10 +67,10 @@
 
 <h2 id="heat-calorimetry">Calorimetry: mixing hot and cold</h2>
 <p>In a thermally insulated system, a <b>calorimeter</b>, no heat leaves. All heat given off by the hot part is taken up by the cold part, so the heats add to zero:</p>
-<div class="formula">\[ Q_\text{hot} + Q_\text{cold} = 0 \]</div>
+<div class="formula" data-solver="heat-mix">\[ Q_\text{hot} + Q_\text{cold} = 0 \]</div>
 <p>\(Q_\text{hot}\) is negative (the hot part cools) and \(Q_\text{cold}\) positive. With \(Q = mc(T - T_\text{start})\) for each part and a common final temperature \(T\):</p>
 <p>\(m_1c_1(T - T_1) + m_2c_2(T - T_2) = 0\), which gives</p>
-<div class="formula">\[ T = \frac{m_1c_1T_1 + m_2c_2T_2}{m_1c_1 + m_2c_2} \]</div>
+<div class="formula" data-solver="heat-mix">\[ T = \frac{m_1c_1T_1 + m_2c_2T_2}{m_1c_1 + m_2c_2} \]</div>
 <p>The final temperature is an average weighted by the heat capacities \(mc\). It is the plain average \((T_1+T_2)/2\) only if \(m_1c_1 = m_2c_2\).</p>
 <div class="example"><p class="h">Example: water in a hot aluminium pan (lecture 1)</p>
 <p>0.250 kg of water at 20.0 °C is poured into a 0.500 kg aluminium pan at 150 °C. No heat is lost and no water boils off. Final temperature? (\(c_\text{w} = 4186\), \(c_\text{Al} = 897\,\text{J/(kg·K)}\).)</p>
@@ -86,7 +86,7 @@
 
 <h2 id="heat-phase">Phase changes and latent heat</h2>
 <p>During a <b>phase change</b> (<i>faseovergang</i>), such as melting or boiling, \(Q = mc\Delta T\) stops working: the added heat breaks the bonds between the molecules instead of making them move faster, so the temperature stays <b>constant</b> until all of the material has changed phase. The heat is</p>
-<div class="formula">\[ Q = \pm mL \]</div>
+<div class="formula" data-solver="bb-heat">\[ Q = \pm mL \]</div>
 <p>\(L\) is the <b>latent heat</b> (<i>specifik smeltevarme</i> \(L_f\) for melting, <i>fordampningsvarme/kogevarme</i> \(L_v\) for boiling), in J/kg. Use \(+\) when melting or boiling (heat added) and \(-\) when freezing or condensing (heat given off).</p>
 <table>
 <tr><th>Material</th><th>\(L_f\) (kJ/kg)</th><th>Melting point (°C)</th><th>\(L_v\) (kJ/kg)</th><th>Boiling point (°C)</th></tr>
@@ -126,7 +126,7 @@
 
 <h2 id="heat-transfer">Heat transfer: conduction, convection, radiation</h2>
 <p>Heat is transferred in three ways. The rate of heat flow is the power</p>
-<div class="formula">\[ P = \frac{dQ}{dt}\quad (\text{W} = \text{J/s}) \]</div>
+<div class="formula" data-solver="heat-q">\[ P = \frac{dQ}{dt}\quad (\text{W} = \text{J/s}) \]</div>
 <table>
 <tr><th>Mechanism</th><th>How</th><th>Example</th><th>Rate</th></tr>
 <tr><td>Conduction (<i>varmeledning</i>)</td><td>through matter, molecule to molecule, the matter stays put</td><td>a pot base, a wall, a metal rod</td><td>\(P = kA(T_h - T_c)/d\)</td></tr>
@@ -136,7 +136,7 @@
 
 <h3 id="heat-conduction">Conduction</h3>
 <p>Through a slab of area \(A\) and thickness \(d\) with temperatures \(T_h\) and \(T_c\) on the two faces, the heat current is</p>
-<div class="formula">\[ P = \frac{kA(T_h - T_c)}{d} \]</div>
+<div class="formula" data-solver="bb-heat-flow">\[ P = \frac{kA(T_h - T_c)}{d} \]</div>
 <p>\(k\) is the <b>thermal conductivity</b> in W/(m·K) (copper 386, aluminium 220, steel about 50). A larger area conducts more, a thicker slab less, just as a wider and shorter wire carries more current.</p>
 <div class="example"><p class="h">Example: heat through a pot base (exam June 2025, Q15)</p>
 <p>A steel pot base, \(k = 50.2\,\text{W/(m·K)}\), 2.00 cm thick and 10 cm in diameter, sits on a 150 °C hob with water at 25.0 °C inside.</p>
@@ -147,7 +147,7 @@
 
 <h3 id="heat-series">Rods in series: thermal resistance</h3>
 <p>Write the conduction law as \(P = \Delta T / R_\text{th}\) with the <b>thermal resistance</b> \(R_\text{th} = d/(kA)\) (unit K/W). In steady state the same heat current \(P\) passes through every layer of a series stack (no heat piles up at the joints), so the temperature drops add and the resistances add, like resistors in series:</p>
-<div class="formula">\[ P = \frac{T_h - T_c}{\dfrac{L_1}{k_1A} + \dfrac{L_2}{k_2A}} \]</div>
+<div class="formula" data-solver="expansion-transfer heat-parallel">\[ P = \frac{T_h - T_c}{\dfrac{L_1}{k_1A} + \dfrac{L_2}{k_2A}} \]</div>
 <div class="example"><p class="h">Example: copper and aluminium rod into liquid nitrogen (exam May 2017, Q13)</p>
 <p>A copper rod (0.40 m, \(k = 386\)) and an aluminium rod (0.50 m, \(k = 220\,\text{W/(m·K)}\)), cross-section 5.0 cm², are joined end to end and link liquid nitrogen (77 K) to air at 25 °C (298 K). How much nitrogen boils off in 60 s? \(L_v = 200\,\text{kJ/kg}\).</p>
 <p>\(R_\text{Cu} = 0.40/(386\cdot5.0\cdot10^{-4}) = 2.07\,\text{K/W}\), \(R_\text{Al} = 0.50/(220\cdot5.0\cdot10^{-4}) = 4.55\,\text{K/W}\), total 6.62 K/W.</p>
@@ -160,7 +160,7 @@
 <p>Every body emits electromagnetic radiation with power \(P = \sigma A e T^4\) (Stefan–Boltzmann law), where \(A\) is the surface area, \(e\) the <b>emissivity</b> (0 to 1; 1 for a perfect black body) and</p>
 <p>\(\sigma = 5.67\cdot10^{-8}\,\text{W/(m}^2\text{K}^4)\) (Stefan–Boltzmann's constant).</p>
 <p>A body at \(T_1\) in surroundings at \(T_2\) also absorbs radiation from them, so the <b>net</b> heat flow into the body is</p>
-<div class="formula">\[ P_\text{net} = \sigma A e\,(T_2^4 - T_1^4) \]</div>
+<div class="formula" data-solver="bb-heat-flow heat-radiation-net">\[ P_\text{net} = \sigma A e\,(T_2^4 - T_1^4) \]</div>
 <p>Temperatures must be in kelvin, and it is the difference of the fourth powers, not the fourth power of the difference.</p>
 <div class="example"><p class="h">Example: net radiation from a person (lecture 1)</p>
 <p>An unclothed person with skin at 33.0 °C, area 1.50 m², emissivity 0.97, stands in a dark room at 22.0 °C.</p>

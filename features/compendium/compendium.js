@@ -13,11 +13,23 @@ FEATURES.compendium = {
   // every heading id). A new frame each time, because changing only the # of a loaded PDF doesn't move it in every browser.
   // zoom=page-width (Firefox) and view=FitH (Chrome, Edge) open the PDF scaled to the frame's width, so it fills the space.
   at: (file, id) => file + '#zoom=page-width&view=FitH' + (id ? '&nameddest=' + encodeURIComponent(id) : ''),
+  // "Open in a new tab" goes to viewer.html, which shows the PDF in a frame: opening the PDF file itself in a tab makes
+  // Firefox ask whether to save it when the app runs from files on disk.
+  tab: (file, id, title) => 'features/compendium/viewer.html#' + new URLSearchParams({ file, ...(id ? { at: id } : {}), ...(title ? { title } : {}) }),
+  // The PDF at a heading, in the app's own viewer (features/compendium/pdfview.js), whose links to the app work in every
+  // browser; the element's .view.go(id) jumps to another heading. Without that viewer, the browser's own in a frame.
   frame(file, id) {
-    const f = document.createElement('iframe');
-    f.src = this.at(file, id);
-    f.title = 'Compendium';
-    return f;
+    const native = () => {
+      const f = document.createElement('iframe');
+      f.src = this.at(file, id);
+      f.title = 'Compendium';
+      return f;
+    };
+    if (typeof PdfView == 'undefined') return native();
+    const d = document.createElement('div');
+    d.className = 'pdfv-host';
+    d.view = PdfView.mount(d, { file, at: id, fallback: native });
+    return d;
   },
   open(data, id, label) {
     let d = document.getElementById('cmp-pop');
@@ -29,10 +41,13 @@ FEATURES.compendium = {
       d.querySelector('button').addEventListener('click', () => d.close());
       d.addEventListener('click', e => { if (e.target === d) d.close(); });
       d.addEventListener('close', () => { d.querySelector('.frame').innerHTML = ''; });
+      // A link in the PDF to another part of the app (the "Solver:" links under the formulas) changes the address:
+      // close the pop-up, so the page it opened is not hidden behind it.
+      addEventListener('hashchange', () => { if (d.open) d.close(); });
       document.body.append(d);
     }
     d.querySelector('strong').textContent = label || data.title;
-    d.querySelector('a').href = this.at(data.file, id);
+    d.querySelector('a').href = this.tab(data.file, id, label || data.title);
     d.querySelector('.frame').replaceChildren(this.frame(data.file, id));
     d.showModal();
   },
@@ -49,7 +64,7 @@ FEATURES.compendium = {
 <input id="cmp-q" type="search" autocomplete="off" spellcheck="false" placeholder="Search the compendium: a topic, a formula or a question, in English or Danish" role="combobox" aria-expanded="false" aria-controls="cmp-hits" aria-autocomplete="list">
 <kbd title="Press / to search">/</kbd>
 <ol id="cmp-hits" role="listbox" aria-label="Suggested sections" hidden></ol></div>` : '') + `<div class="cmp">
-<nav aria-label="Contents"><div class="head"><h3>Contents</h3><a target="_blank" rel="noopener" href="${esc(data.file)}">Open in a new tab</a><button class="tog" aria-expanded="true" title="Hide the contents, to give the PDF more room"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg></button></div>
+<nav aria-label="Contents"><div class="head"><h3>Contents</h3><a target="_blank" rel="noopener" href="${esc(this.tab(data.file, null, data.title))}">Open in a new tab</a><button class="tog" aria-expanded="true" title="Hide the contents, to give the PDF more room"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg></button></div>
 <ol>${secs.filter(([, [n]]) => n).map(([id, [n, t, p]]) =>
       `<li class="${n.includes('.') ? 's' : 'c'}"><button data-id="${esc(id)}"><span>${esc(n)}</span>${esc(t)}<small>${p}</small></button>${code(id).length ? `<button class="cd" data-code="${esc(id)}" title="Python code: ${esc(code(id).map(l => l.file + ' › ' + l.title).join(', '))}" aria-label="Python code for ${esc(n)} ${esc(t)}">${CODE_IC}</button>` : ''}</li>`).join('')}</ol></nav>
 <div class="frame"></div></div>`;
@@ -65,8 +80,14 @@ FEATURES.compendium = {
     setClosed(closed);
     tog.addEventListener('click', () => setClosed(!box.classList.contains('closed')));
     const frame = el.querySelector('.frame');
-    const go = id => frame.replaceChildren(this.frame(data.file, id));
-    el.querySelector('ol').addEventListener('click', e => {
+    // Show a section, and let "Open in a new tab" open the PDF there too.
+    const newTab = el.querySelector('.head a');
+    const go = id => {
+      const cur = frame.firstElementChild;
+      if (id && cur?.view) cur.view.go(id); else frame.replaceChildren(this.frame(data.file, id));
+      newTab.href = this.tab(data.file, id, data.title);
+    };
+    el.querySelector('.cmp nav ol').addEventListener('click', e => {
       const b = e.target.closest('button'); if (!b) return;
       if (b.dataset.code) {
         const l = code(b.dataset.code)[0], sec = data.sections[b.dataset.code];

@@ -10,7 +10,7 @@
 
 <h2 id="pump-ideal">The theoretical heat pump and why it is sustainable</h2>
 <p>A heat pump (<i>varmepumpe</i>) takes heat \(Q_C > 0\) from a cold place (outdoor air, ground, sea water), has work \(W &lt; 0\) done on it by a compressor, and delivers heat \(Q_H &lt; 0\) to a warm place (a house). In the \(pV\)-diagram the ideal-gas cycle runs <b>counter-clockwise</b>. Energy conservation over one cycle (\(\Delta E = 0\)) gives \(W = Q_H + Q_C\), and the COP (<i>ydelsesevne, ydelsesfaktor</i>) is</p>
-<div class="formula">\[ K_P = \frac{Q_H}{W} = \frac{Q_H}{Q_H + Q_C} = \frac{1}{1 + Q_C/Q_H} = K_R + 1 \]</div>
+<div class="formula" data-solver="bb-fridge second-freezer">\[ K_P = \frac{Q_H}{W} = \frac{Q_H}{Q_H + Q_C} = \frac{1}{1 + Q_C/Q_H} = K_R + 1 \]</div>
 <p>Both \(Q_H\) and \(W\) are negative, so \(K_P\) is positive. The reasoning behind each step, and the refrigerator version \(K_R = -Q_C/W\), is in <a href="#second-fridge">refrigerators and heat pumps</a>.</p>
 <p><b>Why this is "sustainable thermodynamics".</b> An electric heater turns 1 J of electricity into 1 J of heat (\(K = 1\)). A heat pump turns 1 J of electricity into \(K_P\) joules of heat, typically 3–5, because most of the heat is moved in from outside for free; only the work has to be paid for. Fridges, deep freezers, dehumidifiers and heat pumps are all the same machine (the slide's photos): "ALL these are based on heat pumps – but none work using ideal gases."</p>
 <div class="example"><p class="h">Example: electricity saved by a heat pump (based on the lecture's 10 kW house, see <a href="#pump-example">the worked example</a>)</p>
@@ -97,13 +97,13 @@
 <tr><td>Gibbs free energy</td><td>\(G = E + pV - TS\)</td><td>maximum (non-expansion) work at constant \(T\) and \(p\)</td></tr>
 </table>
 <p>Only enthalpy is used in the course; \(F\) and \(G\) are shown for completeness (and appear as wrong answers in quiz questions).</p>
-<div class="formula">\[ H = E + pV \]</div>
+<div class="formula" data-solver="pump-enthalpy">\[ H = E + pV \]</div>
 <p>Since \(E\), \(p\) and \(V\) are all state variables, \(H\) is too: its change depends only on the start and end state, not on the path.</p>
 <h3 id="pump-dh-q">Why \(\Delta H = Q\) at constant pressure</h3>
 <p>Change all three quantities a little. By the product rule, \(\Delta(pV) = p\Delta V + V\Delta p\) (for small changes), so</p>
-<div class="formula">\[ \Delta H = \Delta E + p\Delta V + V\Delta p \]</div>
+<div class="formula" data-solver="pump-enthalpy">\[ \Delta H = \Delta E + p\Delta V + V\Delta p \]</div>
 <p>At <b>constant pressure</b> \(\Delta p = 0\), and the work done by the system is \(W = p\Delta V\) (<a href="#first-isobaric">isobaric process</a>). The first law gives \(\Delta E = Q - p\Delta V\), so</p>
-<div class="formula">\[ \Delta H = (Q - p\Delta V) + p\Delta V = Q \qquad (p \text{ constant}) \]</div>
+<div class="formula" data-solver="pump-enthalpy">\[ \Delta H = (Q - p\Delta V) + p\Delta V = Q \qquad (p \text{ constant}) \]</div>
 <p>In words: <b>the change in enthalpy at constant pressure is the heat absorbed</b> (<i>den absorberede varme ved konstant tryk</i>). Enthalpy is the "heat content" bookkeeping for processes at fixed pressure, which is how heat is exchanged in the condenser and evaporator of a heat pump.</p>
 <div class="note"><p>Quiz trap (the lecture's Vevox question): one third of the class answered "the change in internal energy". That is wrong: \(\Delta E = Q\) only at constant <b>volume</b>. At constant pressure part of the heat goes into the work \(p\Delta V\) of pushing the surroundings away, so \(\Delta E = Q - p\Delta V\), while \(\Delta H = Q\). "Maximum work at constant T and V" is \(F\); "at constant T and p" is \(G\).</p></div>
 <div class="example"><p class="h">Example: boiling 1 kg of water at 1 atm (enthalpy versus internal energy)</p>
@@ -115,7 +115,7 @@
 <p class="answer">ΔH = 2260 kJ, ΔE ≈ 2090 kJ (about 8 % goes into pushing the air away)</p></div>
 <h3 id="pump-specific">Specific enthalpy</h3>
 <p>Refrigerant tables and diagrams give the <b>specific enthalpy</b> (enthalpy per kilogram), in kJ/kg:</p>
-<div class="formula">\[ h = \frac{H}{m} \qquad\Rightarrow\qquad Q = m\,\Delta h \quad (p \text{ constant}) \]</div>
+<div class="formula" data-solver="pump-ph">\[ h = \frac{H}{m} \qquad\Rightarrow\qquad Q = m\,\Delta h \quad (p \text{ constant}) \]</div>
 <p>Only differences in \(h\) matter; the zero point is a convention of the table.</p>
 
 <h2 id="pump-ph">The pressure–enthalpy (ph) diagram</h2>
@@ -149,9 +149,9 @@
 <tr><td>4 → 1 evaporation</td><td>horizontal line to the right, at low \(p\)</td><td>constant pressure, heat taken in, \(h\) rises; constant \(T = T_c\)</td></tr>
 </table>
 <p>Because both heat exchanges are isobaric, \(Q = m\Delta h\) (<a href="#pump-dh-q">ΔH = Q at constant p</a>), and because the compressor is adiabatic its work is also an enthalpy change. So <b>all heats and works per kg are horizontal distances</b> in the diagram:</p>
-<div class="formula">\[ Q_H = m(h_3 - h_2) \qquad Q_C = m(h_1 - h_4) \qquad W = Q_H + Q_C = -m(h_2 - h_1) \]</div>
+<div class="formula" data-solver="pump-ph">\[ Q_H = m(h_3 - h_2) \qquad Q_C = m(h_1 - h_4) \qquad W = Q_H + Q_C = -m(h_2 - h_1) \]</div>
 <p>using \(h_4 = h_3\). Then the COPs follow from three numbers read off the diagram:</p>
-<div class="formula">\[ K_P = \frac{Q_H}{W} = \frac{h_2 - h_3}{h_2 - h_1} \qquad K_R = -\frac{Q_C}{W} = \frac{h_1 - h_4}{h_2 - h_1} = \frac{h_1 - h_3}{h_2 - h_1} \]</div>
+<div class="formula" data-solver="pump-ph">\[ K_P = \frac{Q_H}{W} = \frac{h_2 - h_3}{h_2 - h_1} \qquad K_R = -\frac{Q_C}{W} = \frac{h_1 - h_4}{h_2 - h_1} = \frac{h_1 - h_3}{h_2 - h_1} \]</div>
 <p>In words: \(K_P\) = (enthalpy given off in the condenser) / (enthalpy added by the compressor). Check: \(K_P - K_R = \dfrac{h_2 - h_1}{h_2 - h_1} = 1\), as it must be.</p>
 <div class="tip"><p>Method for a ph-diagram task: (1) read \(h_1\) (after the evaporator, before the compressor), \(h_2\) (after the compressor), \(h_3 = h_4\) (after the condenser); (2) condenser: \(h_2 - h_3\); compressor: \(h_2 - h_1\); evaporator: \(h_1 - h_3\); (3) divide. The pressure ratio and the area of the cycle are <b>not</b> the COP, and \(1 - T_c/T_h\) is a Carnot <i>engine</i> efficiency, not a heat pump COP.</p></div>
 <div class="example"><p class="h">Example: COP from three enthalpies (flashcard)</p>
@@ -197,7 +197,7 @@
 
 <h3 id="pump-scop-def">Seasonal COP (SCOP)</h3>
 <p>The COP drops when it is cold outside (larger \(T_H - T_C\)), and that is exactly when most heat is needed, at the highest radiator (supply) temperature. What the owner pays for is the whole year:</p>
-<div class="formula">\[ \text{SCOP} = \frac{\text{total heat delivered in a year}}{\text{total electricity used in a year}} = \frac{\sum_i P_{\text{heat},i}\,t_i}{\sum_i P_{\text{heat},i}\,t_i/\text{COP}_i} \]</div>
+<div class="formula" data-solver="pump-scop">\[ \text{SCOP} = \frac{\text{total heat delivered in a year}}{\text{total electricity used in a year}} = \frac{\sum_i P_{\text{heat},i}\,t_i}{\sum_i P_{\text{heat},i}\,t_i/\text{COP}_i} \]</div>
 <p>Split the year into temperature bands, find heat \(= P\,t\) and electricity \(= P\,t/\text{COP}\) for each, and divide the <b>sums</b>. Do not average the COP values: that weights a mild hour as much as a cold one.</p>
 <div class="example long"><p class="h">Example: SCOP from a COP chart (lecture 5 problem 3)</p>
 <table>
@@ -212,7 +212,7 @@
 
 <h3 id="pump-vs-gas">Heat pump versus gas boiler</h3>
 <p>Compare the <b>primary energy</b> (the gas burnt) per unit of heat. A gas boiler with efficiency \(\eta_\text{boiler}\) burns \(1/\eta_\text{boiler}\). A heat pump run on electricity from a gas-fired power plant with efficiency \(\eta\) and grid losses (a fraction \(\eta_\text{grid}\) arrives) burns</p>
-<div class="formula">\[ \frac{1}{\text{SCOP}\cdot\eta_\text{grid}\cdot\eta} \quad\text{per unit of heat; break-even with a 100\,\% boiler at}\quad \eta = \frac{1}{\text{SCOP}\cdot\eta_\text{grid}} \]</div>
+<div class="formula" data-solver="pump-scop">\[ \frac{1}{\text{SCOP}\cdot\eta_\text{grid}\cdot\eta} \quad\text{per unit of heat; break-even with a 100\,\% boiler at}\quad \eta = \frac{1}{\text{SCOP}\cdot\eta_\text{grid}} \]</div>
 <div class="example"><p class="h">Example: SCOP 3.5, 10 % grid loss (lecture 5 problem 4)</p>
 <p>\(\eta = 1/(3.5\cdot0.90) = 0.32\). Gas power plants reach about 35–40 % (simple gas turbine) up to about 60 % (combined cycle), so the heat pump uses less gas than even a perfect boiler. No thermal power plant comes near 100 %: as a heat engine it is limited by the Carnot efficiency \(1 - T_C/T_H\) (<a href="#second-law">second law</a>), and real plants lose more on top.</p>
 <p class="answer">Break-even plant efficiency η ≈ 32 %</p></div>

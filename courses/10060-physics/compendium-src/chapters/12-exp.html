@@ -14,7 +14,7 @@
 
 <h2 id="exp-compare">Comparing a measurement with a reference: the standard score</h2>
 <p>In a test experiment you compare a measured \(x \pm \delta x\) with the value \(x_\text{ref}\) predicted by the hypothesis. The <strong>standard score</strong> (standard score, "z-score") counts how many uncertainties the measurement is from the reference:</p>
-<div class="formula">\[ \text{stdscore} = \frac{|x - x_\text{ref}|}{\delta x} \]</div>
+<div class="formula" data-solver="unc-score">\[ \text{stdscore} = \frac{|x - x_\text{ref}|}{\delta x} \]</div>
 <table>
 <tr><th>Standard score</th><th>Conclusion</th></tr>
 <tr><td>&lt; 2</td><td>Agreement: the difference can easily be random</td></tr>
@@ -30,7 +30,7 @@
 
 <h3 id="exp-compare-two">Comparing two measurements</h3>
 <p>In an application experiment you often find the same quantity in two different ways, \(x \pm \delta x\) and \(y \pm \delta y\). If they are "the same", their difference is zero within its uncertainty. So form</p>
-<div class="formula">\[ z = x - y, \qquad \delta z = \sqrt{\delta x^2 + \delta y^2}, \qquad \text{stdscore} = \frac{|z|}{\delta z} \]</div>
+<div class="formula" data-solver="unc-two">\[ z = x - y, \qquad \delta z = \sqrt{\delta x^2 + \delta y^2}, \qquad \text{stdscore} = \frac{|z|}{\delta z} \]</div>
 <p>(The two measurements are independent, so the uncertainty of the difference is a quadrature sum.) Then use the same table: below 2 they agree.</p>
 <div class="example"><p class="h">Example: two groups measure g</p>
 <p>Group 1: \(9.79 \pm 0.03\ \text{m/s}^2\); group 2: \(9.85 \pm 0.04\ \text{m/s}^2\). \(z = 0.06\), \(\delta z = \sqrt{0.03^2 + 0.04^2} = 0.05\). Standard score \(0.06/0.05 = 1.2\).</p>
@@ -39,9 +39,9 @@
 
 <h2 id="exp-regression">Fitting a straight line (regression)</h2>
 <p>Given data \((x_1,y_1),\dots,(x_N,y_N)\), find \(A\) and \(B\) so that \(y = A + Bx\) describes the data as well as possible. <strong>Least squares</strong>: choose \(A, B\) to minimise the residual sum of squares (RSS)</p>
-<div class="formula">\[ d = \sum_{i=1}^N (y_i - A - Bx_i)^2. \]</div>
+<div class="formula" data-solver="curve-fit">\[ d = \sum_{i=1}^N (y_i - A - Bx_i)^2. \]</div>
 <p>Setting \(\partial d/\partial A = \partial d/\partial B = 0\) gives (assuming negligible uncertainty on \(x\) and equal uncertainties on all \(y\)):</p>
-<div class="formula">\[ A = \frac{\sum x^2\sum y - \sum x\sum xy}{\Delta},\qquad B = \frac{N\sum xy - \sum x\sum y}{\Delta},\qquad \Delta = N\sum x^2 - \left(\sum x\right)^2 \]
+<div class="formula" data-solver="curve-fit">\[ A = \frac{\sum x^2\sum y - \sum x\sum xy}{\Delta},\qquad B = \frac{N\sum xy - \sum x\sum y}{\Delta},\qquad \Delta = N\sum x^2 - \left(\sum x\right)^2 \]
 \[ \delta y = \sqrt{\frac{1}{N-2}\sum (y_i - A - Bx_i)^2},\qquad \delta A = \delta y\sqrt{\frac{\sum x^2}{\Delta}},\qquad \delta B = \delta y\sqrt{\frac{N}{\Delta}} \]</div>
 <p>The \(N - 2\) is the same idea as \(N - 1\) for a standard deviation: two parameters were calculated from the data.</p>
 <div class="example"><p class="h">Example: a four-point fit by hand</p>
@@ -81,7 +81,7 @@
 
 <h3 id="exp-pendulum">Example: the pendulum</h3>
 <p>Choose \(\mu = m\), \(\lambda = l\) and \(\tau = \sqrt{l/g}\) (the only combination of \(l\) and \(g\) with the unit of time). Divide every quantity by its scale:</p>
-<div class="formula">\[ \frac{T}{\sqrt{l/g}} = f\!\left(\frac{m}{m}, \frac{g}{l/(l/g)}, \frac{l}{l}, \frac{A}{l}\right) = f\!\left(1, 1, 1, \frac{A}{l}\right) = F\!\left(\frac{A}{l}\right) \]</div>
+<div class="formula" data-solver="dimensions">\[ \frac{T}{\sqrt{l/g}} = f\!\left(\frac{m}{m}, \frac{g}{l/(l/g)}, \frac{l}{l}, \frac{A}{l}\right) = f\!\left(1, 1, 1, \frac{A}{l}\right) = F\!\left(\frac{A}{l}\right) \]</div>
 <p>Four variables have become one. The period is the natural time scale times a function of the amplitude ratio only; the mass drops out completely. For small swings \(F \to 2\pi\), giving the familiar \(T = 2\pi\sqrt{l/g}\). Now you only need to vary \(A/l\).</p>
 
 <h3 id="exp-scale-table">Finding natural scales</h3>
@@ -102,7 +102,7 @@
 
 <h3 id="exp-g-example">Example: how to determine g</h3>
 <p>Model: \(g = f(t, h)\) for a fall of height \(h\) in time \(t\). The natural length is \(h\), the natural time \(t\), so the natural acceleration is \(h/t^2\). Then \(g/(h/t^2)\) is dimensionless and, with no other variables left, must be a constant:</p>
-<div class="formula">\[ g = k\,\frac{h}{t^2}. \]</div>
+<div class="formula" data-solver="dimensions">\[ g = k\,\frac{h}{t^2}. \]</div>
 <p>Dimensional analysis gives the form but not \(k\); it must be measured. The same holds for any constant-acceleration motion, e.g. a body sliding a distance \(l\) down an inclined plane: \(a = kl/t^2\).</p>
 <div class="example"><p class="h">Example: finding k from an inclined plane (lecture 4)</p>
 <p>Measured \(a = 0.37, 0.56, 0.89, 1.4\ \text{m/s}^2\), \(l = 0.30, 0.50, 0.90, 1.0\) m, \(t = 1.29, 1.31, 1.41, 1.23\) s. Then \(k = at^2/l = 2.05, 1.92, 1.97, 2.12\). Mean 2.01, SDOM 0.04. Test the hypothesis \(k = 2\): standard score \(|2.01 - 2|/0.04 = 0.33\).</p>
@@ -113,14 +113,14 @@
 
 <h3 id="exp-kin-example">Example: finding a kinematics formula from data</h3>
 <p>A particle starts with speed \(v_1\), moves a distance \(x\) with constant acceleration \(a\) and ends with speed \(v_2\). Model: \(v_2 = f(v_1, a, x)\). Natural speed \(v_1\), natural length \(x\); the remaining dimensionless group is \(ax/v_1^2\). So</p>
-<div class="formula">\[ \pi_1 = \frac{v_2}{v_1} = F\!\left(\frac{ax}{v_1^2}\right) = F(\pi_2). \]</div>
+<div class="formula" data-solver="dimensions">\[ \pi_1 = \frac{v_2}{v_1} = F\!\left(\frac{ax}{v_1^2}\right) = F(\pi_2). \]</div>
 <p>The lecture plots \(\pi_1\) against \(\pi_2\) for measured data. A straight-line fit \(\pi_1 = A + B\pi_2\) gives \(A = 1.00\), \(B = 1.35\), but the residuals show a clear systematic curve: the model is wrong. Trying \(\pi_1 = \sqrt{A + B\pi_2}\) instead gives \(A = 1.009 \pm 0.009\) and \(B = 2.009 \pm 0.028\), with standard scores 1.0 and 0.3 against \(A = 1\), \(B = 2\). So \(v_2^2/v_1^2 = 1 + 2ax/v_1^2\), i.e.</p>
-<div class="formula">\[ v_2^2 = v_1^2 + 2ax, \]</div>
+<div class="formula" data-solver="bb-const-acc">\[ v_2^2 = v_1^2 + 2ax, \]</div>
 <p>the time-free kinematics equation from <a href="#kin-const-acc">chapter 1</a>, found from data.</p>
 
 <h2 id="exp-dim-matrix">Dimensional analysis with the dimension matrix</h2>
 <p>For harder problems there are many possible scales, and a systematic method helps. The example: the fall time of a body with linear air resistance \(F = kv\),</p>
-<div class="formula">\[ t = f(m, g, h, k). \]</div>
+<div class="formula" data-solver="dimensions">\[ t = f(m, g, h, k). \]</div>
 <p>First find the dimension of \(k\): \([k] = [F]/[v] = \text{MLT}^{-2}/\text{LT}^{-1} = \text{MT}^{-1}\) (kg/s). The <strong>dimension matrix</strong> (dimensionsmatricen) lists, for each variable, the exponents of mass M, length L and time T:</p>
 <table>
 <tr><th></th><th>\(m\)</th><th>\(g\)</th><th>\(h\)</th><th>\(k\)</th></tr>
@@ -129,7 +129,7 @@
 <tr><td>T</td><td>0</td><td>−2</td><td>0</td><td>−1</td></tr>
 </table>
 <p>A product \(m^Ag^Bh^Ck^D\) has dimension \(\text{M}^{A+D}\,\text{L}^{B+C}\,\text{T}^{-2B-D}\): each row of the matrix gives one exponent. To get a characteristic <strong>mass</strong> \(\mu\), require</p>
-<div class="formula">\[ A + D = 1,\qquad B + C = 0,\qquad -2B - D = 0. \]</div>
+<div class="formula" data-solver="dimensions">\[ A + D = 1,\qquad B + C = 0,\qquad -2B - D = 0. \]</div>
 <p>Three equations, four unknowns: choose one exponent freely. Some solutions:</p>
 <table>
 <tr><th>Scale</th><th>Simple choices</th></tr>
@@ -138,7 +138,7 @@
 <tr><td>Time \(\tau\) (rhs 0, 0, 1)</td><td>\(m/k\); \(\;hk/(mg)\); \(\;m^3g/(hk^3)\)</td></tr>
 </table>
 <p>Combinations whose exponents all add to zero (rhs 0, 0, 0) are <strong>dimensionless</strong>. Choose the simplest scales: \(\mu = m\), \(\lambda = h\), \(\tau = m/k\). Measure every quantity in these units:</p>
-<div class="formula">\[ \frac{t}{m/k} = f\!\left(\frac{m}{m}, \frac{g}{h/(m/k)^2}, \frac{h}{h}, \frac{k}{m/(m/k)}\right) = f\!\left(1, \frac{m^2g}{hk^2}, 1, 1\right) = F\!\left(\frac{m^2g}{hk^2}\right) \]</div>
+<div class="formula" data-solver="dimensions">\[ \frac{t}{m/k} = f\!\left(\frac{m}{m}, \frac{g}{h/(m/k)^2}, \frac{h}{h}, \frac{k}{m/(m/k)}\right) = f\!\left(1, \frac{m^2g}{hk^2}, 1, 1\right) = F\!\left(\frac{m^2g}{hk^2}\right) \]</div>
 <p>So \(tk/m\) depends only on the single group \(m^2g/(hk^2)\). In the experiment you vary height and mass, and plot \(tk/m\) against \(m^2g/(hk^2)\): all points fall on one curve.</p>
 
 <h3 id="exp-dimless-why">Why the dimensionless form pays off</h3>

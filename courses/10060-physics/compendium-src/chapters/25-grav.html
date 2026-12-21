@@ -3,7 +3,7 @@
 
 <h2 id="grav-law">Newton's law of gravitation</h2>
 <p>Two bodies with masses \(m\) and \(M\) attract each other. The force on \(m\) is (Newton's law of gravitation, <i>Newtons gravitationslov</i>):</p>
-<div class="formula">\[ \vec F_g = -G\,\frac{mM}{r^2}\,\hat r, \qquad F_g = G\,\frac{mM}{r^2}, \qquad G = 6.67\cdot 10^{-11}\ \text{N\,m}^2/\text{kg}^2 \]</div>
+<div class="formula" data-solver="bb-grav">\[ \vec F_g = -G\,\frac{mM}{r^2}\,\hat r, \qquad F_g = G\,\frac{mM}{r^2}, \qquad G = 6.67\cdot 10^{-11}\ \text{N\,m}^2/\text{kg}^2 \]</div>
 <ul>
 <li>\(r\) is the distance between the <b>centres of mass</b>, not between the surfaces.</li>
 <li>\(\hat r\) is the unit vector from \(M\) to \(m\). The minus sign means the force on \(m\) points towards \(M\): gravity always attracts.</li>
@@ -14,7 +14,7 @@
 
 <h3 id="grav-g">Gravitational acceleration at a surface</h3>
 <p>Divide the force on \(m\) by \(m\) to get the acceleration. At the surface of a planet with mass \(M\) and radius \(R\):</p>
-<div class="formula">\[ g = \frac{F_g}{m} = \frac{GM}{R^2} \]</div>
+<div class="formula" data-solver="bb-grav">\[ g = \frac{F_g}{m} = \frac{GM}{R^2} \]</div>
 <p>The mass of the falling object cancels, which is why all bodies fall equally fast without air resistance.</p>
 <div class="example"><p class="h">Example: g on the Earth (lecture 6)</p>
 <p>\(M_\oplus = 5.97\cdot10^{24}\) kg, \(R_\oplus = 6370\) km \(= 6.37\cdot10^{6}\) m.</p>
@@ -29,14 +29,14 @@
 
 <h2 id="grav-potential">Gravitational potential energy</h2>
 <p>Gravity is a <b>conservative</b> force: the work it does from one point to another does not depend on the path. So it has a potential energy \(U\) (unit J), related to the force by</p>
-<div class="formula">\[ \vec F_g = -\nabla U \qquad\Longleftrightarrow\qquad \Delta U = -\int_{r_1}^{r_2} \vec F_g\cdot d\vec r \]</div>
+<div class="formula" data-solver="bb-grav">\[ \vec F_g = -\nabla U \qquad\Longleftrightarrow\qquad \Delta U = -\int_{r_1}^{r_2} \vec F_g\cdot d\vec r \]</div>
 <p>Integrating \(-GMm/r^2\) and choosing \(U = 0\) at infinite distance gives</p>
-<div class="formula">\[ U = -G\,\frac{mM}{r} \]</div>
+<div class="formula" data-solver="bb-grav">\[ U = -G\,\frac{mM}{r} \]</div>
 <p>Why negative? You must <b>add</b> energy to pull two masses apart to infinity, where \(U = 0\). So every finite distance has less energy than that: \(U &lt; 0\). \(U\) rises (towards 0) when \(r\) grows.</p>
 
 <h3 id="grav-mgh">When is \(mgh\) good enough?</h3>
 <p>Lift an object from the surface \(r = R_\oplus\) to \(r = R_\oplus + h\). The exact change is</p>
-<div class="formula">\[ \Delta U = -G\frac{mM_\oplus}{R_\oplus+h} + G\frac{mM_\oplus}{R_\oplus} = m\,\underbrace{\frac{GM_\oplus}{R_\oplus^2}}_{g}\,R_\oplus\left(1-\frac{1}{1+h/R_\oplus}\right) = \frac{mgh}{1+h/R_\oplus} \]</div>
+<div class="formula" data-solver="grav-energy">\[ \Delta U = -G\frac{mM_\oplus}{R_\oplus+h} + G\frac{mM_\oplus}{R_\oplus} = m\,\underbrace{\frac{GM_\oplus}{R_\oplus^2}}_{g}\,R_\oplus\left(1-\frac{1}{1+h/R_\oplus}\right) = \frac{mgh}{1+h/R_\oplus} \]</div>
 <p>When \(h \ll R_\oplus\), the denominator is almost 1, so \(\Delta U \approx mgh\). For heights comparable to the Earth's radius (satellites, rockets) you must use the exact formula.</p>
 <div class="example"><p class="h">Example: lifting 1000 kg to 400 km (the height of the ISS)</p>
 <p>Exact: \(\Delta U = GM_\oplus m\left(\dfrac{1}{R_\oplus} - \dfrac{1}{R_\oplus+h}\right) = 3.69\cdot10^{9}\) J.</p>
@@ -45,10 +45,10 @@
 
 <h2 id="grav-energy">Energy conservation and escape speed</h2>
 <p>With no other forces than gravity, the mechanical energy is conserved:</p>
-<div class="formula">\[ K_1 + U_1 = K_2 + U_2 \quad\Longrightarrow\quad \tfrac12 m v_1^2 - G\frac{mM}{r_1} = \tfrac12 m v_2^2 - G\frac{mM}{r_2} \]</div>
+<div class="formula" data-solver="bb-grav-energy">\[ K_1 + U_1 = K_2 + U_2 \quad\Longrightarrow\quad \tfrac12 m v_1^2 - G\frac{mM}{r_1} = \tfrac12 m v_2^2 - G\frac{mM}{r_2} \]</div>
 <h3 id="grav-escape">Escape speed</h3>
 <p>The escape speed (<i>undvigelseshastighed</i>) is the smallest launch speed that lets an object reach infinity. "Just escaping" means it arrives at \(r = \infty\) with \(v = 0\), so the total energy there is 0. Energy conservation from the start at distance \(R\):</p>
-<div class="formula">\[ \tfrac12 m v_\text{esc}^2 - G\frac{mM}{R} = 0 \quad\Longrightarrow\quad v_\text{esc} = \sqrt{\frac{2GM}{R}} \]</div>
+<div class="formula" data-solver="bb-orbit">\[ \tfrac12 m v_\text{esc}^2 - G\frac{mM}{R} = 0 \quad\Longrightarrow\quad v_\text{esc} = \sqrt{\frac{2GM}{R}} \]</div>
 <p>The object's own mass cancels. Compare with the circular orbit speed \(\sqrt{GM/r}\) in the next section: the escape speed is \(\sqrt2\) times larger at the same distance.</p>
 <div class="example"><p class="h">Example: escape from the Earth and from the Sun (lecture 6)</p>
 <p>Earth: \(v = \sqrt{\dfrac{2\cdot6.67\cdot10^{-11}\cdot5.97\cdot10^{24}}{6.37\cdot10^{6}}} = 1.12\cdot10^{4}\) m/s ≈ 11 km/s.</p>
@@ -61,7 +61,7 @@
 
 <h2 id="grav-orbit">Circular orbits: speed and period</h2>
 <p>Gravity always points towards the centre of the planet, so it can act as the centripetal force (<i>centripetalkraft</i>) for a circular orbit (<i>kredsløb</i>). Recall uniform circular motion: the speed is constant, but the velocity keeps changing direction, and the centripetal force is perpendicular to the velocity.</p>
-<div class="formula">\[ \underbrace{m\frac{v^2}{r}}_{F_c} = \underbrace{G\frac{mM}{r^2}}_{F_g} \quad\Longrightarrow\quad v_\text{orbit} = \sqrt{\frac{GM}{r}}, \qquad T = \frac{2\pi r}{v} = 2\pi\sqrt{\frac{r^3}{GM}} \]</div>
+<div class="formula" data-solver="bb-orbit">\[ \underbrace{m\frac{v^2}{r}}_{F_c} = \underbrace{G\frac{mM}{r^2}}_{F_g} \quad\Longrightarrow\quad v_\text{orbit} = \sqrt{\frac{GM}{r}}, \qquad T = \frac{2\pi r}{v} = 2\pi\sqrt{\frac{r^3}{GM}} \]</div>
 <ul>
 <li>\(r\) is measured from the centre of the planet: \(r = R + h\).</li>
 <li>The satellite's mass \(m\) cancels. A pebble and a space station at the same height move equally fast.</li>
@@ -83,7 +83,7 @@
 
 <h3 id="grav-period">Finding the orbit radius from the period</h3>
 <p>Square the period formula and solve for \(r\):</p>
-<div class="formula">\[ T^2 = \frac{4\pi^2}{GM}\,r^3 \quad\Longrightarrow\quad r = \left(\frac{GMT^2}{4\pi^2}\right)^{1/3} \]</div>
+<div class="formula" data-solver="bb-orbit">\[ T^2 = \frac{4\pi^2}{GM}\,r^3 \quad\Longrightarrow\quad r = \left(\frac{GMT^2}{4\pi^2}\right)^{1/3} \]</div>
 <div class="example"><p class="h">Example: a planet around a distant star (training exam 2025, Q10)</p>
 <p>A planet (\(m = 5.97\cdot10^{24}\) kg) orbits a star of mass \(M = 2.43\cdot10^{29}\) kg in a circle with period 1039 days. Find the distance.</p>
 <p>1. Convert: \(T = 1039\cdot 86400\ \text{s} = 8.98\cdot10^{7}\) s.</p>
@@ -110,7 +110,7 @@
 <p>Consequence: at the closest point (small \(r\)) the planet must move fast, and at the far point slowly, because \(L = mvr\) there (velocity perpendicular to \(\vec r\)).</p>
 <h3 id="grav-kepler3">3rd law: \(T^2 \propto a^3\)</h3>
 <p>The square of the period is proportional to the cube of the semi-major axis \(a\) (<i>halve store akse</i>):</p>
-<div class="formula">\[ T^2 = \frac{4\pi^2}{GM}\,a^3 \]</div>
+<div class="formula" data-solver="elliptical-orbit">\[ T^2 = \frac{4\pi^2}{GM}\,a^3 \]</div>
 <p>For a circle \(a = r\), and this is exactly the period formula from the previous section.</p>
 <div class="example"><p class="h">Example: where is the Earth? (December 2024, Q9)</p>
 <p>A satellite's elliptical orbit is shown with the velocity arrows at six times, and five candidate points A–E: the centre C, two points B and D on the long axis, and A and E on the short axis.</p>
@@ -119,10 +119,10 @@
 
 <h2 id="grav-orbit-energy">Orbital energy, elliptical orbits and angular momentum</h2>
 <p>For anything moving under gravity from one central body, <b>two</b> quantities are conserved: the mechanical energy (gravity is conservative) and the angular momentum about the centre of the planet (gravity points along \(\vec r\), so it has no torque; see <a href="#grav-kepler2">Kepler's 2nd law</a>):</p>
-<div class="formula">\[ \tfrac12mv_1^2 - \frac{GMm}{r_1} = \tfrac12mv_2^2 - \frac{GMm}{r_2}, \qquad m\,v_1r_{\perp1} = m\,v_2r_{\perp2} \]</div>
+<div class="formula" data-solver="grav-flyby elliptical-orbit">\[ \tfrac12mv_1^2 - \frac{GMm}{r_1} = \tfrac12mv_2^2 - \frac{GMm}{r_2}, \qquad m\,v_1r_{\perp1} = m\,v_2r_{\perp2} \]</div>
 <p>\(r_\perp = r\sin\phi\) is the distance from the centre to the line of the velocity (the lever arm). At the closest and farthest points of an ellipse (perigee and apogee) the velocity is perpendicular to \(\vec r\), so there simply \(v_pr_p = v_ar_a\). Two equations, so two unknowns can be found.</p>
 <p>Useful results (with \(a\) the semi-major axis, \(a = (r_p + r_a)/2\)):</p>
-<div class="formula">\[ \text{circular: } K = \frac{GMm}{2r} = -\tfrac12U, \quad E = -\frac{GMm}{2r}; \qquad \text{ellipse: } E = -\frac{GMm}{2a}, \quad v_p = \sqrt{\frac{2GM\,r_a}{r_p(r_p + r_a)}} \]</div>
+<div class="formula" data-solver="grav-orbit-energy elliptical-orbit">\[ \text{circular: } K = \frac{GMm}{2r} = -\tfrac12U, \quad E = -\frac{GMm}{2r}; \qquad \text{ellipse: } E = -\frac{GMm}{2a}, \quad v_p = \sqrt{\frac{2GM\,r_a}{r_p(r_p + r_a)}} \]</div>
 <p>\(E &lt; 0\): bound (circle or ellipse). \(E = 0\): just escapes (parabola). \(E &gt; 0\): escapes with speed to spare (hyperbola).</p>
 <div class="example"><p class="h">Example: launched tangentially, reaching 2R (problem set gravitation, elliptic orbit)</p>
 <p>An object leaves the surface (\(r = R\)) horizontally with \(v_1\) and reaches the far side of its ellipse at B, a distance \(3R\) from the launch point, i.e. \(r = 2R\) from the centre. At both points the velocity is perpendicular to \(\vec r\): \(v_1R = v_2\cdot2R\).</p>
@@ -136,23 +136,23 @@
 
 <h3 id="grav-two-bodies">Escape from between two bodies</h3>
 <p>Potential energies from several masses add (they are scalars, like electric potentials). An object at distances \(r_1\) and \(r_2\) from masses \(M_1\) and \(M_2\) has \(U = -\dfrac{GM_1m}{r_1} - \dfrac{GM_2m}{r_2}\). To escape from both (reach infinity with \(v = 0\)), \(\tfrac12mv_e^2 + U = 0\):</p>
-<div class="formula">\[ v_e = \sqrt{2G\left(\frac{M_1}{r_1} + \frac{M_2}{r_2}\right)} \]</div>
+<div class="formula" data-solver="grav-two-planets">\[ v_e = \sqrt{2G\left(\frac{M_1}{r_1} + \frac{M_2}{r_2}\right)} \]</div>
 <p>The direction does not matter (energy is a scalar), as long as the object does not hit one of the bodies on the way. The speeds do <b>not</b> add: \(v_e^2 = v_{e1}^2 + v_{e2}^2\).</p>
 
 <h3 id="grav-inside">Gravity inside a planet</h3>
 <p>Inside a uniform spherical planet only the mass closer to the centre than you pulls on you (the shell outside cancels). That mass is \(M(r/R)^3\), so</p>
-<div class="formula">\[ g(r) = \frac{GM(r/R)^3}{r^2} = \frac{GM}{R^3}\,r = g\,\frac{r}{R} \qquad (r \le R) \]</div>
+<div class="formula" data-solver="bb-grav-inside">\[ g(r) = \frac{GM(r/R)^3}{r^2} = \frac{GM}{R^3}\,r = g\,\frac{r}{R} \qquad (r \le R) \]</div>
 <p>The pull grows linearly from zero at the centre to \(g\) at the surface, and then falls as \(1/r^2\) outside. A body in a tunnel through the centre therefore feels a spring-like force and oscillates with \(T = 2\pi\sqrt{R/g} = 84\) min, the same as the period of a low circular orbit; see <a href="#kin-tunnel">the tunnel through the Earth</a>.</p>
 
 <h3 id="grav-dimless">Simulating an orbit in dimensionless form</h3>
 <p>The equations of motion of a satellite, \(m\ddot{\vec r} = -GMm\,\vec r/r^3\), become free of constants with the natural scales length \(R\), time \(\sqrt{R^3/GM}\) and speed \(\sqrt{GM/R}\) (see <a href="#exp-scales">natural scales</a>). With \(X = x/R\), \(T = t/\sqrt{R^3/GM}\) and \(V = v/\sqrt{GM/R}\):</p>
-<div class="formula">\[ \frac{dV_X}{dT} = -\frac{X}{(X^2 + Y^2)^{3/2}}, \qquad \frac{dV_Y}{dT} = -\frac{Y}{(X^2 + Y^2)^{3/2}}, \qquad E = \tfrac12V^2 - \frac{1}{\sqrt{X^2 + Y^2}} \]</div>
+<div class="formula" data-solver="ode-solver">\[ \frac{dV_X}{dT} = -\frac{X}{(X^2 + Y^2)^{3/2}}, \qquad \frac{dV_Y}{dT} = -\frac{Y}{(X^2 + Y^2)^{3/2}}, \qquad E = \tfrac12V^2 - \frac{1}{\sqrt{X^2 + Y^2}} \]</div>
 <p>For the Earth the units are 6370 km, 806 s and 7.91 km/s. At distance \(X\) a circular orbit needs \(V = 1/\sqrt X\) and escape needs \(V \ge \sqrt{2/X}\). Starting at \(X = 2\): circular for \(V_Y = 0.707\); \(V_Y = 1\) gives \(E = 0\), exactly the escape limit (a parabola), so any \(V_Y \ge 1\) escapes and anything below 1 gives a closed ellipse.</p>
 <div class="tip"><p>In a simulation, check the energy \(E\) along the computed orbit: it must stay constant. If it drifts, reduce the step size (<code>max_step</code> or <code>rtol</code> in <code>solve_ivp</code>).</p></div>
 
 <h2 id="grav-einstein">Beyond Newton: black holes</h2>
 <p>Newton's theory works for everyday speeds and fields. Einstein's general theory of relativity describes gravity as curved space-time and is needed for very strong fields. One of its predictions is the black hole (<i>sort hul</i>): nothing inside the Schwarzschild radius ever gets out.</p>
-<div class="formula">\[ R_S = \frac{2GM}{c^2}, \qquad c = 299\,792\,458\ \text{m/s} \]</div>
+<div class="formula" data-solver="central-body">\[ R_S = \frac{2GM}{c^2}, \qquad c = 299\,792\,458\ \text{m/s} \]</div>
 <p>A way to remember it: set the Newtonian escape speed \(\sqrt{2GM/r}\) equal to \(c\) and solve for \(r\). (The Newtonian argument is not a real derivation, but it gives the right formula.)</p>
 <div class="example"><p class="h">Example: Schwarzschild radius of the Sun and the Earth</p>
 <p>Sun: \(R_S = 2\cdot6.67\cdot10^{-11}\cdot1.99\cdot10^{30}/(3.00\cdot10^{8})^2 = 2.95\cdot10^{3}\) m. Earth: \(R_S = 8.9\) mm.</p>

@@ -15,7 +15,7 @@
 SOLVERS['10060'].groups = {
   'mod-kinematics': [
     { id: 'basics', title: 'Building blocks', note: 'General formulas, one idea each: chain them to solve a question in any form.',
-      items: ['bb-const-acc', 'bb-projectile-t', 'bb-vector', 'bb-circle-kin'] },
+      items: ['bb-const-acc', 'bb-projectile-t', 'bb-vector', 'bb-circle-kin', 'bb-proj-range', 'bb-relative-vel'] },
     { id: 'motion-1d', title: '1D motion & constant acceleration', note: 'SUVAT, graphs of a(t) and v(t), averages, free fall.',
       items: ['suvat', 'graph-integrator', 'kin-average', 'kin-vertical'] },
     { id: 'braking', title: 'Braking, two phases & catching up', note: 'Stopping distances, accelerate-then-brake, two objects meeting.',
@@ -37,7 +37,7 @@ SOLVERS['10060'].groups = {
   ],
   'mod-forces': [
     { id: 'basics', title: 'Building blocks', note: 'General formulas, one idea each: chain them to solve a question in any form.',
-      items: ['bb-newton2', 'bb-weight-slope', 'bb-friction', 'bb-hooke', 'bb-centripetal', 'bb-drag'] },
+      items: ['bb-newton2', 'bb-weight-slope', 'bb-friction', 'bb-hooke', 'bb-centripetal', 'bb-drag', 'bb-apparent-weight'] },
     { id: 'newton', title: "Newton's 2nd law & bodies in contact", note: 'Forces at angles, boxes pushed together or stacked.',
       items: ['force-two', 'force-boxes', 'force-stacked', 'force-train'] },
     { id: 'friction-slopes', title: 'Friction & slopes', note: 'Inclines, angled ropes on a floor, stopping on friction.',
@@ -61,7 +61,7 @@ SOLVERS['10060'].groups = {
   ],
   'mod-energy': [
     { id: 'basics', title: 'Building blocks', note: 'General formulas, one idea each: chain them to solve a question in any form.',
-      items: ['bb-work', 'bb-energies', 'bb-energy-balance', 'bb-power', 'bb-momentum', 'bb-collision'] },
+      items: ['bb-work', 'bb-work-gravity', 'bb-work-area', 'bb-energies', 'bb-energy-balance', 'bb-energy-multi', 'bb-power', 'bb-momentum', 'bb-wall-bounce', 'bb-collision'] },
     { id: 'work-power', title: 'Work, power & kinetic energy', note: 'Work done by a force, power, the work–energy theorem, hydro and wind power.',
       items: ['work-power', 'work-theorem', 'work-hydro-wind'] },
     { id: 'conservation', title: 'Energy conservation', note: 'Drops, pendulums, bungee jumps, and energy lost to friction.',
@@ -75,7 +75,7 @@ SOLVERS['10060'].groups = {
   ],
   'mod-rotation': [
     { id: 'basics', title: 'Building blocks', note: 'General formulas, one idea each: chain them to solve a question in any form.',
-      items: ['bb-rot-link', 'bb-inertia', 'bb-parallel-axis', 'bb-torque', 'bb-rot-energy', 'bb-rolling'] },
+      items: ['bb-rot-link', 'bb-inertia', 'bb-parallel-axis', 'bb-torque', 'bb-rot-energy', 'bb-energy-rot', 'bb-ang-impulse', 'bb-rolling'] },
     { id: 'rot-motion', title: 'Rotational motion & energy', note: 'Constant angular acceleration, points on a turning body, swings.',
       items: ['rot-const-alpha', 'rot-point', 'rot-swing'] },
     { id: 'inertia-torque', title: 'Moment of inertia & torque', note: 'Building I, torque, pulleys and drums with mass, yo-yos.',
@@ -89,7 +89,7 @@ SOLVERS['10060'].groups = {
   ],
   'mod-thermo1': [
     { id: 'basics', title: 'Building blocks', note: 'General formulas, one idea each: chain them to solve a question in any form.',
-      items: ['bb-heat', 'bb-ideal-gas', 'bb-kinetic', 'bb-expansion', 'bb-heat-flow'] },
+      items: ['bb-heat', 'bb-pressure', 'bb-ideal-gas', 'bb-gas-states', 'bb-kinetic', 'bb-expansion', 'bb-heat-flow'] },
     { id: 'heat', title: 'Heat, phase changes & mixing', note: 'Heat capacity, latent heat, calorimetry.',
       items: ['water-heating', 'heat-q', 'heat-mix', 'heat-ice'] },
     { id: 'transfer', title: 'Expansion & heat transfer', note: 'Thermal expansion, conduction and radiation.',
@@ -111,7 +111,7 @@ SOLVERS['10060'].groups = {
   ],
   'mod-grav': [
     { id: 'basics', title: 'Building blocks', note: 'General formulas, one idea each: chain them to solve a question in any form.',
-      items: ['bb-grav', 'bb-orbit', 'bb-grav-energy'] },
+      items: ['bb-grav', 'bb-orbit', 'bb-grav-energy', 'bb-grav-inside'] },
     { id: 'gravity', title: 'Gravity & potential energy', note: 'Force between masses, g on a planet, lifting far from the surface.',
       items: ['grav-force', 'grav-planet', 'grav-energy'] },
     { id: 'orbits', title: 'Orbits & escape',
@@ -119,7 +119,7 @@ SOLVERS['10060'].groups = {
   ],
   'mod-elec': [
     { id: 'basics', title: 'Building blocks', note: 'General formulas, one idea each: chain them to solve a question in any form.',
-      items: ['bb-coulomb', 'bb-charge-field', 'bb-ohm', 'bb-resistors', 'bb-resistivity'] },
+      items: ['bb-coulomb', 'bb-charge-field', 'bb-elec-energy', 'bb-ohm', 'bb-resistors', 'bb-resistivity'] },
     { id: 'charges', title: 'Point charges & superposition',
       items: ['point-charges', 'efield-coulomb'] },
     { id: 'fields', title: 'Fields, potential & charges in fields', note: 'Lines, planes and plates; charges accelerated, thrown or falling in a field.',
@@ -129,7 +129,7 @@ SOLVERS['10060'].groups = {
   ],
   'mod-mag': [
     { id: 'basics', title: 'Building blocks', note: 'General formulas, one idea each: chain them to solve a question in any form.',
-      items: ['bb-lorentz', 'bb-wire-force', 'bb-b-sources', 'bb-dipole', 'bb-faraday', 'bb-motional'] },
+      items: ['bb-lorentz', 'bb-accel-circle', 'bb-wire-force', 'bb-b-sources', 'bb-dipole', 'bb-faraday', 'bb-motional'] },
     { id: 'force-charges', title: 'Magnetic force on moving charges', note: 'Right-hand rule, circles and helices, velocity selector, mass spectrometer.',
       items: ['right-hand-rule', 'mag-charge', 'velocity-selector', 'mag-spectrometer', 'mag-orbit-charge'] },
     { id: 'wires-loops', title: 'Forces on wires & loops',
