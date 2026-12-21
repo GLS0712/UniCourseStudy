@@ -4,7 +4,7 @@
 
 <h2 id="unc-notation">Writing and rounding uncertainties</h2>
 <p>A result is written as best estimate ± uncertainty:</p>
-<div class="formula">\[ x \pm \delta x \qquad\text{relative uncertainty } \frac{\delta x}{|x|} \qquad\text{percentage uncertainty } \frac{\delta x}{|x|}\cdot100\,\% \]</div>
+<div class="formula" data-solver="unc-round">\[ x \pm \delta x \qquad\text{relative uncertainty } \frac{\delta x}{|x|} \qquad\text{percentage uncertainty } \frac{\delta x}{|x|}\cdot100\,\% \]</div>
 <p>Here \(x\) is the best estimate (bedste bud) and \(\delta x\) the absolute uncertainty, always a positive number with the same unit as \(x\). Examples from the slides: \(L = 10.0 \pm 0.5\) m, \(A = 24.43 \pm 0.13\ \text{m}^2\), \(L = 10.0\ \text{m} \pm 1\,\%\).</p>
 
 <h3 id="unc-rounding">Rounding the uncertainty</h3>
@@ -21,7 +21,7 @@
 
 <h2 id="unc-sum">Sums and differences</h2>
 <p>For \(z = x + y\) or \(z = x - y\) the rule depends on whether the uncertainties are independent:</p>
-<div class="formula">\[ \text{independent:}\quad \delta z = \sqrt{\delta x^2 + \delta y^2} \qquad\qquad \text{dependent:}\quad \delta z = \delta x + \delta y \]</div>
+<div class="formula" data-solver="unc-sum-product">\[ \text{independent:}\quad \delta z = \sqrt{\delta x^2 + \delta y^2} \qquad\qquad \text{dependent:}\quad \delta z = \delta x + \delta y \]</div>
 <p>Note that the rule is the same for plus and minus: uncertainties never subtract.</p>
 
 <h3 id="unc-indep-dep">Independent versus dependent uncertainties</h3>
@@ -38,7 +38,7 @@
 
 <h2 id="unc-product">Products, quotients and powers</h2>
 <p>For \(z = x\cdot y\) or \(z = x/y\), work with the <strong>relative</strong> uncertainties:</p>
-<div class="formula">\[ \text{independent:}\quad \frac{\delta z}{|z|} = \sqrt{\left(\frac{\delta x}{x}\right)^2 + \left(\frac{\delta y}{y}\right)^2} \qquad \text{dependent:}\quad \frac{\delta z}{|z|} = \frac{\delta x}{|x|} + \frac{\delta y}{|y|} \]</div>
+<div class="formula" data-solver="unc-sum-product">\[ \text{independent:}\quad \frac{\delta z}{|z|} = \sqrt{\left(\frac{\delta x}{x}\right)^2 + \left(\frac{\delta y}{y}\right)^2} \qquad \text{dependent:}\quad \frac{\delta z}{|z|} = \frac{\delta x}{|x|} + \frac{\delta y}{|y|} \]</div>
 <p>The same rule holds for division and for any number of factors multiplied or divided. For a power \(z = x^n\) the relative uncertainty is \(\delta z/|z| = |n|\,\delta x/|x|\) (one quantity times itself is fully dependent). So \(\delta z = |z|\cdot(\text{relative uncertainty})\).</p>
 <div class="example"><p class="h">Example: area of a rectangle (lecture 3 quiz)</p>
 <p>\(b = 51 \pm 1\) cm and \(d = 52 \pm 5\) cm, independent. \(A = bd = 0.51\cdot0.52 = 0.2652\ \text{m}^2\). Relative uncertainties: \(1/51 = 2.0\,\%\) and \(5/52 = 9.6\,\%\). In quadrature: \(\sqrt{2.0^2 + 9.6^2}\,\% = 9.8\,\%\), so \(\delta A = 0.098\cdot0.2652 = 0.026\ \text{m}^2\). First digit 2, so keep two digits, and round \(A\) to the same place.</p>
@@ -51,7 +51,7 @@
 
 <h2 id="unc-general">The general error propagation law</h2>
 <p>For any function \(z = f(x, y)\), a small error \(\delta x\) changes \(z\) by about \(\frac{\partial f}{\partial x}\delta x\) (the first term of a Taylor expansion). Each input contributes its partial derivative times its uncertainty:</p>
-<div class="formula">\[ \text{independent:}\quad \delta z = \sqrt{\left(\frac{\partial f}{\partial x}\delta x\right)^2 + \left(\frac{\partial f}{\partial y}\delta y\right)^2} \]
+<div class="formula" data-solver="error-propagation">\[ \text{independent:}\quad \delta z = \sqrt{\left(\frac{\partial f}{\partial x}\delta x\right)^2 + \left(\frac{\partial f}{\partial y}\delta y\right)^2} \]
 \[ \text{dependent:}\quad \delta z = \left|\frac{\partial f}{\partial x}\right|\delta x + \left|\frac{\partial f}{\partial y}\right|\delta y \]</div>
 <p>It extends to any number of variables: one term per variable. The sum and product rules above are special cases: for \(f = x+y\) both derivatives are 1; for \(f = xy\), \(\partial f/\partial x = y\), and dividing by \(z = xy\) gives the relative form.</p>
 <p>The individual terms \(\left|\frac{\partial f}{\partial x}\right|\delta x\) are the <strong>uncertainty contributions</strong> (usikkerhedsbidrag). Comparing them tells you which measurement limits the result, and therefore which one to improve.</p>
@@ -79,7 +79,7 @@
 <p class="answer">R = 20.6 ± 0.5 m (20.6 ± 0.7 m with δv₀ = 0.2 m/s)</p></div>
 <div class="example"><p class="h">Example: energy of a spring oscillator (problem set uncertainty, P7)</p>
 <p>\(E = \tfrac12mv^2 + \tfrac12kx^2\). The derivatives are \(\partial E/\partial m = \tfrac12v^2\), \(\partial E/\partial v = mv\), \(\partial E/\partial k = \tfrac12x^2\), \(\partial E/\partial x = kx\), so</p>
-<div class="formula">\[ \delta E = \sqrt{\big(\tfrac12v^2\delta m\big)^2 + (mv\,\delta v)^2 + \big(\tfrac12x^2\delta k\big)^2 + (kx\,\delta x)^2} \]</div>
+<div class="formula" data-solver="error-propagation">\[ \delta E = \sqrt{\big(\tfrac12v^2\delta m\big)^2 + (mv\,\delta v)^2 + \big(\tfrac12x^2\delta k\big)^2 + (kx\,\delta x)^2} \]</div>
 <p>With \(m = 0.20 \pm 0.01\) kg, \(v = 5.24 \pm 0.02\) m/s, \(k = 30.0 \pm 0.5\) N/m, \(x = 0.231 \pm 0.005\) m: \(E = 2.746 + 0.800 = 3.546\) J; contributions 0.137, 0.021, 0.013 and 0.035 J; \(\delta E = 0.144\) J. The 5 % uncertainty on the mass dominates.</p>
 <p class="answer">E = 3.55 ± 0.14 J</p></div>
 
@@ -91,7 +91,7 @@
 
 <h2 id="unc-series">Analysing a series of measurements</h2>
 <p>Repeating a measurement gives different values, which form a distribution. A model of a measurement is: draw a random number from that distribution. From \(N\) values \(x_1, \dots, x_N\):</p>
-<div class="formula">\[ \bar x = \frac1N\sum_{i=1}^N x_i \qquad s_x = \sqrt{\frac{1}{N-1}\sum_{i=1}^N (x_i - \bar x)^2} \qquad \delta\bar x = \frac{s_x}{\sqrt N} \]</div>
+<div class="formula" data-solver="unc-sdom measurement-series">\[ \bar x = \frac1N\sum_{i=1}^N x_i \qquad s_x = \sqrt{\frac{1}{N-1}\sum_{i=1}^N (x_i - \bar x)^2} \qquad \delta\bar x = \frac{s_x}{\sqrt N} \]</div>
 <table>
 <tr><th>Quantity</th><th>Meaning</th><th>Use as uncertainty of…</th></tr>
 <tr><td>\(\bar x\), mean (middelværdi)</td><td>Best estimate</td><td></td></tr>
@@ -115,7 +115,7 @@
 <h2 id="unc-distributions">Distributions as models for measurements</h2>
 <h3 id="unc-normal">The normal distribution</h3>
 <p>Random errors that come from many small, independent causes follow the <strong>normal distribution</strong> (normalfordeling, Gaussian):</p>
-<div class="formula">\[ f(x) = \frac{1}{\sqrt{2\pi}\,\sigma}\, e^{-\frac{(x-\mu)^2}{2\sigma^2}} \]</div>
+<div class="formula" data-solver="unc-normal">\[ f(x) = \frac{1}{\sqrt{2\pi}\,\sigma}\, e^{-\frac{(x-\mu)^2}{2\sigma^2}} \]</div>
 <p>with mean \(\mu\) and standard deviation \(\sigma\). The share of measurements inside a band around the mean:</p>
 <table>
 <tr><th>Interval</th><th>\(\mu \pm 1\sigma\)</th><th>\(\mu \pm 2\sigma\)</th><th>\(\mu \pm 3\sigma\)</th></tr>
@@ -148,7 +148,7 @@
 </ul>
 <p>An accurate but imprecise method can be improved by repeating the measurement many times. A precise but inaccurate one cannot. Think of a dartboard: a tight cluster off-centre is precise but inaccurate.</p>
 <p>When both are present, and independent, combine them in quadrature:</p>
-<div class="formula">\[ \delta x = \sqrt{\delta x_\text{random}^2 + \delta x_\text{systematic}^2} \]</div>
+<div class="formula" data-solver="unc-sdom">\[ \delta x = \sqrt{\delta x_\text{random}^2 + \delta x_\text{systematic}^2} \]</div>
 <div class="example"><p class="h">Example: two scientists measure a meteor's speed (lecture 3 quiz)</p>
 <p>A's values scatter widely; B's form a tight cluster; both clusters have about the same centre. Then A has the larger random uncertainty, the systematic uncertainties look the same (same centre), and the means are about equal.</p>
 <p class="answer">A: larger random uncertainty; same systematic; same mean</p></div>

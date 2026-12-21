@@ -3,7 +3,7 @@
 
 <h2 id="circuit-potential">Electric potential</h2>
 <p>The electric potential \(V\) is potential energy per charge. Just as \(\vec E = \vec F/q\) removes the test charge from the force, \(V = U/q\) removes it from the energy. For a point charge \(Q\):</p>
-<div class="formula">\[ V = \frac{U}{q} = \frac{1}{4\pi\epsilon_0}\,\frac{Q}{r}, \qquad [V] = \text{J/C} = \text{V (volt)} \]</div>
+<div class="formula" data-solver="bb-coulomb">\[ V = \frac{U}{q} = \frac{1}{4\pi\epsilon_0}\,\frac{Q}{r}, \qquad [V] = \text{J/C} = \text{V (volt)} \]</div>
 <p>The four quantities fit in one square. Going down divides by the test charge \(q\); going right integrates (the reverse, \(-\nabla\), differentiates):</p>
 <table>
 <tr><th></th><th>vector (force-like)</th><th>scalar (energy-like)</th></tr>
@@ -12,7 +12,7 @@
 </table>
 <p>\(\vec F_E = -\nabla U\) and \(\vec E = -\nabla V\). The unit of the field, V/m, comes from this: a field is a potential change per metre.</p>
 <p><b>Several charges.</b> Potentials are scalars, so they just add (no vectors, no components):</p>
-<div class="formula">\[ V = \sum_i V_i = \frac{1}{4\pi\epsilon_0}\sum_i\frac{q_i}{r_i}, \qquad V = \frac{1}{4\pi\epsilon_0}\int\frac{dq}{r} \]</div>
+<div class="formula" data-solver="point-charges">\[ V = \sum_i V_i = \frac{1}{4\pi\epsilon_0}\sum_i\frac{q_i}{r_i}, \qquad V = \frac{1}{4\pi\epsilon_0}\int\frac{dq}{r} \]</div>
 <div class="note"><p>Units trap (lecture 8 quiz): the potential is measured in V = J/C. Not J (that is energy), not V/m (that is the field).</p></div>
 
 <h3 id="circuit-zero-potential">Ranking potentials and finding where V = 0</h3>
@@ -26,7 +26,7 @@
 <p>Charges \(Q = 4q\) at 0 and \(2d\), \(-q\) at \(d\) (the equilibrium value, see <a href="#efield-equilibrium">charges in equilibrium</a>). Between 0 and \(d\), with \(x\) in units of \(d\): \(\dfrac4x - \dfrac1{1 - x} + \dfrac4{2 - x} = 0\), which multiplies out to \(x^2 - 10x + 8 = 0\), so \(x = 5 - \sqrt{17} = 0.877\). By symmetry the other zero is at \(2 - 0.877 = 1.123\). Outside the charges \(V &gt; 0\) everywhere, because the nearest \(+4q\) dominates.</p>
 <p class="answer">Exactly two zero points, at x = 0.877d and 1.123d (not d/2, not 4d/5); a test charge there still feels a force</p></div>
 <h2 id="circuit-field">The field from the potential</h2>
-<div class="formula">\[ \vec E = -\nabla V = -\left(\frac{\partial V}{\partial x},\ \frac{\partial V}{\partial y},\ \frac{\partial V}{\partial z}\right), \qquad \text{in 1D: } E_x = -\frac{dV}{dx} \]</div>
+<div class="formula" data-solver="bb-charge-field">\[ \vec E = -\nabla V = -\left(\frac{\partial V}{\partial x},\ \frac{\partial V}{\partial y},\ \frac{\partial V}{\partial z}\right), \qquad \text{in 1D: } E_x = -\frac{dV}{dx} \]</div>
 <p>What this means in pictures:</p>
 <ul>
 <li>\(\vec E\) points in the direction in which \(V\) <b>falls fastest</b> (downhill). A positive test charge is pushed downhill in potential, a negative one uphill.</li>
@@ -42,7 +42,7 @@
 
 <h2 id="circuit-voltage">Voltage and energy: \(\Delta U = q\Delta V\)</h2>
 <p>The voltage (<i>spænding</i>) between two points is their potential difference \(\Delta V\). A charge \(q\) that moves through it changes its potential energy by</p>
-<div class="formula">\[ \Delta U = q\,\Delta V \qquad\text{and, with energy conservation,}\qquad \Delta K = -q\,\Delta V \]</div>
+<div class="formula" data-solver="bb-charge-field circuit-accelerate">\[ \Delta U = q\,\Delta V \qquad\text{and, with energy conservation,}\qquad \Delta K = -q\,\Delta V \]</div>
 <p>A positive charge loses potential energy moving to lower potential and gains the same amount as kinetic energy. An electron (\(q = -e\)) gains kinetic energy moving to <b>higher</b> potential.</p>
 <p>The electron volt is the energy one elementary charge gains through 1 V: \(1\ \text{eV} = 1.602\cdot10^{-19}\) J.</p>
 <div class="example"><p class="h">Example: a proton accelerated through 200 V</p>
@@ -52,19 +52,19 @@
 
 <h2 id="circuit-current">Current, drift velocity and current density</h2>
 <p>Electric current (<i>strøm, strømstyrke</i>) is the charge that passes a cross-section of a wire per time:</p>
-<div class="formula">\[ I = \frac{\Delta Q}{\Delta t} \quad\left(I = \frac{dQ}{dt}\right), \qquad [I] = \text{C/s} = \text{A (ampere)} \]</div>
+<div class="formula" data-solver="bb-ohm">\[ I = \frac{\Delta Q}{\Delta t} \quad\left(I = \frac{dQ}{dt}\right), \qquad [I] = \text{C/s} = \text{A (ampere)} \]</div>
 <p>By convention the current direction is the direction positive charges would move. In a metal the moving charges are electrons, so they move <b>opposite</b> to the current.</p>
 <h3 id="circuit-drift">Drift velocity</h3>
 <p>Free electrons in a metal move at huge thermal speeds (around \(10^{6}\) m/s), but in random directions, and they collide with the ions all the time. An electric field adds a small average velocity along the wire, the drift velocity (<i>drifthastighed</i>).</p>
 <p>Why \(v_d = I/(nqA)\): in a time \(\Delta t\) the carriers move \(v_d\Delta t\), so all carriers in a cylinder of volume \(A v_d\Delta t\) pass the cross-section. With \(n\) carriers per m³, each with charge \(q\): \(\Delta Q = nqAv_d\Delta t\), so \(I = nqAv_d\).</p>
-<div class="formula">\[ v_d = \frac{I}{nqA} \]</div>
+<div class="formula" data-solver="circuit-current">\[ v_d = \frac{I}{nqA} \]</div>
 <div class="example"><p class="h">Example: drift velocity in a copper wire</p>
 <p>\(I = 2.0\) A, \(A = 1.0\ \text{mm}^2 = 1.0\cdot10^{-6}\ \text{m}^2\), \(n = 8.5\cdot10^{28}\ \text{m}^{-3}\).</p>
 <p>\(v_d = \dfrac{2.0}{8.5\cdot10^{28}\cdot1.602\cdot10^{-19}\cdot1.0\cdot10^{-6}} = 1.5\cdot10^{-4}\) m/s.</p>
 <p class="answer">v_d = 0.15 mm/s: the electrons crawl, even though the lamp turns on at once (the field travels at nearly the speed of light).</p></div>
 <h3 id="circuit-carriers">How many charge carriers? n from density and molar mass</h3>
 <p>If each atom gives \(Z\) conduction electrons, the carrier density follows from the mass density \(\rho_m\) and the molar mass \(M\) (kg/mol): there are \(\rho_m/M\) moles per m³.</p>
-<div class="formula">\[ n = \frac{Z\rho_mN_A}{M}, \qquad v_d = \frac{I}{neA} = \frac{4I}{ne\pi d^2}\ \ \text{(round wire, diameter } d) \]</div>
+<div class="formula" data-solver="circuit-current">\[ n = \frac{Z\rho_mN_A}{M}, \qquad v_d = \frac{I}{neA} = \frac{4I}{ne\pi d^2}\ \ \text{(round wire, diameter } d) \]</div>
 <p>The drift velocity falls as \(1/d^2\): on a log–log plot of \(v_d\) against \(d\) each metal gives a straight line with slope −2.</p>
 <div class="example"><p class="h">Example: Ag, Cu and Al (problem set EM week 2, exercise 3)</p>
 <p>With the problem's table: Cu (\(Z = 1\), \(8.80\cdot10^3\) kg/m³, 0.0635 kg/mol): \(n = 8.80\cdot10^3\cdot6.022\cdot10^{23}/0.0635 = 8.35\cdot10^{28}\ \text{m}^{-3}\). Ag: \(5.85\cdot10^{28}\). Al (\(Z = 3\)): \(1.81\cdot10^{29}\).</p>
@@ -72,13 +72,13 @@
 <p class="answer">n_Cu = 8.35·10²⁸ m⁻³; v_d ≈ 1 mm/s</p></div>
 <h3 id="circuit-density">Current density</h3>
 <p>Current per cross-section area is the current density \(J\). As a vector it points along the drift of positive charge, i.e. along \(\vec E\):</p>
-<div class="formula">\[ J = \frac{I}{A} = nqv_d, \qquad \vec J = nq\,\vec v_d \]</div>
+<div class="formula" data-solver="circuit-current">\[ J = \frac{I}{A} = nqv_d, \qquad \vec J = nq\,\vec v_d \]</div>
 
 <h2 id="circuit-resistance">Resistivity and resistance</h2>
 <p>In a conductor the current density is proportional to the field (microscopic Ohm's law). The constant is the conductivity \(\sigma\), and its inverse is the resistivity (<i>resistivitet</i>) \(\rho\):</p>
-<div class="formula">\[ \vec J = \sigma\vec E, \qquad \rho = \frac{1}{\sigma}, \qquad \vec E = \rho\vec J, \qquad [\rho] = \Omega\,\text{m} \]</div>
+<div class="formula" data-solver="circuit-current">\[ \vec J = \sigma\vec E, \qquad \rho = \frac{1}{\sigma}, \qquad \vec E = \rho\vec J, \qquad [\rho] = \Omega\,\text{m} \]</div>
 <p>Resistivity is a property of the <b>material</b>. Resistance (<i>resistans, modstand</i>) is a property of a specific <b>object</b>. For a wire with length \(L\) and cross-section \(A\), with voltage \(V\) across it: \(E = V/L\) and \(J = I/A\), so</p>
-<div class="formula">\[ \frac{V}{L} = \rho\frac{I}{A} \;\Longrightarrow\; V = \underbrace{\rho\frac{L}{A}}_{R}\,I, \qquad R = \frac{\rho L}{A}, \qquad [R] = \Omega = \text{V/A} \]</div>
+<div class="formula" data-solver="bb-resistivity">\[ \frac{V}{L} = \rho\frac{I}{A} \;\Longrightarrow\; V = \underbrace{\rho\frac{L}{A}}_{R}\,I, \qquad R = \frac{\rho L}{A}, \qquad [R] = \Omega = \text{V/A} \]</div>
 <ul>
 <li>Longer wire: more resistance (\(R\propto L\)).</li>
 <li>Thicker wire: less resistance (\(R\propto 1/A\); for a round wire \(A = \pi d^2/4\), so \(R\propto 1/d^2\)).</li>
@@ -107,11 +107,11 @@
 <div class="note"><p>Doubling the diameter makes the area four times larger. Forgetting the square is the classic error in this task.</p></div>
 
 <h2 id="circuit-ohm">Ohm's law and electric power</h2>
-<div class="formula">\[ V = IR \]</div>
+<div class="formula" data-solver="bb-ohm">\[ V = IR \]</div>
 <p>Ohm's law holds for <b>ohmic</b> materials, where \(R\) is a constant that does not depend on \(V\) or \(I\) (a straight line in an I–V graph). A diode or a hot light bulb filament is not ohmic.</p>
 <h3 id="circuit-power">Power</h3>
 <p>A charge \(\Delta q\) moving through the voltage \(V\) loses the energy \(\Delta U = \Delta q\,V\). Per time:</p>
-<div class="formula">\[ P = \frac{\Delta U}{\Delta t} = \frac{\Delta q}{\Delta t}V = IV, \qquad\text{in a resistor: } P = I^2R = \frac{V^2}{R}, \qquad E = P\,\Delta t \]</div>
+<div class="formula" data-solver="bb-ohm">\[ P = \frac{\Delta U}{\Delta t} = \frac{\Delta q}{\Delta t}V = IV, \qquad\text{in a resistor: } P = I^2R = \frac{V^2}{R}, \qquad E = P\,\Delta t \]</div>
 <p>In a resistor the electrical energy becomes heat (thermal energy). It cannot be turned fully back into electrical energy: the second law of thermodynamics decides what happens to it, not Ohm's law.</p>
 <div class="example"><p class="h">Example: battery and resistor (lecture 8)</p>
 <p>A 20.00 V battery drives current through a 10 kΩ resistor; the wires have no resistance. (a) Current? (b) Power in the resistor? (c) Power from the battery? (d) Where does the energy go?</p>
@@ -127,13 +127,13 @@
 
 <h2 id="circuit-cables">Cables and power transmission</h2>
 <p>Three questions about a cable of length \(L\) made of a metal with resistivity \(\rho\) and mass density \(\rho_m\):</p>
-<div class="formula">\[ \frac{R}{L} = \frac{\rho}{A} = \frac{4\rho}{\pi d^2}, \qquad A = \frac{\rho L}{R}\ \text{(area needed for a given } R), \qquad m = \rho_mAL = \frac{\rho_m\rho L^2}{R} \]</div>
+<div class="formula" data-solver="bb-resistivity circuit-transmission">\[ \frac{R}{L} = \frac{\rho}{A} = \frac{4\rho}{\pi d^2}, \qquad A = \frac{\rho L}{R}\ \text{(area needed for a given } R), \qquad m = \rho_mAL = \frac{\rho_m\rho L^2}{R} \]</div>
 <p>For a given resistance, the cable mass is proportional to \(\rho_m\rho\). Aluminium conducts worse than copper (larger \(\rho\), so a thicker cable), but it is so much lighter that the cable weighs about half. That is why overhead lines use aluminium.</p>
 <div class="example"><p class="h">Example: mass per metre for 0.1 Ω/km (problem set EM week 2, exercise 3c)</p>
 <p>\(R/L = 1.0\cdot10^{-4}\) Ω/m, so \(A = \rho/(R/L)\). Cu: \(A = 1.68\cdot10^{-4}\ \text{m}^2\), \(m/L = 8800\cdot1.68\cdot10^{-4} = 1.48\) kg/m. Al: \(A = 2.65\cdot10^{-4}\ \text{m}^2\), \(m/L = 0.72\) kg/m. Ag: 1.67 kg/m.</p>
 <p class="answer">Cu 1.48 kg/m, Al 0.72 kg/m, Ag 1.67 kg/m</p></div>
 <p><b>Transmission loss.</b> A source delivers the power \(P_0\) at voltage \(V\) through two cables (out and back) of length \(L\). The current is fixed by the power and the voltage, \(I = P_0/V\), and the cables waste \(I^2R\):</p>
-<div class="formula">\[ I = \frac{P_0}{V}, \qquad R_\text{cables} = 2\frac{\rho L}{A}, \qquad \Delta V_\text{one cable} = I\frac{\rho L}{A}, \qquad \frac{P_\text{loss}}{P_0} = \frac{I^2R_\text{cables}}{P_0} = \frac{P_0R_\text{cables}}{V^2} \]</div>
+<div class="formula" data-solver="circuit-transmission">\[ I = \frac{P_0}{V}, \qquad R_\text{cables} = 2\frac{\rho L}{A}, \qquad \Delta V_\text{one cable} = I\frac{\rho L}{A}, \qquad \frac{P_\text{loss}}{P_0} = \frac{I^2R_\text{cables}}{P_0} = \frac{P_0R_\text{cables}}{V^2} \]</div>
 <p>The loss fraction falls as \(1/V^2\): doubling the voltage cuts the loss to a quarter. That is the reason for high-voltage transmission. (\(R_0\), the load, is not needed: \(P_0\) and \(V\) already fix \(I\).)</p>
 <div class="example long"><p class="h">Example: a 1 GW HVDC link over 1000 km (problem set EM week 2, exercise 4)</p>
 <p>a) \(I = 1.00\cdot10^9/8.00\cdot10^5 = 1250\) A.</p>

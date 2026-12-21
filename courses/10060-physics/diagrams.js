@@ -19,6 +19,7 @@ DIAGRAMS['10060'] = {
     ['dg-orbit', 'Elliptical orbit'],
     ['dg-induct', 'Lenz: B(t) ↔ I(t)'],
     ['dg-efield', 'Field lines, heat engines'],
+    ['dg-mech', 'Mechanics builder'],
   ],
 
   html: `
@@ -45,6 +46,8 @@ DIAGRAMS['10060'] = {
             </select>
           </div>
           <div class="field"><label>Charge magnitude <i class="m">|q|</i> <span class="unit">units</span></label><input id="dgElecQ" type="number" step="any" value="1" /></div>
+          <div class="field"><label>Size of one q <span class="unit">C (optional)</span></label><input id="dgElecQC" type="number" step="any" placeholder="e.g. 1e-6" /></div>
+          <div class="field"><label>Length unit a <span class="unit">m (optional)</span></label><input id="dgElecA" type="number" step="any" placeholder="e.g. 0.1" /></div>
           <div class="field"><label>Test charge <i class="m">q<sub>0</sub></i> sign</label>
             <select id="dgElecTestQ" data-change="drawDgElec">
               <option value="-1" selected>Negative (−q₀, e.g. e⁻)</option>
@@ -617,8 +620,57 @@ rod, 1, -0.5, -1, 0.5, -1</textarea>
     </div>
   </div>
 </div>
+<!-- PANE 12: MECHANICS BUILDER (filled by MechanicsBuilder in features/diagrams/mechanics.js) -->
+<div class="diag-pane" id="dg-mech"></div>
 </section>
 `,
+
+  // The example buttons of the Mechanics builder (features/diagrams/mechanics.js). expect: the answer, checked by
+  // `npm run check` (a number, or text that the formula must be).
+  mechanics: [
+    { name: 'Cylinder on a slope + weight (Q11)', expect: 0.6267, scene: { mode: 'ropes', state: 'moves', sense: 'auto', ref: 'o4', find: 'v',
+      vals: { m: { v: '1.00', u: '' }, 'θ': { v: '30', u: '' }, r: { v: '8 cm', u: '' }, d: { v: '10 cm', u: '' } },
+      objs: [
+        { id: 'o1', t: 'surf', name: 'Slope 1', x: 90, y: 330, len: 330, inc: true, th: 'θ', deg: 30, up: 'r', mu: '' },
+        { id: 'o2', t: 'round', name: 'Cylinder', shape: 'cyl', m: 'm', r: 'r', I: '', roll: true, on: 'o1', u: 165, x: 200, y: 200, F: '', Fdir: '+', Fang: '' },
+        { id: 'o3', t: 'pulley', name: 'Pulley 1', fixed: true, shape: 'none', m: '', r: '', r2: '', I: '', on: null, u: 0, x: 400, y: 150, stick: { s: 'o1', e: 1, a: 26, n: 8 } },
+        { id: 'o4', t: 'block', name: 'Weight', m: 'm', on: null, u: 0, x: 420, y: 300, F: '', Fdir: '+', Fang: '' },
+        { id: 'o5', t: 'rope', name: 'Rope 1', T: 'T', pts: [{ o: 'o2', at: 'c' }, { o: 'o3', at: 'c' }, { o: 'o4', at: 'c' }] },
+      ] } },
+    { name: 'Two boxes + hanging weight (Q9)', expect: 0.1, scene: { mode: 'ropes', state: 'const', sense: 'auto', ref: 'o7', find: 'μ',
+      vals: { M: { v: '10', u: '' }, m: { v: '2.0', u: '' } },
+      objs: [
+        { id: 'o1', t: 'surf', name: 'Surface 1', x: 60, y: 150, len: 200, inc: false, th: '', up: 'r', mu: 'μ' },
+        { id: 'o2', t: 'surf', name: 'Surface 2', x: 380, y: 150, len: 200, inc: false, th: '', up: 'r', mu: 'μ' },
+        { id: 'o3', t: 'block', name: 'Left box', m: 'M', on: 'o1', u: 90, x: 0, y: 0, F: '', Fdir: '+', Fang: '' },
+        { id: 'o4', t: 'block', name: 'Right box', m: 'M', on: 'o2', u: 110, x: 0, y: 0, F: '', Fdir: '+', Fang: '' },
+        { id: 'o5', t: 'pulley', name: 'Left pulley', fixed: true, shape: 'none', m: '', r: '', r2: '', I: '', on: null, u: 0, x: 288, y: 142, stick: { s: 'o1', e: 1, a: 28, n: 8 } },
+        { id: 'o6', t: 'pulley', name: 'Right pulley', fixed: true, shape: 'none', m: '', r: '', r2: '', I: '', on: null, u: 0, x: 352, y: 142, stick: { s: 'o2', e: 0, a: -28, n: 8 } },
+        { id: 'o8', t: 'pulley', name: 'Moving pulley', fixed: false, shape: 'none', m: '', r: '', r2: '', I: '', on: null, u: 0, x: 320, y: 230 },
+        { id: 'o7', t: 'block', name: 'Weight', m: 'm', on: null, u: 0, x: 320, y: 310, F: '', Fdir: '+', Fang: '' },
+        { id: 'o9', t: 'rope', name: 'Rope 1', T: 'T1', pts: [{ o: 'o3', at: 'c' }, { o: 'o5', at: 'c' }, { o: 'o8', at: 'c' }, { o: 'o6', at: 'c' }, { o: 'o4', at: 'c' }] },
+        { id: 'o10', t: 'rope', name: 'Rope 2', T: 'T2', pts: [{ o: 'o8', at: 'c' }, { o: 'o7', at: 'c' }] },
+      ] } },
+    { name: 'Disc dropped on a spinning disc (Q12)', expect: '2·I1/3', scene: { mode: 'spin', find: 'I2', after: 'ω2', vals: { 'ω2': { v: '3/5 ω1', u: '' } },
+      parts: [
+        { id: 'o1', name: 'Disc 1', shape: 'custom', m: '', r: '', r2: '', I: 'I1', I2: '', w: 'ω1', v: '', by: 'w' },
+        { id: 'o2', name: 'Disc 2', shape: 'custom', m: '', r: '', r2: '', I: 'I2', I2: '', w: '', v: '', by: 'w' },
+      ] } },
+    { name: 'Two weights over a heavy pulley', expect: 1.785, scene: { mode: 'ropes', state: 'moves', sense: 'auto', ref: 'o3', find: 'a',
+      vals: { m1: { v: '2.0', u: '0.1' }, m2: { v: '3.0', u: '0.1' }, M: { v: '1.0', u: '' }, R: { v: '10 cm', u: '' } },
+      objs: [
+        { id: 'o1', t: 'pulley', name: 'Pulley', fixed: true, shape: 'cyl', m: 'M', r: 'R', r2: '', I: '', on: null, u: 0, x: 320, y: 90 },
+        { id: 'o2', t: 'block', name: 'Weight 1', m: 'm1', on: null, u: 0, x: 280, y: 300, F: '', Fdir: '+', Fang: '' },
+        { id: 'o3', t: 'block', name: 'Weight 2', m: 'm2', on: null, u: 0, x: 360, y: 220, F: '', Fdir: '+', Fang: '' },
+        { id: 'o4', t: 'rope', name: 'Rope 1', T: 'T', pts: [{ o: 'o2', at: 'c' }, { o: 'o1', at: 'c' }, { o: 'o3', at: 'c' }] },
+      ] } },
+    { name: 'Friction from distance and time', expect: 0.3683, scene: { mode: 'ropes', state: 'moves', sense: 'auto', ref: 'o2', find: 'μ',
+      vals: { 'θ': { v: '30', u: '0.5' }, d: { v: '2.00', u: '0.02' }, t: { v: '1.50', u: '0.05' } },
+      objs: [
+        { id: 'o1', t: 'surf', name: 'Slope 1', x: 90, y: 340, len: 460, inc: true, th: 'θ', deg: 30, up: 'r', mu: 'μ' },
+        { id: 'o2', t: 'block', name: 'Block', m: 'm', on: 'o1', u: 330, x: 0, y: 0, F: '', Fdir: '+', Fang: '' },
+      ] } },
+  ],
 
   // root: the element the panes are in. kit.colors() gives the canvas colours of the current light/dark mode.
   // Returns draw (pane id → function that redraws it) and actions (the functions the buttons and menus name).
@@ -801,8 +853,29 @@ rod, 1, -0.5, -1, 0.5, -1</textarea>
         }
       });
 
+      // Potential energy of the system of source charges: U = Σ k·qᵢ·qⱼ / rᵢⱼ over every pair (in kq²/a).
+      // It is the work needed to bring the charges in from infinity; −U is the work to pull them all apart again.
+      let uHtml = '';
+      if (charges.length >= 2) {
+        const pairs = [];
+        for (let i = 0; i < charges.length; i++) for (let j = i + 1; j < charges.length; j++) {
+          const r = Math.hypot(charges[i].x - charges[j].x, charges[i].y - charges[j].y);
+          pairs.push({ i, j, r, U: r > 1e-9 ? charges[i].q * charges[j].q / r : NaN });
+        }
+        const U = pairs.reduce((s, p) => s + p.U, 0);
+        const qC = num('dgElecQC'), aM = num('dgElecA');
+        const UJ = isNum(qC) && isNum(aM) && aM > 0 ? U * 8.9875517923e9 * qC * qC / aM : NaN;
+        const sign = !isNum(U) ? 'Two charges are on the same spot' : Math.abs(U) < 1e-9 ? 'Zero: no net work to assemble or separate them'
+          : U > 0 ? 'Positive: you must do work to push them together, and they fly apart if let go'
+          : 'Negative: the system is bound, you must do work to pull the charges apart';
+        const rowsU = pairs.map(p => `<tr><td>q${p.i + 1}·q${p.j + 1}</td><td>${fmt(charges[p.i].q, 4)} · ${fmt(charges[p.j].q, 4)}</td><td>${fmt(p.r, 4)}</td><td><strong>${fmt(p.U, 4)}</strong></td></tr>`).join('');
+        uHtml = `<div class="callout ok" style="margin:0 0 8px;padding:7px 10px"><strong>Potential energy of the system:</strong> <code>U = Σ k·qᵢ·qⱼ/rᵢⱼ = ${fmt(U, 5)} kq²/a</code>${isNum(UJ) ? ` = <code>${fmt(UJ, 4)} J</code>` : ''}<br>${sign}. Work to assemble from ∞: W = U; work to separate to ∞: W = −U.
+          <details style="margin-top:4px"><summary>${pairs.length} pair${pairs.length > 1 ? 's' : ''} (q numbered by line in the list)</summary><div class="tbl-wrap"><table class="data-tbl"><thead><tr><th>Pair</th><th>qᵢ·qⱼ (q²)</th><th>rᵢⱼ (a)</th><th>k·qᵢqⱼ/rᵢⱼ (kq²/a)</th></tr></thead><tbody>${rowsU}</tbody></table></div></details></div>`;
+      }
+
       if (!charges.length || !probeResults.length) {
-        setOut('dgElecOut', 'Place at least 1 source charge and 1 probe point ×.', 'warn');
+        if (uHtml) setOut('dgElecOut', uHtml + '<div>Add a probe point × to get V, E and the force there.</div>', 'ok');
+        else setOut('dgElecOut', 'Place at least 1 source charge and 1 probe point ×.', 'warn');
         return;
       }
 
@@ -836,7 +909,7 @@ rod, 1, -0.5, -1, 0.5, -1</textarea>
       const q0Note = q0 < 0
         ? `At ${probeResults[0].lbl}: <strong>∇U = −F(−q₀) = ${compassLabel(probeResults[0].Ex, probeResults[0].Ey)}</strong>.`
         : `At ${probeResults[0].lbl}: <strong>∇U = −F(+q₀) = ${compassLabel(-probeResults[0].Ex, -probeResults[0].Ey)}</strong>.`;
-      setOut('dgElecOut', `${rankHtml}<div class="tbl-wrap"><table class="data-tbl"><thead><tr><th>Probe</th><th>V (kq/a)</th><th>E-field</th><th>∇V (= −E)</th><th>Force &amp; W_ext</th></tr></thead><tbody>${rows}</tbody></table></div><div style="font-size:13px;color:var(--ink-2);margin-top:6px">${q0Note} (Zero potential at ∞.)</div>`, 'ok');
+      setOut('dgElecOut', `${uHtml}${rankHtml}<div class="tbl-wrap"><table class="data-tbl"><thead><tr><th>Probe</th><th>V (kq/a)</th><th>E-field</th><th>∇V (= −E)</th><th>Force &amp; W_ext</th></tr></thead><tbody>${rows}</tbody></table></div><div style="font-size:13px;color:var(--ink-2);margin-top:6px">${q0Note} (Zero potential at ∞.)</div>`, 'ok');
     }
     function presetDgElec2025Q19() {
       $('dgElecList').value = '1, 0, 1\n-1, -0.8660254, -0.5\n-1, 0.8660254, -0.5';
@@ -1891,12 +1964,15 @@ rod, 1, -0.5, -1, 0.5, -1</textarea>
       }
     });
 
+    const mech = MechanicsBuilder($('dg-mech'), { colors: kit.colors, presets: this.mechanics });
+
     return {
       draw: {
         'dg-elec': drawDgElec, 'dg-wires': drawDgWires, 'dg-btraj': drawDgBtraj,
         'dg-ang': drawDgAng, 'dg-torque': drawDgTorque, 'dg-fbd': drawDgFbd,
         'dg-kin': drawDgKin, 'dg-pulley': drawDgPulley, 'dg-orbit': drawDgOrbit,
         'dg-induct': drawDgInduct, 'dg-efield': () => { drawDgEfield(); drawDgThermo(); },
+        'dg-mech': mech.draw,
       },
       actions: { calcBBox, clearDgAng, clearDgElec, drawDgAng, drawDgBtraj, drawDgEfield, drawDgElec, drawDgFbd, drawDgInduct, drawDgKin, drawDgOrbit, drawDgPulley, drawDgThermo, drawDgTorque, drawDgWires, presetDgAng2024Q10, presetDgBt2024Q21, presetDgBt2024Q25, presetDgBt2025Q21, presetDgBtTrainQ20, presetDgElec2025Q19, presetDgElecW1Ex1, presetDgElecW2Ex1, presetDgElecW2Ex6, presetDgFbd2024Q7, presetDgFbd2025Jun13, presetDgFbd2025Q6, presetDgInd2024Q26, presetDgInd2025Jun24, presetDgKin2025Q3, presetDgKin2026Q5, presetDgMoi2017, presetDgMoi2026, presetDgOrb2024Q9, presetDgPul2024Q5, presetDgPul2026Q7, presetDgTq2025Q9, presetDgWire2025Q20, presetDgWireW4Ex3, presetDgWireW4Ex4, presetDgWireW4Ex6, presetDgXvaBird, presetDgXvaThrow, toggleDgKinMode, toggleDgPulMode, toggleDgTqMode, toggleDgWireMode },
     };

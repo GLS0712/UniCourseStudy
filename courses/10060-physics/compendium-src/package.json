@@ -5,7 +5,8 @@
   "type": "module",
   "scripts": {
     "search": "node search_index.mjs ../compendium-search.js",
-    "build": "node build.mjs && node make_app_data.mjs ../compendium.js && node search_index.mjs ../compendium-search.js && node -e \"require('fs').copyFileSync('out/compendium.pdf','../compendium.pdf')\""
+    "build": "node build.mjs && node make_app_data.mjs ../compendium.js && node search_index.mjs ../compendium-search.js && node -e \"require('fs').copyFileSync('out/compendium.pdf','../compendium.pdf')\" && node make_pdf_data.mjs ../compendium.pdf ../compendium-pdf.js courses/10060-physics/compendium.pdf",
+    "pdf-data": "node make_pdf_data.mjs ../compendium.pdf ../compendium-pdf.js courses/10060-physics/compendium.pdf"
   },
   "devDependencies": {
     "@fontsource/inter": "^5.3.2",

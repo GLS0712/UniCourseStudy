@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Compendium</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<!-- The compendium PDF on its own page, for "Open in a new tab", in the app's own PDF viewer (pdfview.js), so its links
+     to the Solver open the app in every browser. If that viewer can't start, the browser's own viewer shows it in a frame.
+     Address: viewer.html#file=<the PDF, from the app's folder>&at=<section id>&title=<tab title> -->
+<link rel="stylesheet" href="compendium.css">
+<style>html,body{margin:0;height:100%;background:#525659;font-family:system-ui,sans-serif}#doc{height:100%}iframe{display:block;width:100%;height:100%;border:0}</style>
+</head>
+<body>
+<div id="doc"></div>
+<script src="pdfview.js"></script>
+<script>
+  const params = () => new URLSearchParams(location.hash.slice(1));
+  const h = params(), file = h.get('file'), box = document.getElementById('doc');
+  // Only a PDF inside the app's folder.
+  if (!file || !/^[\w\-\/. ]+\.pdf$/i.test(file) || file.includes('..')) box.textContent = 'No compendium to show.';
+  else {
+    document.title = h.get('title') || 'Compendium';
+    const native = () => {
+      const f = document.createElement('iframe');
+      f.title = 'Compendium';
+      f.src = '../../' + file + '#zoom=page-width&view=FitH' + (params().get('at') ? '&nameddest=' + encodeURIComponent(params().get('at')) : '');
+      return f;
+    };
+    const view = PdfView.mount(box, { root: '../../', file, at: h.get('at'), fallback: native });
+    addEventListener('hashchange', () => view.go(params().get('at')));
+  }
+</script>
+</body>
+</html>

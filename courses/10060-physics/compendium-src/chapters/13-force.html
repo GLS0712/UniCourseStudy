@@ -2,7 +2,7 @@
 <p>Kinematics described motion; dynamics explains it. This chapter covers spring lectures 5 and 6 (textbook chapters 5 and 6): Newton's three laws, the five important forces in mechanics, the standard method with free-body diagrams, friction, drag and terminal velocity, and the dynamics of circular motion. The exam tests both concepts (which forces act, what Newton's third law says) and calculations with inclined planes, elevators and strings.</p>
 
 <h2 id="force-newton">Newton's three laws</h2>
-<div class="formula">\[ \textbf{N1:}\ \ \sum\vec F = \vec 0 \;\Leftrightarrow\; \vec v = \text{constant} \qquad \textbf{N2:}\ \ \sum\vec F = m\vec a \qquad \textbf{N3:}\ \ \vec F_{A\to B} = -\vec F_{B\to A} \]</div>
+<div class="formula" data-solver="bb-newton2">\[ \textbf{N1:}\ \ \sum\vec F = \vec 0 \;\Leftrightarrow\; \vec v = \text{constant} \qquad \textbf{N2:}\ \ \sum\vec F = m\vec a \qquad \textbf{N3:}\ \ \vec F_{A\to B} = -\vec F_{B\to A} \]</div>
 <p>The unit of force is the newton: from \(F = ma\), \(1\ \text{N} = 1\ \text{kg·m/s}^2\). Compare kg·m/s (momentum) and kg·m²/s² = J (energy); the exam offers these as wrong answers.</p>
 
 <h3 id="force-n1">Newton's first law and inertial frames</h3>
@@ -11,7 +11,7 @@
 
 <h3 id="force-n2">Newton's second law</h3>
 <p>\(\sum\vec F = m\vec a\): the cause (net force) gives the effect (acceleration), in the same direction. It is a vector equation, so it holds for each component separately:</p>
-<div class="formula">\[ \sum F_x = ma_x,\qquad \sum F_y = ma_y,\qquad \sum F_z = ma_z \]</div>
+<div class="formula" data-solver="bb-newton2 force-two">\[ \sum F_x = ma_x,\qquad \sum F_y = ma_y,\qquad \sum F_z = ma_z \]</div>
 <ul>
 <li>Only <strong>external</strong> forces on the body count. Forces between parts of the same body (internal forces) cancel in pairs by N3.</li>
 <li>This form needs constant mass (extended with momentum later) and an inertial frame.</li>
@@ -45,7 +45,7 @@
 <p><strong>Gravity</strong> (also called the weight) is \(\vec w = m\vec g\), \(g = 9.82\ \text{m/s}^2\) in Denmark. <strong>Normal force</strong> acts perpendicular to the contact surface. It is not always \(mg\): it adjusts to whatever keeps the body from moving into the surface. <strong>Tension</strong> in a massless string over a frictionless, massless pulley is the same everywhere along the string.</p>
 
 <h3 id="force-hooke">Hooke's law: the spring force</h3>
-<div class="formula">\[ F_\text{spring} = -k\,(x - x_0) \]</div>
+<div class="formula" data-solver="bb-hooke">\[ F_\text{spring} = -k\,(x - x_0) \]</div>
 <p>\(x_0\) is the natural length (equilibrium position), \(k\) the spring constant in N/m. The force always points along the spring, and its size is proportional to how far the spring is stretched or compressed from \(x_0\). The minus sign says it points back towards equilibrium: stretched springs pull, compressed springs push. The energy stored in the spring is \(\tfrac12k(x - x_0)^2\) (see the work and energy chapter).</p>
 
 <h3 id="force-components">Components and the net force</h3>
@@ -67,7 +67,7 @@
 
 <h3 id="force-incline">Inclined plane</h3>
 <p>On a slope at angle \(\theta\), tilt the axes: x along the slope, y perpendicular to it. Gravity splits into</p>
-<div class="formula">\[ \text{along the slope: } mg\sin\theta \qquad\text{perpendicular: } mg\cos\theta \]</div>
+<div class="formula" data-solver="bb-weight-slope">\[ \text{along the slope: } mg\sin\theta \qquad\text{perpendicular: } mg\cos\theta \]</div>
 <p>If the body does not lift off, \(a_y = 0\), so the normal force balances the perpendicular part: \(n = mg\cos\theta\). Since \(\cos\theta &lt; 1\), \(n &lt; mg\) on any slope (the lecture 6 quiz: a car held by a cable on a smooth ramp has \(n &lt; mg\); the cable, parallel to the ramp, does not change \(n\)). On a frictionless slope the acceleration is \(a = g\sin\theta\).</p>
 <figure><svg width="260" height="150" viewBox="0 0 260 150" xmlns="http://www.w3.org/2000/svg" font-family="sans-serif" font-size="11">
 <polygon points="20,135 230,135 20,30" fill="#eee" stroke="#555"/>
@@ -87,7 +87,7 @@
 
 <h3 id="force-elevator">Elevators and apparent weight</h3>
 <p>For a body of mass \(m\) in an elevator accelerating upwards with \(a\) (up positive), N2 gives \(n - mg = ma\), so a scale or rope holding it reads</p>
-<div class="formula">\[ n = m(g + a). \]</div>
+<div class="formula" data-solver="bb-apparent-weight">\[ n = m(g + a). \]</div>
 <p>The reading is larger than \(mg\) when the acceleration is upwards (speeding up on the way up, or braking on the way down) and smaller when it is downwards. The reading tells you the <em>acceleration</em>, not the direction of motion.</p>
 <div class="example"><p class="h">Example: 10 kg weight on a spring scale (lecture 5 quiz)</p>
 <p>The scale reads 127 N: \(a = 127/10 - 9.82 = 2.88\ \text{m/s}^2\) upwards. The elevator may be moving up and speeding up, or moving down and braking.</p>
@@ -99,12 +99,12 @@
 <h3 id="force-atwood">Bodies connected by strings</h3>
 <div class="example"><p class="h">Example: Atwood's machine (lecture 5)</p>
 <p>Masses \(m\) and \(M &gt; m\) hang on either side of a massless, frictionless pulley. The string makes the accelerations equal in size: \(M\) goes down, \(m\) up, with \(a\). N2 for each: \(Mg - T = Ma\) and \(T - mg = ma\). Adding eliminates \(T\):</p>
-<div class="formula">\[ a = \frac{M - m}{M + m}\,g \qquad T = \frac{2mM}{M + m}\,g \]</div>
+<div class="formula" data-solver="pulley-atwood">\[ a = \frac{M - m}{M + m}\,g \qquad T = \frac{2mM}{M + m}\,g \]</div>
 <p>Check: \(M = m\) gives \(a = 0\); \(m = 0\) gives free fall. With \(m = 1.0\) kg, \(M = 1.5\) kg: \(a = 0.2g = 1.96\ \text{m/s}^2\), \(T = 11.8\) N (between the two weights 9.8 N and 14.7 N, as it must be).</p>
 <p class="answer">a = 1.96 m/s², T = 11.8 N</p></div>
 <div class="example"><p class="h">Example: box pulled by a weight via pulleys (lecture 5)</p>
 <p>Box \(m_1\) on a frictionless table is tied to a string that runs over a fixed pulley, down around a movable pulley that carries \(m_2\), and up to a fixed hook. Constraint: if \(m_1\) moves \(d\), the loop around the movable pulley lengthens by \(d\), shared between two strands, so \(m_2\) drops \(d/2\): \(a_2 = a_1/2\). Forces: \(T = m_1a_1\) for the box; two strands hold \(m_2\): \(m_2g - 2T = m_2a_2\). Substituting gives</p>
-<div class="formula">\[ a_1 = \frac{2m_2g}{4m_1 + m_2}. \]</div>
+<div class="formula" data-solver="force-movable-pulley">\[ a_1 = \frac{2m_2g}{4m_1 + m_2}. \]</div>
 <p>With \(m_1 = m_2 = 1.0\) kg: \(a_1 = 2g/5 = 3.93\ \text{m/s}^2\) and \(a_2 = 1.96\ \text{m/s}^2\).</p>
 <p class="answer">a₁ = 2m₂g/(4m₁ + m₂)</p></div>
 <div class="example"><p class="h">Example: food bag hung between two trees (lecture 5, "bear protection")</p>
@@ -112,7 +112,7 @@
 <p class="answer">T = 262 N</p></div>
 <div class="example"><p class="h">Example: block on a slope pulling a hanging block (problem set ch. 6, P5)</p>
 <p>Block \(M\) on a slope at angle \(\theta\) is tied over a massless pulley at the top to a hanging block \(m\); \(M\) slides down the slope and \(m\) goes up. Along the string, positive in the direction of motion: \(Mg\sin\theta - \mu_kMg\cos\theta - T = Ma\) and \(T - mg = ma\). Add them:</p>
-<div class="formula">\[ a = \frac{M\sin\theta - \mu_kM\cos\theta - m}{M + m}\,g, \qquad T = m(g + a) \]</div>
+<div class="formula" data-solver="force-slope-hanging">\[ a = \frac{M\sin\theta - \mu_kM\cos\theta - m}{M + m}\,g, \qquad T = m(g + a) \]</div>
 <p>Smooth slope: put \(\mu_k = 0\). If the result for \(a\) comes out negative, the assumed direction was wrong: redo it with friction pointing the other way (and check that the blocks move at all, with \(\mu_s\)).</p>
 <p class="answer">a = g(M sin θ − μₖM cos θ − m)/(M + m)</p></div>
 <div class="example"><p class="h">Example: a vertical pull on two blocks (problem set ch. 5, P2)</p>
@@ -127,7 +127,7 @@
 
 <h2 id="force-friction">Friction</h2>
 <p>Friction (gnidning) acts along the contact surface and opposes sliding, or the tendency to slide. Two kinds:</p>
-<div class="formula">\[ \text{kinetic: } f_k = \mu_k\,n \qquad\qquad \text{static: } f_s \le \mu_s\,n \]</div>
+<div class="formula" data-solver="bb-friction">\[ \text{kinetic: } f_k = \mu_k\,n \qquad\qquad \text{static: } f_s \le \mu_s\,n \]</div>
 <ul>
 <li><strong>Kinetic</strong> (sliding, dynamisk/kinetisk) friction acts while the surfaces slide. Its size is \(\mu_kn\), directed against the sliding velocity.</li>
 <li><strong>Static</strong> friction acts while the surfaces do not slide. It takes <em>any value</em> from 0 up to \(\mu_sn\): only as much as needed to prevent sliding. It can point forwards relative to the motion of the body: when you walk or a car accelerates, static friction from the ground pushes you forwards.</li>
@@ -144,7 +144,7 @@
 <h3 id="force-friction-incline">When does a block start to slide on a slope?</h3>
 <div class="example"><p class="h">Example: block on a slope of increasing angle (lecture 6)</p>
 <p>At rest: along the slope \(f_s = mg\sin\theta\); perpendicular \(n = mg\cos\theta\). It starts to slide when \(f_s\) needs to exceed \(\mu_sn\): \(mg\sin\theta = \mu_smg\cos\theta\), so</p>
-<div class="formula">\[ \tan\theta_\text{max} = \mu_s. \]</div>
+<div class="formula" data-solver="force-slope-pull">\[ \tan\theta_\text{max} = \mu_s. \]</div>
 <p>The mass and \(g\) cancel. With \(\mu_s = 0.40\): \(\theta_\text{max} = 21.8°\). Measuring this angle is a simple way to determine \(\mu_s\).</p>
 <p class="answer">tan θ = μₛ</p></div>
 <div class="example"><p class="h">Example: skier at constant velocity (training exam 2025, Q8)</p>
@@ -158,22 +158,22 @@
 <h3 id="force-angle">Pulling at an angle; pushing sideways on a slope</h3>
 <p>A force at an angle does two things: one component drives the motion, the other changes the <b>normal force</b>, and with it the friction. Always find \(n\) from the perpendicular direction first; it is not \(mg\) any more.</p>
 <p><b>Pulled at \(\theta\) above the horizontal</b> on a floor with \(\mu_k\) (problem set ch. 5, P1 and ch. 6, P1). Vertically \(n + F\sin\theta - mg = 0\), horizontally \(F\cos\theta - \mu_kn = ma\):</p>
-<div class="formula">\[ n = mg - F\sin\theta, \qquad a = \frac{F(\cos\theta + \mu_k\sin\theta)}{m} - \mu_kg \]</div>
+<div class="formula" data-solver="force-floor">\[ n = mg - F\sin\theta, \qquad a = \frac{F(\cos\theta + \mu_k\sin\theta)}{m} - \mu_kg \]</div>
 <p>On a smooth floor (\(\mu_k = 0\)): \(a = F\cos\theta/m\). At constant velocity (\(a = 0\)) the pull needed is \(F = \dfrac{\mu_kmg}{\cos\theta + \mu_k\sin\theta}\). The denominator is largest, so the force smallest, when its derivative \(-\sin\theta + \mu_k\cos\theta\) is zero:</p>
-<div class="formula">\[ \tan\theta_\text{min} = \mu_k, \qquad F_\text{min} = \frac{\mu_kmg}{\sqrt{1 + \mu_k^2}} \]</div>
+<div class="formula" data-solver="force-floor">\[ \tan\theta_\text{min} = \mu_k, \qquad F_\text{min} = \frac{\mu_kmg}{\sqrt{1 + \mu_k^2}} \]</div>
 <p>Pulling a little upwards helps because it lifts some weight off the floor. E.g. \(m = 10\) kg, \(\mu_k = 0.30\): best angle 16.7°, \(F_\text{min} = 28.2\) N against 29.5 N for a horizontal pull.</p>
 <p><b>Pushed horizontally on a smooth slope</b> at angle \(\theta\) (problem set ch. 5, P5). Use axes along and perpendicular to the slope. The horizontal push has a component \(F\cos\theta\) up the slope and \(F\sin\theta\) into the slope:</p>
-<div class="formula">\[ a = \frac{F\cos\theta}{m} - g\sin\theta \ \text{(up the slope)}, \qquad n = mg\cos\theta + F\sin\theta \]</div>
+<div class="formula" data-solver="force-slope-horizontal">\[ a = \frac{F\cos\theta}{m} - g\sin\theta \ \text{(up the slope)}, \qquad n = mg\cos\theta + F\sin\theta \]</div>
 <div class="note"><p>A push into a surface increases \(n\); a pull away from it decreases \(n\). Writing \(n = mg\) or \(n = mg\cos\theta\) out of habit is the usual mistake in these tasks.</p></div>
 
 <h2 id="force-drag">Air resistance and terminal velocity</h2>
 <p>A body moving through air or water feels a drag force (luft-/vandmodstand) directed opposite to its velocity relative to the fluid. In general \(F_d = b\,v^n\), where \(b\) depends on the shape of the body and the fluid. Two cases:</p>
-<div class="formula">\[ \text{quadratic: } f = Dv^2,\ \ D = \tfrac12\rho_\text{air}C_DA \qquad\qquad \text{linear (Stokes): } F_s = 6\pi r\eta v \]</div>
+<div class="formula" data-solver="bb-drag force-drag-lin">\[ \text{quadratic: } f = Dv^2,\ \ D = \tfrac12\rho_\text{air}C_DA \qquad\qquad \text{linear (Stokes): } F_s = 6\pi r\eta v \]</div>
 <p><strong>Quadratic drag</strong> dominates for large, fast objects in air (people, cars, cyclists, balls). \(\rho\) is the air density (about 1.2 kg/m³), \(A\) the cross-section facing the flow, and \(C_D\) the drag coefficient, a pure number set by the shape (about 0.3 for a car, 0.5 for a sphere, close to 0.9 for a cyclist). <strong>Linear drag</strong>, Stokes' law, holds for small, slow objects in a viscous fluid: a sphere of radius \(r\) in a fluid of viscosity \(\eta\).</p>
 
 <h3 id="force-terminal">Terminal velocity</h3>
 <p>A falling body speeds up, so the drag grows until it equals the weight. Then the net force is zero, the acceleration is zero, and the speed stays constant: the <strong>terminal velocity</strong> (terminalhastighed). With quadratic drag, \(Dv_t^2 = mg\):</p>
-<div class="formula">\[ v_t = \sqrt{\frac{mg}{D}} \qquad(\text{linear drag: } v_t = mg/b). \]</div>
+<div class="formula" data-solver="bb-drag force-drag-lin">\[ v_t = \sqrt{\frac{mg}{D}} \qquad(\text{linear drag: } v_t = mg/b). \]</div>
 <div class="example"><p class="h">Example: skydiver (lecture 6)</p>
 <p>A 70 kg skydiver has drag \(f = Dv^2\) with \(D = 0.25\) kg/m. \(v_t = \sqrt{70\cdot9.82/0.25}\).</p>
 <p class="answer">v_t = 52 m/s (about 190 km/h)</p></div>
@@ -186,22 +186,22 @@
 
 <h2 id="force-circ">Dynamics of circular motion</h2>
 <p>A body in uniform circular motion accelerates towards the centre with \(a_c = v^2/r\) (<a href="#kin-centripetal">kinematics</a>). By N2 some real force, or combination of forces, must point towards the centre with size</p>
-<div class="formula">\[ \sum F_\text{radial} = m\frac{v^2}{r} = m\omega^2 r. \]</div>
+<div class="formula" data-solver="bb-centripetal">\[ \sum F_\text{radial} = m\frac{v^2}{r} = m\omega^2 r. \]</div>
 <p>This "centripetal force" is not a new kind of force: it is tension, gravity, friction or a normal force that happens to point inward. Never draw an extra \(mv^2/r\) arrow, and never an outward centrifugal force (that only appears in the rotating, non-inertial frame).</p>
 <div class="note"><p>A car moving at constant speed in a circle does <em>not</em> have constant velocity and is <em>not</em> without acceleration: it accelerates towards the centre. Its tangential acceleration is zero.</p></div>
 
 <h3 id="force-circ-kin">Circular motion in polar coordinates</h3>
 <p>Write the position as \(\vec r = (x, y) = (r\cos\theta, r\sin\theta)\), with \(r = \sqrt{x^2+y^2}\) and \(\theta = \tan^{-1}(y/x)\). The polar unit vectors are</p>
-<div class="formula">\[ \hat r = (\cos\theta, \sin\theta) \ \ (\text{outward}) \qquad \hat t = (-\sin\theta, \cos\theta) \ \ (\text{tangential}). \]</div>
+<div class="formula" data-solver="bb-rot-link">\[ \hat r = (\cos\theta, \sin\theta) \ \ (\text{outward}) \qquad \hat t = (-\sin\theta, \cos\theta) \ \ (\text{tangential}). \]</div>
 <p>For constant radius \(r\) with angular velocity \(\omega = d\theta/dt\) and angular acceleration \(\alpha = d\omega/dt\), differentiate:</p>
-<div class="formula">\[ \vec v = \frac{d\vec r}{dt} = r\omega\,\hat t \quad\Rightarrow\quad v = r\omega \]
+<div class="formula" data-solver="bb-rot-link">\[ \vec v = \frac{d\vec r}{dt} = r\omega\,\hat t \quad\Rightarrow\quad v = r\omega \]
 \[ \vec a = \frac{d\vec v}{dt} = r\alpha\,\hat t - r\omega^2\,\hat r \quad\Rightarrow\quad a_t = \frac{dv}{dt} = r\alpha,\qquad a_c = v\omega = r\omega^2 = \frac{v^2}{r} \]</div>
 <p>(The second line uses \(d\hat t/dt = -\omega\hat r\).) The velocity is purely tangential. The acceleration has a tangential part that changes the speed and a radial part, pointing inward (\(-\hat r\)), that changes the direction. <strong>At constant speed \(a_t = 0\)</strong> and only \(a_c\) remains. One revolution: \(v = 2\pi R/T\).</p>
 
 <h3 id="force-conical">The conical pendulum</h3>
 <div class="example"><p class="h">Example: find the period (lecture 6)</p>
 <p>A mass \(m\) on a string of length \(L\) moves in a horizontal circle; the string makes angle \(\beta\) with the vertical, so the radius is \(R = L\sin\beta\). Forces: tension \(T\) along the string and gravity. Vertically (no vertical acceleration): \(T\cos\beta = mg\). Horizontally (towards the centre): \(T\sin\beta = mv^2/R\). Divide: \(\tan\beta = v^2/(gR)\), so \(v = \sqrt{gL\sin\beta\tan\beta}\). The period \(T_p = 2\pi R/v\) simplifies to</p>
-<div class="formula">\[ T_p = 2\pi\sqrt{\frac{L\cos\beta}{g}}. \]</div>
+<div class="formula" data-solver="conical-springs">\[ T_p = 2\pi\sqrt{\frac{L\cos\beta}{g}}. \]</div>
 <p>With \(L = 1.0\) m and \(\beta = 30°\): \(T_p = 2\pi\sqrt{0.866/9.82} = 1.87\) s. It is independent of the mass, and approaches the ordinary pendulum period \(2\pi\sqrt{L/g}\) for small \(\beta\).</p>
 <p class="answer">T = 2π√(L cos β / g) = 1.87 s</p></div>
 <div class="example"><p class="h">Example: angle from speed and tension (exam May 2017, Q5)</p>
@@ -212,7 +212,7 @@
 <h3 id="force-rotor">The rotor: held up by friction</h3>
 <div class="example"><p class="h">Example: find v_min so the person stays on the wall (lecture 6)</p>
 <p>A person stands against the wall of a rotating cylinder of radius \(R\); the floor drops away. The wall's normal force \(N\) points to the centre and supplies the centripetal force: \(N = mv^2/R\). Static friction holds the person up: \(f_s = mg \le \mu_sN = \mu_smv^2/R\). So</p>
-<div class="formula">\[ v_\text{min} = \sqrt{\frac{gR}{\mu_s}}. \]</div>
+<div class="formula" data-solver="force-curves">\[ v_\text{min} = \sqrt{\frac{gR}{\mu_s}}. \]</div>
 <p>The mass cancels. With \(R = 2.5\) m and \(\mu_s = 0.40\): \(v_\text{min} = \sqrt{9.82\cdot2.5/0.40} = 7.8\) m/s.</p>
 <p class="answer">v_min = √(gR/μₛ) ≈ 7.8 m/s</p></div>
 

@@ -11,6 +11,7 @@ const ctx = vm.createContext({ DECKS: {}, FEATURES: {}, COMPENDIA: {}, CODELIBS:
 const run = file => vm.runInContext(readFileSync(join(root, file), 'utf8'), ctx, { filename: file });
 run('features/solver/formulas.js');   // FORMULAS and FormulaCards, for checking formula cards
 run('features/sheet/sheet.js');       // the spreadsheet formula engine, for checking workbooks
+run('features/diagrams/mechanics-engine.js'); // MECH, for solving the Mechanics builder's examples
 run('features/compendium/search.js'); // CMP_SEARCH, for checking the compendium search
 
 const errors = [];
@@ -75,6 +76,12 @@ function checkCompendium(at, f) {
   const C = ctx.COMPENDIA[f.compendium];
   if (!C) { errors.push(`${at}: compendium "${f.compendium}" is not set by any of its scripts`); return; }
   if (!existsSync(join(root, C.file))) errors.push(`${at}: ${C.file} not found`);
+  // The copy of the PDF the app's own viewer reads (compendium-pdf.js next to it) is the same PDF.
+  else {
+    const copy = join(root, C.file.replace(/\.pdf$/i, '-pdf.js'));
+    const sha = existsSync(copy) && (readFileSync(copy, 'utf8').match(/sha256 of the PDF: (\w+)/) || [])[1];
+    if (sha !== createHash('sha256').update(readFileSync(join(root, C.file))).digest('hex')) errors.push(`${at}: ${C.file.replace(/\.pdf$/i, '-pdf.js')} is missing or not the current PDF; run "npm run pdf-data" in compendium-src`);
+  }
   const DECK = f.deck && ctx.DECKS[f.deck];
   for (const [id, s] of Object.entries(C.cards)) {
     if (!C.sections[s] || !(C.sections[s][2] > 0)) errors.push(`${f.compendium}: card ${id} links to unknown section "${s}"`);
@@ -119,6 +126,14 @@ function checkDiagrams(at, f) {
   const D = ctx.DIAGRAMS[f.diagrams];
   if (!D) { errors.push(`${at}: diagram studio "${f.diagrams}" is not set by any of its scripts`); return; }
   for (const [id] of D.panes) if (!D.html.includes(`id="${id}"`)) errors.push(`${f.diagrams}: sketchpad ${id} is not in its html`);
+  // The Mechanics builder's examples still give their answers.
+  const MECH = D.mechanics && vm.runInContext('MECH', ctx);
+  for (const p of D.mechanics || []) {
+    const r = MECH.solve(p.scene), A = r.answer;
+    const text = String(A?.html).replace(/<\/span><span>/g, '/').replace(/<[^>]+>/g, '');
+    if (r.errors.length || r.warns.length || !A) errors.push(`${f.diagrams}: mechanics example "${p.name}": ${[...r.errors, ...r.warns].join(' ') || 'no answer'}`);
+    else if (typeof p.expect === 'number' ? !(Math.abs(A.x - p.expect) < 1e-3 * Math.abs(p.expect)) : text !== p.expect) errors.push(`${f.diagrams}: mechanics example "${p.name}" gives ${typeof p.expect === 'number' ? A.x : text}, not ${p.expect}`);
+  }
   const src = D.setup.toString();
   for (const [, names] of D.html.matchAll(/data-(?:act|change)="([^"]*)"/g))
     for (const n of names.split(/\s+/)) if (!src.includes(`function ${n}(`) || !new RegExp(`actions: \\{[^}]*\\b${n}\\b`).test(src)) errors.push(`${f.diagrams}: a button runs ${n}, which is not one of its actions`);
@@ -167,6 +182,25 @@ function checkSolver(at, f) {
   }
   if (f.formulas) checkFormulas(at, f, S, L, sec);
   checkGroups(at, f, S);
+  checkSolverLinks(at, f, S);
+}
+
+// The compendium's "Solver:" links (compendium-src/chapters next to the solver's data): every formula box in a theory
+// chapter (files 10-39) has data-solver, naming formula cards, hand-written calculators (data-card) or topics, or "none".
+function checkSolverLinks(at, f, S) {
+  const src = (f.scripts || []).find(s => s.endsWith('/solver.js'));
+  const dir = src && join(root, dirname(src), 'compendium-src', 'chapters');
+  if (!dir || !existsSync(dir)) return;
+  const FD = f.formulas && vm.runInContext('typeof FORMULAS != "undefined" ? FORMULAS : {}', ctx)[f.formulas];
+  const ok = new Set([...(FD?.cards || []).map(c => c.id), ...[...S.html.matchAll(/data-card="([^"]+)"/g)].map(m => m[1]),
+    ...[...S.html.matchAll(/<section class="module[^"]*" id="([\w-]+)"/g)].map(m => m[1])]);
+  for (const file of readdirSync(dir).filter(x => /^[123]\d.*\.html$/.test(x))) {
+    for (const m of readFileSync(join(dir, file), 'utf8').matchAll(/<div class="formula"(?: data-solver="([^"]*)")?>/g)) {
+      if (m[1] === undefined) { errors.push(`${at}: ${file}: a formula box has no data-solver (the Solver calculator for it, or "none")`); continue; }
+      if (m[1] === 'none') continue;
+      for (const id of m[1].split(/\s+/).filter(Boolean)) if (!ok.has(id)) errors.push(`${at}: ${file}: data-solver names "${id}", which is no calculator or topic in the solver`);
+    }
+  }
 }
 
 // Subcategories (S.groups, from solver-groups.js): known topics and cards, and every card of a topic in a group.

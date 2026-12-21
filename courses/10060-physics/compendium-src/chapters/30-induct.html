@@ -3,7 +3,7 @@
 
 <h2 id="induct-materials">Electromagnets and magnetic materials</h2>
 <p>Fill a solenoid with a material (a core, <i>kerne</i>). The atoms of the material have their own small magnetic moments (from the electrons' orbits and spins), and the field of the coil changes how they are oriented. The field inside becomes</p>
-<div class="formula">\[ B = (1+\chi)\,\mu_0\,n\,I = \mu\,n\,I, \qquad \mu = (1+\chi)\,\mu_0 \]</div>
+<div class="formula" data-solver="mag-coils b-fields">\[ B = (1+\chi)\,\mu_0\,n\,I = \mu\,n\,I, \qquad \mu = (1+\chi)\,\mu_0 \]</div>
 <p>\(\chi\) (chi) is the magnetic susceptibility (<i>susceptibilitet</i>) of the material, a pure number, and \(\mu\) is its permeability. Vacuum has \(\chi = 0\). Materials fall into three classes by how they respond to a field:</p>
 <table>
 <tr><th>Class</th><th>\(\chi\)</th><th>What the atomic moments do</th><th>Examples (χ)</th></tr>
@@ -22,15 +22,15 @@
 <h2 id="induct-faraday">Emf, magnetic flux and Faraday's law</h2>
 <h3 id="induct-emf">Electromotive force</h3>
 <p>The electromotive force (emf, <i>elektromotorisk kraft</i>) \(\varepsilon\) is the work a source (battery, generator, induction) does per unit charge to drive charge around a circuit:</p>
-<div class="formula">\[ \varepsilon = \frac{W}{q}, \qquad [\varepsilon] = \text{J/C} = \text{V} \]</div>
+<div class="formula" data-solver="induct-maxwell">\[ \varepsilon = \frac{W}{q}, \qquad [\varepsilon] = \text{J/C} = \text{V} \]</div>
 <p>Despite the name it is not a force: it is measured in <b>volts</b> (lecture 11 quiz). For a battery it is the voltage measured across it when the circuit is open, so no current flows (with a current, the internal resistance takes a little). A source that does 18 J of work on every 1.5 C has \(\varepsilon = 18/1.5 = 12\) V.</p>
 <h3 id="induct-flux">Magnetic flux</h3>
 <p>The magnetic flux (<i>magnetisk flux</i>) \(\Phi\) through a surface measures how many field lines pass through it:</p>
-<div class="formula">\[ \Phi = \int_S \vec B\cdot\hat n\,dA = \int_S B\cos\theta\,dA, \qquad \Phi = BA\cos\theta\ \ \text{(uniform field, flat area)}, \qquad [\Phi] = \text{T\,m}^2 = \text{Wb (weber)} \]</div>
+<div class="formula" data-solver="bb-faraday">\[ \Phi = \int_S \vec B\cdot\hat n\,dA = \int_S B\cos\theta\,dA, \qquad \Phi = BA\cos\theta\ \ \text{(uniform field, flat area)}, \qquad [\Phi] = \text{T\,m}^2 = \text{Wb (weber)} \]</div>
 <p>\(\hat n\) is the unit normal of the surface and \(\theta\) the angle between \(\vec B\) and \(\hat n\). The flux is largest (\(BA\)) when the field goes straight through the loop (\(\theta = 0\)), and zero when the field lies in the plane of the loop (\(\theta = 90°\)).</p>
 <h3 id="induct-faraday-law">Faraday's law</h3>
 <p>Faraday's law (<i>Faradays lov</i>): a <b>change</b> in the flux through a coil with \(N\) turns induces an emf</p>
-<div class="formula">\[ \varepsilon = -N\frac{d\Phi}{dt}, \qquad I = \frac{\varepsilon}{R} \]</div>
+<div class="formula" data-solver="bb-faraday">\[ \varepsilon = -N\frac{d\Phi}{dt}, \qquad I = \frac{\varepsilon}{R} \]</div>
 <ul>
 <li>Only the <b>rate of change</b> matters, not the flux itself. A huge constant field induces nothing; a small field that changes quickly can induce a large emf.</li>
 <li>Since \(\Phi = BA\cos\theta\), there are three ways to change the flux (lecture 12): change the field \(B\), change the area \(A\) (<a href="#induct-motional">motional emf</a>), or change the angle \(\theta\) (<a href="#induct-generator">rotating coil, the generator</a>).</li>
@@ -60,7 +60,7 @@
 <p>Recipe: write the flux as a function of time, \(\Phi(t) = B(t)A\cos\theta\), differentiate, and divide by the resistance. If the field comes from a current in another circuit (a big loop, a coil), first write \(B\) at the small loop in terms of that current, e.g. \(B = \mu_0I/(2R)\) at the centre of a loop of radius \(R\). The flux through the small loop is then proportional to the other current; the constant \(M = \Phi/I\) is called the mutual inductance (<i>gensidig induktans</i>).</p>
 <div class="example"><p class="h">Example: a field that switches on smoothly (problem set EM week 5, exercise 3)</p>
 <p>A ring (\(a = 20.0\) cm, \(R_0 = 10.0\) Ω) sits in a field out of the page that grows as \(B(t) = B_0(1 - e^{-t/t_0})\) for \(t \ge 0\). \(\Phi = \pi a^2B_0(1 - e^{-t/t_0})\), so</p>
-<div class="formula">\[ I(t) = \frac{1}{R_0}\frac{d\Phi}{dt} = \frac{\pi a^2B_0}{R_0t_0}\,e^{-t/t_0} \]</div>
+<div class="formula" data-solver="none">\[ I(t) = \frac{1}{R_0}\frac{d\Phi}{dt} = \frac{\pi a^2B_0}{R_0t_0}\,e^{-t/t_0} \]</div>
 <p>With \(B_0 = 0.1\) T and \(t_0 = 2.00\) ms: \(I(0) = \pi\cdot0.200^2\cdot0.1/(10.0\cdot0.002) = 0.628\) A, falling to 37 % after 2 ms. Direction: the outward flux grows, so the induced field points in: <b>clockwise</b>. A decreasing field would give counterclockwise.</p>
 <p class="answer">I(t) = 0.628 A · e^(−t/2.00 ms), clockwise</p></div>
 <div class="example long"><p class="h">Example: small ring at the centre of a loop with AC current (problem set EM week 5, exercise 4)</p>
@@ -106,7 +106,7 @@
 
 <h2 id="induct-motional">Changing the area: motional emf</h2>
 <p>A metal rod of length \(l\) slides with speed \(v\) on two rails connected through a resistor \(R\). The circuit is in a uniform field \(B\) perpendicular to its plane. With \(x\) the distance from the resistor to the rod, the area is \(A = xl\):</p>
-<div class="formula">\[ \Phi = BA = Blx, \qquad \varepsilon = \frac{d\Phi}{dt} = Bl\frac{dx}{dt} = Blv, \qquad I = \frac{\varepsilon}{R} = \frac{Blv}{R} \]</div>
+<div class="formula" data-solver="bb-motional induct-motional">\[ \Phi = BA = Blx, \qquad \varepsilon = \frac{d\Phi}{dt} = Bl\frac{dx}{dt} = Blv, \qquad I = \frac{\varepsilon}{R} = \frac{Blv}{R} \]</div>
 <figure><svg width="440" height="150" viewBox="0 0 440 150" xmlns="http://www.w3.org/2000/svg" font-family="sans-serif" font-size="11">
 <defs><marker id="inA" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0 0 L8 4 L0 8 Z" fill="context-stroke"/></marker></defs>
 <g fill="#888" font-size="12"><text x="60" y="35">×</text><text x="120" y="35">×</text><text x="180" y="35">×</text><text x="240" y="35">×</text><text x="300" y="35">×</text>
@@ -143,7 +143,7 @@
 
 <h2 id="induct-generator">Changing the angle: the generator</h2>
 <p>A generator turns a coil (\(N\) turns, area \(A\)) with constant angular velocity \(\omega\) in a uniform field \(B\). The angle between the coil's normal and the field is \(\theta = \omega t\), so the flux keeps changing even though \(B\) and \(A\) are constant:</p>
-<div class="formula">\[ N\Phi = NBA\cos\omega t \quad\Longrightarrow\quad \varepsilon = -N\frac{d\Phi}{dt} = NBA\omega\sin\omega t, \qquad \varepsilon_{\max} = NBA\omega, \qquad \omega = 2\pi f \]</div>
+<div class="formula" data-solver="bb-motional induct-generator">\[ N\Phi = NBA\cos\omega t \quad\Longrightarrow\quad \varepsilon = -N\frac{d\Phi}{dt} = NBA\omega\sin\omega t, \qquad \varepsilon_{\max} = NBA\omega, \qquad \omega = 2\pi f \]</div>
 <ul>
 <li>The emf is an alternating voltage (AC, <i>vekselspænding</i>), a sine with the same frequency as the rotation.</li>
 <li>It is largest when the flux is <b>zero</b> (plane of the coil parallel to \(\vec B\)), because there the flux changes fastest, and zero when the flux is largest. Same idea as in the <a href="#induct-lenz">B(t) graph</a>: emf follows the slope.</li>
@@ -158,7 +158,7 @@
 
 <h3 id="induct-generator-load">A generator with a load: current, braking torque and power</h3>
 <p>Connect the generator coil to a resistance \(R_0\) (and neglect self-induction and the coil's own resistance). Then the current follows the emf, and the current in the field gives a torque on the coil (<a href="#magforce-dipole">torque on a loop</a>, \(\tau = NIAB\sin\omega t\)) that <b>opposes</b> the rotation (Lenz):</p>
-<div class="formula">\[ I(t) = \frac{NBA\omega}{R_0}\sin\omega t, \qquad \tau(t) = \frac{(NBA)^2\omega}{R_0}\sin^2\omega t, \qquad P(t) = \tau\omega = \frac{\varepsilon^2}{R_0}, \qquad \bar P = \frac{(NBA\omega)^2}{2R_0} \]</div>
+<div class="formula" data-solver="induct-generator">\[ I(t) = \frac{NBA\omega}{R_0}\sin\omega t, \qquad \tau(t) = \frac{(NBA)^2\omega}{R_0}\sin^2\omega t, \qquad P(t) = \tau\omega = \frac{\varepsilon^2}{R_0}, \qquad \bar P = \frac{(NBA\omega)^2}{2R_0} \]</div>
 <ul>
 <li>The mechanical power the shaft must deliver, \(\tau\omega\), equals the electrical power in the load: energy conservation.</li>
 <li>The torque is not constant: it swings between 0 (coil plane perpendicular to \(\vec B\)) and twice its average. A wind turbine delivers a nearly constant torque, so a single coil would make the rotation jerky. Real generators use several coils shifted in angle (three-phase: \(\sin^2\) of three phases 120° apart add up to a constant), plus the inertia of the rotor.</li>
@@ -173,7 +173,7 @@
 <p>For an order-of-magnitude estimate, replace \(d\Phi/dt\) by the total change over the time it takes: \(|\varepsilon| \approx N\Delta\Phi/\Delta t\).</p>
 <div class="example long"><p class="h">Example: magnet passing a coil (problem set EM week 6, exercise 2)</p>
 <p>A coil (\(N = 1000\), diameter 1 cm) on the frame; a cylindrical NdFeB magnet (\(d_M = 1\) cm, \(h = 0.5\) cm, \(M = 1000\) kA/m) on the wheel passes it at \(v = 18\) km/h = 5 m/s, \(z = 2.5\) mm away. The given on-axis field of the magnet,</p>
-<div class="formula">\[ B(z) = \frac{\mu_0Mhd_M^2}{8\big[(d_M/2)^2 + (h/2 + z)^2\big]^{3/2}} = \frac{4\pi\cdot10^{-7}\cdot10^6\cdot0.005\cdot0.01^2}{8\,(2.5\cdot10^{-5} + 2.5\cdot10^{-5})^{3/2}} = 0.22\ \text{T} \]</div>
+<div class="formula" data-solver="none">\[ B(z) = \frac{\mu_0Mhd_M^2}{8\big[(d_M/2)^2 + (h/2 + z)^2\big]^{3/2}} = \frac{4\pi\cdot10^{-7}\cdot10^6\cdot0.005\cdot0.01^2}{8\,(2.5\cdot10^{-5} + 2.5\cdot10^{-5})^{3/2}} = 0.22\ \text{T} \]</div>
 <p>rises from 0 to this value while the magnet moves its own diameter, \(\Delta t = 0.01/5 = 2\) ms. Flux change \(N\Delta\Phi = 1000\cdot\pi\cdot0.005^2\cdot0.22 = 0.017\) Wb, so \(\varepsilon \approx 0.017/0.002 = 8.7\) V.</p>
 <p>b) Two diodes in series need 2·2.5 V = 5 V at 20 mA. The coil's resistance may use the rest: \(R \le (8.7 - 5)/0.020 = 186\) Ω. Wire length \(N\pi d_S = 31\) m of copper: \(A \ge \rho L/R = 1.68\cdot10^{-8}\cdot31.4/186 = 2.8\cdot10^{-9}\ \text{m}^2\), so \(d \ge 0.06\) mm.</p>
 <p class="answer">ε ≈ 9 V; wire diameter at least about 0.06 mm</p></div>
@@ -181,7 +181,7 @@
 
 <h2 id="induct-motors">Electric motors</h2>
 <p>To make something rotate you need a torque. A magnetic dipole in a field feels (see <a href="#magforce-dipole">current loops</a>)</p>
-<div class="formula">\[ \vec\tau = \vec\mu\times\vec B, \qquad \tau = \mu B\sin\phi, \qquad \vec\mu = NIA\,\hat n \]</div>
+<div class="formula" data-solver="bb-dipole">\[ \vec\tau = \vec\mu\times\vec B, \qquad \tau = \mu B\sin\phi, \qquad \vec\mu = NIA\,\hat n \]</div>
 <p>The dipole moment can come from a magnetised (ferromagnetic) material, like a compass needle, or from a current loop. The torque turns \(\vec\mu\) towards \(\vec B\). The lecture shows three types of motor (<i>elektromotor</i>).</p>
 <h3 id="induct-oersted">1. The Ørsted motor (and the stepper motor)</h3>
 <p>Ørsted's (unplanned) experiment in 1820: a compass needle lay parallel to a wire, both along the horizontal component of the Earth's field. When he switched on the current, the wire's field (circles around the wire) was perpendicular to the needle, and the torque \(\vec\mu\times\vec B\) turned the needle. This discovered electromagnetism and was the first "current to motion" device. By switching currents in wires around a needle, the needle can be stepped round. A <b>stepper motor</b> uses the same idea with permanent magnets in the rotor and electromagnets in the stator. Its advantage is precise positioning (industrial robots, printers).</p>
@@ -209,17 +209,17 @@
 
 <h2 id="induct-maxwell">The induced electric field and Maxwell's equations</h2>
 <p>In electrostatics the electric field is conservative: \(\vec E = -\nabla V\), and the work around any closed loop is zero, \(\oint\vec E\cdot d\vec l = 0\). That only holds when nothing changes (\(d\vec B/dt = 0\)). An emf is the work per charge around the loop, \(\varepsilon = \oint\vec E\cdot d\vec l\), so Faraday's law says</p>
-<div class="formula">\[ \oint_{\text{loop}}\vec E\cdot d\vec l = -\frac{d\Phi}{dt} \]</div>
+<div class="formula" data-solver="induct-maxwell">\[ \oint_{\text{loop}}\vec E\cdot d\vec l = -\frac{d\Phi}{dt} \]</div>
 <p>A changing magnetic field creates an electric field whose field lines are closed loops around the changing flux. This <b>induced electric field</b> (<i>induceret elektrisk felt</i>) is <b>not conservative</b>: a charge taken once around gains energy, so it cannot be described by a potential \(V\). It exists even without a wire; the wire only lets the charges in it follow the field and form a current.</p>
 <p>For a circular region with symmetric \(B\), the induced field is tangent to circles and has the same size all the way round a circle of radius \(r\), so \(\oint\vec E\cdot d\vec l = E\cdot2\pi r\) and</p>
-<div class="formula">\[ E = \frac{|\varepsilon|}{2\pi r} = \frac{1}{2\pi r}\left|\frac{d\Phi}{dt}\right| \]</div>
+<div class="formula" data-solver="induct-maxwell">\[ E = \frac{|\varepsilon|}{2\pi r} = \frac{1}{2\pi r}\left|\frac{d\Phi}{dt}\right| \]</div>
 <div class="example"><p class="h">Example: induced E field in the decaying-field coil (lecture 12, OpenStax Example 13.2 continued)</p>
 <p>For the coil above (\(r = 0.50\) m, \(\varepsilon = 5.9\), 4.6 and 0.040 V at the three times):</p>
 <p>\(E = \dfrac{\varepsilon}{2\pi r}\): \(\dfrac{5.9}{2\pi\cdot0.50} = 1.9\) V/m, \(\dfrac{4.6}{\pi} = 1.5\) V/m, \(\dfrac{0.040}{\pi} = 0.013\) V/m. It circulates counterclockwise, the same way as the current.</p>
 <p class="answer">E = 1.9 V/m, 1.5 V/m, 0.013 V/m</p></div>
 <h3 id="induct-maxwell-eq">Maxwell's equations</h3>
 <p>Everything in electromagnetism (and more) is contained in the Lorentz force \(\vec F = q(\vec E + \vec v\times\vec B)\) and four equations:</p>
-<div class="formula">\[ \nabla\cdot\vec E = \frac{\rho}{\epsilon_0}, \qquad \nabla\cdot\vec B = 0, \qquad \nabla\times\vec E = -\frac{\partial\vec B}{\partial t}, \qquad \nabla\times\vec B = \mu_0\left(\vec J + \epsilon_0\frac{\partial\vec E}{\partial t}\right) \]</div>
+<div class="formula" data-solver="none">\[ \nabla\cdot\vec E = \frac{\rho}{\epsilon_0}, \qquad \nabla\cdot\vec B = 0, \qquad \nabla\times\vec E = -\frac{\partial\vec B}{\partial t}, \qquad \nabla\times\vec B = \mu_0\left(\vec J + \epsilon_0\frac{\partial\vec E}{\partial t}\right) \]</div>
 <table>
 <tr><th>Equation</th><th>Says in words</th></tr>
 <tr><td>Gauss's law</td><td>electric field lines start and end on charges</td></tr>
@@ -228,7 +228,7 @@
 <tr><td>Ampère–Maxwell law</td><td>currents (Biot–Savart) <b>and</b> a changing \(\vec E\) create a circulating \(\vec B\)</td></tr>
 </table>
 <p>The last two together allow fields that keep creating each other with no charges or currents at all: <b>electromagnetic waves</b> in vacuum, with the speed</p>
-<div class="formula">\[ c = \frac{1}{\sqrt{\epsilon_0\mu_0}} = \frac{1}{\sqrt{8.854\cdot10^{-12}\cdot4\pi\cdot10^{-7}}} = 3.00\cdot10^8\ \text{m/s} \]</div>
+<div class="formula" data-solver="mod-overview">\[ c = \frac{1}{\sqrt{\epsilon_0\mu_0}} = \frac{1}{\sqrt{8.854\cdot10^{-12}\cdot4\pi\cdot10^{-7}}} = 3.00\cdot10^8\ \text{m/s} \]</div>
 <p>This is the speed of light: light is an electromagnetic wave. Because \(c\) comes out as a fixed number with no reference to any observer, Maxwell's equations contain a paradox for classical mechanics, which led to the special theory of relativity.</p>
 
 <h2 id="induct-summary">Summary</h2>

@@ -19,12 +19,28 @@ mkdirSync(out, { recursive: true });
 // from the solver's data and the Python code's `[compendium: ...]` tags). Shown as a line under the heading.
 const scripts = join(root, '../../../scripts');
 const { bundle, codeLinks } = await import(pathToFileURL(join(scripts, 'build-code.mjs')).href);
-const { solverLinks } = await import(pathToFileURL(join(scripts, 'solver-links.mjs')).href);
+const { solverLinks, solverTargets } = await import(pathToFileURL(join(scripts, 'solver-links.mjs')).href);
 const { links: solver } = solverLinks([join(root, '../solver.js'), join(root, '../formulas.js')], '10060', '10060', codeLinks(bundle(join(root, '..', 'code'))));
 const codeRef = id => {
   const ls = solver[id]; if (!ls) return '';
   const e = s => s.replace(/&/g, '&amp;').replace(/</g, '&lt;');
   return `<p class="coderef">${id.startsWith('ex-') ? 'In the Solver' : 'Solver'}: ${ls.map(l => `<span class="file">${e(l)}</span>`).join('; ')}</p>`;
+};
+
+// After each formula box, links to the Solver's calculators for it: <div class="formula" data-solver="bb-const-acc suvat">
+// names formula cards (formulas.js, formulas-basics.js), hand-written calculators (data-card keys in solver.js) or topics
+// (mod-...); data-solver="none" marks a box with nothing to calculate. The links are written as https://solver.invalid/<target>
+// and made relative to the PDF after printing (relink.py), so they open the app next to it: ../../index.html#10060/solver/<target>.
+const targets = solverTargets([join(root, '../solver.js'), join(root, '../formulas.js'), join(root, '../formulas-basics.js')], '10060', '10060');
+const SOLVER_URL = 'https://solver.invalid/', APP_URL = '../../index.html#10060/solver/';
+const solverRef = (ids, f) => {
+  if (ids === 'none') return '';
+  const e = s => s.replace(/&/g, '&amp;').replace(/</g, '&lt;');
+  const ls = ids.split(/\s+/).filter(Boolean).map(id => {
+    if (!targets[id]) { errors.push(`${f}: data-solver names "${id}", which is no solver calculator or topic`); return ''; }
+    return `<a href="${SOLVER_URL}${encodeURIComponent(id)}">${e(targets[id].label)}</a>`;
+  });
+  return ls.length ? `<p class="solver-link"><span>Solver:</span> ${ls.join('<span class="sep"> · </span>')}</p>` : '';
 };
 
 const files = readdirSync(join(root, 'chapters')).filter(f => /^\d\d.*\.html$/.test(f) && (!only || only.includes(f.slice(0, 2)))).sort();
@@ -42,6 +58,11 @@ const PARTS = { '10': 'Spring semester: mechanics', '20': 'Fall semester: thermo
 let body = '', toc = [], ids = new Set(), ch = 0;
 for (const f of files) {
   let html = readFileSync(join(root, 'chapters', f), 'utf8');
+  html = html.replace(/<div class="formula"( data-solver="([^"]*)")?>([\s\S]*?)<\/div>/g, (all, _, ids, inner) => {
+    if (inner.includes('<div')) { errors.push(`${f}: a formula box has a <div> inside it`); return all; }
+    if (ids === undefined) return /^[123]\d/.test(f) ? (errors.push(`${f}: a formula box has no data-solver (the Solver calculator for it, or "none")`), all) : all;
+    return `<div class="formula">${inner}${solverRef(ids, f)}</div>`;
+  });
   html = html.replace(/\\\[([\s\S]+?)\\\]/g, (_, m) => tex(m, true, f)).replace(/\\\(([\s\S]+?)\\\)/g, (_, m) => tex(m, false, f));
   const part = PARTS[f.slice(0, 2)];
   if (part) body += `<div class="part">${part}</div>`;
@@ -91,9 +112,9 @@ const browser = await puppeteer.launch({ executablePath: process.env.CHROME || '
 async function print(pages) {
   writeFileSync(join(out, 'compendium.html'), page(pages));
   const tab = await browser.newPage();
-  await tab.goto(pathToFileURL(join(out, 'compendium.html')).href, { waitUntil: 'networkidle0' });
+  await tab.goto(pathToFileURL(join(out, 'compendium.html')).href, { waitUntil: 'networkidle0', timeout: 0 });
   await tab.evaluate(() => document.fonts.ready);
-  await tab.pdf({ path: join(out, 'compendium.pdf'), format: 'A4', printBackground: true, displayHeaderFooter: true, preferCSSPageSize: true,
+  await tab.pdf({ path: join(out, 'compendium.pdf'), format: 'A4', printBackground: true, displayHeaderFooter: true, preferCSSPageSize: true, timeout: 0,
     headerTemplate: '<span></span>',
     footerTemplate: '<div style="width:100%;text-align:center;font-family:Inter,sans-serif;font-size:7.5pt;color:#555"><span class="pageNumber"></span> / <span class="totalPages"></span></div>' });
   await tab.close();
@@ -105,9 +126,11 @@ let pages = await print({});
 pages = await print(pages);
 const again = await print(pages);
 await browser.close();
+// The Solver links: from the placeholder address to the app, relative to where the PDF is served (courses/10060-physics/).
+const relinked = execFileSync(process.env.PYTHON || 'python3', ['-I', join(root, 'relink.py'), join(out, 'compendium.pdf'), SOLVER_URL, APP_URL], { encoding: 'utf8' }).trim();
 const missing = toc.filter(t => !again[t.id]).map(t => t.id);
 if (missing.length) console.error('No page found for: ' + missing.join(', '));
 const sections = Object.fromEntries(toc.map(t => [t.id, { n: t.num, t: t.title, p: again[t.id] }]));
 writeFileSync(join(out, 'sections.json'), JSON.stringify(sections, null, 1));
 const total = execFileSync('pdfinfo', [join(out, 'compendium.pdf')], { encoding: 'utf8' }).match(/Pages:\s+(\d+)/)[1];
-console.log(`OK: ${ch} chapters, ${toc.length} headings, ${total} pages`);
+console.log(`OK: ${ch} chapters, ${toc.length} headings, ${total} pages, ${relinked} links to the Solver`);

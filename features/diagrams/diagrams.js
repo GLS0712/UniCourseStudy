@@ -30,7 +30,7 @@ FEATURES.diagrams = {
     const root = el.querySelector('.dg'), probe = root.querySelector('.dg-probe');
 
     // Canvas colours: the CSS colours of .dg, worked out for the current light or dark mode.
-    const COLORS = { bg: '--dg-canvas', grid: '--dg-grid', axis: '--dg-axis', ink: '--ink', accent: '--dg-accent', ok: '--dg-ok', warn: '--dg-warn', err: '--dg-err' };
+    const COLORS = { bg: '--dg-canvas', grid: '--dg-grid', axis: '--dg-axis', ink: '--ink', fill: '--dg-fill', accent: '--dg-accent', ok: '--dg-ok', warn: '--dg-warn', err: '--dg-err' };
     const colors = () => {
       const out = {};
       for (const [k, v] of Object.entries(COLORS)) { probe.style.color = `var(${v})`; out[k] = getComputedStyle(probe).color; }

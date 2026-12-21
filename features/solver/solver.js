@@ -12,6 +12,8 @@
 //               each in its topic, with buttons for its compendium sections and its Python functions.
 //   pyodide     Optional: where Python is loaded from (see features/code/code.js).
 // The address #<course>/<tab>/code opens the code view, and #<course>/<tab>/<file>:<line> opens it at that line.
+// #<course>/<tab>/<calculator> opens the solver at a calculator (a formula card's id or a card's data-card key) or a
+// topic (mod-...): the compendium's "Solver:" links under its formula boxes go there.
 // The ± Uncertainties switch in the bar shows a σ box next to the inputs (class unc-on on the solver), and the
 // results then carry their propagated uncertainty. The formula cards do this themselves (features/solver/formulas.js);
 // the course's own cards are told with SOLVERS[...].uncertainty(on). The choice is remembered.
@@ -269,7 +271,11 @@ FEATURES.solver = {
       if (file || (code && deepCode)) el.scrollIntoView({ block: 'start' });
     }
     el.querySelector('.sv-seg')?.addEventListener('click', e => { const b = e.target.closest('button[data-v]'); if (b) view(b.dataset.v); });
-    view(deepCode ? 'code' : saved.view || 'solver');
+    // A calculator or topic named in the address (a link from the compendium): open the solver there.
+    const target = !deepCode && deep ? solverEl.querySelector(`#fc-${CSS.escape(deep)}, .card[data-card="${CSS.escape(deep)}"], .module#${CSS.escape(deep)}`) : null;
+    view(deepCode ? 'code' : target ? 'solver' : saved.view || 'solver');
+    if (target?.classList.contains('module')) { openTopic(target.id); el.scrollIntoView({ block: 'start' }); }
+    else if (target) reveal(target);
 
     return () => {
       try { stopSolver?.(); } catch {}
