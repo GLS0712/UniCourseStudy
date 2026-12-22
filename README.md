@@ -58,6 +58,14 @@ Physics has a **Question guide** tab for questions you haven't seen before. Type
 - The question types are `courses/10060-physics/guide-mechanics.js` and `guide-fields.js`; the shared lists (words, units, situations) are `guide.js` beside them, and its top comment explains every field. The page is `features/guide/`.
 - The type is found by matching words, not by an AI, so it can be wrong: the page shows which words it used. To improve it, add a `cue` to the type and the question to `scripts/guide-cases.json`. `npm run check` tests those questions and all links.
 
+## NumPy & SymPy guide
+
+Physics has a **NumPy & SymPy** tab for looking up how to do something in Python. It has 121 entries: recipes sorted by what a question asks for (an exponent from data, an area, two equations, an uncertainty, ...), the NumPy and SymPy functions that physics questions need, the SciPy, matplotlib and uncertainties functions used with them, and common error messages with the fix. Each entry has an example you can copy and run by itself, and what it prints.
+
+- **Search** (press `/`) takes a function name, a word in English or Danish, or a pasted error message. **Show everything on one page** is for Ctrl+F or printing.
+- The outputs are saved in the page, so it works without Python and without internet. The address `#10060/python/np-std` opens one entry.
+- The entries are the `.py` files in `courses/10060-physics/pyguide/`; the format is at the top of `scripts/build-pyguide.py`. After editing, run `npm run build-pyguide` (needs numpy, scipy, sympy, matplotlib, uncertainties and pandas). It runs every example and stops if one fails or no longer gives the expected result. `npm run check` tells you when you forgot, and checks the links.
+
 ## Exam calculator
 
 Physics has an **Exam calculator** tab with the Excel workbook `courses/10060-physics/10060_Fysik_Eksamensberegner.xlsx`: seven sheets (overview & constants, units & uncertainty, kinematics & dynamics, energy/momentum/rotation, thermodynamics & gases, gravitation, electromagnetism).
@@ -110,11 +118,12 @@ style.css               Shared look (colours, buttons, header, menu, tabs)
 app/app.js              Loads the chosen course and starts its study tools
 courses/courses.js      The list of courses and which tools each one has
 courses/<course>/       A course's own data: flashcard decks, images, ...
-features/<tool>/        One study tool: its .js and .css (flashcards, compendium, code, solver, sheet, diagrams, guide)
+features/<tool>/        One study tool: its .js and .css (flashcards, compendium, code, solver, sheet, diagrams, guide, pyguide)
 scripts/check.mjs       Checks courses and decks for mistakes (npm run check)
 scripts/guide-cases.json  Example questions the Question guide must recognise (used by npm run check)
 scripts/build-code.mjs  Bundles a course's .py files for the code view (npm run build-code)
 scripts/solver-links.mjs  Where each compendium section is in the Solver (for the compendium PDF)
+scripts/build-pyguide.py  Runs the examples of the NumPy & SymPy guide and saves them for the page (npm run build-pyguide)
 scripts/build-sheet.py  Copies an Excel workbook into the app's Spreadsheet tool (npm run build-sheet)
 ```
 

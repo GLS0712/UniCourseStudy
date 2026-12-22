@@ -6,7 +6,7 @@
 // color     Optional page colour for this course: [light mode, dark mode].
 // features  The study tools this course has, in tab order. Each one:
 //             type     Which tool, from the features/ folder: "flashcards", "compendium", "solver", "code",
-//                      "sheet", "diagrams" or "guide".
+//                      "sheet", "diagrams", "guide" or "pyguide".
 //             label    Optional tab name. Defaults to the tool's own name.
 //             scripts  Data files to load before the tool starts.
 //             ...      Any other settings the tool reads (see that tool's section in README.md).
@@ -76,6 +76,17 @@ const COURSES = [
         compendium: '10060',
         // The code view keeps the saved console and file of the old Code tab.
         codeStorageKey: 'ucs:10060:code',
+      },
+      {
+        // NumPy and SymPy guide: recipes, functions and error messages, each with an example and its output.
+        // code.js and compendium.js are here for the links.
+        type: 'pyguide',
+        id: 'python',
+        label: 'NumPy & SymPy',
+        scripts: ['courses/10060-physics/pyguide.js', 'courses/10060-physics/code.js', 'courses/10060-physics/compendium.js'],
+        guide: '10060',
+        library: '10060',
+        compendium: '10060',
       },
       {
         // The exam calculator workbook (10060_Fysik_Eksamensberegner.xlsx), in the page and as the Excel file.

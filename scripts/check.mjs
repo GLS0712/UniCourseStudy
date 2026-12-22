@@ -16,10 +16,11 @@ run('features/diagrams/mechanics-engine.js'); // MECH, for solving the Mechanics
 run('features/diagrams/graph-engine.js'); // GRAPH, for the Graph builder's examples
 run('features/diagrams/figures-engine.js'); // FIG, for the figure sketchpads' examples
 run('features/guide/guide.js');       // QuestionGuide, for the question guide's examples
+run('features/pyguide/pyguide.js');   // PyGuideSearch, for checking the Python guide's search
 run('features/compendium/search.js'); // CMP_SEARCH, for checking the compendium search
 
 const errors = [];
-const known = ['flashcards', 'compendium', 'code', 'solver', 'sheet', 'diagrams', 'guide'];
+const known = ['flashcards', 'compendium', 'code', 'solver', 'sheet', 'diagrams', 'guide', 'pyguide'];
 run('courses/courses.js');
 const COURSES = vm.runInContext('COURSES', ctx);
 const loaded = new Set();   // a script is loaded once, as in the page
@@ -45,6 +46,7 @@ for (const c of COURSES) {
     if (f.type === 'sheet') checkSheet(at, f);
     if (f.type === 'diagrams') checkDiagrams(at, f);
     if (f.type === 'guide') checkGuide(at, f);
+    if (f.type === 'pyguide') checkPyGuide(at, f, c);
   }
 }
 
@@ -321,6 +323,37 @@ function checkPick(w, list) {
   if (!Array.isArray(list?.items) || !list.items.length) { errors.push(`${w}: no such list, or it has no items`); return; }
   for (const [x, text] of list.items) if (!Number.isFinite(x) || !text) errors.push(`${w}: every item needs a number and a text`);
   if (new Set(list.items.map(([x]) => x)).size !== list.items.length) errors.push(`${w}: two items have the same number`);
+}
+
+// Python guide: built from the current .py files, ids of their own, links that lead somewhere, and a search that finds
+// each entry by its title.
+function checkPyGuide(at, f, course) {
+  const G = vm.runInContext('PYGUIDES', ctx)[f.guide];
+  if (!G) { errors.push(`${at}: Python guide "${f.guide}" is not set by any of its scripts`); return; }
+  const dir = join(root, f.scripts.find(s => s.endsWith('pyguide.js')).replace(/\.js$/, ''));
+  const onDisk = readdirSync(dir).filter(n => n.endsWith('.py'));
+  for (const n of new Set([...onDisk, ...Object.keys(G.files)])) {
+    const sha = onDisk.includes(n) && createHash('sha256').update(readFileSync(join(dir, n), 'utf8').replace(/\r\n/g, '\n')).digest('hex');
+    if (sha !== G.files[n]) errors.push(`${at}: pyguide/${n} changed since the last build. Run npm run build-pyguide.`);
+  }
+  const all = G.groups.flatMap(g => g.items), ids = all.map(e => e.id);
+  const C = ctx.COMPENDIA[f.compendium], L = ctx.CODELIBS[f.library];
+  const find = vm.runInContext('PyGuideSearch', ctx).index(all);
+  for (const e of all) {
+    const w = `Python guide entry ${e.id || e.title}`;
+    if (!/^[\w-]+$/.test(e.id || '') || ids.indexOf(e.id) !== ids.lastIndexOf(e.id)) errors.push(`${w}: needs an id of its own`);
+    if (!e.for) errors.push(`${w}: needs "for"`);
+    for (const s of (e.see || '').split(' ').filter(Boolean)) {
+      const [kind, a, b] = s.split(':');
+      const ok = kind === 'cmp' ? C?.sections[a] : kind === 'code' ? L?.files.some(x => x.name === a && (!b || x.source.includes(`\ndef ${b}(`))) : ids.includes(s);
+      if (!ok) errors.push(`${w}: links to "${s}", which isn't there`);
+    }
+    for (const s of e.link) {
+      const [tab, id] = s.split(' ')[0].split('/'), to = course.features.find(x => (x.id || x.type) === tab);
+      if (!to || (to.type === 'solver' && id && !ctx.SOLVERS[to.solver]?.html.includes(`data-card="${id}"`))) errors.push(`${w}: links to "${s}", which isn't there`);
+    }
+    if (!find(e.title).slice(0, 3).includes(e)) errors.push(`${w}: searching for its title doesn't find it`);
+  }
 }
 
 // Question guide: every type has a group and theory, its links and patterns work, and the example questions find their type.
