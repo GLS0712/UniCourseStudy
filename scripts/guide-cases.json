@@ -81,6 +81,9 @@
     ["En cyklist på 80 kg ruller op ad en bakke i medvind. Farten falder fra 40 km/h til 25 km/h, og bakken er 4,0 m høj. Hvilket arbejde har vinden udført?", "energy-loss"],
     ["Two identical containers hold 3 mol He and 6 mol N₂ at the same temperature. Which gas has the largest v_rms, pressure and internal energy?", "molecules"],
     ["A square loop of 5.0 cm lies in a field that grows by 0.80 T/s. Its resistance is 20 mΩ. What is the size of the induced current?", "faraday"],
-    ["Four long straight wires form a square. Three of the currents are known. What must the fourth one be for the magnetic field to be zero in the middle?", "wire-field"]
+    ["Four long straight wires form a square. Three of the currents are known. What must the fourth one be for the magnetic field to be zero in the middle?", "wire-field"],
+    ["The swing time P of a rod was measured for different values of q. q = np.array([0.8, 1.6, 2.4]) P = np.array([3.1, 2.2, 1.8]) P is proportional to q^β. What is β?", "power-law"],
+    ["A spring was stretched with different forces. x = np.array([0.01, 0.02, 0.04]) F = np.array([0.5, 1.0, 2.0]) What is the spring constant?", "power-law"],
+    ["Trykket i en gas blev målt ved forskellige rumfang. V = np.array([1.0, 2.0, 3.0]) p = np.array([3.0, 1.5, 1.0]) Find eksponenten.", "power-law"]
   ]
 }

@@ -363,6 +363,15 @@ A = ?, 2%</textarea>
         <div class="out-box" id="errOut"></div>
       </div>
 
+      <!-- Data arrays: filled in by features/solver/arrays.js, with the settings in arrays.js here -->
+      <div class="card" data-card="curve-fit" style="margin-top:16px">
+        <div class="card-head">
+          <h2 class="card-title">Data arrays: exponent, slope, constant, or a value for every row</h2>
+          <span class="card-sub">For questions with np.array, a table or an Excel column of measurements</span>
+        </div>
+        <div data-arrays></div>
+      </div>
+
       <!-- NEW: Multi-Instrument Reading & Uncertainty Comparator (Dec 2025 Q5!) -->
       <div class="grid-2" style="margin-top:16px">
         <div class="card" data-card="instruments">
@@ -386,21 +395,6 @@ C: 1.05, 2.2, 0.40, 1.25, 0.60, 0.50, 1.7</textarea>
           <div class="out-box" id="multiInstOut"></div>
         </div>
 
-        <!-- NEW: Power-Law & Linear Regression Curve Fitter (June 2025 Q3!) -->
-        <div class="card" data-card="curve-fit">
-          <div class="card-head">
-            <h2 class="card-title">Power-Law (y = A·xᵖ) &amp; Linear (y = m·x + b) Data Fitter</h2>
-            <span class="card-sub">Finds scaling exponent p via log-log regression — Solves June 2025 Q3!</span>
-          </div>
-          <div class="form-grid">
-            <div class="field"><label>x values (comma/space sep)</label><input id="fitX" type="text" value="1, 2, 4, 8, 16" /></div>
-            <div class="field"><label>y values (comma/space sep)</label><input id="fitY" type="text" value="2.0, 2.83, 4.0, 5.66, 8.0" /></div>
-          </div>
-          <div class="btn-row">
-            <button class="btn btn-primary" onclick="calcCurveFit()">Fit Linear &amp; Power Law</button>
-          </div>
-          <div class="out-box" id="fitOut"></div>
-        </div>
       </div>
 
       <div class="grid-2" style="margin-top:16px">
@@ -2885,35 +2879,6 @@ function preset2025Q5() {
   calcMultiInst();
 }
 
-function linReg(xs, ys) {
-  const n = xs.length;
-  const mx = xs.reduce((a, b) => a + b, 0) / n, my = ys.reduce((a, b) => a + b, 0) / n;
-  let numS = 0, denX = 0, denY = 0;
-  for (let i = 0; i < n; i++) {
-    numS += (xs[i] - mx) * (ys[i] - my);
-    denX += (xs[i] - mx) ** 2;
-    denY += (ys[i] - my) ** 2;
-  }
-  const m = numS / denX, b = my - m * mx;
-  const r2 = denY > 0 ? (numS * numS) / (denX * denY) : 1;
-  return { m, b, r2 };
-}
-function calcCurveFit() {
-  const xs = $('fitX').value.trim().split(/[\s,;]+/).filter(Boolean).map(Number).filter(isNum);
-  const ys = $('fitY').value.trim().split(/[\s,;]+/).filter(Boolean).map(Number).filter(isNum);
-  if (xs.length < 2 || xs.length !== ys.length) { setOut('fitOut', 'x and y must have the same length (≥ 2).', 'err'); return; }
-  const lin = linReg(xs, ys);
-  const items = [
-    ['Linear Fit y = m·x + b', `y = ${fmt(lin.m, 4)}·x + ${fmt(lin.b, 4)} (R²=${fmt(lin.r2, 4)})`]
-  ];
-  if (xs.every(v => v > 0) && ys.every(v => v > 0)) {
-    const pwr = linReg(xs.map(Math.log), ys.map(Math.log));
-    const A = Math.exp(pwr.b);
-    items.unshift(['Power Law y = A · xᵖ', `A = ${fmt(A, 4)},  p = ${fmt(pwr.m, 4)}  (R²=${fmt(pwr.r2, 5)})`, true]);
-  }
-  setOut('fitOut', resGrid(items), 'ok');
-}
-
 function calcStats() {
   const arr = $('statData').value.trim().split(/[\s,;]+/).map(Number).filter(isNum);
   if (arr.length < 2) { setOut('statOut', 'Enter at least 2 numeric values.', 'err'); return; }
@@ -4773,7 +4738,7 @@ const EXAM_PATTERNS = [
     load: () => { switchMod('mod-kinematics'); presetMeet2025(); } },
   { q: 2, cat: 'mech', title: 'Power-Law & Log-Log Regression (June 2026, Uncertainty & Experiments Notebooks)', ans: 'y = A·x^n  ⇔  ln(y) = ln(A) + n·ln(x)',
     steps: 'Taking logs linearizes any power law: slope of ln(y) vs ln(x) is the exponent n, and exp(intercept) is the prefactor A. Check R² to confirm linear vs power-law model!',
-    load: () => { switchMod('mod-uncertainty'); calcCurveFit(); } },
+    load: () => { switchMod('mod-uncertainty'); svHooks.arrays?.('k = np.array([1.2,1.5,2.2,2.4,3.4]) T = np.array([2.56,2.29,1.89,1.81,1.52])'); } },
   { q: 3, cat: 'mech', title: 'Rolling Without Slipping Race Down Incline (Summer 2024, Ch. 10–11, June 2026)', ans: 'a = g·sinθ / (1 + c),  c = I/(mR²)',
     steps: 'Smaller shape factor c wins the race regardless of mass m or radius R! Solid sphere (c=2/5) beats solid cylinder (c=1/2) beats hollow sphere (c=2/3) beats hoop (c=1). Frictionless sliding (c=0) beats all rollers!',
     trap: 'Mass m and radius R completely cancel out of rolling acceleration and bottom speed!',
@@ -4875,7 +4840,8 @@ const SEARCH_INDEX = [
   { title: '1D Kinematics (Unit-Aware SUVAT km/h↔m/s), a(t)→v(t)→x(t) Distance Integrator & Catch-Up', tags: 'kinematik acceleration velocity displacement distance a-t graph area km/h catch up 2025 Q2 Q7', mod: 'mod-kinematics', cat: 'L1–L2', card: 'suvat' },
   { title: '2D Projectile Motion, Circular & Relative Velocity', tags: 'skrå kast projektil cirkelbevægelse relativ bevægelse 2025 Q3', mod: 'mod-kinematics', cat: 'L2', card: 'projectile' },
   { title: 'Error Propagation (Independent/Dependent, % Relative & Unknown ?) + DTU 1-2-3 Rounding', tags: 'usikkerhed fejlophobning procent percent unknown relative uncertainties 2024 Q2 2025 Q4', mod: 'mod-uncertainty', cat: 'L3', card: 'error-propagation' },
-  { title: 'Multi-Instrument Reading Comparator (Random s vs Systematic Bias), Stats & Curve Fitter', tags: 'måleserie sammenlign readings systematic random standardafvigelse power law fit 2025 Q5', mod: 'mod-uncertainty', cat: 'L3–L4', card: 'instruments' },
+  { title: 'Multi-Instrument Reading Comparator (Random s vs Systematic Bias), Stats', tags: 'måleserie sammenlign readings systematic random standardafvigelse 2025 Q5', mod: 'mod-uncertainty', cat: 'L3–L4', card: 'instruments' },
+  { title: 'Data arrays: exponent, slope, constant, or a value for every row', tags: 'np.array numpy array list data table tabel excel csv kolonne column measurements målinger måledata fit regression power law potenslov exponent eksponent alpha α proportional to proportionalt med linear slope hældning lineær curve exponential eksponentiel log-log polyfit curve_fit calculate every row values dataset datasæt oscillation time 2025 Q3', mod: 'mod-uncertainty', cat: 'L4', card: 'curve-fit' },
   { title: 'Dimensional Analysis & Natural Scales Matrix Solver', tags: 'naturlige skalaer dimensionsanalyse matrix Q3', mod: 'mod-uncertainty', cat: 'L4', card: 'dimensions' },
   { title: 'Inclined Plane, Static/Kinetic Friction, Table-Pulley & Atwood', tags: 'kræfter gnidning skråplan trisse newton elevator 2024 Q5 Q6 2025 Q6', mod: 'mod-forces', cat: 'L5–L6', card: 'incline' },
   { title: 'Springs (Hooke Law), Air Drag, Terminal Velocity, Conical Pendulum & Rotor', tags: 'fjeder luftmodstand stokes drag terminal hastighed konisk pendul Q7', mod: 'mod-forces', cat: 'L6', card: 'conical-springs' },
@@ -4934,7 +4900,12 @@ function runSearch() {
   const hits = SEARCH_INDEX.filter(it => {
     const hay = (it.title + ' ' + it.tags + ' ' + it.cat).toLowerCase();
     return terms.every(t => hay.includes(t));
-  }).slice(0, 10);
+  }).filter((h, i, l) => l.findIndex(o => o.title === h.title) === i).slice(0, 10);
+  // A pasted question or array: open Data arrays with it
+  if (typeof DataArrays != 'undefined' && svHooks.arrays && /[\[=]/.test(q)) {
+    const raw = $('globalSearch').value, { cols } = DataArrays.read(raw);
+    if (cols.length && cols.every(c => c.vals.length > 1)) hits.unshift({ title: `Put ${cols.length === 1 ? 'this array' : `these ${cols.length} arrays`} in Data arrays`, tags: 'exponent, slope, constant, or a value for every row', cat: 'Data', action: () => svHooks.arrays(raw) });
+  }
   if (!hits.length) {
     box.innerHTML = '<div class="sr-item"><div class="sr-title" style="color:var(--sv-ink-muted)">No matches found</div></div>';
   } else {
@@ -5018,7 +4989,7 @@ function svInit(hooks = {}) {
 
   // Pre-compute defaults so every module opens with results
   const all = [calcSuvat, calcGraphIntegral, calcMeet1D, calcProjectile, calcCircular, calcRelative,
-    calcErrorProp, calcStats, calcCompare, calcMultiInst, calcCurveFit, calcDimCheck, calcNaturalScale,
+    calcErrorProp, calcStats, calcCompare, calcMultiInst, calcDimCheck, calcNaturalScale,
     calcIncline, calcPulley, calcDrag, calcConical, calcSpring,
     runOde1D, calcOscillator, runDragProj,
     calcEnergy, calcCollision, calcDoubleBlock, calcLJ,
@@ -5062,7 +5033,7 @@ SOLVERS['10060'] = {
   code: {
     'mod-overview': ['constants.py'],
     'mod-kinematics': ['kinematics.py'],
-    'mod-uncertainty': ['uncertainty.py', 'experiments.py'],
+    'mod-uncertainty': ['uncertainty.py', 'experiments.py', 'data_files.py', 'data_template.py'],
     'mod-forces': ['forces.py'],
     'mod-ode': ['simulation.py'],
     'mod-energy': ['work_energy.py', 'momentum.py'],
@@ -5099,7 +5070,7 @@ SOLVERS['10060'] = {
       ['Circular Motion', ['kin-circ', 'kin-relative']],
       ['General Error Propagation', ['unc-general', 'unc-sum', 'unc-product']],
       ['Multi-Instrument Reading', ['unc-random-systematic', 'exp-compare-two']],
-      ['Power-Law', ['exp-regression', 'exp-powerlaw', 'exp-residuals']],
+      ['Data arrays', ['exp-powerlaw', 'exp-regression', 'exp-fit-check', 'exp-residuals']],
       ['Measurement Series', ['unc-series', 'unc-sdom', 'unc-instrument']],
       ['Dimensional Analysis', ['exp-scales', 'exp-dim-matrix']],
       ['Inclined Plane', ['force-incline', 'force-friction-incline']],

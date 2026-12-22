@@ -10,6 +10,7 @@ const root = join(dirname(fileURLToPath(import.meta.url)), '..');
 const ctx = vm.createContext({ DECKS: {}, FEATURES: {}, COMPENDIA: {}, CODELIBS: {}, SOLVERS: {}, SHEETS: {}, DIAGRAMS: {}, document: { getElementById: () => null } });
 const run = file => vm.runInContext(readFileSync(join(root, file), 'utf8'), ctx, { filename: file });
 run('features/solver/formulas.js');   // FORMULAS and FormulaCards, for checking formula cards
+run('features/solver/arrays-engine.js'); // DataArrays, for the Data arrays calculator's examples
 run('features/solver/lookup.js');     // FormulaLookup, for checking the formula lookup's data
 run('features/sheet/sheet.js');       // the spreadsheet formula engine, for checking workbooks
 run('features/diagrams/mechanics-engine.js'); // MECH, for solving the Mechanics builder's examples
@@ -225,7 +226,36 @@ function checkSolver(at, f) {
   checkLayouts(at, f, S);
   if (f.lookup) checkLookup(at, f, S);
   checkGroups(at, f, S);
+  if (S.arrays) checkArrays(at, S);
   checkSolverLinks(at, f, S);
+}
+
+// The Data arrays calculator: its card is there, its formulas can be read, and its examples give what they expect.
+function checkArrays(at, S) {
+  const A = vm.runInContext('DataArrays', ctx), { card, relations, examples } = S.arrays, w = `${at}: data arrays`;
+  if (!S.html.includes(`data-card="${card}"`) || !S.html.includes('data-arrays')) errors.push(`${w}: no card "${card}" with an element with data-arrays in the solver`);
+  for (const [title, eq, y, x, set = {}] of relations) {
+    try {
+      const [l, r] = A.equation(eq), names = A.names(r);
+      if (l?.n !== y || !names.has(x)) errors.push(`${w}: "${title}": ${eq} should have ${y} alone on the left and ${x} on the right`);
+      for (const n of Object.keys(set)) if (!names.has(n)) errors.push(`${w}: "${title}" sets ${n}, which is not in ${eq}`);
+    } catch (e) { errors.push(`${w}: "${title}": ${e.message}`); }
+  }
+  for (const e of examples) {
+    try {
+      const D = Object.fromEntries(A.read(e.text).cols.map(c => [c.name, c.vals])), got = {};
+      if (e.mode === 'fit' && e.rel !== 'own') A.fit(e.rel, D[e.x], D[e.y]).ps.forEach(p => { got[p.name] = p.val; });
+      else if (e.mode === 'fit') { const [l, r] = A.equation(e.eq); A.fitFormula(r, [...A.names(r)].filter(n => !D[n]), D, {}, D[l.n]).ps.forEach(p => { got[p.name] = p.val; }); }
+      else if (e.mode === 'rows') got.mean = A.stats(A.rows(A.equation(e.req), D, {}).vals).mean;
+      else got.area = A.area(D[e.x], D[e.y]).area;
+      for (const [k, v] of Object.entries(e.expect)) if (!(Math.abs(got[k] - v) <= 1e-3 * Math.abs(v))) errors.push(`${w}: "${e.title}" gives ${k} = ${got[k]}, expected ${v}`);
+    } catch (x) { errors.push(`${w}: "${e.title}": ${x.message}`); }
+  }
+  // What can be pasted: the same two arrays in every form, and a text that must be named, not left out
+  const same = ['k = np.array([1.2, 1.5])\nT = np.array([2.56, 2.29])', 'k=[1.2,1.5] T=[2.56,2.29]', 'k\tT\n1,2\t2,56\n1,5\t2,29', 'k;T\n1,2;2,56\n1,5;2,29', 'k,T\n1.2,2.56\n1.5,2.29', 'k T\n1.2 2.56\n1.5 2.29', 'k\t1.2\t1.5\nT\t2.56\t2.29', 'k = 1.2, 1.5\nT = 2.56, 2.29'];
+  for (const t of same) if (A.read(t).cols.map(c => `${c.name}:${c.vals}`).join(' ') !== 'k:1.2,1.5 T:2.56,2.29') errors.push(`${w}: does not read ${JSON.stringify(t)}`);
+  if (A.read('1,2\n1,5\n2').cols[0]?.vals.join() !== '1.2,1.5,2') errors.push(`${w}: does not read a column with decimal commas`);
+  if (A.read('1.2, abc, 3').cols[0]?.bad.join() !== 'abc') errors.push(`${w}: does not report a value that is no number`);
 }
 
 // The compendium's "Solver:" links (compendium-src/chapters next to the solver's data): every formula box in a theory

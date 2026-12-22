@@ -128,7 +128,9 @@ FEATURES.guide = {
     box.value = S.text;
 
     let r, ranked;
-    const analyse = () => { r = QuestionGuide.read(G, S.text); ranked = r.s ? QuestionGuide.rank(G, S.text, r) : []; };
+    let arrays = [];   // np.array([...]) in the question, for the Solver's Data arrays calculator
+    const analyse = () => { r = QuestionGuide.read(G, S.text); ranked = r.s ? QuestionGuide.rank(G, S.text, r) : [];
+      arrays = config.arrays && typeof DataArrays != 'undefined' && /\[/.test(S.text) ? DataArrays.read(S.text).cols.filter(c => c.vals.length > 1) : []; };
 
     function drawRead() {
       if (!r.s) { $read.innerHTML = ''; return; }
@@ -136,9 +138,10 @@ FEATURES.guide = {
       $read.innerHTML = `
 ${r.asks.length ? `<h3>It asks for</h3><p class="qg-chips">${r.asks.map(a => `<b class="ask">${esc(a.name)}</b>`).join('')}</p>` : ''}
 ${r.values.length ? `<h3>It gives you</h3><ul class="qg-vals">${r.values.map(v => `<li><b>${esc(v.text)}</b>${v.same ? '' : `<span>= ${num(v.value)} ${esc(v.si)}</span>`}<i>${esc(v.name.toLowerCase())}</i></li>`).join('')}</ul>` : ''}
+${arrays.length ? `<h3>Lists of values</h3><ul class="qg-vals">${arrays.map(c => `<li><b>${esc(c.name || 'array')}</b><span>${c.vals.length} values</span></li>`).join('')}</ul><button class="btn main" data-do="arrays">Put them in Data arrays</button>` : ''}
 ${r.phrases.length ? `<h3>What the words mean</h3><dl>${r.phrases.map(p => `<dt>“${esc(p.text)}”</dt><dd>${math(p.means)}</dd>`).join('')}</dl>` : ''}
 ${r.values.length ? `<button class="btn" data-do="lookup">Find formulas that use these values</button>` : ''}
-${!r.asks.length && !r.values.length && !r.phrases.length ? '<p class="qg-soft">No values or key words found yet. Paste the whole question, with the numbers.</p>' : ''}`;
+${!r.asks.length && !r.values.length && !r.phrases.length && !arrays.length ? '<p class="qg-soft">No values or key words found yet. Paste the whole question, with the numbers.</p>' : ''}`;
     }
 
     // Which steps are needed: the ticks you set, otherwise what the question suggests.
@@ -228,6 +231,7 @@ ${r.s && !ranked.length ? '<p class="qg-verdict"><b>No question type fits these 
       else if (b.dataset.sec) FEATURES.compendium.open(CMP, b.dataset.sec, b.textContent);
       else if (b.dataset.do === 'clear') { clearTimeout(wait); S.text = box.value = ''; S.need = {}; analyse(); drawRead(); choose(''); box.focus(); }
       else if (b.dataset.do === 'all') choose('', true);
+      else if (b.dataset.do === 'arrays') { DataArrays.inbox = S.text; location.hash = config.arrays.at; }
       else if (b.dataset.do === 'lookup') {
         // Hand the values and what is asked for to the Solver's Formula lookup.
         const key = `ucs:${course.id}:solver`, have = {};

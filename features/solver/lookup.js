@@ -12,6 +12,8 @@
 // calculator gives it from what you have, the two are shown together ("First find ...").
 const FormulaLookup = (() => {
   const SCORE = { missing: 24, zero: 4, unused: 12, unusedMass: 7, fewUsed: 10, near: 16, nearFind: 26, step: 2, def: 1, special: 4, twoSteps: 14, noFind: 45 };
+  // What someone types in the search box when the question has a list of measurements (English and Danish)
+  const ARRAY_WORDS = ['array', 'np.array', 'numpy', 'list', 'liste', 'data', 'table', 'tabel', 'excel', 'csv', 'column', 'kolonne', 'measurements', 'målinger', 'måledata', 'exponent', 'eksponent', 'alpha', 'power law', 'potenslov', 'potens', 'proportional', 'fit', 'regression', 'slope', 'hældning', 'curve'];
   const MAX_ROUTES = 300, MAX_STEPS = 5;
 
   // The index of all calculators. opts: { LK: the lookup data, cards: formula cards, scope, groups: the Solver's groups,
@@ -213,8 +215,8 @@ const FormulaLookup = (() => {
 
   // ---- The page ----
   // opts: { ix, esc, saved: what was picked last time, save(picked), topics: { mod: name }, link(id): address of a
-  // calculator, open(id, result): show it in the Solver }.
-  function mount(el, { ix, esc, saved, save, topics, link, open }) {
+  // calculator, open(id, result): show it in the Solver, arrays(): open the Data arrays calculator (optional) }.
+  function mount(el, { ix, esc, saved, save, topics, link, open, arrays }) {
     const { kinds, LK } = ix;
     const have = {}, find = new Set();
     for (const [k, n] of Object.entries(saved?.have || {})) if (kinds[k] && n > 0) have[k] = Math.min(9, n);
@@ -227,6 +229,7 @@ const FormulaLookup = (() => {
   <section class="lk-pick" aria-labelledby="lk-h1">
     <h2 id="lk-h1">What does the question give, and what does it ask for?</h2>
     <p class="lk-how">Click a quantity once for each value you are given (twice for two masses). Press <b class="lk-key">${FIND}Find</b> on the one you need.</p>
+    ${arrays ? `<p class="lk-arr"><span><b>A whole list of values?</b> np.array, a table or an Excel column, to find an exponent, a slope, a constant or a value for every row.</span><button type="button" class="btn" data-arr>Open Data arrays</button></p>` : ''}
     <div class="lk-filter"><label for="lk-q">Search quantities</label><input id="lk-q" type="search" autocomplete="off" placeholder="mass, start velocity, masse, hastighed ..."></div>
     ${LK.groups.map(g => `<fieldset class="lk-group"><legend>${esc(g.title)}</legend><div class="lk-tiles">${g.items.map(([id, sym, name]) => `
       <div class="lk-tile" data-k="${id}"><button type="button" class="lk-add" title="I have this"><b>${esc(sym)}</b><span>${esc(name)}</span><em class="lk-n" hidden></em></button><button type="button" class="lk-less" aria-label="One fewer: ${esc(name)}" hidden>−</button><button type="button" class="lk-find" aria-pressed="false" aria-label="Find ${esc(name)}" title="I need to find this">${FIND}<span>Find</span></button></div>`).join('')}</div></fieldset>`).join('')}
@@ -293,7 +296,7 @@ const FormulaLookup = (() => {
       $('.lk-bar h2').textContent = !any ? 'Formulas appear here' : results.length ? `${results.length} formula${results.length > 1 ? 's' : ''}, most likely first` : 'No formula connects these';
       $('.lk-list').innerHTML = !any ? `<li class="lk-empty">For example: start velocity, end velocity and distance given, acceleration to find. The best match goes on top, and clicking it opens that calculator in the Solver.</li>`
         : !results.length ? `<li class="lk-empty">${mod ? 'Nothing in this topic. Try All topics, or remove' : 'Remove'} one of the quantities, or use the general one (Force instead of Tension, Velocity instead of End velocity).</li>`
-        : results.slice(0, limit).map((r, i) => `<li class="lk-item"><div class="lk-head"><span class="lk-rank">${i + 1}</span><h3>${a(r.it, String(i), 'lk-title', esc(r.it.title))}</h3>${badge(r, list.length)}</div>
+        : (arrays && Object.values(have).some(n => n > 3) ? '<li class="lk-empty">Many values of the same quantity? <button type="button" class="btn btn-sm" data-arr>Put them in Data arrays</button></li>' : '') + results.slice(0, limit).map((r, i) => `<li class="lk-item"><div class="lk-head"><span class="lk-rank">${i + 1}</span><h3>${a(r.it, String(i), 'lk-title', esc(r.it.title))}</h3>${badge(r, list.length)}</div>
 <div class="lk-body">${r.parts.map((p, j) => `${r.parts.length > 1 ? `<p class="lk-for">For ${esc(kindName(p.find).toLowerCase())}</p>` : ''}${partHtml(r, p, `${i}.${j}`)}`).join('')}
 <p class="lk-foot"><span>${esc(topics[r.it.mod] || '')}</span>${r.same.length ? `<span>Same formula in ${r.same.slice(0, 5).map((s, j) => a(s.it, `${i}.same.${j}`, 'lk-link', esc(s.it.title))).join(', ')}</span>` : ''}</p></div></li>`).join('');
       $('.lk-jump').hidden = !any || !results.length;
@@ -314,7 +317,10 @@ const FormulaLookup = (() => {
         }
         g.hidden = !shown; n += shown;
       }
-      $('.lk-none').hidden = n > 0;
+      // Words about lists of data or fits are no quantity: point to Data arrays instead.
+      const list = !!arrays && words.some(w => w.length > 2 && ARRAY_WORDS.some(a => a.startsWith(w) || (a.length > 3 && w.startsWith(a))));
+      $('.lk-arr')?.classList.toggle('on', list);
+      $('.lk-none').hidden = n > 0 || list;
     }
     $('#lk-q').addEventListener('input', filter);
     // Enter picks the first quantity that matches, and the box is ready for the next one.
@@ -334,6 +340,7 @@ const FormulaLookup = (() => {
         open(k === 'first' ? p.first : p, k === 'first' ? [p.first] : x.parts);
         return;
       }
+      if (b.dataset.arr !== undefined) { arrays(); return; }
       const k = b.closest('[data-k]')?.dataset.k;
       if (b.matches('.lk-add')) { have[k] = Math.min(9, (have[k] || 0) + 1); }
       else if (b.matches('.lk-less')) { if (--have[k] <= 0) delete have[k]; }

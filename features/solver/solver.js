@@ -16,6 +16,8 @@
 //   (SOLVERS[...].picks gives number inputs of the course's own cards a menu of choices, { inputId: { list, when } }:
 //               list is as in a formula card's pick, or the name of one in FORMULAS[...].picks; when: [selectId, value]
 //               uses the menu only while that select has that value. SOLVERS[...].recalc(id) works the card out again.)
+//   (SOLVERS[...].arrays: the settings of the Data arrays calculator, features/solver/arrays.js. It goes in the card
+//               whose data-card key is arrays.card, at the element with data-arrays, and gets a button in the bar.)
 //   lookup      Optional: which entry of LOOKUPS to use for the Formula lookup view (see features/solver/lookup.js).
 //   pyodide     Optional: where Python is loaded from (see features/code/code.js).
 // The address #<course>/<tab>/lookup opens the formula lookup, #<course>/<tab>/code opens the code view, and #<course>/<tab>/<file>:<line> opens it at that line.
@@ -42,6 +44,7 @@ FEATURES.solver = {
     el.innerHTML = `<div class="sv-bar">${LIB || LK ? `
   <div class="sv-seg" role="group" aria-label="View"><button type="button" data-v="solver">Solver</button>${LK ? '<button type="button" data-v="lookup">Formula lookup</button>' : ''}${LIB ? '<button type="button" data-v="code">Python code</button>' : ''}</div>` : ''}
   <button type="button" class="sv-unc" aria-pressed="false" title="Show or hide the ± boxes for uncertainties"><span class="sv-unc-sw" aria-hidden="true"></span>± Uncertainties</button>
+  ${S.arrays ? '<button type="button" class="sv-arr" title="Put in np.array, a table or an Excel column of measurements"><span aria-hidden="true">[ ]</span> Data arrays</button>' : ''}
   <p id="sv-hint"></p></div>
 <div class="sv" id="sv-solver">${S.html}</div>
 <div id="sv-lookup" hidden></div>
@@ -240,7 +243,23 @@ FEATURES.solver = {
       gChanged: g => { saved.g = g; save(); },
       scrollTop: () => { if (el.getBoundingClientRect().top < 0) el.scrollIntoView({ block: 'start' }); },
       reveal,
+      arrays: text => openArrays(text),
     });
+
+    // ---- Data arrays: lists of measurements (after init, so its boxes get no σ box) ----
+    const arrCard = S.arrays && solverEl.querySelector(`.card[data-card="${CSS.escape(S.arrays.card)}"]`);
+    const arr = arrCard && DataArrays.mount(arrCard.querySelector('[data-arrays]'), {
+      ...S.arrays, esc, scope: FD?.scope || (() => ({})), refs: pyButtons(S.arrays.py), saved: saved.arrays, save: v => { saved.arrays = v; save(); },
+    });
+    solverEl.querySelector('#globalG')?.addEventListener('change', () => arr?.recalc());
+    // Opens it, with the arrays in a text if there are any.
+    function openArrays(text) {
+      if (!arrCard) return;
+      view('solver');
+      if (text) arr.take(text);
+      reveal(arrCard);
+    }
+    el.querySelector('.sv-arr')?.addEventListener('click', () => openArrays());
 
     // ---- Menus instead of numbers that stand for a choice, on the course's own cards (after init: it adds the σ boxes) ----
     for (const [id, { list, when }] of Object.entries(S.picks || {})) {
@@ -273,7 +292,7 @@ FEATURES.solver = {
       FormulaLookup.mount(lookupEl, {
         ix, esc, topics, saved: saved.lookup, save: v => { saved.lookup = v; save(); },
         link: id => `#${encodeURIComponent(course.id)}/${encodeURIComponent(tab || config.id || 'solver')}/${id}`,
-        open: openFromLookup,
+        open: openFromLookup, arrays: arrCard && openArrays,
       });
     }
     // Shows a calculator found by the lookup, with the boxes to fill in and the one to find marked.
@@ -324,7 +343,7 @@ FEATURES.solver = {
         const f = fn && [...codeEl.querySelectorAll(`#cfiles button[data-f="${CSS.escape(file)}"]`)].find(x => x.textContent === fn);
         if (f) f.click();
       }
-      solverEl.hidden = v !== 'solver'; codeEl.hidden = !code; lookupEl.hidden = !look; uncBtn.hidden = v !== 'solver';
+      solverEl.hidden = v !== 'solver'; codeEl.hidden = !code; lookupEl.hidden = !look; uncBtn.hidden = v !== 'solver'; el.querySelectorAll('.sv-arr').forEach(b => { b.hidden = code; });
       el.querySelectorAll('.sv-seg button').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.v === v)));
       const hint = el.querySelector('#sv-hint');
       if (hint) hint.textContent = code
@@ -348,6 +367,7 @@ FEATURES.solver = {
 
     return () => {
       try { stopSolver?.(); } catch {}
+      arr?.stop();
       try { codeStop?.(); } catch {}
     };
   },

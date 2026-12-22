@@ -1,6 +1,8 @@
 // Compendium: a course's PDF compendium, with its contents beside it.
 // Settings in courses/courses.js:
 //   compendium  Which entry of COMPENDIA to use (the data file sets COMPENDIA['<id>'] = {file, title, sections, cards}).
+//   arrays      Optional: { at: address of the Solver's Data arrays calculator, sections: [section ids about fits] }. The
+//               search then offers it for a question with np.array in it, and below those sections.
 //   library     Optional: which entry of CODELIBS to link to. Sections that have Python code then get a code button
 //               in the contents, which shows that code in a pop-up.
 // If the data file also has search data (COMPENDIA['<id>'].search, from the course's compendium-src/search_index.mjs),
@@ -99,7 +101,7 @@ FEATURES.compendium = {
       go(b.dataset.id);
     });
     go();
-    if (el.querySelector('.cmp-find')) return this.search(el, data, esc, id => {
+    if (el.querySelector('.cmp-find')) return this.search(el, data, esc, config.arrays, id => {
       // Show it in the PDF, and mark it (or the numbered section it's in) in the contents.
       go(id);
       const ps = [id, ...this.index(data).parents[id].slice().reverse()];
@@ -111,7 +113,7 @@ FEATURES.compendium = {
   // The search index of a compendium, built the first time it's needed.
   index(data) { return data._index ||= CMP_SEARCH.create(data); },
   // The search bar: suggestions as you type, best first. Arrow keys move, Enter opens, Escape closes; / focuses it.
-  search(el, data, esc, open) {
+  search(el, data, esc, arrays, open) {
     const box = el.querySelector('.cmp-find'), q = box.querySelector('input'), list = box.querySelector('ol');
     let hits = [], active = 0, timer = 0;
     // The words of a text that matched, highlighted.
@@ -129,7 +131,12 @@ FEATURES.compendium = {
       const ix = this.index(data);
       hits = ix.find(text, 6);
       active = 0;
+      // Data in the question, or a section about fits among the best: offer the Solver's Data arrays too.
+      const cols = arrays && typeof DataArrays != 'undefined' && /\[/.test(text) ? DataArrays.read(text).cols.filter(c => c.vals.length > 1) : [];
+      const tool = cols.length ? 'first' : arrays && hits.slice(0, 2).some(h => arrays.sections.includes(h.id)) ? 'last' : '';
+      if (tool) hits[tool === 'first' ? 'unshift' : 'push']({ arrays: cols.length ? text : '', cols });
       list.innerHTML = hits.length ? hits.map((h, i) => {
+        if (h.cols) return `<li role="option" id="cmp-hit-${i}" data-id="arrays"><span class="n">[ ]</span><span class="t"><b>Solver: Data arrays</b><small class="snip">${h.cols.length ? `Calculate with ${h.cols.map(c => esc(c.name || 'the array')).join(' and ')}: exponent, slope, constant or a value for every row` : 'Put in your own measurements to find an exponent, a slope or a constant'}</small></span></li>`;
         const [n, , p] = data.sections[h.id];
         const path = ix.parents[h.id].map(x => { const [pn] = data.sections[x]; return (pn ? pn + ' ' : '') + ix.title(x); }).join(' › ');
         const snip = ix.snippet(h.id, h.terms);
@@ -140,6 +147,7 @@ FEATURES.compendium = {
     const choose = i => {
       const h = hits[i]; if (!h) return;
       list.hidden = true; q.setAttribute('aria-expanded', 'false');
+      if (h.cols) { if (h.arrays) DataArrays.inbox = h.arrays; location.hash = arrays.at; return; }
       open(h.id);
     };
     q.addEventListener('input', () => { clearTimeout(timer); timer = setTimeout(run, 60); });

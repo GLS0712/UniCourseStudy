@@ -48,6 +48,8 @@ const COURSES = [
         scripts: ['courses/10060-physics/compendium.js', 'courses/10060-physics/compendium-search.js', 'courses/10060-physics/code.js'],
         compendium: '10060',
         library: '10060',
+        // Where a question with arrays of data in it goes (and where the sections about fits have a link to).
+        arrays: { at: '#10060/solver/curve-fit', sections: ['exp-powerlaw', 'exp-regression', 'exp-residuals', 'exp-fit-check'] },
       },
       {
         // Question guide: from the words of a question to the theory, and to one or several formulas. The solver's,
@@ -56,6 +58,7 @@ const COURSES = [
         id: 'guide',
         scripts: ['courses/10060-physics/guide.js', 'courses/10060-physics/guide-mechanics.js', 'courses/10060-physics/guide-fields.js', 'courses/10060-physics/solver.js', 'courses/10060-physics/formulas.js', 'courses/10060-physics/formulas-basics.js', 'courses/10060-physics/formulas-general.js', 'courses/10060-physics/diagrams.js', 'courses/10060-physics/diagrams-figures.js', 'courses/10060-physics/compendium.js'],
         guide: '10060',
+        arrays: { at: '#10060/solver/curve-fit' },
         solver: '10060',
         formulas: '10060',
         diagrams: '10060',
@@ -65,7 +68,7 @@ const COURSES = [
         // The solver, with the Python code library as its second view (Solver / Python code switch).
         type: 'solver',
         id: 'solver',
-        scripts: ['courses/10060-physics/solver.js', 'courses/10060-physics/solver-groups.js', 'courses/10060-physics/solver-layout.js', 'courses/10060-physics/formulas.js', 'courses/10060-physics/formulas-basics.js', 'courses/10060-physics/formulas-general.js', 'courses/10060-physics/lookup.js', 'courses/10060-physics/code.js', 'courses/10060-physics/compendium.js'],
+        scripts: ['courses/10060-physics/solver.js', 'courses/10060-physics/solver-groups.js', 'courses/10060-physics/solver-layout.js', 'courses/10060-physics/arrays.js', 'courses/10060-physics/formulas.js', 'courses/10060-physics/formulas-basics.js', 'courses/10060-physics/formulas-general.js', 'courses/10060-physics/lookup.js', 'courses/10060-physics/code.js', 'courses/10060-physics/compendium.js'],
         solver: '10060',
         // Extra fill-in-what-you-know calculators for the Python functions the solver didn't have, and the general
         // building-block formulas of each topic (formulas-basics.js).

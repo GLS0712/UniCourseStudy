@@ -34,7 +34,7 @@ SOLVERS['10060'].groups = {
       items: ['measurement-series', 'unc-sdom', 'unc-normal'] },
     { id: 'comparing', title: 'Comparing measurements', note: 'Standard scores, two measurements, several instruments.',
       items: ['unc-score', 'unc-two', 'instruments'] },
-    { id: 'fits-dimensions', title: 'Data fits & dimensional analysis',
+    { id: 'fits-dimensions', title: 'Data arrays, fits & dimensional analysis', note: 'Lists of measurements (np.array, tables, Excel): exponents, slopes, constants, a value for every row.',
       items: ['curve-fit', 'dimensions'] },
   ],
   'mod-forces': [

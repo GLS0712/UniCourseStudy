@@ -87,3 +87,6 @@
   /* The results are below the picker here: a button that stays in view goes to them. */
   .lk-jump:not([hidden]){display:block;position:fixed;right:16px;bottom:16px;z-index:5;box-shadow:0 6px 20px #0004}
 }
+.lk .lk-arr{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px 14px;margin:0 0 14px;padding:10px 12px;border:1.5px dashed var(--line);border-radius:10px;font-size:14px}
+.lk .lk-arr span{flex:1 1 220px}
+.lk .lk-arr.on{border-style:solid;background:var(--reg)}

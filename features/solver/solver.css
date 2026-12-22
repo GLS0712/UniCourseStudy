@@ -343,3 +343,43 @@
 .sv.unc-on .unc-wrap .unc-in{min-height:34px;font-size:13px}
 .sv .fc-unc,.sv .unc-note{margin:6px 0 0;font-size:13px;color:var(--soft)}
 .sv .unc-note.warn{color:inherit}
+
+/* Data arrays (arrays.js) */
+.sv-arr{display:inline-flex;align-items:center;gap:7px;min-height:44px;padding:0 14px;border:2px solid var(--line);border-radius:10px;background:var(--card);font-weight:600;font-size:15px}
+.sv-arr[hidden]{display:none}
+.sv-arr:hover{background:var(--code)}
+.sv-arr span{font-family:"JetBrains Mono",ui-monospace,monospace}
+.sv .da-ex{display:flex;flex-wrap:wrap;align-items:center;gap:8px}
+.sv .da-ex>span{font-size:13.5px;font-weight:600;color:var(--soft)}
+.sv .da-h{margin:20px 0 6px;font-size:16px}
+.sv .da-p{margin:6px 0;font-size:14px;color:var(--soft);max-width:75ch}
+.sv .da-p b{color:var(--ink)}
+.sv .da-var{display:grid;grid-template-columns:110px minmax(0,1fr) 150px 40px;gap:10px;align-items:start;padding:8px 0}
+.sv .da-vals label .unit{overflow-wrap:anywhere}
+.sv .da-var.bad .da-vals .unit{color:var(--sv-err);font-weight:700}
+.sv .da-del{min-height:40px;margin-top:24px;border:2px solid transparent;border-radius:8px;background:none;font-size:20px;line-height:1}
+.sv .da-del:hover{border-color:var(--line);background:var(--code)}
+.sv .da-modes{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0 14px}
+.sv .da-opts .form-grid{margin-bottom:10px;grid-template-columns:repeat(auto-fill,minmax(190px,1fr))}
+.sv .da-opts .da-wide{grid-column:span 2}
+.sv .da-const{align-self:flex-start;border:0;padding:2px 0;background:none;text-decoration:underline;font-size:13px;color:var(--sv-accent)}
+.sv .da-out .da-p{color:var(--ink)}
+.sv .da-res{margin:0;font-size:15px;overflow-wrap:anywhere}
+.sv .da-out .btn-row{margin:8px 0 12px}
+.sv .da-tbl th{text-transform:none!important;letter-spacing:0!important}
+.sv .da-tbl{margin-top:10px;max-height:420px;overflow:auto}
+.sv .da-cmp,.sv .da-py{margin-top:14px}
+.sv .da-cmp summary,.sv .da-py summary{cursor:pointer;font-weight:600;min-height:32px}
+.sv .da-py pre{margin:10px 0 0;padding:12px 14px;border-radius:8px;background:var(--code);font-size:13px;line-height:1.5;overflow-x:auto}
+.sv .da-refs{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px}
+.sv .da-plot{margin:14px 0 0;max-width:720px;background:var(--card);border-radius:8px;padding:8px}
+.sv .da-plot svg{display:block;width:100%;height:auto}
+.sv .da-plot text{font-size:12px;fill:var(--soft)}
+.sv .da-plot text.n{font-size:13.5px;font-weight:600;fill:var(--ink)}
+.sv .da-plot .g{stroke:var(--sv-canvas-grid);stroke-width:1}
+.sv .da-plot .a{stroke:var(--sv-canvas-axis);stroke-width:1.5}
+.sv .da-plot .c{fill:none;stroke:var(--sv-plot-3);stroke-width:2}
+.sv .da-plot .p{fill:var(--sv-plot-1);stroke:var(--card);stroke-width:2;pointer-events:none}
+.sv .da-plot .h{fill:transparent}
+.sv .da-plot figcaption{font-size:13.5px;color:var(--soft);padding:4px 6px;font-variant-numeric:tabular-nums}
+@media (max-width:720px){.sv .da-var{grid-template-columns:minmax(0,1fr) minmax(0,1fr) 40px}.sv .da-vals{grid-column:1/-1;grid-row:2}.sv .da-opts .da-wide{grid-column:1/-1}}
