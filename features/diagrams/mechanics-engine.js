@@ -22,6 +22,11 @@
 //   vals   {letter: {v: 'text', u: '± text'}}: a number (with a unit if you like), or an expression in other letters
 //   find   the letter to solve for;  state 'moves' | 'const' | 'verge';  ref id of the body d, v, a belong to
 //   sense  'auto' | '+' | '-': which way the ref body moves
+//   view   'side', or 'top': seen from above, so gravity does nothing in the drawing
+// An electric field (t: 'field') is uniform and everywhere: E, and its direction ang in degrees, anticlockwise from
+// the right. A body has a charge q. Fields add up.
+// A body on a string from a fixed point swings (solveSwing). The rope then has l (length) and the string's direction
+// at the start, a0, and where we look, a1: angles in degrees, anticlockwise from `from`: 'down' or 'right'.
 const MECH = (() => {
   // ---------- Polynomials with whole-number coefficients: Map from 'm^1 g^2' to BigInt ----------
   const parsed = new Map();
@@ -208,7 +213,7 @@ const MECH = (() => {
 
   // What a letter can stand for: its name, SI unit, and other units you can type after a number
   const KINDS = {
-    mass: ['mass', 'kg', { kg: 1, g: 1e-3, mg: 1e-6, t: 1e3 }],
+    mass: ['mass', 'kg', { kg: 1, g: 1e-3, mg: 1e-6, t: 1e3, u: 1.66053906660e-27 }],
     len: ['length', 'm', { m: 1, cm: 1e-2, mm: 1e-3, km: 1e3 }],
     ang: ['angle', '°', { '°': 1, deg: 1, rad: 180 / Math.PI }],
     mu: ['friction coefficient', '', {}],
@@ -216,6 +221,8 @@ const MECH = (() => {
     vel: ['speed', 'm/s', { 'm/s': 1, 'cm/s': 1e-2, 'km/h': 1 / 3.6 }],
     time: ['time', 's', { s: 1, ms: 1e-3, min: 60 }],
     force: ['force', 'N', { N: 1, kN: 1e3, mN: 1e-3 }],
+    charge: ['charge', 'C', { C: 1, mC: 1e-3, 'μC': 1e-6, uC: 1e-6, nC: 1e-9, pC: 1e-12, e: 1.602176634e-19 }],
+    field: ['electric field', 'N/C', { 'N/C': 1, 'V/m': 1, 'kN/C': 1e3, 'kV/m': 1e3, 'MV/m': 1e6 }],
     inertia: ['moment of inertia', 'kg·m²', { 'kg*m^2': 1, 'kg m^2': 1 }],
     omega: ['angular velocity', 'rad/s', { 'rad/s': 1, rpm: Math.PI / 30, 'rev/s': 2 * Math.PI }],
     energy: ['energy', 'J', { J: 1 }],
@@ -241,7 +248,7 @@ const MECH = (() => {
     const base = [...m[1]], sub = (base.length > 1 ? base.slice(1).join('') : '') + (m[2] || '').replace('_', '');
     return `<i>${escH(base[0])}</i>` + (sub ? `<sub>${escH(sub)}</sub>` : '');
   }
-  const rank = s => /^(sin|cos)\(/.test(s) ? 9 : /^μ/.test(s) ? 0 : /^[mMI]/.test(s) ? 1 : s === 'g' ? 2 : 3;
+  const rank = s => /^(sin|cos)\(/.test(s) ? 9 : /^μ/.test(s) ? 0 : /^[mMI]/.test(s) ? 1 : s === 'g' || /^[qQ]/.test(s) ? 2 : 3;
   const order = l => [...l].sort((a, b) => rank(a[0]) - rank(b[0]) || (a[0] < b[0] ? -1 : 1));
   function monoH(m, c) {
     const parts = order(mono(m)).map(([s, e]) => e === 1 ? sym(s) : /^(sin|cos)\(/.test(s) ? `(${sym(s)})<sup>${e}</sup>` : `${sym(s)}<sup>${e}</sup>`);
@@ -265,7 +272,21 @@ const MECH = (() => {
     return wrap ? `(${body})` : body;
   }
   const frac = (a, b) => `<span class="mb-frac"><span>${a}</span><span>${b}</span></span>`;
+  // sin² θ + cos² θ = 1, where it makes the formula shorter
+  function tidy(r) {
+    for (const s of rvars(r)) {
+      if (!s.startsWith('sin(')) continue;
+      const x = pcoef(r.n, s).length > 2 || pcoef(r.d, s).length > 2;
+      if (!x) continue;
+      const c2 = pmul(pv('cos' + s.slice(3)), pv('cos' + s.slice(3))), k = padd(pc(1), c2, -1n);
+      const swap = p => pcoef(p, s).reduce((sum, c, i) => { let t = pmul(c, ppow(s, i % 2)); for (let j = 1; j < i; j += 2) t = pmul(t, k); return padd(sum, t); }, new Map());
+      const q = R(swap(r.n), swap(r.d));
+      if (q.n.size + q.d.size < r.n.size + r.d.size) r = q;
+    }
+    return r;
+  }
   function ratH(r, wrap) {
+    r = tidy(r);
     const one = r.d.size === 1 && r.d.get('') === 1n;
     if (one) return polyH(r.n, wrap);
     if (![...r.n.values()].some(c => c > 0n)) return '−' + frac(polyH(pscale(r.n, -1n)), polyH(r.d));
@@ -276,6 +297,7 @@ const MECH = (() => {
   }
   // √ of a formula, with squares taken outside: √(2·R²·g) → R·√(2·g)
   function rootH(r) {
+    r = tidy(r);
     let n = r.n, d = r.d;
     const pull = p => {
       let sq = null;
@@ -299,7 +321,7 @@ const MECH = (() => {
 
   function fmt(x, sig = 4) {
     if (!Number.isFinite(x)) return '—';
-    if (Math.abs(x) < 1e-13) return '0';
+    if (Math.abs(x) < 1e-40) return '0';
     const a = Math.abs(x);
     if (a >= 1e5 || a < 1e-3) { const [m, e] = x.toExponential(sig - 1).split('e'); return `${m}·10<sup>${Number(e)}</sup>`.replace('-', '−'); }
     return x.toPrecision(Math.max(sig, Math.floor(Math.log10(a)) + 1)).replace('-', '−');
@@ -394,7 +416,12 @@ const MECH = (() => {
       const n = number(t, 'ang');
       if (n !== null) {
         // sin 30° is just 0.5; most others stay written as sin 25°
-        const ex = f => { const y = Number(Math[f](n * Math.PI / 180).toFixed(12)); return Number.isInteger(2 * y) ? rnum(y) : rv(`${f}(${n}°)`); };
+        const ex = f => {
+          const y = Number(Math[f](n * Math.PI / 180).toFixed(12));
+          if (Number.isInteger(2 * y)) return rnum(y);
+          const r = rv(`${f}(${Math.abs(n)}°)`);
+          return n < 0 && f === 'sin' ? rneg(r) : r;
+        };
         return { sin: ex('sin'), cos: ex('cos') };
       }
       const r = read(t, 'ang', what), vs = [...rvars(r)];
@@ -494,6 +521,21 @@ const MECH = (() => {
     if (n === null) { const s = letter(clean(o.th)); if (s !== scene.find) n = number(scene.vals?.[s]?.v ?? '', 'ang'); }
     return n > 0 && n < 90 ? n : o.deg || 30;
   }
+  // The number of an angle for the drawing: typed, or the value of its letter, else `other`
+  function angleOf(scene, text, other) {
+    let n = number(text, 'ang');
+    if (n === null) { const s = letter(clean(text)); if (s && s !== scene.find) n = number(scene.vals?.[s]?.v ?? '', 'ang'); }
+    return n ?? other;
+  }
+  // A block or ball that hangs in one string from a fixed point: {rope, body, fix}, else null
+  function swingOf(scene, id) {
+    const find = i => scene.objs.find(o => o.id === i), body = find(id);
+    if (!body || !['block', 'round'].includes(body.t) || body.on) return null;
+    const l = scene.objs.filter(o => o.t === 'rope' && o.pts.some(p => p.o === id));
+    if (l.length !== 1 || l[0].pts.length !== 2 || l[0].pts.some(p => p.at !== 'c')) return null;
+    const fix = find(l[0].pts.find(p => p.o !== id)?.o);
+    return fix?.t === 'fix' ? { rope: l[0], body, fix } : null;
+  }
   function layout(scene) {
     const P = {}, by = Object.fromEntries(scene.objs.map(o => [o.id, o]));
     for (const o of scene.objs) if (o.t === 'surf') {
@@ -512,17 +554,34 @@ const MECH = (() => {
         P[o.id] = { x: st.x + st.dir[0] * (e + o.stick.a) + st.nor[0] * o.stick.n, y: st.y + st.dir[1] * (e + o.stick.a) + st.nor[1] * o.stick.n };
       } else P[o.id] = { x: o.x, y: o.y, dir: [0, 1] };
     }
-    // Things that hang are drawn straight below what they hang from
+    // Things that swing: where the string starts, and where we look (end)
     const placed = new Set();
+    for (const o of scene.objs) {
+      const s = swingOf(scene, o.id);
+      if (!s) continue;
+      const { rope: r, fix } = s, O = P[fix.id], L = r.len || 130, a0 = angleOf(scene, r.a0 || '0', r.g0 ?? 0), a1 = angleOf(scene, r.a1 || '0', r.g1 ?? 0);
+      const at = a => { const t = (r.from === 'right' ? a : a - 90) * Math.PI / 180; return { x: O.x + L * Math.cos(t), y: O.y - L * Math.sin(t), t }; };
+      const p = at(a0), k = a1 < a0 ? -1 : 1;
+      P[o.id] = { x: p.x, y: p.y, dir: [-k * Math.sin(p.t), -k * Math.cos(p.t)], nor: [Math.cos(p.t), -Math.sin(p.t)], end: at(a1), O, L, t0: p.t, t1: at(a1).t };
+      placed.add(o.id);
+    }
+    // Things that hang are drawn straight below what they hang from
+    const swings = new Set(placed);
     for (let pass = 0; pass < 2; pass++) for (const r of scene.objs) if (r.t === 'rope') for (const [i, j] of [[0, 1], [r.pts.length - 1, r.pts.length - 2]]) {
       const a = r.pts[i], b = r.pts[j], o = by[a?.o], q = by[b?.o];
-      if (!o || !q || !P[q.id] || !['block', 'round', 'pulley'].includes(o.t) || o.fixed || o.on || (pass === 0 && placed.has(o.id))) continue;
+      if (!o || !q || !P[q.id] || !['block', 'round', 'pulley'].includes(o.t) || o.fixed || o.on || swings.has(o.id) || (pass === 0 && placed.has(o.id))) continue;
       if (q.on || P[q.id].y > P[o.id].y || (placed.has(o.id) && pass === 0)) continue;
       if (pass === 1 && !(q.t !== 'pulley' || !q.fixed)) continue;
       const mid = j > 0 && j < r.pts.length - 1, wheel = q.t === 'pulley' && (mid || b.at !== 'c');
       const own = a.at === 'rim' ? size(o) : 0, side = P[o.id].x >= P[q.id].x ? 1 : -1;
       P[o.id].x = P[q.id].x + side * ((wheel ? wheelR(q, b.at) : 0) + own);
       placed.add(o.id);
+    }
+    // Seen from above, a charge that nothing holds moves along the field
+    const fields = scene.objs.filter(o => o.t === 'field');
+    if (scene.view === 'top' && fields.length === 1) for (const o of scene.objs) if ((o.t === 'block' || o.t === 'round') && !o.on && clean(o.q) && !scene.objs.some(r => r.t === 'rope' && r.pts.some(p => p.o === o.id))) {
+      const a = angleOf(scene, fields[0].ang || '0', fields[0].deg ?? 0) * Math.PI / 180;
+      P[o.id].dir = [Math.cos(a), -Math.sin(a)]; P[o.id].nor = [Math.sin(a), Math.cos(a)]; P[o.id].free = fields[0].ang || '0';
     }
     return P;
   }
@@ -537,10 +596,146 @@ const MECH = (() => {
 
   // ---------- Blocks, wheels, pulleys and ropes ----------
   const SHAPE = { cyl: [1, 2], hoop: [1, 1], ball: [2, 5], shell: [2, 3] };
+  // The electric field, right and up
+  function fieldOf(L, scene) {
+    let x = ZERO, y = ZERO;
+    for (const o of scene.objs) if (o.t === 'field') {
+      const E = L.read(o.E, 'field', `${o.name}, strength`), a = L.trig(o.ang, `${o.name}, direction`);
+      if (rzero(E)) L.errors.push(`${o.name} needs a strength: a letter or a number.`);
+      x = radd(x, rmul(E, a.cos)); y = radd(y, rmul(E, a.sin));
+    }
+    return { x, y };
+  }
+
+  // A body on a string from a fixed point, in a circle: energy gives the speed, and Newton's 2nd law towards the
+  // fixed point gives the tension, T + F·(−u) = m·v²/l with u the direction of the string from the fixed point.
+  function solveSwing(scene, { rope, body, fix }) {
+    const L = letters(scene), warns = [], notes = [], steps = [], outputs = [], find = scene.find;
+    const Tn = letter(clean(rope.T)) || 'T', still = (scene.state || 'moves') !== 'moves', O = fix.name;
+    const E = fieldOf(L, scene), m = L.read(body.m, 'mass', `${body.name}, mass`), Q = L.read(body.q, 'charge', `${body.name}, charge`);
+    const F = L.read(body.F, 'force', `${body.name}, force`), l = L.read(rope.l, 'len', `${rope.name}, length`);
+    const dir = (text, what) => { const a = L.trig(text, what); return rope.from === 'right' ? [a.cos, a.sin] : [a.sin, rneg(a.cos)]; };
+    let u0 = dir(rope.a0, still ? `${rope.name}, angle` : `${rope.name}, angle at the start`), u1 = still ? u0 : dir(rope.a1, `${rope.name}, angle where we look`);
+    if (rzero(m)) L.errors.push(`${body.name} needs a mass: a letter or a number.`);
+    if (rzero(l) && !still) L.errors.push(`${rope.name} needs a length: a letter or a number.`);
+    if (scene.view !== 'top' && !rzero(m)) L.note('g', 'acc');
+    L.note(Tn, 'force');
+    if (!still) { L.note('v', 'vel'); L.note('v0', 'vel'); }
+    L.values(find);
+    const P = layout(scene);
+    const out = () => ({ ok: false, errors: L.errors, warns, notes, outputs, steps, P, swing: true, symbols: [...L.kinds].map(([s, kind]) => ({ s, kind, err: L.err.get(s) })), ropes: [Tn] });
+    if (L.errors.length) return out();
+
+    const ap = L.apply, two = rc(2), M = ap(m), len = ap(l);
+    u0 = u0.map(ap); u1 = u1.map(ap);
+    // The constant forces, each [right, up]
+    const forces = [
+      ['Electric force', [ap(rmul(Q, E.x)), ap(rmul(Q, E.y))]],
+      ['Gravity', [ZERO, scene.view === 'top' ? ZERO : rneg(rmul(M, ap(rv('g'))))]],
+      ['The push', [ZERO, ap(body.Fdir === '-' ? F : rneg(F))]],
+    ].filter(f => !f[1].every(rzero));
+    if (scene.objs.some(o => o.t === 'field') && rzero(Q)) notes.push(`${body.name} has no charge, so the field does nothing to it.`);
+    const dot = (a, b) => radd(rmul(a[0], b[0]), rmul(a[1], b[1])), tot = [0, 1].map(i => rsum(forces.map(f => f[1][i])));
+    const typed = s => clean(scene.vals?.[s]?.v) !== '' && s !== find, given = s => typed(s) ? ap(rv(s)) : null;
+    const line = (label, html) => ({ label, html }), val0 = L.valuer(null, null);
+    const ratAns = r => ({ rat: r, html: ratH(r), f: val => reval(r, val) });
+    const rootAns = r => rzero(r) ? ratAns(ZERO) : { html: rootH(r), f: val => Math.sqrt(reval(r, val)) };
+    let ans = null, fail = null;
+    const solveParam = conds => {
+      const has = c => [find, `sin(${find})`, `cos(${find})`].some(s => rvars(c).has(s)), hit = conds.filter(c => c && has(c));
+      for (const c of hit) { const s = solveFor(c, find, L.kinds.get(find), val0); if (!s.cancels) { ans = s; return; } }
+      if (hit.length || conds.some(Boolean)) fail = `${find} cancels out of the equations, so it can't be found from this (any value gives the same motion).`;
+      else fail = `To find ${find}, give the speed v or the tension ${Tn} a value (or type its own letter to keep it as a letter).`;
+    };
+    const asked = find && L.kinds.has(find), T0 = given(Tn);
+    const extra = (s, val) => s === find && ans ? ans.f(val) : NaN;
+    const sub = r => ans?.rat && find !== Tn && !(find in MOTION) ? rsubst(r, find, ans.rat) : r;
+    const give = (label, kind, r) => { const s = sub(r), k = measure(L, val => reval(s, val), extra); outputs.push({ label, kind, html: ratH(s), ...k }); return k.x; };
+    const root = (label, kind, r) => { const s = sub(r); outputs.push({ label, kind, html: rzero(s) ? '0' : rootH(s), ...measure(L, val => Math.sqrt(reval(s, val)), extra) }); };
+    // The size of a force. Along one axis it is just the component, written without the sign.
+    const size1 = f => f.some(rzero) ? (r => [...r.n.values()].filter(c => c < 0n).length * 2 > r.n.size ? rneg(r) : r)(rzero(f[0]) ? f[1] : f[0]) : null;
+    const magnitude = (label, f) => {
+      const one = size1(f);
+      if (!one) { root(label, 'force', dot(f, f)); return; }
+      const s = sub(one); outputs.push({ label, kind: 'force', html: ratH(s), ...measure(L, val => Math.abs(reval(s, val)), extra) });
+    };
+    const done = dirs => finish({ out: out(), L, ans, fail, find, extra, warns, dirs, dof: 1 });
+    // Is something wrong whatever the letters without a number are? (test gives true for "wrong")
+    const always = test => {
+      for (let k = 0; k < 12; k++) if (!test(L.valuer(null, (s, val) => {
+        if (s === find && ans) return ans.f(val);
+        let h = k * 7919; for (const c of s) h = (h * 31 + c.codePointAt(0)) % 100003;
+        return L.kinds.get(s) === 'ang' ? 5 + h % 80 : [0.2, 0.7, 1, 2, 6][h % 5];
+      }))) return false;
+      return true;
+    };
+
+    if (still) {
+      const balance = radd(rmul(tot[0], u0[1]), rneg(rmul(tot[1], u0[0]))), T2 = dot(tot, tot);
+      steps.push({ title: 'At rest: the string points along the total force', lines: [
+        line('Along the string', `${sym(Tn)} = ${sumH(forces.map(f => dot(f[1], u0)))}`), line('Across the string', `${sumH(forces.map(f => radd(rmul(f[1][0], u0[1]), rneg(rmul(f[1][1], u0[0])))))} = 0`)] });
+      if (asked) {
+        if (find === Tn) { const one = size1(tot); ans = one ? { ...ratAns(one), f: val => Math.abs(reval(one, val)) } : rootAns(T2); }
+        else solveParam([rzero(balance) ? null : balance, T0 && rsub(rmul(T0, T0), T2)]);
+      }
+      const open = [...rvars(balance)].map(s => s.replace(/^(sin|cos)\((.*)\)$/, '$2')).filter(s => s !== find && !Number.isFinite(val0(s)));
+      if (open.length) {
+        // letters without a value: say what has to be true, as the angle when that is one of them
+        const a = open.find(s => L.kinds.get(s) === 'ang'), s = !ans?.rat || find === Tn ? a && solveFor(balance, a, 'ang', val0) : null;
+        if (s?.html) notes.push(`${sym(a)} is not free to choose: ${sym(a)} = ${s.html}.`);
+      } else if (!fail && always(val => { const b = reval(balance, val), t = Math.sqrt(reval(T2, val)); return !(Math.abs(b) <= 2e-3 * t); })) warns.push('It is not at rest at this angle: the forces across the string do not balance. Choose the angle as the letter to find.');
+      else if (!fail && always(val => reval(dot(tot, u0), val) < 0)) warns.push('The total force points towards the fixed point here, so the string would be slack.');
+      if (find !== Tn && !T0) magnitude(`${sym(Tn)}, tension`, tot);
+      return done({});
+    }
+
+    const v0 = given('v0') || (find === 'v0' ? rv('v0') : ZERO), v = given('v');
+    const works = forces.map(f => rmul(len, dot(f[1], [rsub(u1[0], u0[0]), rsub(u1[1], u0[1])]))), W = rsum(works);
+    const kin = radd(rmul(v0, v0), rdiv(rmul(two, W), M));                     // v² from energy
+    const v2 = v && find !== 'v' ? rmul(v, v) : kin;
+    const Tat = (w, u) => radd(rdiv(rmul(M, w), len), dot(tot, u)), T = Tat(v2, u1);
+    if (asked) {
+      if (find === 'v') ans = rootAns(kin);
+      else if (find === Tn) ans = ratAns(T);
+      else solveParam([v && rsub(rmul(v, v), kin), T0 && rsub(T0, T), T0 && v && rsub(T0, Tat(kin, u1))]);
+    }
+    const half = rprod(rc(1, 2), M), V = rv('v');
+    steps.push({ title: 'Energy: the string is at right angles to the motion, so it does no work', lines: [
+      ...forces.map((f, i) => line(`Work: ${f[0].toLowerCase()}`, ratH(works[i]))),
+      line('', `${ratH(rprod(half, V, V))} = ${sumH([rprod(half, v0, v0), ...works])}`)] });
+    if (rzero(kin)) { if (!v) notes.push('It starts at rest and no work is done on it, so v = 0 there.'); }
+    else steps.push({ title: 'So, where we look', lines: [line('', `<i>m</i>·<i>v</i><sup>2</sup> = `.replace('<i>m</i>', ratH(M, true)) + ratH(rmul(M, kin)))] });
+    steps.push({ title: `Newton’s 2nd law, towards ${escH(O)}`, lines: [line('', `${sumH([rv(Tn), ...forces.map(f => rneg(dot(f[1], u1)))])} = ${ratH(rdiv(rprod(M, V, V), len))}`), line('', `${sym(Tn)} = ${ratH(T)}`)] });
+
+    if (find !== 'v') { if (v && find !== 'v0' && !ans) root('<i>v</i> from energy', 'vel', kin); else if (!v) root('<i>v</i>, speed where we look', 'vel', kin); }
+    if (find !== Tn && !T0) give(`${sym(Tn)}, tension where we look`, 'force', T);
+    give(`${sym(Tn)} at the start`, 'force', Tat(rmul(v0, v0), u0));
+    give(`Acceleration towards ${escH(O)}, <i>v</i><sup>2</sup>/<i>l</i>`, 'acc', rdiv(v2, len));
+    forces.forEach(f => magnitude(f[0], f[1]));
+
+    // Along the way: does it get there, and does the string stay tight?
+    if (!fail) {
+      const p = P[body.id];
+      const along = (val, what) => {
+        const N = 60, F2 = tot.map(r => reval(r, val)), a = Math.atan2(reval(u0[1], val), reval(u0[0], val)), mm = reval(M, val), ll = reval(len, val), s = reval(v0, val) ** 2;
+        // the angle to go through, from the numbers of the angles
+        const turn = p.t1 - p.t0, big = Math.abs(F2[0]) + Math.abs(F2[1]) || 1;
+        for (let i = 1; i <= N; i++) {
+          const b = a + turn * i / N, c = [Math.cos(b), Math.sin(b)], w = s + 2 * ll / mm * (F2[0] * (c[0] - Math.cos(a)) + F2[1] * (c[1] - Math.sin(a)));
+          if (what === 'reach' ? w * mm / ll < -1e-6 * big : mm * w / ll + F2[0] * c[0] + F2[1] * c[1] < -1e-6 * big) return true;
+        }
+        return false;
+      };
+      if (always(val => along(val, 'reach'))) warns.push('It never gets to the position you look at: it stops and turns back first. Check the field’s direction, the sign of the charge, the two positions, or give it a speed v0.');
+      else if (always(val => along(val, 'slack'))) warns.push('The string goes slack on the way, so it leaves the circle before it gets there.');
+    }
+    return done({ [body.id]: 1 });
+  }
+
   function solveRopes(scene) {
     const L = letters(scene), warns = [], notes = [], steps = [], outputs = [];
     const by = Object.fromEntries(scene.objs.map(o => [o.id, o])), P = layout(scene), G = rv('g');
-    const pos = id => [P[id].x, -P[id].y];
+    const pos = id => [P[id].x, -P[id].y], E = fieldOf(L, scene), side = scene.view !== 'top';
     const ropes = scene.objs.filter(o => o.t === 'rope');
     const movers = scene.objs.filter(o => ['block', 'round'].includes(o.t) || (o.t === 'pulley' && !o.fixed));
     const state = scene.state || 'moves', find = scene.find;
@@ -556,7 +751,7 @@ const MECH = (() => {
     const inertia = (o, m, r) => o.shape === 'custom' ? L.read(o.I, 'inertia', `${o.name}, I`) : SHAPE[o.shape] ? rprod(rc(...SHAPE[o.shape]), m, r, r) : ZERO;
     const wound = o => ropes.some(r => r.pts.some((p, i) => p.o === o.id && (i === 0 || i === r.pts.length - 1) && p.at !== 'c'));
     for (const o of scene.objs) {
-      if (o.t === 'surf' || o.t === 'rope' || o.t === 'fix') continue;
+      if (['surf', 'rope', 'fix', 'field'].includes(o.t)) continue;
       const mob = movers.includes(o), S = by[o.on], round = o.t !== 'block';
       const isRolling = o.t === 'round' && S && o.roll;
       const turns = o.t === 'pulley' ? cut(o) || wound(o) : o.t === 'round' && !S && wound(o);
@@ -571,16 +766,25 @@ const MECH = (() => {
       if (mob) {
         const c = { o, kind: 'lin', m, r, name: o.name, terms: [], N: null, mu: null, roll: isRolling };
         c.inertia = isRolling ? radd(m, o.shape === 'custom' ? rdiv(I, rmul(r, r)) : I) : m;
-        if (!rzero(m)) L.note('g', 'acc');
+        if (!rzero(m) && side) L.note('g', 'acc');
+        const grav = side ? rmul(m, G) : ZERO, q = o.t === 'pulley' ? ZERO : L.read(o.q, 'charge', `${o.name}, charge`);
         const F = L.read(o.F, 'force', `${o.name}, force`), sg = o.Fdir === '-' ? rneg(ONE) : ONE;
         if (S) {
           const tr = S.inc ? L.trig(S.th, `${S.name}, angle`) : { sin: ZERO, cos: ONE };
           const fa = rzero(F) ? { sin: ZERO, cos: ONE } : L.trig(o.Fang, `${o.name}, angle of the force`);
+          const k = S.inc && S.up === 'l' ? -1 : 1;
           if (S.inc && !clean(S.th)) L.errors.push(`${S.name} needs an angle: a letter or a number.`);
-          c.terms.push({ k: 'grav', f: rneg(rprod(m, G, tr.sin)) }, { k: 'push', f: rprod(sg, F, fa.cos) });
-          c.N = rsub(rprod(m, G, tr.cos), rmul(F, fa.sin));
+          c.terms.push({ k: 'grav', f: rneg(rmul(grav, tr.sin)) }, { k: 'el', f: rmul(q, radd(rmul(E.x, k > 0 ? tr.cos : rneg(tr.cos)), rmul(E.y, tr.sin))) }, { k: 'push', f: rprod(sg, F, fa.cos) });
+          c.N = rsub(rsub(rmul(grav, tr.cos), rmul(F, fa.sin)), rmul(q, radd(rmul(E.x, k > 0 ? rneg(tr.sin) : tr.sin), rmul(E.y, tr.cos))));
           c.mu = L.read(S.mu, 'mu', `${S.name}, friction`);
-        } else c.terms.push({ k: 'grav', f: rmul(m, G) }, { k: 'push', f: rmul(sg, F) });
+        } else if (P[o.id].free) {
+          if (!rzero(F)) L.errors.push(`${o.name}: a push on a charge that moves freely along the field isn't supported. Write it as a second force on a surface instead.`);
+          c.terms.push({ k: 'el', f: rmul(q, L.read(scene.objs.find(f => f.t === 'field').E, 'field', 'E')) });
+        }
+        else {
+          if (!rzero(rmul(q, E.x))) L.errors.push(ropes.some(r => r.pts.some(p => p.o === o.id)) ? `The field pushes ${o.name} sideways, so its rope would not be vertical. Hang it from a fixed point instead, or turn the field.` : `The field pushes ${o.name} sideways while it falls, so it doesn't move along a straight line that this can follow. Put it on a surface, hang it from a fixed point, or choose "From above, no gravity".`);
+          c.terms.push({ k: 'grav', f: grav }, { k: 'el', f: rneg(rmul(q, E.y)) }, { k: 'push', f: rmul(sg, F) });
+        }
         lin[o.id] = X.push(c) - 1;
       }
       if (turns) {
@@ -702,8 +906,8 @@ const MECH = (() => {
       if (n === 1) return Math.sign(reval(B[i][0], stand)) * sg || 1;
       return (free[i] < -1e-12 ? -1 : 1) * (sg === auto ? 1 : -1);
     });
-    const way = i => { const c = X[i], S = by[c.o.on]; const s = sense[i] > 0; return !S ? (s ? 'down' : 'up') : S.inc ? (s ? 'up the slope' : 'down the slope') : (s ? 'to the right' : 'to the left'); };
-    if (unsure && scene.sense !== '+' && scene.sense !== '-' && moves(ref)) notes.push(`Assumed that ${X[ref].name} moves ${way(ref)}. Choose the direction yourself if that's wrong.`);
+    const way = i => { const c = X[i], S = by[c.o.on]; const s = sense[i] > 0; return P[c.o.id].free ? (s ? 'along the field' : 'against the field') : !S ? (s ? 'down' : 'up') : S.inc ? (s ? 'up the slope' : 'down the slope') : (s ? 'to the right' : 'to the left'); };
+    if (unsure && (rubs || state === 'moves') && scene.sense !== '+' && scene.sense !== '-' && moves(ref)) notes.push(`Assumed that ${X[ref].name} moves ${way(ref)}. Choose the direction yourself if that's wrong.`);
 
     // Friction on the parts that slide
     X.forEach((c, i) => {
@@ -908,11 +1112,11 @@ const MECH = (() => {
   }
 
   function gaussN(M, Q) {
-    const n = Q.length, A = M.map((r, i) => [...r, Q[i]]);
+    const n = Q.length, A = M.map((r, i) => [...r, Q[i]]), tiny = 1e-13 * Math.max(0, ...M.flat().map(Math.abs));
     for (let c = 0; c < n; c++) {
       let p = c;
       for (let r = c; r < n; r++) if (Math.abs(A[r][c]) > Math.abs(A[p][c])) p = r;
-      if (!(Math.abs(A[p][c]) > 1e-14)) return null;
+      if (!(Math.abs(A[p][c]) > tiny)) return null;
       [A[c], A[p]] = [A[p], A[c]];
       for (let r = 0; r < n; r++) if (r !== c) { const k = A[r][c] / A[c][c]; for (let j = c; j <= n; j++) A[r][j] -= k * A[c][j]; }
     }
@@ -981,7 +1185,7 @@ const MECH = (() => {
       res.answer = { s: find, name: sym(find), kind, html: ans.html, eq: ans.eq, ...m };
       const missing = new Set();             // the letters in the formula that have no number yet
       if (ans.two) out.notes.push('The equation has two positive solutions. The smallest one is shown.');
-      if (Number.isFinite(m.x) && m.x < 0 && !['a', 'v0'].includes(find) && kind !== 'omega' && !/^T/.test(find)) warns.push(`The answer is negative, so this can't happen with these values and this direction. Try the other direction.`);
+      if (Number.isFinite(m.x) && m.x < 0 && !['a', 'v0'].includes(find) && !['omega', 'charge', 'field'].includes(kind) && !/^T/.test(find)) warns.push(`The answer is negative, so this can't happen with these values and this direction. Try the other direction.`);
       if (!Number.isFinite(m.x)) {
         ans.f(L.valuer(null, s => { missing.add(s); return 1; }));
         // every letter in the formula has a number, but the answer doesn't exist (√ of a negative, no angle, division by 0)
@@ -992,9 +1196,17 @@ const MECH = (() => {
     return res;
   }
 
+  // The part that d, v and a belong to: a body that swings is solved by itself
+  function solveBodies(scene) {
+    const bodies = scene.objs.filter(o => o.t === 'block' || o.t === 'round'), swings = new Map(bodies.map(o => [o.id, swingOf(scene, o.id)]).filter(s => s[1]));
+    const ref = scene.objs.some(o => o.id === scene.ref) ? scene.ref : bodies[0]?.id;
+    if (swings.has(ref)) return solveSwing(scene, swings.get(ref));
+    const gone = new Set([...swings].flatMap(([id, s]) => [id, s.rope.id]));
+    return solveRopes({ ...scene, objs: scene.objs.filter(o => !gone.has(o.id)) });
+  }
   const solve = scene => {
-    try { return scene.mode === 'spin' ? solveSpin(scene) : solveRopes(scene); }
+    try { return scene.mode === 'spin' ? solveSpin(scene) : solveBodies(scene); }
     catch (e) { return { ok: false, errors: [e.message], warns: [], notes: [], outputs: [], steps: [], symbols: [], ropes: [] }; }
   };
-  return { solve, layout, KINDS, fmt, fmtPm, sym, number, letter, clean, size, wheelR, windSign, turnSign, drawAngle, MOTION };
+  return { solve, layout, KINDS, fmt, fmtPm, sym, number, letter, clean, size, wheelR, windSign, turnSign, swingOf, angleOf, drawAngle, MOTION };
 })();

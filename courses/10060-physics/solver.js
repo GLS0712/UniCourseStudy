@@ -363,6 +363,15 @@ A = ?, 2%</textarea>
         <div class="out-box" id="errOut"></div>
       </div>
 
+      <!-- Data arrays: filled in by features/solver/arrays.js, with the settings in arrays.js here -->
+      <div class="card" data-card="curve-fit" style="margin-top:16px">
+        <div class="card-head">
+          <h2 class="card-title">Data arrays: exponent, slope, constant, or a value for every row</h2>
+          <span class="card-sub">For questions with np.array, a table or an Excel column of measurements</span>
+        </div>
+        <div data-arrays></div>
+      </div>
+
       <!-- NEW: Multi-Instrument Reading & Uncertainty Comparator (Dec 2025 Q5!) -->
       <div class="grid-2" style="margin-top:16px">
         <div class="card" data-card="instruments">
@@ -386,21 +395,6 @@ C: 1.05, 2.2, 0.40, 1.25, 0.60, 0.50, 1.7</textarea>
           <div class="out-box" id="multiInstOut"></div>
         </div>
 
-        <!-- NEW: Power-Law & Linear Regression Curve Fitter (June 2025 Q3!) -->
-        <div class="card" data-card="curve-fit">
-          <div class="card-head">
-            <h2 class="card-title">Power-Law (y = A·xᵖ) &amp; Linear (y = m·x + b) Data Fitter</h2>
-            <span class="card-sub">Finds scaling exponent p via log-log regression — Solves June 2025 Q3!</span>
-          </div>
-          <div class="form-grid">
-            <div class="field"><label>x values (comma/space sep)</label><input id="fitX" type="text" value="1, 2, 4, 8, 16" /></div>
-            <div class="field"><label>y values (comma/space sep)</label><input id="fitY" type="text" value="2.0, 2.83, 4.0, 5.66, 8.0" /></div>
-          </div>
-          <div class="btn-row">
-            <button class="btn btn-primary" onclick="calcCurveFit()">Fit Linear &amp; Power Law</button>
-          </div>
-          <div class="out-box" id="fitOut"></div>
-        </div>
       </div>
 
       <div class="grid-2" style="margin-top:16px">
@@ -735,7 +729,7 @@ C: 1.05, 2.2, 0.40, 1.25, 0.60, 0.50, 1.7</textarea>
             <div class="field"><label>v₁ (initial) <span class="unit">m/s or km/h</span></label><input id="colV1" type="number" step="any" value="10" /></div>
             <div class="field"><label>m₂ <span class="unit">kg</span></label><input id="colM2" type="number" step="any" value="30000" /></div>
             <div class="field"><label>v₂ (initial) <span class="unit">same unit</span></label><input id="colV2" type="number" step="any" value="0" /></div>
-            <div class="field"><label>Restitution e <span class="unit">0=stick, 1=elastic</span></label><input id="colE" type="number" step="any" value="0" /></div>
+            <div class="field"><label>Kind of collision <span class="unit">e</span></label><input id="colE" type="number" step="any" value="0" /></div>
           </div>
           <div class="btn-row">
             <button class="btn btn-primary" onclick="calcCollision()">Solve Collision</button>
@@ -997,7 +991,7 @@ D, 1, 1, -1, 0, 1.41421356, 1.41421356, 0</textarea>
           <div class="card-sub" style="font-weight:700; color:var(--sv-ink); margin-bottom:6px">Kinetic Theory, Maxwell-Boltzmann &amp; Two-Gas Comparator (Dec 2025 Q12!)</div>
           <div class="form-grid">
             <div class="field"><label>Temperature T <span class="unit">K</span></label><input id="ktT" type="number" step="any" value="300" /></div>
-            <div class="field"><label>Molar Mass M <span class="unit">g/mol (H₂=2, N₂=28, O₂=32)</span></label><input id="ktM" type="number" step="any" value="28.01" /></div>
+            <div class="field"><label>Gas <span class="unit">M in g/mol</span></label><input id="ktM" type="number" step="any" value="28.01" /></div>
             <div class="field"><label>Degrees of freedom d</label>
               <select id="ktD"><option value="3">Monatomic (d=3, He/Ar)</option><option value="5" selected>Diatomic (d=5, H₂/N₂/O₂)</option><option value="6">Polyatomic (d=6)</option></select>
             </div>
@@ -1021,7 +1015,7 @@ D, 1, 1, -1, 0, 1.41421356, 1.41421356, 0</textarea>
                 <select id="calPhase"><option value="auto">Auto (crosses 0°C/100°C)</option><option value="freeze" selected>Yes — Freeze completely at 0°C</option><option value="boil">Yes — Boil completely at 100°C</option></select>
               </div>
               <div class="field"><label>Electric Power P <span class="unit">W</span></label><input id="calP" type="number" step="any" value="150" /></div>
-              <div class="field"><label>COP / K_R <span class="unit">1 for heater</span></label><input id="calCop" type="number" step="any" value="2.50" /></div>
+              <div class="field"><label>Heater, fridge or heat pump <span class="unit">COP / K_R</span></label><input id="calCop" type="number" step="any" value="2.50" /></div>
             </div>
             <div class="btn-row">
               <button class="btn btn-primary" onclick="calcWaterHeating()">Compute Q &amp; Time</button>
@@ -1238,7 +1232,7 @@ D, 2, 2</textarea>
               </select>
             </div>
             <div class="field"><label>n (mol) / m (kg) / Q (J)</label><input id="entA" type="number" step="any" value="1" /></div>
-            <div class="field"><label>d (3 or 5) / c (J/kgK)</label><input id="entB" type="number" step="any" value="5" /></div>
+            <div class="field"><label>Kind of gas (d) / c (J/kgK)</label><input id="entB" type="number" step="any" value="5" /></div>
             <div class="field"><label>T₁ <span class="unit">K</span></label><input id="entT1" type="number" step="any" value="300" /></div>
             <div class="field"><label>T₂ <span class="unit">K</span></label><input id="entT2" type="number" step="any" value="300" /></div>
             <div class="field"><label>V₁ <span class="unit">m³</span></label><input id="entV1" type="number" step="any" value="2" /></div>
@@ -1501,7 +1495,7 @@ D, 2, 2</textarea>
                 <option value="torque">Mech Torque: τ = r × F</option>
               </select>
             </div>
-            <div class="field"><label>Scalar q or I <span class="unit">(−1 for electron!)</span></label><input id="rhrS" type="number" step="any" value="-1" data-nounc /></div>
+            <div class="field"><label>Charge or current <span class="unit">q or I</span></label><input id="rhrS" type="number" step="any" value="-1" data-nounc /></div>
             <div class="field"><label>Vector A (v, l, μ, r)</label>
               <select id="rhrA">
                 <option value="0,1,0" selected>+y (Up ↑)</option>
@@ -2883,35 +2877,6 @@ function preset2025Q5() {
   $('multiInstData').value = 'A: 1.1, 1.2, 1.1, 1.2, 1.0\nB: 1.8, 0.73, 0.42, 1.5, 1.7\nC: 1.05, 2.2, 0.40, 1.25, 0.60, 0.50, 1.7';
   $('multiInstTrue').value = '';
   calcMultiInst();
-}
-
-function linReg(xs, ys) {
-  const n = xs.length;
-  const mx = xs.reduce((a, b) => a + b, 0) / n, my = ys.reduce((a, b) => a + b, 0) / n;
-  let numS = 0, denX = 0, denY = 0;
-  for (let i = 0; i < n; i++) {
-    numS += (xs[i] - mx) * (ys[i] - my);
-    denX += (xs[i] - mx) ** 2;
-    denY += (ys[i] - my) ** 2;
-  }
-  const m = numS / denX, b = my - m * mx;
-  const r2 = denY > 0 ? (numS * numS) / (denX * denY) : 1;
-  return { m, b, r2 };
-}
-function calcCurveFit() {
-  const xs = $('fitX').value.trim().split(/[\s,;]+/).filter(Boolean).map(Number).filter(isNum);
-  const ys = $('fitY').value.trim().split(/[\s,;]+/).filter(Boolean).map(Number).filter(isNum);
-  if (xs.length < 2 || xs.length !== ys.length) { setOut('fitOut', 'x and y must have the same length (≥ 2).', 'err'); return; }
-  const lin = linReg(xs, ys);
-  const items = [
-    ['Linear Fit y = m·x + b', `y = ${fmt(lin.m, 4)}·x + ${fmt(lin.b, 4)} (R²=${fmt(lin.r2, 4)})`]
-  ];
-  if (xs.every(v => v > 0) && ys.every(v => v > 0)) {
-    const pwr = linReg(xs.map(Math.log), ys.map(Math.log));
-    const A = Math.exp(pwr.b);
-    items.unshift(['Power Law y = A · xᵖ', `A = ${fmt(A, 4)},  p = ${fmt(pwr.m, 4)}  (R²=${fmt(pwr.r2, 5)})`, true]);
-  }
-  setOut('fitOut', resGrid(items), 'ok');
 }
 
 function calcStats() {
@@ -4682,7 +4647,7 @@ const EXAM_2025 = [
   { q: 1, cat: 'mech', title: 'Language selection (English / Danish exam version)', ans: 'Choice of language (no physics calculation)',
     steps: 'Administrative question selecting English or Danish exam text.',
     load: () => { switchMod('mod-overview'); } },
-  { q: 2, cat: 'mech', title: 'Distance traveled from piecewise constant a(t) graph (a=1.00 for [0,1]s, a=0.500 for [1,2]s, v₀=0)', ans: 'E) 1.75 m',
+  { q: 2, cat: 'mech', title: 'Distance traveled with two constant accelerations after each other (a=1.00 for [0,1]s, a=0.500 for [1,2]s, v₀=0)', ans: 'E) 1.75 m',
     steps: 'Integrate a(t) ONCE to get v(t): v(1) = 0 + 1.00×1 = 1.00 m/s, v(2) = 1.00 + 0.500×1 = 1.50 m/s. Integrate v(t) AGAIN to get distance: Δx₁ = ½(0+1.00)(1) = 0.50 m, Δx₂ = ½(1.00+1.50)(1) = 1.25 m ⇒ Total x = 0.50 + 1.25 = 1.75 m!',
     trap: 'Do NOT just take the area under a(t)! Area under a(t) is Δv = 1.50 m/s (distractor D), NOT distance! Use the a(t) → v(t) → x(t) mode in Kinematics!',
     load: () => { switchMod('mod-kinematics'); preset2025Q2(); } },
@@ -4694,7 +4659,7 @@ const EXAM_2025 = [
     steps: 'For pure products/quotients R = ρ·l·A⁻¹, relative uncertainties add in quadrature: δR/R = √((δρ/ρ)² + (δl/l)² + (δA/A)²) = √(1² + 2² + 2²) = √9 = 3%! Unknown nominal values cancel out completely (putting ? sets each nominal value to 1).',
     trap: 'Do NOT add linearly (1%+2%+2%=5%, distractor E) because ρ, l, A are measured independently!',
     load: () => { switchMod('mod-uncertainty'); presetErr2025Q4(); } },
-  { q: 5, cat: 'mech', title: 'Compare three instruments A (reference), B, and C measuring a voltage — random vs systematic error', ans: 'A, C, E',
+  { q: 5, cat: 'mech', title: 'Compare three instruments A (reference), B, and C measuring the same quantity — random vs systematic error', ans: 'A, C, E',
     steps: 'Compute mean & sample std dev (ddof=1): A (ref): x̄=1.12, s=0.0837. B: x̄=1.23 (bias +0.11 → largest systematic offset!), s=0.6174. C: x̄=1.10 (tiny bias −0.02), s=0.6702 (largest random scatter!). Both B and C have far larger random uncertainty than A.',
     trap: 'Random uncertainty = spread s around the series own mean; systematic error = bias |mean − reference|! Check all options with the Multi-Instrument Comparator.',
     load: () => { switchMod('mod-uncertainty'); preset2025Q5(); } },
@@ -4729,7 +4694,7 @@ const EXAM_2025 = [
     steps: 'Internal energy ΔE = (d/2)nRΔT depends ONLY on ΔT (i.e. Δ(pV)). Isobaric B: p const, V↑ ⇒ T↑ ⇒ ΔE > 0 (A). Isothermal C: T const ⇒ ΔE = 0 (E). Adiabatic D: steeper curve (pV^γ=const), Q=0, W>0 ⇒ ΔE = −W < 0 (I).',
     load: () => { switchMod('mod-thermo2'); presetPvb2025Q13(); } },
   { q: 14, cat: 'thermo', title: 'Heat pump energy balance Q_H = Q_C + W (with Q_C > 0, W > 0) — which inequalities are possible/always true?', ans: 'A, C, E, F, G',
-    steps: 'Since Q_H = Q_C + W with both Q_C > 0 and W > 0, we ALWAYS have Q_H > Q_C (A) and Q_H > W (C). Between Q_C and W, any relation is physically allowed depending on COP K_R = Q_C/W: Q_C > W (E), Q_C = W (F), or Q_C < W (G)!',
+    steps: 'Since Q_H = Q_C + W with both Q_C > 0 and W > 0, we ALWAYS have Q_H > Q_C (A) and Q_H > W (C). Between Q_C and W, any relation is physically allowed depending on COP K_R = Q_C/W: Q_C > W (E), Q_C < W (F), or Q_C = W (G)!',
     load: () => { switchMod('mod-thermo2'); calcEngines(); } },
   { q: 15, cat: 'thermo', title: 'CCW rectangular pV cycle A→B→C→D→A — check ΔE_cyc, W_AB, Q_BC, ΔS_DA, and cycle type', ans: 'A, D, E, G',
     steps: 'Closed cycle: ΔE_cyc = 0 (A). CCW loop ⇒ W_net < 0 ⇒ Refrigerator/Heat Pump (G). Leg A→B (bottom, V↑): W_AB > 0 (D). Leg B→C (right, V const, p↑): T↑ ⇒ Q_BC > 0 (E). Leg D→A (left, V const, p↓): T↓ ⇒ ΔS_DA = nC_V·ln(T_A/T_D) < 0 (so option F "ΔS_DA > 0" is FALSE!).',
@@ -4773,7 +4738,7 @@ const EXAM_PATTERNS = [
     load: () => { switchMod('mod-kinematics'); presetMeet2025(); } },
   { q: 2, cat: 'mech', title: 'Power-Law & Log-Log Regression (June 2026, Uncertainty & Experiments Notebooks)', ans: 'y = A·x^n  ⇔  ln(y) = ln(A) + n·ln(x)',
     steps: 'Taking logs linearizes any power law: slope of ln(y) vs ln(x) is the exponent n, and exp(intercept) is the prefactor A. Check R² to confirm linear vs power-law model!',
-    load: () => { switchMod('mod-uncertainty'); calcCurveFit(); } },
+    load: () => { switchMod('mod-uncertainty'); svHooks.arrays?.('k = np.array([1.2,1.5,2.2,2.4,3.4]) T = np.array([2.56,2.29,1.89,1.81,1.52])'); } },
   { q: 3, cat: 'mech', title: 'Rolling Without Slipping Race Down Incline (Summer 2024, Ch. 10–11, June 2026)', ans: 'a = g·sinθ / (1 + c),  c = I/(mR²)',
     steps: 'Smaller shape factor c wins the race regardless of mass m or radius R! Solid sphere (c=2/5) beats solid cylinder (c=1/2) beats hollow sphere (c=2/3) beats hoop (c=1). Frictionless sliding (c=0) beats all rollers!',
     trap: 'Mass m and radius R completely cancel out of rolling acceleration and bottom speed!',
@@ -4875,7 +4840,8 @@ const SEARCH_INDEX = [
   { title: '1D Kinematics (Unit-Aware SUVAT km/h↔m/s), a(t)→v(t)→x(t) Distance Integrator & Catch-Up', tags: 'kinematik acceleration velocity displacement distance a-t graph area km/h catch up 2025 Q2 Q7', mod: 'mod-kinematics', cat: 'L1–L2', card: 'suvat' },
   { title: '2D Projectile Motion, Circular & Relative Velocity', tags: 'skrå kast projektil cirkelbevægelse relativ bevægelse 2025 Q3', mod: 'mod-kinematics', cat: 'L2', card: 'projectile' },
   { title: 'Error Propagation (Independent/Dependent, % Relative & Unknown ?) + DTU 1-2-3 Rounding', tags: 'usikkerhed fejlophobning procent percent unknown relative uncertainties 2024 Q2 2025 Q4', mod: 'mod-uncertainty', cat: 'L3', card: 'error-propagation' },
-  { title: 'Multi-Instrument Reading Comparator (Random s vs Systematic Bias), Stats & Curve Fitter', tags: 'måleserie sammenlign readings systematic random standardafvigelse power law fit 2025 Q5', mod: 'mod-uncertainty', cat: 'L3–L4', card: 'instruments' },
+  { title: 'Multi-Instrument Reading Comparator (Random s vs Systematic Bias), Stats', tags: 'måleserie sammenlign readings systematic random standardafvigelse 2025 Q5', mod: 'mod-uncertainty', cat: 'L3–L4', card: 'instruments' },
+  { title: 'Data arrays: exponent, slope, constant, or a value for every row', tags: 'np.array numpy array list data table tabel excel csv kolonne column measurements målinger måledata fit regression power law potenslov exponent eksponent alpha α proportional to proportionalt med linear slope hældning lineær curve exponential eksponentiel log-log polyfit curve_fit calculate every row values dataset datasæt oscillation time 2025 Q3', mod: 'mod-uncertainty', cat: 'L4', card: 'curve-fit' },
   { title: 'Dimensional Analysis & Natural Scales Matrix Solver', tags: 'naturlige skalaer dimensionsanalyse matrix Q3', mod: 'mod-uncertainty', cat: 'L4', card: 'dimensions' },
   { title: 'Inclined Plane, Static/Kinetic Friction, Table-Pulley & Atwood', tags: 'kræfter gnidning skråplan trisse newton elevator 2024 Q5 Q6 2025 Q6', mod: 'mod-forces', cat: 'L5–L6', card: 'incline' },
   { title: 'Springs (Hooke Law), Air Drag, Terminal Velocity, Conical Pendulum & Rotor', tags: 'fjeder luftmodstand stokes drag terminal hastighed konisk pendul Q7', mod: 'mod-forces', cat: 'L6', card: 'conical-springs' },
@@ -4934,7 +4900,12 @@ function runSearch() {
   const hits = SEARCH_INDEX.filter(it => {
     const hay = (it.title + ' ' + it.tags + ' ' + it.cat).toLowerCase();
     return terms.every(t => hay.includes(t));
-  }).slice(0, 10);
+  }).filter((h, i, l) => l.findIndex(o => o.title === h.title) === i).slice(0, 10);
+  // A pasted question or array: open Data arrays with it
+  if (typeof DataArrays != 'undefined' && svHooks.arrays && /[\[=]/.test(q)) {
+    const raw = $('globalSearch').value, { cols } = DataArrays.read(raw);
+    if (cols.length && cols.every(c => c.vals.length > 1)) hits.unshift({ title: `Put ${cols.length === 1 ? 'this array' : `these ${cols.length} arrays`} in Data arrays`, tags: 'exponent, slope, constant, or a value for every row', cat: 'Data', action: () => svHooks.arrays(raw) });
+  }
   if (!hits.length) {
     box.innerHTML = '<div class="sr-item"><div class="sr-title" style="color:var(--sv-ink-muted)">No matches found</div></div>';
   } else {
@@ -5018,7 +4989,7 @@ function svInit(hooks = {}) {
 
   // Pre-compute defaults so every module opens with results
   const all = [calcSuvat, calcGraphIntegral, calcMeet1D, calcProjectile, calcCircular, calcRelative,
-    calcErrorProp, calcStats, calcCompare, calcMultiInst, calcCurveFit, calcDimCheck, calcNaturalScale,
+    calcErrorProp, calcStats, calcCompare, calcMultiInst, calcDimCheck, calcNaturalScale,
     calcIncline, calcPulley, calcDrag, calcConical, calcSpring,
     runOde1D, calcOscillator, runDragProj,
     calcEnergy, calcCollision, calcDoubleBlock, calcLJ,
@@ -5047,12 +5018,22 @@ function svInit(hooks = {}) {
 SOLVERS['10060'] = {
   init: svInit,
   uncertainty: uncSet,
+  // Number inputs that stand for a choice get a menu (see features/solver/solver.js); the names are lists in formulas.js.
+  picks: {
+    colE: { list: { items: [[0, 'They stick together (e = 0)'], [1, 'Elastic, no energy lost (e = 1)']], other: 'In between: type e' } },
+    calCop: { list: { items: [[1, 'Electric heater (1)']], other: 'Fridge, freezer or heat pump: type its COP' } },
+    rhrS: { list: { items: [[-1, 'Electron or other negative charge (−1)'], [1, 'Proton, positive charge or current (+1)']], other: 'Type a value of q or I' } },
+    ktM: { list: 'molarMassG' },
+    entB: { list: 'dof', when: ['entMode', 'gas'] },
+  },
+  // Works out again the card that last read this input.
+  recalc: id => UNC.owner.get(id)?.(),
   redraw: svRedraw,
   // The Python files that go with each part of the solver: buttons in each part's header open them in the code view.
   code: {
     'mod-overview': ['constants.py'],
     'mod-kinematics': ['kinematics.py'],
-    'mod-uncertainty': ['uncertainty.py', 'experiments.py'],
+    'mod-uncertainty': ['uncertainty.py', 'experiments.py', 'data_files.py', 'data_template.py'],
     'mod-forces': ['forces.py'],
     'mod-ode': ['simulation.py'],
     'mod-energy': ['work_energy.py', 'momentum.py'],
@@ -5089,7 +5070,7 @@ SOLVERS['10060'] = {
       ['Circular Motion', ['kin-circ', 'kin-relative']],
       ['General Error Propagation', ['unc-general', 'unc-sum', 'unc-product']],
       ['Multi-Instrument Reading', ['unc-random-systematic', 'exp-compare-two']],
-      ['Power-Law', ['exp-regression', 'exp-powerlaw', 'exp-residuals']],
+      ['Data arrays', ['exp-powerlaw', 'exp-regression', 'exp-fit-check', 'exp-residuals']],
       ['Measurement Series', ['unc-series', 'unc-sdom', 'unc-instrument']],
       ['Dimensional Analysis', ['exp-scales', 'exp-dim-matrix']],
       ['Inclined Plane', ['force-incline', 'force-friction-incline']],

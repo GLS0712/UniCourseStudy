@@ -10,9 +10,9 @@ const MechanicsBuilder = (el, { colors, presets }) => {
   const STORE = 'ucs:mechanics', W = 640, H = 400;
   const esc = s => String(s ?? '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
   const copy = o => JSON.parse(JSON.stringify(o));
-  const EMPTY = { ropes: { mode: 'ropes', objs: [], vals: {}, find: 'v', state: 'moves', sense: 'auto', ref: '' }, spin: { mode: 'spin', parts: [], vals: {}, find: 'ω2', after: 'ω2' } };
+  const EMPTY = { ropes: { mode: 'ropes', objs: [], vals: {}, find: 'v', state: 'moves', view: 'side', sense: 'auto', ref: '' }, spin: { mode: 'spin', parts: [], vals: {}, find: 'ω2', after: 'ω2' } };
   const TOOLS = [['select', 'Select / move'], ['block', 'Block'], ['round', 'Cylinder / ball'], ['pulley', 'Pulley'], ['mpulley', 'Moving pulley'],
-    ['flat', 'Flat surface'], ['incline', 'Slope'], ['fix', 'Fixed point'], ['rope', 'Rope'], ['delete', 'Delete']];
+    ['flat', 'Flat surface'], ['incline', 'Slope'], ['fix', 'Fixed point'], ['rope', 'Rope'], ['field', 'Electric field'], ['delete', 'Delete']];
   const HINT = {
     select: 'Drag things to move them. Drop a block or cylinder on a surface to put it there. Click one to change it below.',
     block: 'Click on a surface to put the block on it, or in the air to let it hang.',
@@ -21,6 +21,7 @@ const MechanicsBuilder = (el, { colors, presets }) => {
     mpulley: 'Click where the pulley hangs. It is carried by a rope and moves up and down.',
     flat: 'Click where the left end of the surface is.', incline: 'Click where the lower end of the slope is.',
     fix: 'Click where the rope is fastened (a ceiling, a wall or a post).',
+    field: 'Click where the arrow of the field should be. The field is the same everywhere in the figure. Give things a charge when you click them.',
     rope: 'Click the thing at one end, then each pulley in order, then the thing at the other end.', delete: 'Click what you want to remove.',
   };
   const SHAPES = [['cyl', 'Solid cylinder or disc, ½mr²'], ['hoop', 'Thin ring or hollow cylinder, mr²'], ['ball', 'Solid ball, ⅖mr²'], ['shell', 'Hollow ball, ⅔mr²'], ['custom', 'Type I myself']];
@@ -69,7 +70,7 @@ const MechanicsBuilder = (el, { colors, presets }) => {
   // ---------- New things ----------
   const allLetters = () => {
     const s = new Set(['g', ...Object.keys(MECH.MOTION)]);
-    for (const o of scene.objs || scene.parts) for (const k of ['m', 'r', 'r2', 'I', 'th', 'mu', 'F', 'Fang', 'T', 'w', 'v']) for (const w of String(o[k] ?? '').match(/[\p{L}][\p{L}\p{N}_]*/gu) || []) s.add(MECH.letter(w));
+    for (const o of scene.objs || scene.parts) for (const k of ['m', 'r', 'r2', 'I', 'th', 'mu', 'F', 'Fang', 'T', 'w', 'v', 'q', 'E', 'ang', 'l', 'a0', 'a1']) for (const w of String(o[k] ?? '').match(/[\p{L}][\p{L}\p{N}_]*/gu) || []) s.add(MECH.letter(w));
     return s;
   };
   function fresh(base) {                       // m1, m2, ... : the first letter that isn't used yet
@@ -80,8 +81,8 @@ const MechanicsBuilder = (el, { colors, presets }) => {
   const named = base => { const l = scene.objs || scene.parts; let i = 1; while (l.some(o => o.name === `${base} ${i}`)) i++; return `${base} ${i}`; };
   function place(kind, x, y) {
     const o = { id: nid(), x, y };
-    if (kind === 'block') Object.assign(o, { t: 'block', name: named('Block'), m: fresh('m'), on: null, u: 0, F: '', Fdir: '+', Fang: '' });
-    if (kind === 'round') Object.assign(o, { t: 'round', name: named('Cylinder'), shape: 'cyl', m: fresh('m'), r: fresh('r'), I: '', roll: true, on: null, u: 0, F: '', Fdir: '+', Fang: '' });
+    if (kind === 'block') Object.assign(o, { t: 'block', name: named('Block'), m: fresh('m'), q: '', on: null, u: 0, F: '', Fdir: '+', Fang: '' });
+    if (kind === 'round') Object.assign(o, { t: 'round', name: named('Cylinder'), shape: 'cyl', m: fresh('m'), r: fresh('r'), q: '', I: '', roll: true, on: null, u: 0, F: '', Fdir: '+', Fang: '' });
     if (kind === 'pulley' || kind === 'mpulley') Object.assign(o, { t: 'pulley', name: named('Pulley'), fixed: kind === 'pulley', shape: 'none', m: '', r: '', r2: '', I: '', on: null, u: 0 });
     if (kind === 'flat') Object.assign(o, { t: 'surf', name: named('Surface'), len: Math.min(240, W - 10 - x), inc: false, th: '', up: 'r', mu: '' });
     if (kind === 'incline') {
@@ -90,6 +91,7 @@ const MechanicsBuilder = (el, { colors, presets }) => {
       if (!scene.vals[th]?.v) scene.vals[th] = { v: '30', u: '' };
     }
     if (kind === 'fix') Object.assign(o, { t: 'fix', name: named('Fixed point') });
+    if (kind === 'field') Object.assign(o, { t: 'field', name: named('Field'), E: allLetters().has('E') ? fresh('E') : 'E', ang: '0' });
     scene.objs.push(o);
     if (o.t !== 'surf' && o.t !== 'fix') settle(o, x, y);
     if ((o.t === 'block' || o.t === 'round') && !obj(scene.ref)) scene.ref = o.id;
@@ -99,7 +101,7 @@ const MechanicsBuilder = (el, { colors, presets }) => {
   function settle(o, x, y) {
     const P = MECH.layout(scene), h = MECH.size(o);
     delete o.stick; o.on = null;
-    if (o.t === 'fix') { o.x = x; o.y = y; return; }
+    if (o.t === 'fix' || o.t === 'field') { o.x = Math.max(8, Math.min(W - 8, x)); o.y = Math.max(8, Math.min(H - 8, y)); return; }
     if (o.fixed) {
       let best = 40;
       for (const s of scene.objs) if (s.t === 'surf') for (const e of [0, 1]) {
@@ -115,6 +117,26 @@ const MechanicsBuilder = (el, { colors, presets }) => {
     }
     o.x = Math.max(h, Math.min(W - h, x)); o.y = Math.max(h, Math.min(H - h, y));
   }
+  // A string from a fixed point: its length and the directions where the body starts (a0) and where we look (a1)
+  const near = (a, to) => a + 360 * Math.round((to - a) / 360);
+  const aim = (r, O, x, y) => (r.from === 'right' ? Math.atan2(O.y - y, x - O.x) : Math.atan2(x - O.x, y - O.y)) * 180 / Math.PI;
+  const angle = (r, k) => MECH.angleOf(scene, r['a' + k] || '0', r['g' + k] ?? 0);
+  function setAngle(o, k, g, a) {              // type the number, or give the letter that is there this value
+    o[g] = a;
+    const s = MECH.letter(MECH.clean(o[k])), v = scene.vals[s];
+    if (!MECH.clean(o[k]) || MECH.number(o[k], 'ang') !== null) o[k] = String(a);
+    else if (v && s !== scene.find && MECH.number(v.v, 'ang') !== null) { v.v = String(a); const i = q(`.mb-vals input[data-s="${CSS.escape(s)}"]:not([data-u])`); if (i) i.value = v.v; }
+  }
+  function startSwing({ rope: r, body, fix }) {
+    const x = body.x - fix.x, y = body.y - fix.y, top = scene.view === 'top', l = allLetters();
+    r.from = top ? 'right' : 'down';
+    r.len = Math.round(Math.max(60, Math.min(190, Math.hypot(x, y))));
+    r.l = l.has('l') ? fresh('l') : 'l';
+    const a = Math.round(aim(r, fix, body.x, body.y) / 5) * 5, f = scene.objs.find(o => o.t === 'field');
+    setAngle(r, 'a0', 'g0', a);
+    setAngle(r, 'a1', 'g1', !top ? 0 : f ? near(MECH.angleOf(scene, f.ang, 0), a) : a - 90);
+    if (!top && a === 0) { scene.state = 'verge'; if (scene.find in MECH.MOTION) scene.find = MECH.letter(MECH.clean(r.T)); }
+  }
   function remove(id) {
     const P = MECH.layout(scene), o = obj(id);
     if (o?.t === 'surf') for (const b of scene.objs) {
@@ -127,7 +149,7 @@ const MechanicsBuilder = (el, { colors, presets }) => {
   }
   function ropeClick(id) {
     const o = obj(id);
-    if (!o || o.t === 'surf' || o.t === 'rope') return;
+    if (!o || o.t === 'surf' || o.t === 'rope' || o.t === 'field') return;
     const at = o.t === 'pulley' && o.fixed ? 'rim' : 'c';
     if (!pend) { pend = [{ o: id, at }]; return; }
     const before = pend[pend.length - 1];
@@ -200,6 +222,44 @@ const MechanicsBuilder = (el, { colors, presets }) => {
     const P = MECH.layout(scene), circle = (x, y, r) => { ctx.beginPath(); ctx.arc(x, y, r, 0, Math.PI * 2); };
     const mark = o => { ctx.strokeStyle = o.id === sel ? col.accent : col.ink; ctx.lineWidth = o.id === sel ? 3.4 : 2; };
     if (!scene.objs.length) { text('Choose a tool above and click here to place the first thing', W / 2, H / 2, col.axis, 18); return; }
+    if (scene.view === 'top') text('seen from above', W - 12, 16, col.axis, 15, 'right');
+    // Electric fields: small arrows everywhere, and the one with the letter
+    const fields = scene.objs.filter(o => o.t === 'field'), aimOf = f => MECH.angleOf(scene, f.ang || '0', f.deg ?? 0) * Math.PI / 180;
+    if (fields.length === 1) {
+      const a = aimOf(fields[0]), dx = 13 * Math.cos(a), dy = -13 * Math.sin(a);
+      ctx.globalAlpha = 0.28;
+      for (let x = 40; x < W; x += 80) for (let y = 40; y < H; y += 80) arrow(x - dx, y - dy, x + dx, y + dy, col.warn, 1.6);
+      ctx.globalAlpha = 1;
+    }
+    for (const f of fields) {
+      const a = aimOf(f), dx = 30 * Math.cos(a), dy = -30 * Math.sin(a), k = Math.abs(dx) > Math.abs(dy);
+      arrow(f.x - dx, f.y - dy, f.x + dx, f.y + dy, col.warn, f.id === sel ? 4.4 : 3);
+      text(label(f.E), f.x + (k ? 0 : 17), f.y - (k ? 16 : 0), col.warn, 19);
+      if (f.id === sel) { ctx.fillStyle = col.accent; circle(f.x + dx, f.y + dy, 6); ctx.fill(); }
+    }
+    // Where a body on a string goes: its path and the place we look at
+    for (const o of scene.objs) {
+      const p = P[o.id], s = p?.end && MECH.swingOf(scene, o.id);
+      if (!s) continue;
+      ctx.strokeStyle = col.axis; ctx.lineWidth = 1.6;
+      if (scene.state === 'moves') {
+        ctx.setLineDash([3, 4]);
+        ctx.beginPath(); ctx.arc(p.O.x, p.O.y, p.L, -p.t0, -p.t1, p.t1 > p.t0); ctx.stroke();
+        ctx.beginPath(); ctx.moveTo(p.O.x, p.O.y); ctx.lineTo(p.end.x, p.end.y); ctx.stroke();
+        const R = MECH.size(o); ctx.beginPath(); if (o.t === 'round') ctx.arc(p.end.x, p.end.y, R, 0, 7); else ctx.rect(p.end.x - R, p.end.y - R, 2 * R, 2 * R);
+        ctx.fillStyle = col.bg; ctx.fill(); ctx.stroke(); ctx.setLineDash([]);
+        text(label(s.rope.l), (p.O.x + p.end.x) / 2 + 13 * Math.sin(p.t1), (p.O.y + p.end.y) / 2 + 13 * Math.cos(p.t1), col.ink, 16);
+      }
+      // the angle from straight down (or from the right), when it isn't a multiple of 90
+      const from = s.rope.from === 'right' ? 0 : -Math.PI / 2;
+      for (const [t, w] of [[p.t0, s.rope.a0], ...(scene.state === 'moves' ? [[p.t1, s.rope.a1]] : [])]) {
+        const turn = Math.abs(t - from) / (Math.PI / 2);
+        if (!MECH.clean(w) || Math.abs(turn - Math.round(turn)) < 1e-6) continue;
+        ctx.setLineDash([2, 4]); ctx.beginPath(); ctx.moveTo(p.O.x, p.O.y); ctx.lineTo(p.O.x + 62 * Math.cos(from), p.O.y - 62 * Math.sin(from)); ctx.stroke(); ctx.setLineDash([]);
+        ctx.beginPath(); ctx.arc(p.O.x, p.O.y, 40, -from, -t, t > from); ctx.stroke();
+        const h = (t + from) / 2; text(label(w) + (MECH.number(w, 'ang') !== null && !/°/.test(w) ? '°' : ''), p.O.x + 56 * Math.cos(h), p.O.y - 56 * Math.sin(h), col.ink, 15);
+      }
+    }
     for (const o of scene.objs) if (o.t === 'surf') {
       const p = P[o.id];
       if (o.inc) {
@@ -243,11 +303,11 @@ const MechanicsBuilder = (el, { colors, presets }) => {
         text(label(o.T) + (cutHere ? (i ? lastPiece : 'a') : ''), s[0] + (s[2] - s[0]) * f + nx * 13 * k, s[1] + (s[3] - s[1]) * f + ny * 13 * k, col.warn, 15);
       });
     };
-    const overlay = [];
+    const overlay = [], inside = o => [o.m, o.q].filter(MECH.clean).map(label).join(', ');
     for (const o of scene.objs) if (o.t === 'rope') { rope(o, o.pts, o.id === sel ? col.accent : col.ink); overlay.push(o); }
     for (const o of scene.objs) {
       const p = P[o.id];
-      if (o.t === 'fix') { ctx.fillStyle = col.ink; circle(p.x, p.y, 5); ctx.fill(); mark(o); ctx.beginPath(); ctx.moveTo(p.x - 16, p.y - 5); ctx.lineTo(p.x + 16, p.y - 5); ctx.stroke(); }
+      if (o.t === 'fix') { ctx.fillStyle = col.ink; circle(p.x, p.y, 5); ctx.fill(); mark(o); if (scene.view !== 'top') { ctx.beginPath(); ctx.moveTo(p.x - 16, p.y - 5); ctx.lineTo(p.x + 16, p.y - 5); ctx.stroke(); } else if (o.id === sel) { circle(p.x, p.y, 8); ctx.stroke(); } if (o.name.length < 3) text(o.name, p.x + 14, p.y + 14); }
       if (o.t === 'pulley') {
         const R = MECH.size(o);
         ctx.fillStyle = o.shape && o.shape !== 'none' ? col.grid : col.bg; circle(p.x, p.y, R); ctx.fill(); mark(o); ctx.stroke();
@@ -259,12 +319,12 @@ const MechanicsBuilder = (el, { colors, presets }) => {
         const a = o.on ? Math.atan2(P[o.on].dir[1], P[o.on].dir[0]) : 0, s = MECH.size(o);
         ctx.save(); ctx.translate(p.x, p.y); ctx.rotate(Math.cos(a) < 0 ? a + Math.PI : a);
         ctx.fillStyle = col.fill; ctx.fillRect(-s, -s, 2 * s, 2 * s); mark(o); ctx.strokeRect(-s, -s, 2 * s, 2 * s); ctx.restore();
-        text(label(o.m), p.x, p.y, col.ink, 18);
+        text(inside(o), p.x, p.y, col.ink, MECH.clean(o.q) ? 16 : 18);
       }
       if (o.t === 'round') {
         const R = MECH.size(o); ctx.fillStyle = o.shape === 'hoop' || o.shape === 'shell' ? col.bg : col.fill; circle(p.x, p.y, R); ctx.fill(); mark(o); ctx.stroke();
         if (o.shape === 'hoop' || o.shape === 'shell') { circle(p.x, p.y, R - 5); ctx.stroke(); }
-        text(label(o.m), p.x - 1, p.y + (overlay.length ? 11 : 0), col.ink, 16);
+        text(inside(o), p.x - 1, p.y + (overlay.length ? 11 : 0), col.ink, 16);
         ctx.fillStyle = col.ink; if (overlay.length) { circle(p.x, p.y, 2.5); ctx.fill(); }
       }
       if ((o.t === 'block' || o.t === 'round') && MECH.clean(o.F)) {
@@ -361,13 +421,14 @@ const MechanicsBuilder = (el, { colors, presets }) => {
     const o = obj(sel);
     if (!o) { box.innerHTML = ''; return; }
     let h = '';
+    const charge = () => field('Charge', 'q', o.q, 'letter or C', 'none');
     const mass = ph => field('Mass', 'm', o.m, 'letter or kg', ph);
     const force = () => {
       const on = obj(o.on), dirs = !on ? [['+', 'Down'], ['-', 'Up']] : on.inc ? [['+', 'Up the slope'], ['-', 'Down the slope']] : [['+', 'To the right'], ['-', 'To the left']];
       return field('Pushed or pulled with', 'F', o.F, 'letter or N', 'no force') + (MECH.clean(o.F) ? menu('Direction', 'Fdir', o.Fdir, dirs) + (on ? field('Angle above the surface', 'Fang', o.Fang, 'letter or °', '0') : '') : '');
     };
-    if (o.t === 'block') h = mass() + force();
-    if (o.t === 'round') h = menu('Shape', 'shape', o.shape, SHAPES) + mass() + field('Radius', 'r', o.r, 'letter or m') + (o.shape === 'custom' ? field('Moment of inertia <i class="m">I</i>', 'I', o.I, 'letter or kg·m²') : '')
+    if (o.t === 'block') h = mass() + charge() + force();
+    if (o.t === 'round') h = menu('Shape', 'shape', o.shape, SHAPES) + mass() + field('Radius', 'r', o.r, 'letter or m') + charge() + (o.shape === 'custom' ? field('Moment of inertia <i class="m">I</i>', 'I', o.I, 'letter or kg·m²') : '')
       + (o.on ? menu('On the surface it', 'roll', o.roll ? '1' : '', [['1', 'rolls without slipping'], ['', 'slides without turning']]) : '') + force();
     if (o.t === 'pulley') h = menu('Pulley', 'fixed', o.fixed ? '1' : '', [['1', 'Fixed, it only turns'], ['', 'Moving, carried by a rope']])
       + menu('Mass that turns', 'shape', o.shape || 'none', [['none', 'None (massless, no friction)'], ...SHAPES.filter(s => s[0] !== 'ball' && s[0] !== 'shell')])
@@ -375,7 +436,17 @@ const MechanicsBuilder = (el, { colors, presets }) => {
       + field('Radius', 'r', o.r, 'letter or m') + field('Inner radius, for a second rope', 'r2', o.r2, 'letter or m', 'none');
     if (o.t === 'surf') h = menu('Surface', 'inc', o.inc ? '1' : '', [['', 'Flat'], ['1', 'Slope']]) + (o.inc ? field('Angle', 'th', o.th, 'letter or °') + menu('Goes up towards the', 'up', o.up, [['r', 'right'], ['l', 'left']]) : '')
       + field('Friction coefficient <i class="m">μ</i>', 'mu', o.mu, 'letter or number', 'smooth');
-    if (o.t === 'rope') {
+    if (o.t === 'field') {
+      const n = MECH.number(o.ang, 'ang'), std = ['0', '90', '180', '270'].includes(String(n));
+      h = field('Strength', 'E', o.E, 'letter or N/C') + menu('Points', 'points', std && !o.other ? String(n) : 'other', [['0', 'to the right'], ['90', 'up'], ['180', 'to the left'], ['270', 'down'], ['other', 'at an angle']])
+        + (std && !o.other ? '' : field('Angle, anticlockwise from the right', 'ang', o.ang, 'letter or °'));
+    }
+    const swing = o.t === 'rope' && MECH.swingOf(scene, o.pts.map(p => p.o).find(i => obj(i).t !== 'fix'));
+    if (swing) {
+      const still = scene.state !== 'moves';
+      h = field('Tension', 'T', o.T, 'letter') + field('Length', 'l', o.l, 'letter or m') + field(still ? 'Angle of the string' : 'Angle at the start', 'a0', o.a0, 'letter or °')
+        + (still ? '' : field('Angle where we look', 'a1', o.a1, 'letter or °')) + menu('Angles are from', 'from', o.from, [['down', 'straight down'], ['right', 'the right']]);
+    } else if (o.t === 'rope') {
       const ends = [[0, 'First end'], [o.pts.length - 1, 'Other end']];
       h = field('Tension', 'T', o.T, 'letter') + ends.map(([i, name]) => {
         const b = obj(o.pts[i].o);
@@ -385,24 +456,28 @@ const MechanicsBuilder = (el, { colors, presets }) => {
       }).join('');
     }
     box.innerHTML = `<div class="mb-insp-head"><h3>${esc(o.name)}</h3><button type="button" class="btn btn-sm" data-mb="del">Remove</button></div>${h ? `<div class="form-grid">${h}</div>` : ''}
+      ${swing ? '<p class="mb-note">Angles count anticlockwise. You can also drag the body to where it starts, and its dashed copy to where you want to look.</p>' : ''}
       ${o.t === 'fix' || o.t === 'rope' ? '' : '<p class="mb-note">Use the same letter for things that are equal, such as two masses <i class="m">M</i>. Give the letters their values in the list.</p>'}`;
   }
 
   // Setup and the list of letters. Built again only when it changes, so typing isn't disturbed.
   function setup() {
     const spin = scene.mode === 'spin', rows = [...(res.symbols || [])];
-    const motion = spin ? [] : ['d', 'v', 'v0', 't', 'a'].filter(s => rows.some(r => r.s === s));
+    const motion = spin ? [] : (res.swing ? ['v', 'v0'] : ['d', 'v', 'v0', 't', 'a']).filter(s => rows.some(r => r.s === s));
     const main = rows.filter(r => !motion.includes(r.s) && r.s !== 'g'), g = rows.filter(r => r.s === 'g');
     const bodies = (scene.objs || []).filter(o => o.t === 'block' || o.t === 'round' || (o.t === 'pulley' && !o.fixed));
     const on = obj(obj(scene.ref)?.on), [pos, neg] = !on ? ['Down', 'Up'] : on.inc ? ['Up the slope', 'Down the slope'] : ['To the right', 'To the left'];
-    const now = JSON.stringify([scene.mode, scene.find, scene.state, scene.sense, scene.ref, scene.after, pos, bodies.map(b => b.id + b.name), rows.map(r => [r.s, r.kind, r.err])]);
+    const seen = scene.view === 'top' ? 'top' : 'side', sw = !!res.swing;
+    const now = JSON.stringify([seen, sw, scene.mode, scene.find, scene.state, scene.sense, scene.ref, scene.after, pos, bodies.map(b => b.id + b.name), rows.map(r => [r.s, r.kind, r.err])]);
     if (now === sig) return;
     sig = now;
     const act = document.activeElement, key = act && el.contains(act) && act.dataset.s ? [act.dataset.s, act.dataset.u ?? '', act.type, act.selectionStart, act.selectionEnd] : null;
     q('.mb-setup').innerHTML = spin ? `<div class="form-grid">${field('<i class="m">ω</i> of everything after', 'after', scene.after, 'letter')}</div>`
-      : `<div class="form-grid">${menu('What happens', 'state', scene.state, [['moves', 'Accelerates'], ['const', 'Constant speed'], ['verge', 'At rest, just about to slip']])}
-        ${bodies.length ? menu('Speed and distance are for', 'ref', scene.ref, bodies.map(b => [b.id, b.name])) + menu('It moves', 'sense', scene.sense, [['auto', 'Work it out'], ['+', pos], ['-', neg]]) : ''}</div>`;
+      : `<div class="form-grid">${menu('What happens', 'state', sw && scene.state !== 'moves' ? 'verge' : scene.state, sw ? [['moves', 'Swings on the string'], ['verge', 'Hangs at rest']] : [['moves', 'Accelerates'], ['const', 'Constant speed'], ['verge', 'At rest, just about to slip']])}
+        ${menu('We see it', 'view', seen, [['side', 'From the side'], ['top', 'From above, no gravity']])}
+        ${bodies.length ? menu('Speed and distance are for', 'ref', scene.ref, bodies.map(b => [b.id, b.name])) + (sw ? '' : menu('It moves', 'sense', scene.sense, [['auto', 'Work it out'], ['+', pos], ['-', neg]])) : ''}</div>`;
     const NAMES = { d: 'distance moved', v: 'speed at the end', v0: 'speed at the start', t: 'time', a: 'acceleration', g: 'gravity' };
+    if (sw) NAMES.v = 'speed where we look';
     const row = r => {
       const val = scene.vals[r.s] || {}, k = MECH.KINDS[r.kind] || MECH.KINDS.num, find = scene.find === r.s, T = !spin && res.ropes?.some(t => r.s === t || r.s.startsWith(t) && /^[a-f]$/.test(r.s.slice(t.length)));
       const ph = r.s === 'g' ? '9.82' : r.s === 'v0' ? '0' : motion.includes(r.s) || T ? 'not given' : 'letter';
@@ -437,7 +512,7 @@ const MechanicsBuilder = (el, { colors, presets }) => {
       }
     } else if (!res.errors.length) h += '<p class="mb-note">Choose what to find in the first column of the list.</p>';
     const steps = res.steps.map(s => `<h4>${s.title}</h4>${s.lines.map(l => `<div class="mb-eq">${l.label ? `<span>${esc(l.label)}</span>` : ''}<div class="m">${l.html}</div></div>`).join('')}${s.foot ? `<p class="mb-note">${s.foot}</p>` : ''}`).join('');
-    const outs = res.outputs.length ? `<h4>Also</h4>${res.outputs.map(o => `<div class="mb-eq"><span>${o.label}</span><div class="m">${[o.html, numH(o, o.kind)].filter(Boolean).join(' = ')}</div></div>`).join('')}` : '';
+    const outs = res.outputs.length ? `<h4>Also</h4>${res.outputs.map(o => `<div class="mb-eq"><span>${o.label}</span><div class="m">${[o.html === '0' && o.x === 0 ? '' : o.html, numH(o, o.kind)].filter(Boolean).join(' = ')}</div></div>`).join('')}` : '';
     box.innerHTML = `<div class="out-box ${res.errors.length ? 'err' : res.warns.length ? 'warn' : A ? 'ok' : ''}">${call(res.errors, '')}${call(res.warns, '')}${h}${call(res.notes, '')}</div>
       ${steps || outs ? `<div class="out-box mb-steps">${steps}${outs}</div>` : ''}`;
   }
@@ -453,21 +528,22 @@ const MechanicsBuilder = (el, { colors, presets }) => {
     q('.mb-hint').textContent = scene.mode === 'spin' ? 'The lowest part is first in the list. Click a part to change it below.' : pend ? `The rope starts at ${obj(pend[0].o).name}. Click the next pulley, or the thing at the other end.${more} Esc cancels.` : HINT[tool];
   }
   function draw() {
+    if (scene.mode === 'ropes') {
+      const b = obj(scene.ref);
+      for (const o of scene.objs) { const s = MECH.swingOf(scene, o.id); if (s && s.rope.l === undefined) startSwing(s); }
+      if (!b) scene.ref = scene.objs.find(o => o.t === 'block' || o.t === 'round')?.id || scene.objs.find(o => o.t === 'pulley' && !o.fixed)?.id || '';
+    }
     if (!drag) {
       const now = JSON.stringify(scene);
       if (last && now !== last) { undo.push(last); if (undo.length > 60) undo.shift(); }
       if (now !== last) try { localStorage.setItem(STORE, now); } catch {}
       last = now;
     }
-    if (scene.mode === 'ropes') {
-      const b = obj(scene.ref);
-      if (!b) scene.ref = scene.objs.find(o => o.t === 'block' || o.t === 'round')?.id || scene.objs.find(o => o.t === 'pulley' && !o.fixed)?.id || '';
-    }
     res = MECH.solve(scene);
     paint(); setup(); answer();
     q('[data-mb=undo]').disabled = !undo.length;
   }
-  function all() { tools(); parts(); inspector(); draw(); }
+  function all() { tools(); parts(); draw(); inspector(); }
   function open(s) { scene = copy(s); sel = null; pend = null; tool = 'select'; sig = ''; all(); }
 
   el.addEventListener('click', e => {
@@ -508,13 +584,17 @@ const MechanicsBuilder = (el, { colors, presets }) => {
     const k = t.dataset.k, v = t.value;
     if (t.closest('.mb-setup')) {
       scene[k] = v;
-      if (k === 'state' && v !== 'moves' && scene.find in MECH.MOTION) scene.find = (scene.objs.find(o => o.t === 'surf' && MECH.clean(o.mu)) || {}).mu || '';
+      const s = MECH.swingOf(scene, scene.ref);
+      if (k === 'view') for (const r of scene.objs) if (r.t === 'rope' && r.from) turnFrom(r, v === 'top' ? 'right' : 'down');
+      if (k === 'state' && v !== 'moves' && scene.find in MECH.MOTION) scene.find = s ? s.rope.T : (scene.objs.find(o => o.t === 'surf' && MECH.clean(o.mu)) || {}).mu || '';
       if (k === 'state') scene.find = MECH.letter(MECH.clean(scene.find));
-      draw(); q(`.mb-setup [data-k=${k}]`)?.focus(); return;
+      draw(); inspector(); q(`.mb-setup [data-k=${k}]`)?.focus(); return;
     }
     const o = (scene.objs || scene.parts).find(p => p.id === sel);
     if (!o) return;
     if (/^at\d/.test(k)) o.pts[+k.slice(2)].at = v;
+    else if (k === 'from') turnFrom(o, v);
+    else if (k === 'points') { o.other = v === 'other'; if (!o.other) o.ang = v; }
     else if (k === 'fixed') { const p = MECH.layout(scene)[o.id]; o.fixed = !!v; o.on = null; delete o.stick; o.x = p.x; o.y = p.y; }
     else if (k === 'inc') { o.inc = !!v; if (o.inc && !MECH.clean(o.th)) { o.th = allLetters().has('θ') ? fresh('θ') : 'θ'; if (!scene.vals[o.th]?.v) scene.vals[o.th] = { v: '30', u: '' }; } }
     else o[k] = k === 'roll' ? !!v : v;
@@ -525,10 +605,17 @@ const MechanicsBuilder = (el, { colors, presets }) => {
     all(); q(`.mb-insp [data-k=${k}]`)?.focus();
   });
 
+  // Measure a string's angles from another direction, without turning the string
+  function turnFrom(r, from) {
+    if (r.from === from) return;
+    r.from = from;
+    for (const k of ['0', '1']) if (MECH.number(r['a' + k] || '0', 'ang') !== null) { r['g' + k] = angle(r, k) + (from === 'right' ? -90 : 90); r['a' + k] = String(r['g' + k]); }
+  }
+
   // ---------- Pointer and keys on the figure ----------
   function hit(x, y, noSurf) {
     const P = MECH.layout(scene), l = [...scene.objs].reverse(), far = (s, pad) => { const dx = s[2] - s[0], dy = s[3] - s[1], t = Math.max(0, Math.min(1, ((x - s[0]) * dx + (y - s[1]) * dy) / (dx * dx + dy * dy || 1))); return Math.hypot(x - s[0] - t * dx, y - s[1] - t * dy) > pad; };
-    for (const o of l) if (!['surf', 'rope'].includes(o.t) && Math.hypot(P[o.id].x - x, P[o.id].y - y) < (MECH.size(o) || 8) + 6) return o;
+    for (const o of l) if (!['surf', 'rope'].includes(o.t) && Math.hypot(P[o.id].x - x, P[o.id].y - y) < (o.t === 'field' ? 24 : (MECH.size(o) || 8) + 6)) return o;
     if (noSurf) return null;
     for (const o of l) if (o.t === 'rope' && ropePath(o.pts, P).seg.some(s => !far(s, 7))) return o;
     for (const o of l) if (o.t === 'surf') {
@@ -538,6 +625,7 @@ const MechanicsBuilder = (el, { colors, presets }) => {
     }
     return null;
   }
+  const tipFar = (f, x, y) => { const a = MECH.angleOf(scene, f.ang || '0', f.deg ?? 0) * Math.PI / 180; return Math.hypot(f.x + 30 * Math.cos(a) - x, f.y - 30 * Math.sin(a) - y); };
   const grid = v => Math.round(v / 5) * 5;
   canvas.addEventListener('pointerdown', e => {
     if (e.button) return;
@@ -548,7 +636,10 @@ const MechanicsBuilder = (el, { colors, presets }) => {
     if (tool !== 'select') { sel = place(tool, grid(x), grid(y)).id; tool = 'select'; all(); return; }
     const S = obj(sel), P = MECH.layout(scene);
     if (S?.t === 'surf' && Math.hypot(P[sel].x2 - x, P[sel].y2 - y) < 14) drag = { end: sel };
+    else if (S?.t === 'field' && tipFar(S, x, y) < 13) drag = { tip: sel };
     else {
+      const ghost = scene.state === 'moves' && !hit(x, y, true) && scene.objs.find(b => P[b.id]?.end && Math.hypot(P[b.id].end.x - x, P[b.id].end.y - y) < 26);
+      if (ghost) { sel = MECH.swingOf(scene, ghost.id).rope.id; drag = { ghost: ghost.id }; canvas.setPointerCapture(e.pointerId); parts(); inspector(); paint(); return; }
       const o = hit(x, y); sel = o?.id || null;
       if (o && o.t !== 'rope') drag = { id: o.id, dx: x - P[o.id].x, dy: y - P[o.id].y, x, y };
     }
@@ -557,10 +648,15 @@ const MechanicsBuilder = (el, { colors, presets }) => {
   });
   canvas.addEventListener('pointermove', e => {
     if (!drag) return;
-    const [x, y] = mouse(e), o = obj(drag.id || drag.end);
+    const [x, y] = mouse(e), o = obj(drag.id || drag.end || drag.tip || drag.ghost), s = MECH.swingOf(scene, o.id), five = v => Math.round(v / 5) * 5;
     if (drag.id && !drag.on && Math.hypot(x - drag.x, y - drag.y) < 4) return;
     drag.on = true;
-    if (drag.end) {
+    if (drag.tip) { const a = five(Math.atan2(o.y - y, x - o.x) * 180 / Math.PI); setAngle(o, 'ang', 'deg', (a + 360) % 360); }
+    else if (s) {
+      const r = s.rope, k = drag.ghost ? '1' : '0', bx = drag.ghost ? x : x - drag.dx, by = drag.ghost ? y : y - drag.dy;
+      setAngle(r, 'a' + k, 'g' + k, near(five(aim(r, s.fix, bx, by)), angle(r, k)));
+      if (!drag.ghost) r.len = Math.round(Math.max(60, Math.min(190, Math.hypot(bx - s.fix.x, by - s.fix.y))));
+    } else if (drag.end) {
       const k = o.up === 'l' ? -1 : 1;
       if (o.inc) {
         const a = Math.max(5, Math.min(80, Math.round(Math.atan2(o.y - y, k * (x - o.x)) * 180 / Math.PI)));
@@ -581,8 +677,9 @@ const MechanicsBuilder = (el, { colors, presets }) => {
     else if ((e.key === 'Delete' || e.key === 'Backspace') && o) { e.preventDefault(); remove(sel); all(); }
     else if (d && o && o.t !== 'rope') {
       e.preventDefault();
-      const p = MECH.layout(scene)[sel];
-      if (o.on) o.u = Math.max(0, Math.min(obj(o.on).len, o.u + (d[0] * p.dir[0] + d[1] * p.dir[1] >= 0 ? 5 : -5)));
+      const p = MECH.layout(scene)[sel], s = MECH.swingOf(scene, sel);
+      if (s) setAngle(s.rope, 'a0', 'g0', angle(s.rope, '0') + (d[0] + -d[1] > 0 ? 5 : -5));
+      else if (o.on) o.u = Math.max(0, Math.min(obj(o.on).len, o.u + (d[0] * p.dir[0] + d[1] * p.dir[1] >= 0 ? 5 : -5)));
       else if (o.t === 'surf') { o.x += d[0]; o.y += d[1]; } else settle(o, p.x + d[0], p.y + d[1]);
       all();
     }

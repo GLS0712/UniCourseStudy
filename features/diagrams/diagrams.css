@@ -130,3 +130,76 @@
 .dg .mb-sqrt{display:inline-flex;align-items:stretch;vertical-align:middle;white-space:nowrap}
 .dg .mb-sqrt>span+span{border-top:1.4px solid currentColor;padding:1px .2em 0}
 .dg .mb-rad{display:grid;align-items:center;font-size:1.25em}
+
+/* Graph builder (it also uses the Mechanics builder's .mb styles) */
+.dg .gb-bar{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:10px;align-items:center}
+.dg .gb-bar .mb-tools{margin:0 auto 0 0}
+.dg .gb-main{height:400px;touch-action:none}
+.dg .gb-main:focus-visible{outline:3px solid #e8590c;outline-offset:2px}
+.dg .gb-sub{touch-action:pan-y;cursor:col-resize}
+.dg .gb-sub[hidden]{display:none}
+.dg .gb-list{margin-top:12px}
+.dg .gb-list summary{cursor:pointer;font-size:14px;font-weight:600}
+.dg .gb-list .field{margin-top:8px}
+.dg .gb-list textarea{display:block;margin-top:4px}
+.dg .gb fieldset{margin:0 0 12px;padding:0;border:0;min-width:0}
+.dg .gb legend,.dg .gb h3{margin:0 0 6px;padding:0;font-size:15px;font-weight:700}
+.dg .gb-axis{display:grid;grid-template-columns:minmax(0,1.9fr) minmax(0,1.2fr) repeat(4,minmax(0,1fr));gap:8px;align-items:end}
+.dg .gb-axis .field label{font-size:13px;white-space:nowrap}
+.dg .gb-axis .field input,.dg .gb-axis .field select{padding:6px 7px}
+.dg .gb-known{margin:16px 0}
+.dg .gb-row{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin-bottom:8px;font-size:14px}
+.dg .gb-row input,.dg .gb-row select,.dg .gb-vals select{min-height:34px;padding:4px 8px;border:1.5px solid var(--line);border-radius:7px;background:var(--card);color:var(--ink);font:14px var(--mono)}
+.dg .gb-row input{width:88px}
+.dg .gb-row input:focus-visible,.dg .gb-row select:focus-visible,.dg .gb-vals select:focus-visible{outline:3px solid #e8590c;outline-offset:1px}
+.dg .gb-row .btn{min-width:34px;padding:0 8px}
+.dg .gb-pars{display:flex;flex-wrap:wrap;gap:0 20px;margin-top:10px}
+.dg .gb-vals tbody th{font-size:17px;font-weight:500;color:var(--ink)}
+.dg .gb-vals small{font:500 13px Figtree,system-ui,sans-serif;color:var(--soft)}
+.dg .gb-vals tbody td{vertical-align:middle}
+.dg .gb-num{font-weight:700;font-variant-numeric:tabular-nums}
+@media(max-width:560px){.dg .gb-axis{grid-template-columns:repeat(2,minmax(0,1fr))}.dg .gb-main{height:320px}}
+
+/* The figure sketchpads and the list "How to read a figure" */
+.dg-link{padding:0;border:0;background:none;color:var(--dg-accent);font:inherit;font-weight:600;text-decoration:underline;text-underline-offset:3px;cursor:pointer}
+.dg .fg .diag-split{grid-template-columns:minmax(320px,1fr) minmax(320px,1.1fr)}
+.dg .fg-form>*+*{margin-top:12px}
+.dg .fg .badge-dir{white-space:nowrap}
+.dg .fg-wide{grid-column:span 2}
+.dg .fg-in td:first-child input{min-width:48px}
+.dg table.fg-in th,.dg table.fg-in td{padding:4px 5px;vertical-align:middle}
+.dg .fg-in input,.dg .fg-in select{width:100%;min-height:36px;padding:4px 7px;border:1.5px solid var(--line);border-radius:7px;background:var(--card);color:var(--ink);font:14px var(--mono)}
+.dg .fg-in input{min-width:58px}
+.dg .fg-in select{min-width:140px;font-family:Figtree,system-ui,sans-serif}
+.dg .fg-in input:focus-visible,.dg .fg-in select:focus-visible{outline:3px solid #e8590c;outline-offset:1px}
+.dg .fg .out-box>*+*{margin-top:10px}
+.dg .fg .out-box p{margin-bottom:0}
+.dg .fg-h{margin:0;font-size:16px}
+.dg .fg-big{font-size:21px;white-space:normal}
+.dg .fg-shapes{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:6px}
+.dg .fg-shapes button{display:flex;align-items:center;gap:10px;min-height:48px;padding:4px 10px 4px 6px;border:1.5px solid var(--border);border-radius:8px;background:var(--card);text-align:left;font-size:13.5px;font-weight:500}
+.dg .fg-shapes button:hover{background:var(--code)}
+.dg .fg-shapes button[aria-pressed=true]{background:var(--go);color:var(--goink);border-color:var(--go)}
+.dg .fg-shapes svg{flex:0 0 52px;height:32px;fill:none;stroke:currentColor;stroke-width:2}
+.dg .fg-first{margin-bottom:10px;padding:10px 14px;border-radius:10px;background:var(--code)}
+.dg .fg-first summary{cursor:pointer;font-weight:600}
+.dg .fg-first ol{margin:10px 0 4px;padding-left:22px;max-width:80ch}
+.dg .fg-first .tbl-wrap{margin-top:10px}
+.dg .fg-first li,.dg .fg-list li{margin:5px 0}
+.dg .fg-search{margin:16px 0 10px;max-width:520px}
+.dg .fg-search input{display:block;margin-top:4px;font-family:Figtree,system-ui,sans-serif}
+.dg .fg-cats{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:12px}
+.dg .fg-cats [aria-pressed=true]{background:var(--go);color:var(--goink);border-color:var(--go)}
+.dg .fg-list details{border-top:1.5px solid var(--border)}
+.dg .fg-list summary{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr) 20px;gap:4px 16px;padding:12px 4px;cursor:pointer;list-style:none}
+.dg .fg-list summary::-webkit-details-marker{display:none}
+.dg .fg-list summary::after{content:"+";font-size:20px;line-height:1;text-align:center}
+.dg .fg-list details[open]>summary::after{content:"−"}
+.dg .fg-list summary:hover{background:var(--code)}
+.dg .fg-list summary span{color:var(--soft);font-size:14px}
+.dg .fg-list details>:not(summary){margin-left:4px;max-width:80ch}
+.dg .fg-list details>.btn-row{margin-bottom:16px}
+.dg .fg-list h4{margin:8px 0 2px;font-size:14.5px}
+.dg .fg-list ol,.dg .fg-list ul{margin:0;padding-left:22px}
+@media(max-width:1100px){.dg .fg .diag-split{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){.dg .fg-list summary{grid-template-columns:minmax(0,1fr) 20px}.dg .fg-list summary span{grid-row:2}}

@@ -1,0 +1,61 @@
+/* Question guide (features/guide/guide.js). --go marks what is asked for and the verdict, --reg what is given. */
+.qg{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,3fr);gap:24px;align-items:start}
+.qg h2,.qg h3,.qg h4,.qg p,.qg dl,.qg dd,.qg ul,.qg ol{margin:0;padding:0}
+.qg ul,.qg ol{list-style:none}
+.qg h2{font-size:26px;line-height:1.2;letter-spacing:-.01em;text-wrap:balance;outline:none}
+.qg h3{margin:22px 0 6px;font-size:17px;line-height:1.3}
+.qg h4{font-size:17px;line-height:1.3}
+.qg p,.qg dd{max-width:68ch}
+.qg sub,.qg sup{font-size:.72em;line-height:0}
+.qg :is(button,a,textarea,input):focus-visible{outline:3px solid #e8590c;outline-offset:2px}
+.qg-soft{color:var(--soft);font-size:15px}
+
+/* The question, and what it says */
+.qg-ask{position:sticky;top:12px;max-height:calc(100vh / var(--zoom) - 24px);overflow:auto;padding:18px 20px 20px;border:2px solid var(--line);border-radius:12px;background:var(--card)}
+.qg-ask label{display:block;font-size:19px;font-weight:700}
+.qg textarea{display:block;width:100%;margin:10px 0;padding:10px 12px;font:inherit;line-height:1.45;color:var(--ink);background:var(--code);border:2px solid var(--line);border-radius:8px;resize:vertical}
+.qg-row{display:flex;flex-wrap:wrap;gap:8px}
+.qg-row .btn{min-height:44px;font-size:15px;padding:0 14px}
+.qg-read>.btn{margin-top:20px;width:100%}
+.qg-read h3{font-size:15px}
+.qg-chips{display:flex;flex-wrap:wrap;gap:6px}
+.qg-chips b{padding:4px 12px;border-radius:8px;background:var(--go);color:var(--goink);font-weight:600}
+.qg-vals li{display:flex;flex-wrap:wrap;align-items:baseline;gap:2px 10px;padding:5px 0;border-top:1px solid color-mix(in srgb,var(--line) 22%,transparent)}
+.qg-vals b{padding:0 8px;border-radius:6px;background:var(--reg);font-variant-numeric:tabular-nums}
+.qg-vals i{margin-left:auto;font-style:normal;font-size:14px;color:var(--soft)}
+.qg dt{margin-top:10px;font-weight:600}
+.qg-read dl{font-size:15px}
+
+/* How to solve it */
+.qg-out{padding:22px 26px 28px;border:2px solid var(--line);border-radius:12px;background:var(--card)}
+.qg-out>h2:not(:first-of-type){margin-top:36px}
+.qg-kind{font-size:15px;font-weight:600;color:var(--soft)}
+.qg-out h2+.qg-soft{margin-top:4px}
+.qg-alt{display:flex;flex-wrap:wrap;align-items:center;gap:6px 8px;margin-top:14px;font-size:15px}
+.qg-alt span{flex-basis:100%}
+.qg-alt button,.qg-links>*{display:inline-flex;align-items:center;min-height:40px;padding:4px 12px;border:1.5px solid var(--line);border-radius:8px;background:none;color:inherit;font-size:15px;font-weight:500;line-height:1.25;text-align:left;text-decoration:none}
+.qg-alt button:hover,.qg-links>*:hover,.qg-groups button:hover{background:var(--code)}
+.qg-verdict{display:flex;flex-wrap:wrap;align-items:baseline;gap:2px 12px;margin:22px 0 0!important;padding:12px 16px!important;border-radius:10px;background:var(--go);color:var(--goink);max-width:none!important}
+.qg-verdict b{font-size:20px}
+.qg-steps{margin-top:16px!important}
+.qg-steps li{display:grid;grid-template-columns:32px minmax(0,1fr);gap:14px;padding:0 0 22px}
+.qg-steps .n{display:grid;place-items:center;width:32px;height:32px;border:2px solid var(--line);border-radius:50%;font-weight:700;font-size:15px}
+.qg-steps li:not(:last-child){background:linear-gradient(var(--line),var(--line)) 15px 38px/2px calc(100% - 44px) no-repeat}
+.qg-steps h4{padding-top:4px}
+.qg-steps .eq{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0;max-width:none}
+.qg-steps .eq span{padding:6px 12px;border-radius:8px;background:var(--reg);font-size:18px;font-weight:600;line-height:1.5}
+.qg-steps li.off .eq,.qg-steps li.off .eq+p,.qg-steps li.off .qg-links{display:none}
+.qg-steps li.off h4{color:var(--soft);font-weight:500}
+.qg-steps li.off .n{border-style:dashed;color:var(--soft)}
+.qg-steps label{display:grid;grid-template-columns:auto 1fr;align-items:center;gap:0 8px;margin-top:8px;font-size:15px;cursor:pointer}
+.qg-steps label small{grid-column:2;font-size:14px;color:var(--soft)}
+.qg-steps input{width:20px;height:20px;margin:0;accent-color:var(--go)}
+.qg-links{display:flex;flex-wrap:wrap;gap:8px;max-width:none!important}
+.qg-steps .qg-links{margin-top:10px}
+.qg-trap{margin-top:22px!important;padding:10px 14px!important;border-radius:8px;background:var(--no)}
+.qg-test+.qg-links{margin-top:16px}
+.qg-groups{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:0 28px}
+.qg-groups p{font-size:15px;color:var(--soft)}
+.qg-groups ul{margin-top:6px}
+.qg-groups button{width:100%;min-height:40px;padding:6px 8px;border:0;border-top:1px solid color-mix(in srgb,var(--line) 22%,transparent);background:none;text-align:left;line-height:1.3;font-weight:500}
+@media(max-width:860px){.qg{grid-template-columns:minmax(0,1fr)}.qg-ask{position:static;max-height:none}.qg-out{padding:18px 16px 22px}}

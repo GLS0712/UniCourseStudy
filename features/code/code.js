@@ -369,7 +369,7 @@ def _runfile(name):
         _show()
 `;
   const WORKER = `
-let py;
+let py, sources = {};
 self.onmessage = async ({ data: m }) => {
   try {
     if (m.type === 'init') {
@@ -379,7 +379,7 @@ self.onmessage = async ({ data: m }) => {
       self.postMessage({ type: 'status', text: 'Loading numpy, scipy, sympy, matplotlib, uncertainties…' });
       await py.loadPackage(['numpy', 'scipy', 'sympy', 'matplotlib', 'uncertainties'], { messageCallback: () => {} });
       py.FS.mkdirTree('/lib');
-      for (const f of m.files) py.FS.writeFile('/lib/' + f.name, f.source);
+      for (const f of m.files) { py.FS.writeFile('/lib/' + f.name, f.source); sources[f.name] = f.source; }
       py.setStdout({ batched: t => self.postMessage({ type: 'out', text: t + '\\n' }) });
       py.setStderr({ batched: t => self.postMessage({ type: 'err', text: t + '\\n' }) });
       py.globals.set('_post_image', d => self.postMessage({ type: 'img', data: d }));
@@ -389,7 +389,9 @@ self.onmessage = async ({ data: m }) => {
     } else {
       const code = m.type === 'run' ? m.code : '';
       if (code) await py.loadPackagesFromImports(code, { messageCallback: () => {} });
-      if (/read_csv|pandas/.test(code)) await py.loadPackage('pandas', { messageCallback: () => {} });
+      // pandas is only loaded for code that needs it: the console's, or the library file being run.
+      const text = code || (sources[m.name] || '');
+      if (/read_csv|read_table|save_table|pandas/.test(text)) await py.loadPackage('pandas', { messageCallback: () => {} });
       const fn = py.globals.get(m.type === 'run' ? '_run' : '_runfile');
       fn(m.type === 'run' ? code : m.name);
       fn.destroy();

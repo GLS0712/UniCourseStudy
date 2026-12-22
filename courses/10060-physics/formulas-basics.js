@@ -6,6 +6,7 @@
 // Variable names can't be the calculator's constants (g G c R kB NA e u eps0 mu0 kC sigma atm E pi ...):
 // so Rr for a resistance or radius, cs for a specific heat, em for an emissivity, Ee for an electric field.
 (() => {
+  const P = FORMULAS['10060'].picks;   // the menus for shapes, kinds of gas, ...
   const cards = [
     // ---------------- Kinematics ----------------
     { mod: 'mod-kinematics', id: 'bb-const-acc', title: 'Constant acceleration: the four equations',
@@ -107,13 +108,14 @@
       eq: ['0.5*m*v1^2 + m*g*h1 + Wo = 0.5*m*v2^2 + m*g*h2'], def: { Wo: 0 }, ex: { m: 1, v1: 0, h1: 5, h2: 0 },
       cmp: ['work-conservation', 'work-extended'] },
     { mod: 'mod-energy', id: 'bb-energy-multi', title: 'Energy conservation with several bodies on one cord',
-      note: 'Bodies tied by a cord (over massless pulleys) all move the same distance d at the same speed v. θ is the angle of each body’s path above horizontal in the way it moves: −90° = falls straight down, +90° = lifted straight up, 0° = along a level table, +30° = up a 30° slope, −30° = down it. β = I/(m·R²) for a body that rolls (or a wheel turned by the cord): 0 slides or hangs, ½ solid cylinder or disk, 1 hoop or thin ring, ⅖ solid sphere, ⅔ hollow sphere; for another body, β = I/(m·R²). Friction: μ acts on every body that slides (β = 0) with the normal force m·g·cosθ, so a hanging body (θ = −90°) gets none; a rolling body loses nothing. Constant speed: give v = v₀ (e.g. both 0). Body 3 and the pulley start at 0 (not used).',
-      v: { d: 'd|distance each body moves|m', v0: 'v₀|common speed at the start|m/s', v: 'v|common speed after d|m/s', m1: 'm₁|mass of body 1|kg', th1: 'θ₁|path angle of body 1 (−90° falls)|deg ±', be1: 'β₁|shape of body 1, I/(m₁R²)|', m2: 'm₂|mass of body 2|kg', th2: 'θ₂|path angle of body 2|deg ±', be2: 'β₂|shape of body 2, I/(m₂R²)|', m3: 'm₃|mass of body 3|kg', th3: 'θ₃|path angle of body 3|deg ±', be3: 'β₃|shape of body 3, I/(m₃R²)|', mq: 'm_p|mass of a pulley that turns with the cord|kg', bq: 'β_p|shape of the pulley (disk ½, ring 1)|', mu: 'μ|kinetic friction coefficient under the sliding bodies|', Wk: 'W_μ|energy lost to that friction, μ·g·d·Σm·cosθ|J', Wf: 'W_f|other energy lost, e.g. air or axle friction (positive)|J', dU: 'ΔU|change of potential energy, g·d·Σm·sinθ|J ±', Mef: 'M_eff|effective mass, Σm(1 + β)|kg', dK: 'ΔK|change of kinetic energy, ½M_eff(v² − v₀²)|J ±', a: 'a|common acceleration along the cord|m/s² ±' },
+      note: 'Bodies tied by a cord move the same distance at the same speed. Fill in one row for each body, and leave the mass at 0 in the rows you don’t use.',
+      v: { d: 'd|distance each body moves|m', v0: 'v₀|common speed at the start|m/s', v: 'v|common speed after d|m/s', m1: 'm₁|mass of body 1|kg', th1: 'θ₁|path of body 1|deg ±', be1: 'β₁|shape of body 1|', m2: 'm₂|mass of body 2|kg', th2: 'θ₂|path of body 2|deg ±', be2: 'β₂|shape of body 2|', m3: 'm₃|mass of body 3|kg', th3: 'θ₃|path of body 3|deg ±', be3: 'β₃|shape of body 3|', mq: 'm_p|mass of a pulley that turns with the cord|kg', bq: 'β_p|shape of the pulley|', mu: 'μ|kinetic friction coefficient under the sliding bodies|', Wk: 'W_μ|energy lost to that friction, μ·g·d·Σm·cosθ|J', Wf: 'W_f|other energy lost, e.g. air or axle friction (positive)|J', dU: 'ΔU|change of potential energy, g·d·Σm·sinθ|J ±', Mef: 'M_eff|effective mass, Σm(1 + β)|kg', dK: 'ΔK|change of kinetic energy, ½M_eff(v² − v₀²)|J ±', a: 'a|common acceleration along the cord|m/s² ±' },
       eq: ['0.5*(m1*(1 + be1) + m2*(1 + be2) + m3*(1 + be3) + bq*mq)*(v^2 - v0^2) + mu*g*d*(m1*cosd(th1)*(be1 < 0.001) + m2*cosd(th2)*(be2 < 0.001) + m3*cosd(th3)*(be3 < 0.001)) + Wf = -g*d*(m1*sind(th1) + m2*sind(th2) + m3*sind(th3))',
         'dU = g*d*(m1*sind(th1) + m2*sind(th2) + m3*sind(th3))', 'Mef = m1*(1 + be1) + m2*(1 + be2) + m3*(1 + be3) + bq*mq', 'dK = 0.5*Mef*(v^2 - v0^2)', 'Wk = mu*g*d*(m1*cosd(th1)*(be1 < 0.001) + m2*cosd(th2)*(be2 < 0.001) + m3*cosd(th3)*(be3 < 0.001))', 'dK + Wk + Wf = -dU', 'v^2 = v0^2 + 2*a*d'],
       lim: { th1: [-90, 90], th2: [-90, 90], th3: [-90, 90] },
       def: { v0: 0, be1: 0, be2: 0, m3: 0, th3: 0, be3: 0, mq: 0, bq: 0.5, mu: 0, Wf: 0 },
       ex: { d: 0.1, m1: 1, th1: -90, be1: 0, m2: 1, th2: 30, be2: 0.5 },
+      pick: { th1: P.path, be1: P.body, th2: P.path, be2: P.body, th3: P.path, be3: P.body, bq: P.wheel },
       cmp: ['work-conservation', 'work-extended', 'rot-energy', 'rot-connected'] },
     { mod: 'mod-energy', id: 'bb-power', title: 'Power and efficiency',
       v: { P: 'P|power|W', W: 'W|work or energy|J', t: 't|time|s', F: 'F|force|N', v: 'v|speed|m/s', eta: 'η|efficiency|', Pin: 'P_in|power put in|W' },
@@ -169,9 +171,10 @@
       eq: ['L1 = I1*w1', 'L2 = I2*w2', 'L2 = L1 + dL', 'dL = tau*dt'], ex: { I1: 0.5, w1: 0, I2: 0.5, tau: 2, dt: 3 },
       cmp: ['rot-angmom', 'rot-conservation'] },
     { mod: 'mod-rotation', id: 'bb-rolling', title: 'Rolling without slipping',
-      note: 'β = I/(M·R²): ring 1, disk ½, solid sphere ⅖, shell ⅔. Down a height h from rest: v = √(2gh/(1 + β)).',
-      v: { M: 'M|mass|kg', v: 'v|speed of the centre|m/s', Rr: 'R|radius|m', w: 'ω|angular speed v/R|rad/s', be: 'β|I/(MR²)|', Kt: 'K|total kinetic energy ½Mv²(1 + β)|J', h: 'h|height dropped from rest|m', th: 'θ|slope angle|deg', a: 'a|acceleration down the slope|m/s²' },
+      note: 'β = I/(M·R²) depends on the shape. Down a height h from rest: v = √(2gh/(1 + β)).',
+      v: { M: 'M|mass|kg', v: 'v|speed of the centre|m/s', Rr: 'R|radius|m', w: 'ω|angular speed v/R|rad/s', be: 'β|shape (I = βMR²)|', Kt: 'K|total kinetic energy ½Mv²(1 + β)|J', h: 'h|height dropped from rest|m', th: 'θ|slope angle|deg', a: 'a|acceleration down the slope|m/s²' },
       eq: ['v = w*Rr', 'Kt = 0.5*M*v^2*(1 + be)', 'v = sqrt(2*g*h/(1 + be))', 'a = g*sind(th)/(1 + be)'], ex: { be: 0.5, h: 2, th: 30, Rr: 0.1, M: 1 },
+      pick: { be: P.roll },
       cmp: ['rot-rolling', 'rot-race'] },
 
     // ---------------- Heat & gases ----------------
@@ -182,10 +185,12 @@
     { mod: 'mod-thermo1', id: 'bb-ideal-gas', title: 'Ideal gas: pV = nRT = Nk_BT',
       v: { p: 'p|pressure|Pa', V: 'V|volume|m³', n: 'n|amount|mol', T: 'T|temperature|K', N: 'N|number of molecules|', m: 'm|mass of gas|kg', Mm: 'M|molar mass|kg/mol' },
       eq: ['p*V = n*R*T', 'N = n*NA', 'm = n*Mm'], ex: { V: 0.01, n: 0.5, T: 300, Mm: 0.032 },
+      pick: { Mm: P.molarMass },
       cmp: ['gas-ideal', 'gas-ratios'] },
     { mod: 'mod-thermo1', id: 'bb-kinetic', title: 'Kinetic theory: energy and speed of molecules',
       v: { T: 'T|temperature|K', Kav: 'K_avg|average translational energy 3/2·k_BT|J', Mm: 'M|molar mass|kg/mol', vrms: 'v_rms|root-mean-square speed|m/s', mm: 'm|mass of one molecule|kg', p: 'p|pressure|Pa', V: 'V|volume|m³', N: 'N|number of molecules|' },
       eq: ['Kav = 1.5*kB*T', 'vrms = sqrt(3*R*T/Mm)', 'mm = Mm/NA', 'p*V = N*mm*vrms^2/3'], ex: { T: 300, Mm: 0.028 },
+      pick: { Mm: P.molarMass },
       cmp: ['gas-kinetic', 'gas-speeds'] },
     { mod: 'mod-thermo1', id: 'bb-expansion', title: 'Thermal expansion',
       v: { L0: 'L₀|length|m', al: 'α|linear expansion coefficient|1/K', dT: 'ΔT|temperature change| ±', dL: 'ΔL|change of length|m ±', A0: 'A₀|area|m²', dA: 'ΔA|change of area, 2αA₀ΔT|m² ±', V0: 'V₀|volume|m³', be: 'β|volume expansion coefficient (≈ 3α for solids)|1/K', dV: 'ΔV|change of volume|m³ ±' },
@@ -211,15 +216,17 @@
       note: 'Q in to the gas, W done by the gas. Ideal gas: ΔU = n·C_V·ΔT (C_V = 3/2 R monatomic, 5/2 R diatomic).',
       v: { dU: 'ΔU|change of internal energy|J ±', Q: 'Q|heat in|J ±', W: 'W|work done by the gas|J ±', n: 'n|amount|mol', Cv: 'C_V|molar heat capacity|J/(mol·K)', dT: 'ΔT|temperature change|K ±' },
       eq: ['dU = Q - W', 'dU = n*Cv*dT'], ex: { Q: 500, W: 200, n: 1 },
+      pick: { Cv: P.CV },
       cmp: ['first-law', 'first-cp'] },
     { mod: 'mod-thermo2', id: 'bb-process-work', title: 'Work done by a gas: isobaric and isothermal',
       v: { p: 'p|pressure (isobaric)|Pa', V1: 'V₁|start volume|m³', V2: 'V₂|end volume|m³', Wp: 'W_isobaric|p·(V₂ − V₁)|J ±', n: 'n|amount|mol', T: 'T|temperature (isothermal)|K', WT: 'W_isothermal|nRT·ln(V₂/V₁)|J ±' },
       eq: ['Wp = p*(V2 - V1)', 'WT = n*R*T*ln(V2/V1)'], ex: { p: 1e5, V1: 0.001, V2: 0.003, n: 0.1, T: 300 },
       cmp: ['first-work', 'first-isobaric', 'first-isothermal'] },
     { mod: 'mod-thermo2', id: 'bb-adiabatic', title: 'Adiabatic process: pV^γ = constant',
-      note: 'γ = C_p/C_V: 5/3 monatomic, 7/5 diatomic. Q = 0, so W = −ΔU = (p₁V₁ − p₂V₂)/(γ − 1).',
+      note: 'γ = C_p/C_V. Q = 0, so W = −ΔU = (p₁V₁ − p₂V₂)/(γ − 1).',
       v: { p1: 'p₁|start pressure|Pa', V1: 'V₁|start volume|m³', T1: 'T₁|start temperature|K', p2: 'p₂|end pressure|Pa', V2: 'V₂|end volume|m³', T2: 'T₂|end temperature|K', ga: 'γ|C_p/C_V|', W: 'W|work done by the gas|J ±' },
       eq: ['p1*V1^ga = p2*V2^ga', 'T1*V1^(ga - 1) = T2*V2^(ga - 1)', 'W = (p1*V1 - p2*V2)/(ga - 1)'], ex: { p1: 1e5, V1: 0.002, T1: 300, V2: 0.001, ga: 1.4 },
+      pick: { ga: P.gamma },
       cmp: ['first-adiabatic'] },
     { mod: 'mod-thermo2', id: 'bb-engine', title: 'Heat engine: efficiency and Carnot limit',
       v: { W: 'W|work out per cycle|J', Qh: 'Q_H|heat in from the hot side|J', Qc: 'Q_C|heat out to the cold side|J', eff: 'e|efficiency W/Q_H|', Th: 'T_H|hot temperature|K', Tc: 'T_C|cold temperature|K', eC: 'e_Carnot|1 − T_C/T_H|' },
@@ -233,6 +240,7 @@
       note: 'At constant T: ΔS = Q/T. Heating: ΔS = m·c·ln(T₂/T₁). Ideal gas: ΔS = n·C_V·ln(T₂/T₁) + n·R·ln(V₂/V₁).',
       v: { dSq: 'ΔS|Q/T at constant temperature|J/K ±', Q: 'Q|heat in|J ±', T: 'T|temperature|K', dSh: 'ΔS_heat|m·c·ln(T₂/T₁)|J/K ±', m: 'm|mass|kg', cs: 'c|specific heat|J/(kg·K)', T1: 'T₁|start temperature|K', T2: 'T₂|end temperature|K', dSg: 'ΔS_gas|ideal gas|J/K ±', n: 'n|amount|mol', Cv: 'C_V|molar heat capacity|J/(mol·K)', V1: 'V₁|start volume|m³', V2: 'V₂|end volume|m³' },
       eq: ['dSq = Q/T', 'dSh = m*cs*ln(T2/T1)', 'dSg = n*Cv*ln(T2/T1) + n*R*ln(V2/V1)'], ex: { Q: 3340, T: 273.15, m: 1, cs: 4190, T1: 293, T2: 353 },
+      pick: { Cv: P.CV },
       cmp: ['second-entropy', 'second-entropy-iso'] },
 
     // ---------------- Gravitation ----------------
