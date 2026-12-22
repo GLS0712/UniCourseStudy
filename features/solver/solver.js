@@ -10,8 +10,17 @@
 //               the section that explains them (from SOLVERS[...].cmp and the formula cards' cmp).
 //   formulas    Optional: which entry of FORMULAS to add as extra calculators (see features/solver/formulas.js),
 //               each in its topic, with buttons for its compendium sections and its Python functions.
+//   (SOLVERS[...].layout groups the boxes of long cards, { card id or data-card key: { groups, ... } }: the values of
+//               one object in one row, results apart from what you fill in. The format is in features/solver/formulas.js,
+//               under layout; in the course's own cards the names are input ids.)
+//   (SOLVERS[...].picks gives number inputs of the course's own cards a menu of choices, { inputId: { list, when } }:
+//               list is as in a formula card's pick, or the name of one in FORMULAS[...].picks; when: [selectId, value]
+//               uses the menu only while that select has that value. SOLVERS[...].recalc(id) works the card out again.)
+//   (SOLVERS[...].arrays: the settings of the Data arrays calculator, features/solver/arrays.js. It goes in the card
+//               whose data-card key is arrays.card, at the element with data-arrays, and gets a button in the bar.)
+//   lookup      Optional: which entry of LOOKUPS to use for the Formula lookup view (see features/solver/lookup.js).
 //   pyodide     Optional: where Python is loaded from (see features/code/code.js).
-// The address #<course>/<tab>/code opens the code view, and #<course>/<tab>/<file>:<line> opens it at that line.
+// The address #<course>/<tab>/lookup opens the formula lookup, #<course>/<tab>/code opens the code view, and #<course>/<tab>/<file>:<line> opens it at that line.
 // #<course>/<tab>/<calculator> opens the solver at a calculator (a formula card's id or a card's data-card key) or a
 // topic (mod-...): the compendium's "Solver:" links under its formula boxes go there.
 // The ± Uncertainties switch in the bar shows a σ box next to the inputs (class unc-on on the solver), and the
@@ -28,15 +37,19 @@ FEATURES.solver = {
     const save = () => store.save(saved);
     const [c, tab, deep = ''] = decodeURIComponent(location.hash.slice(1)).split('/');
     const deepCode = LIB && (deep === 'code' || /\.py(:\d+)?$/.test(deep));
+    const LK = config.lookup && typeof LOOKUPS != 'undefined' ? LOOKUPS[config.lookup] : null;
+    const deepLookup = !!LK && deep === 'lookup';
     let keepLine = deepCode && deep !== 'code';   // leave #.../file.py:line in the address until you switch
 
-    el.innerHTML = `<div class="sv-bar">${LIB ? `
-  <div class="sv-seg" role="group" aria-label="View"><button type="button" data-v="solver">Solver</button><button type="button" data-v="code">Python code</button></div>` : ''}
+    el.innerHTML = `<div class="sv-bar">${LIB || LK ? `
+  <div class="sv-seg" role="group" aria-label="View"><button type="button" data-v="solver">Solver</button>${LK ? '<button type="button" data-v="lookup">Formula lookup</button>' : ''}${LIB ? '<button type="button" data-v="code">Python code</button>' : ''}</div>` : ''}
   <button type="button" class="sv-unc" aria-pressed="false" title="Show or hide the ± boxes for uncertainties"><span class="sv-unc-sw" aria-hidden="true"></span>± Uncertainties</button>
+  ${S.arrays ? '<button type="button" class="sv-arr" title="Put in np.array, a table or an Excel column of measurements"><span aria-hidden="true">[ ]</span> Data arrays</button>' : ''}
   <p id="sv-hint"></p></div>
 <div class="sv" id="sv-solver">${S.html}</div>
+<div id="sv-lookup" hidden></div>
 <div id="sv-code" hidden></div>`;
-    const solverEl = el.querySelector('#sv-solver'), codeEl = el.querySelector('#sv-code');
+    const solverEl = el.querySelector('#sv-solver'), codeEl = el.querySelector('#sv-code'), lookupEl = el.querySelector('#sv-lookup');
 
     // ---- Links: the compendium section that explains a topic or calculator, and its Python functions ----
     const CODE_IC = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 7l-5 5 5 5M16 7l5 5-5 5M14 4l-4 16"/></svg>';
@@ -59,6 +72,7 @@ FEATURES.solver = {
     const FD = config.formulas && typeof FORMULAS != 'undefined' ? FORMULAS[config.formulas] : null;
     const runs = [];
     if (FD) {
+      for (const card of FD.cards) card.layout ||= S.layout?.[card.id];
       const byMod = {};
       for (const card of FD.cards) (byMod[card.mod] ||= []).push(card);
       for (const [mod, list] of Object.entries(byMod)) {
@@ -74,6 +88,12 @@ FEATURES.solver = {
           runs.push(FormulaCards.attach(cardEl, C, esc, () => FD.scope().g));
         }
       }
+    }
+
+    // The course's own cards that have a layout: group their boxes too.
+    for (const card of solverEl.querySelectorAll('.card[data-card]')) {
+      const l = S.layout?.[card.dataset.card];
+      if (l) FormulaCards.arrange(card, l, id => card.querySelector(`#${CSS.escape(id)}`)?.closest('.field'), esc);
     }
 
     // ---- Buttons in each topic's header: its compendium chapters and its Python files ----
@@ -121,7 +141,7 @@ FEATURES.solver = {
         sec.setAttribute('aria-labelledby', `${sec.id}-h`);
         sec.innerHTML = `<header class="sg-head"><h2 class="sg-h" id="${esc(sec.id)}-h">${esc(g.title)}</h2>${g.note ? `<p>${esc(g.note)}</p>` : ''}</header><div class="sg-grid"></div>`;
         const grid = sec.querySelector('.sg-grid');
-        for (const c of g.cards) { c.style.removeProperty('margin-top'); c.style.removeProperty('margin-bottom'); c.classList.toggle('sg-wide', wide.has(c)); grid.append(c); }
+        for (const c of g.cards) { c.style.removeProperty('margin-top'); c.style.removeProperty('margin-bottom'); c.classList.toggle('sg-wide', wide.has(c) || c.classList.contains('fg-wide')); grid.append(c); }
         wrap.append(sec);
       });
       // What is left in the topic (its formula sheet, notes and traps) goes in a last group of its own.
@@ -165,6 +185,8 @@ FEATURES.solver = {
       S.redraw?.();   // plots in a group that was hidden have no size yet
     }
     const openTopic = mod => { const b = solverEl.querySelector(`.nav-btn[data-mod="${CSS.escape(mod)}"]`); if (b && !b.classList.contains('active')) b.click(); };
+    // The first box of a card (or part of it) that is on the page: a menu of choices hides its number box.
+    const firstBox = (box, sel = '') => [...box.querySelectorAll(`${sel} input, ${sel} select.pick`)].find(x => x.offsetParent);
     // Opens the topic and the group a card is in, then scrolls to the card and marks it.
     function reveal(card, focus) {
       const m = card?.closest('.module'); if (!m) return;
@@ -174,7 +196,7 @@ FEATURES.solver = {
       requestAnimationFrame(() => {
         card.scrollIntoView({ block: 'start', behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
         card.classList.remove('flash'); void card.offsetWidth; card.classList.add('flash');
-        if (focus) card.querySelector('input')?.focus({ preventScroll: true });
+        if (focus) firstBox(card)?.focus({ preventScroll: true });
       });
     }
     solverEl.addEventListener('click', e => {
@@ -221,7 +243,31 @@ FEATURES.solver = {
       gChanged: g => { saved.g = g; save(); },
       scrollTop: () => { if (el.getBoundingClientRect().top < 0) el.scrollIntoView({ block: 'start' }); },
       reveal,
+      arrays: text => openArrays(text),
     });
+
+    // ---- Data arrays: lists of measurements (after init, so its boxes get no σ box) ----
+    const arrCard = S.arrays && solverEl.querySelector(`.card[data-card="${CSS.escape(S.arrays.card)}"]`);
+    const arr = arrCard && DataArrays.mount(arrCard.querySelector('[data-arrays]'), {
+      ...S.arrays, esc, scope: FD?.scope || (() => ({})), refs: pyButtons(S.arrays.py), saved: saved.arrays, save: v => { saved.arrays = v; save(); },
+    });
+    solverEl.querySelector('#globalG')?.addEventListener('change', () => arr?.recalc());
+    // Opens it, with the arrays in a text if there are any.
+    function openArrays(text) {
+      if (!arrCard) return;
+      view('solver');
+      if (text) arr.take(text);
+      reveal(arrCard);
+    }
+    el.querySelector('.sv-arr')?.addEventListener('click', () => openArrays());
+
+    // ---- Menus instead of numbers that stand for a choice, on the course's own cards (after init: it adds the σ boxes) ----
+    for (const [id, { list, when }] of Object.entries(S.picks || {})) {
+      const inp = solverEl.querySelector(`#${CSS.escape(id)}`), l = typeof list === 'string' ? FD?.picks?.[list] : list;
+      if (inp && l) FormulaCards.pickInput(inp, l, esc, {
+        when: when && [solverEl.querySelector(`#${CSS.escape(when[0])}`), when[1]], changed: () => S.recalc?.(id),
+      });
+    }
 
     // ---- ± Uncertainties switch ----
     const uncBtn = el.querySelector('.sv-unc');
@@ -235,7 +281,47 @@ FEATURES.solver = {
     uncBtn.addEventListener('click', () => setUnc(uncBtn.getAttribute('aria-pressed') !== 'true'));
     setUnc(!!saved.unc, true);
 
-    // ---- Solver / Python code switch ----
+    // ---- Formula lookup: from the quantities you have and need to a calculator ----
+    function mountLookup() {
+      const ix = FormulaLookup.build({
+        LK, cards: FD?.cards || [], scope: FD?.scope || (() => ({})), groups: GROUPS,
+        titleOf: key => solverEl.querySelector(`.card[data-card="${CSS.escape(key)}"] .card-title`)?.textContent.trim(),
+      });
+      const topics = {};
+      for (const it of ix.items) if (it.mod) topics[it.mod] ||= topicName(it.mod);
+      FormulaLookup.mount(lookupEl, {
+        ix, esc, topics, saved: saved.lookup, save: v => { saved.lookup = v; save(); },
+        link: id => `#${encodeURIComponent(course.id)}/${encodeURIComponent(tab || config.id || 'solver')}/${id}`,
+        open: openFromLookup, arrays: arrCard && openArrays,
+      });
+    }
+    // Shows a calculator found by the lookup, with the boxes to fill in and the one to find marked.
+    function clearMarks() {
+      solverEl.querySelectorAll('.lk-back').forEach(x => x.remove());
+      solverEl.querySelectorAll('.lk-have, .lk-want').forEach(x => x.classList.remove('lk-have', 'lk-want'));
+    }
+    function openFromLookup(res, parts) {
+      const it = res.it, card = solverEl.querySelector(it.hand ? `.card[data-card="${CSS.escape(it.id)}"]` : `#fc-${CSS.escape(it.id)}`);
+      if (!card) return;
+      clearMarks();
+      view('solver');
+      card.querySelector('.card-head').insertAdjacentHTML('afterbegin', '<button type="button" class="lk-back"><span aria-hidden="true">←</span> Back to the formula lookup</button>');
+      const input = n => card.querySelector(`input[data-v="${CSS.escape(n)}"]`);
+      if (!it.hand) {
+        for (const p of parts) for (const n of p.route.need) input(n)?.closest('.field').classList.add('lk-have');
+        for (const p of parts.flatMap(p => [p, ...(p.first ? [] : p.also || [])])) {
+          const i = input(p.target), f = i?.closest('.field'); if (!f) continue;
+          f.classList.remove('lk-have'); f.classList.add('lk-want');
+          // A starting value in the box you want calculated would be taken as given.
+          if (i.value && !('auto' in i.dataset) && p.target in (it.card.def || {})) { i.value = ''; i.dispatchEvent(new Event('input', { bubbles: true })); }
+        }
+      }
+      reveal(card);
+      firstBox(card, '.lk-have')?.focus({ preventScroll: true });
+    }
+    solverEl.addEventListener('click', e => { if (e.target.closest('.lk-back')) { view('lookup'); el.scrollIntoView({ block: 'start' }); } });
+
+    // ---- Solver / Formula lookup / Python code switch ----
     let codeStop = null;
     const codeStore = {
       key: config.codeStorageKey || `ucs:${course.id}:code`,
@@ -243,8 +329,9 @@ FEATURES.solver = {
       save(v) { try { localStorage.setItem(this.key, JSON.stringify(v)); } catch {} },
     };
     function view(v, file, fn) {
-      if (!LIB) v = 'solver';
-      const code = v === 'code';
+      if ((v === 'code' && !LIB) || (v === 'lookup' && !LK)) v = 'solver';
+      const code = v === 'code', look = v === 'lookup';
+      if (look && !lookupEl.firstChild) mountLookup();
       if (code && !codeEl.firstChild) {
         // The code view reads the file and line to open from the address, like the Code tab did.
         codeStop = FEATURES.code.mount(codeEl, { course, config, store: codeStore, esc });
@@ -256,29 +343,31 @@ FEATURES.solver = {
         const f = fn && [...codeEl.querySelectorAll(`#cfiles button[data-f="${CSS.escape(file)}"]`)].find(x => x.textContent === fn);
         if (f) f.click();
       }
-      solverEl.hidden = code; codeEl.hidden = !code; uncBtn.hidden = code;
+      solverEl.hidden = v !== 'solver'; codeEl.hidden = !code; lookupEl.hidden = !look; uncBtn.hidden = v !== 'solver'; el.querySelectorAll('.sv-arr').forEach(b => { b.hidden = code; });
       el.querySelectorAll('.sv-seg button').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.v === v)));
       const hint = el.querySelector('#sv-hint');
       if (hint) hint.textContent = code
         ? 'The course\'s Python files. Search, read and run them, or use Edit a copy to change a function for the question.'
+        : look ? 'Pick what the question gives and what it asks for, and get the calculators that connect them.'
         : 'Fill in what the question gives and leave the unknowns blank: the solver picks the formula. Units can be changed next to each value. Turn on ± Uncertainties to give values as x ± σ.';
       saved.view = v; save();
       // Keep the address in step without reloading the tab.
-      const want = `#${encodeURIComponent(course.id)}/${encodeURIComponent(tab || config.id || 'solver')}${code ? '/code' : ''}`;
+      const want = `#${encodeURIComponent(course.id)}/${encodeURIComponent(tab || config.id || 'solver')}${v === 'solver' ? '' : '/' + v}`;
       if (keepLine && code && !file) keepLine = false;
       else if (c === course.id && tab && location.hash !== want) history.replaceState(null, '', want);
-      if (!code) S.redraw?.();
+      if (v === 'solver') S.redraw?.();
       if (file || (code && deepCode)) el.scrollIntoView({ block: 'start' });
     }
     el.querySelector('.sv-seg')?.addEventListener('click', e => { const b = e.target.closest('button[data-v]'); if (b) view(b.dataset.v); });
     // A calculator or topic named in the address (a link from the compendium): open the solver there.
-    const target = !deepCode && deep ? solverEl.querySelector(`#fc-${CSS.escape(deep)}, .card[data-card="${CSS.escape(deep)}"], .module#${CSS.escape(deep)}`) : null;
-    view(deepCode ? 'code' : target ? 'solver' : saved.view || 'solver');
+    const target = !deepCode && !deepLookup && deep ? solverEl.querySelector(`#fc-${CSS.escape(deep)}, .card[data-card="${CSS.escape(deep)}"], .module#${CSS.escape(deep)}`) : null;
+    view(deepCode ? 'code' : deepLookup ? 'lookup' : target ? 'solver' : saved.view || 'solver');
     if (target?.classList.contains('module')) { openTopic(target.id); el.scrollIntoView({ block: 'start' }); }
     else if (target) reveal(target);
 
     return () => {
       try { stopSolver?.(); } catch {}
+      arr?.stop();
       try { codeStop?.(); } catch {}
     };
   },

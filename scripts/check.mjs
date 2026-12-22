@@ -10,14 +10,21 @@ const root = join(dirname(fileURLToPath(import.meta.url)), '..');
 const ctx = vm.createContext({ DECKS: {}, FEATURES: {}, COMPENDIA: {}, CODELIBS: {}, SOLVERS: {}, SHEETS: {}, DIAGRAMS: {}, document: { getElementById: () => null } });
 const run = file => vm.runInContext(readFileSync(join(root, file), 'utf8'), ctx, { filename: file });
 run('features/solver/formulas.js');   // FORMULAS and FormulaCards, for checking formula cards
+run('features/solver/arrays-engine.js'); // DataArrays, for the Data arrays calculator's examples
+run('features/solver/lookup.js');     // FormulaLookup, for checking the formula lookup's data
 run('features/sheet/sheet.js');       // the spreadsheet formula engine, for checking workbooks
 run('features/diagrams/mechanics-engine.js'); // MECH, for solving the Mechanics builder's examples
+run('features/diagrams/graph-engine.js'); // GRAPH, for the Graph builder's examples
+run('features/diagrams/figures-engine.js'); // FIG, for the figure sketchpads' examples
+run('features/guide/guide.js');       // QuestionGuide, for the question guide's examples
+run('features/pyguide/pyguide.js');   // PyGuideSearch, for checking the Python guide's search
 run('features/compendium/search.js'); // CMP_SEARCH, for checking the compendium search
 
 const errors = [];
-const known = ['flashcards', 'compendium', 'code', 'solver', 'sheet', 'diagrams'];
+const known = ['flashcards', 'compendium', 'code', 'solver', 'sheet', 'diagrams', 'guide', 'pyguide'];
 run('courses/courses.js');
 const COURSES = vm.runInContext('COURSES', ctx);
+const loaded = new Set();   // a script is loaded once, as in the page
 const seen = new Set();
 let cards = 0, decks = 0;
 
@@ -31,7 +38,7 @@ for (const c of COURSES) {
     if (!known.includes(f.type)) errors.push(`${at}: unknown study tool "${f.type}"`);
     for (const s of f.scripts || []) {
       if (!existsSync(join(root, s))) errors.push(`${at}: file ${s} not found`);
-      else try { run(s); } catch (e) { errors.push(`${s}: ${e.message}`); }
+      else if (!loaded.has(s)) try { loaded.add(s); run(s); } catch (e) { errors.push(`${s}: ${e.message}`); }
     }
     if (f.type === 'flashcards') checkDeck(at, f);
     if (f.compendium) checkCompendium(at, f);
@@ -39,6 +46,8 @@ for (const c of COURSES) {
     if (f.type === 'solver') checkSolver(at, f);
     if (f.type === 'sheet') checkSheet(at, f);
     if (f.type === 'diagrams') checkDiagrams(at, f);
+    if (f.type === 'guide') checkGuide(at, f);
+    if (f.type === 'pyguide') checkPyGuide(at, f, c);
   }
 }
 
@@ -134,9 +143,42 @@ function checkDiagrams(at, f) {
     if (r.errors.length || r.warns.length || !A) errors.push(`${f.diagrams}: mechanics example "${p.name}": ${[...r.errors, ...r.warns].join(' ') || 'no answer'}`);
     else if (typeof p.expect === 'number' ? !(Math.abs(A.x - p.expect) < 1e-3 * Math.abs(p.expect)) : text !== p.expect) errors.push(`${f.diagrams}: mechanics example "${p.name}" gives ${typeof p.expect === 'number' ? A.x : text}, not ${p.expect}`);
   }
+  // The Graph builder's examples too.
+  const GRAPH = D.graphs && vm.runInContext('GRAPH', ctx);
+  for (const p of D.graphs || []) {
+    const r = GRAPH.solve(p.scene), [id, a, b, c] = p.expect, want = c ?? b;
+    const got = r.ok ? (c === undefined ? r.at(id, a) : r.change(id, a, b))?.x : undefined;
+    if (r.errors.length || r.warns.length) errors.push(`${f.diagrams}: graph example "${p.name}": ${[...r.errors, ...r.warns].join(' ')}`);
+    else if (!(Math.abs(got - want) <= 1e-3 * Math.abs(want))) errors.push(`${f.diagrams}: graph example "${p.name}" gives ${got}, not ${want}`);
+  }
+  checkFigures(f.diagrams, D);
   const src = D.setup.toString();
   for (const [, names] of D.html.matchAll(/data-(?:act|change)="([^"]*)"/g))
     for (const n of names.split(/\s+/)) if (!src.includes(`function ${n}(`) || !new RegExp(`actions: \\{[^}]*\\b${n}\\b`).test(src)) errors.push(`${f.diagrams}: a button runs ${n}, which is not one of its actions`);
+}
+
+// The figure sketchpads: every example still gives its answers, and the buttons in the list open something that exists.
+function checkFigures(name, D) {
+  if (!D.figures) return;
+  const FIG = vm.runInContext('FIG', ctx), { examples, guide } = D.figures;
+  for (const [pad, list] of Object.entries(examples)) for (const e of list) {
+    if (!e.expect) continue;
+    let sc = JSON.parse(JSON.stringify(e.scene)), fn = e.fn || pad;
+    if (fn === 'energy') sc = sc.en;
+    if (fn === 'coils') sc = { x: sc.x / 100, coils: sc.coils.map(c => ({ ...c, x: c.x / 100, R: c.R / 100 })) };
+    if (fn === 'loop') { const q = sc[sc.mode]; sc = { ...q, kind: sc.mode, w: q.w / 100, h: q.h / 100, d: q.d / 100 }; }
+    const r = FIG[fn](sc);
+    if (!r.ok) { errors.push(`${name}: figure example "${e.name}": ${r.errors.join(' ')}`); continue; }
+    for (const [path, want] of Object.entries(e.expect)) {
+      const got = path.split('.').reduce((o, k) => o?.[k], r);
+      if (typeof want === 'number' ? !(Math.abs(got - want) <= (e.tol ?? 0.005) * Math.abs(want) + 1e-12) : got !== want) errors.push(`${name}: figure example "${e.name}": ${path} is ${got}, not ${want}`);
+    }
+  }
+  const panes = D.panes.map(p => p[0]);
+  for (const g of guide.figures) for (const [pane, , ex] of g.open || []) {
+    const [pad, i] = (ex || '').split(':');
+    if (!panes.includes(pane) || (ex && !examples[pad]?.[i])) errors.push(`${name}: "${g.title}" opens ${pane} ${ex || ''}, which isn't there`);
+  }
 }
 
 // A code library: loaded, and the same as the .py files in its folder (else run `npm run build-code`).
@@ -181,8 +223,39 @@ function checkSolver(at, f) {
     ids.forEach(id => sec(`${at}: "${start}"`, id));
   }
   if (f.formulas) checkFormulas(at, f, S, L, sec);
+  checkLayouts(at, f, S);
+  if (f.lookup) checkLookup(at, f, S);
   checkGroups(at, f, S);
+  if (S.arrays) checkArrays(at, S);
   checkSolverLinks(at, f, S);
+}
+
+// The Data arrays calculator: its card is there, its formulas can be read, and its examples give what they expect.
+function checkArrays(at, S) {
+  const A = vm.runInContext('DataArrays', ctx), { card, relations, examples } = S.arrays, w = `${at}: data arrays`;
+  if (!S.html.includes(`data-card="${card}"`) || !S.html.includes('data-arrays')) errors.push(`${w}: no card "${card}" with an element with data-arrays in the solver`);
+  for (const [title, eq, y, x, set = {}] of relations) {
+    try {
+      const [l, r] = A.equation(eq), names = A.names(r);
+      if (l?.n !== y || !names.has(x)) errors.push(`${w}: "${title}": ${eq} should have ${y} alone on the left and ${x} on the right`);
+      for (const n of Object.keys(set)) if (!names.has(n)) errors.push(`${w}: "${title}" sets ${n}, which is not in ${eq}`);
+    } catch (e) { errors.push(`${w}: "${title}": ${e.message}`); }
+  }
+  for (const e of examples) {
+    try {
+      const D = Object.fromEntries(A.read(e.text).cols.map(c => [c.name, c.vals])), got = {};
+      if (e.mode === 'fit' && e.rel !== 'own') A.fit(e.rel, D[e.x], D[e.y]).ps.forEach(p => { got[p.name] = p.val; });
+      else if (e.mode === 'fit') { const [l, r] = A.equation(e.eq); A.fitFormula(r, [...A.names(r)].filter(n => !D[n]), D, {}, D[l.n]).ps.forEach(p => { got[p.name] = p.val; }); }
+      else if (e.mode === 'rows') got.mean = A.stats(A.rows(A.equation(e.req), D, {}).vals).mean;
+      else got.area = A.area(D[e.x], D[e.y]).area;
+      for (const [k, v] of Object.entries(e.expect)) if (!(Math.abs(got[k] - v) <= 1e-3 * Math.abs(v))) errors.push(`${w}: "${e.title}" gives ${k} = ${got[k]}, expected ${v}`);
+    } catch (x) { errors.push(`${w}: "${e.title}": ${x.message}`); }
+  }
+  // What can be pasted: the same two arrays in every form, and a text that must be named, not left out
+  const same = ['k = np.array([1.2, 1.5])\nT = np.array([2.56, 2.29])', 'k=[1.2,1.5] T=[2.56,2.29]', 'k\tT\n1,2\t2,56\n1,5\t2,29', 'k;T\n1,2;2,56\n1,5;2,29', 'k,T\n1.2,2.56\n1.5,2.29', 'k T\n1.2 2.56\n1.5 2.29', 'k\t1.2\t1.5\nT\t2.56\t2.29', 'k = 1.2, 1.5\nT = 2.56, 2.29'];
+  for (const t of same) if (A.read(t).cols.map(c => `${c.name}:${c.vals}`).join(' ') !== 'k:1.2,1.5 T:2.56,2.29') errors.push(`${w}: does not read ${JSON.stringify(t)}`);
+  if (A.read('1,2\n1,5\n2').cols[0]?.vals.join() !== '1.2,1.5,2') errors.push(`${w}: does not read a column with decimal commas`);
+  if (A.read('1.2, abc, 3').cols[0]?.bad.join() !== 'abc') errors.push(`${w}: does not report a value that is no number`);
 }
 
 // The compendium's "Solver:" links (compendium-src/chapters next to the solver's data): every formula box in a theory
@@ -244,6 +317,144 @@ function checkGroups(at, f, S) {
   }
 }
 
+// The formula lookup's data: known quantities and variables, every hand-written calculator in it or skipped, and every
+// calculator comes up when you pick exactly what one of its formulas uses.
+function checkLookup(at, f, S) {
+  const LK = vm.runInContext('typeof LOOKUPS != "undefined" ? LOOKUPS : {}', ctx)[f.lookup];
+  if (!LK) { errors.push(`${at}: lookup "${f.lookup}" is not set by any of its scripts`); return; }
+  const FD = f.formulas && vm.runInContext('FORMULAS', ctx)[f.formulas], FL = vm.runInContext('FormulaLookup', ctx);
+  const w = `lookup ${f.lookup}`;
+  const hand = new Set([...S.html.matchAll(/data-card="([^"]+)"/g)].map(m => m[1]));
+  for (const k of hand) if (!LK.cards[k] === !LK.skip.includes(k)) errors.push(`${w}: calculator "${k}" should be in either cards or skip`);
+  for (const k of [...Object.keys(LK.cards), ...LK.skip]) if (!hand.has(k)) errors.push(`${w}: "${k}" is no data-card key in the solver`);
+  let ix;
+  try { ix = FL.build({ LK, cards: FD?.cards || [], scope: FD?.scope || (() => ({})), groups: S.groups, titleOf: k => k }); } catch (e) { errors.push(`${w}: ${e.message}`); return; }
+  const ids = LK.groups.flatMap(g => g.items.map(i => i[0])), ok = k => k === null || k in ix.kinds || k in LK.pairs;
+  if (new Set(ids).size !== ids.length) errors.push(`${w}: a quantity id is used twice`);
+  const named = [...LK.rules.map(r => r[2]), ...Object.values(LK.kinds), ...Object.keys(LK.near).flatMap(p => p.split(' ')), ...Object.values(LK.pairs).flat(), ...LK.bridge];
+  for (const k of new Set(named)) if (!ok(k)) errors.push(`${w}: unknown quantity "${k}"`);
+  const vars = new Set(ix.items.flatMap(it => it.C.vars.map(v => `${it.id}.${v.name}`)));
+  for (const k of [...Object.keys(LK.kinds), ...LK.zero.flatMap(z => z[1])]) if (!vars.has(k)) errors.push(`${w}: "${k}" is no variable of a calculator`);
+  for (const k of Object.keys(LK.rank)) if (!ix.items.some(it => it.id === k)) errors.push(`${w}: rank names "${k}", which is no calculator`);
+  for (const it of ix.items) {
+    for (const n of [...(it.card.in || []), ...Object.keys(it.card.def || {})]) if (!it.C.vars.some(v => v.name === n)) errors.push(`${w}: ${it.id} has no variable "${n}"`);
+    // What a route needs that has no starting value; it can be picked when each of those is a known quantity.
+    const need = r => r.need.filter(n => !(n in (it.card.def || {}))), can = r => need(r).every(n => ix.kinds[it.kind[n]]);
+    const v = it.C.vars.find(x => ix.kinds[it.kind[x.name]] && FL.routes(it, x.name).some(can));
+    if (!v) { if (it.hand) errors.push(`${w}: ${it.id} can never be found`); continue; }
+    const r = FL.routes(it, v.name).find(can);
+    const res = FL.search(ix, need(r).map(n => it.kind[n]), [it.kind[v.name]], it.mod);
+    if (!res.some(x => x.it === it || x.same.some(s => s.it === it))) errors.push(`${w}: ${it.id} is not found from ${need(r).join(', ')} to ${v.name}`);
+  }
+}
+
+// A menu of choices for a number (a formula card's pick, or SOLVERS[...].picks): each item a number of its own and a text.
+function checkPick(w, list) {
+  if (!Array.isArray(list?.items) || !list.items.length) { errors.push(`${w}: no such list, or it has no items`); return; }
+  for (const [x, text] of list.items) if (!Number.isFinite(x) || !text) errors.push(`${w}: every item needs a number and a text`);
+  if (new Set(list.items.map(([x]) => x)).size !== list.items.length) errors.push(`${w}: two items have the same number`);
+}
+
+// Python guide: built from the current .py files, ids of their own, links that lead somewhere, and a search that finds
+// each entry by its title.
+function checkPyGuide(at, f, course) {
+  const G = vm.runInContext('PYGUIDES', ctx)[f.guide];
+  if (!G) { errors.push(`${at}: Python guide "${f.guide}" is not set by any of its scripts`); return; }
+  const dir = join(root, f.scripts.find(s => s.endsWith('pyguide.js')).replace(/\.js$/, ''));
+  const onDisk = readdirSync(dir).filter(n => n.endsWith('.py'));
+  for (const n of new Set([...onDisk, ...Object.keys(G.files)])) {
+    const sha = onDisk.includes(n) && createHash('sha256').update(readFileSync(join(dir, n), 'utf8').replace(/\r\n/g, '\n')).digest('hex');
+    if (sha !== G.files[n]) errors.push(`${at}: pyguide/${n} changed since the last build. Run npm run build-pyguide.`);
+  }
+  const all = G.groups.flatMap(g => g.items), ids = all.map(e => e.id);
+  const C = ctx.COMPENDIA[f.compendium], L = ctx.CODELIBS[f.library];
+  const find = vm.runInContext('PyGuideSearch', ctx).index(all);
+  for (const e of all) {
+    const w = `Python guide entry ${e.id || e.title}`;
+    if (!/^[\w-]+$/.test(e.id || '') || ids.indexOf(e.id) !== ids.lastIndexOf(e.id)) errors.push(`${w}: needs an id of its own`);
+    if (!e.for) errors.push(`${w}: needs "for"`);
+    for (const s of (e.see || '').split(' ').filter(Boolean)) {
+      const [kind, a, b] = s.split(':');
+      const ok = kind === 'cmp' ? C?.sections[a] : kind === 'code' ? L?.files.some(x => x.name === a && (!b || x.source.includes(`\ndef ${b}(`))) : ids.includes(s);
+      if (!ok) errors.push(`${w}: links to "${s}", which isn't there`);
+    }
+    for (const s of e.link) {
+      const [tab, id] = s.split(' ')[0].split('/'), to = course.features.find(x => (x.id || x.type) === tab);
+      if (!to || (to.type === 'solver' && id && !ctx.SOLVERS[to.solver]?.html.includes(`data-card="${id}"`))) errors.push(`${w}: links to "${s}", which isn't there`);
+    }
+    if (!find(e.title).slice(0, 3).includes(e)) errors.push(`${w}: searching for its title doesn't find it`);
+  }
+}
+
+// Question guide: every type has a group and theory, its links and patterns work, and the example questions find their type.
+function checkGuide(at, f) {
+  const G = vm.runInContext('typeof GUIDES != "undefined" ? GUIDES : {}', ctx)[f.guide];
+  if (!G) { errors.push(`${at}: question guide "${f.guide}" is not set by any of its scripts`); return; }
+  const S = ctx.SOLVERS[f.solver], cards = vm.runInContext('FORMULAS', ctx)[f.formulas]?.cards || [];
+  const C = ctx.COMPENDIA[f.compendium], panes = ctx.DIAGRAMS[f.diagrams]?.panes || [];
+  const calc = id => cards.some(c => c.id === id) || S?.html.includes(`data-card="${id}"`);
+  const pattern = (w, s) => { try { new RegExp(s, 'iu'); } catch (e) { errors.push(`${w}: ${e.message}`); } };
+  for (const k of ['phrases', 'units', 'asks']) for (const [s] of G[k]) pattern(`question guide ${k}`, s);
+  const ids = new Set();
+  for (const t of G.types) {
+    const w = `question type ${t.id}`;
+    if (!t.id || ids.has(t.id)) errors.push(`${w}: needs an id of its own`);
+    ids.add(t.id);
+    if (!G.groups.some(g => g.id === t.g)) errors.push(`${w}: there is no group "${t.g}"`);
+    for (const k of ['t', 'see', 'idea']) if (!t[k]) errors.push(`${w}: needs "${k}"`);
+    if (!t.steps?.length) errors.push(`${w}: needs steps`);
+    for (const s of t.steps || []) {
+      if (!s.get || !s.how) errors.push(`${w}: every step needs "get" and "how"`);
+      for (const id of s.s?.split(' ') || []) if (!calc(id)) errors.push(`${w}: there is no calculator "${id}" in the solver`);
+    }
+    for (const c of t.cue) if (!/^-?[\d.]+:/.test(c)) errors.push(`${w}: a cue must be 'weight:pattern', not "${c}"`); else pattern(w, c.slice(c.indexOf(':') + 1));
+    for (const id of [...(t.cmp || []), ...(t.ex || []).map(x => 'ex-' + x)]) if (!C?.sections[id]) errors.push(`${w}: unknown compendium section "${id}"`);
+    for (const id of t.dia || []) if (!panes.some(p => p[0] === id)) errors.push(`${w}: there is no sketchpad "${id}"`);
+  }
+  const Q = vm.runInContext('QuestionGuide', ctx);
+  for (const [text, id] of JSON.parse(readFileSync(join(root, 'scripts/guide-cases.json'), 'utf8')).cases) {
+    const first = Q.rank(G, text).slice(0, 3).map(x => x.type.id);
+    if (!first.includes(id)) errors.push(`question guide: "${text}" should find ${id}, but finds ${first.join(', ') || 'nothing'}`);
+  }
+}
+
+// Groups of boxes (S.layout, or a formula card's own layout): known cards, every value exactly once, rows as long as
+// the columns, and check columns that work out for the card's example.
+function checkLayouts(at, f, S) {
+  const FD = f.formulas && vm.runInContext('typeof FORMULAS != "undefined" ? FORMULAS : {}', ctx)[f.formulas];
+  const FC = vm.runInContext('FormulaCards', ctx), cards = FD?.cards || [];
+  const all = [...Object.entries(S.layout || {}), ...cards.filter(c => c.layout).map(c => [c.id, c.layout])];
+  for (const [id, l] of all) {
+    const w = `solver layout ${id}`, card = cards.find(c => c.id === id);
+    const at0 = S.html.indexOf(`data-card="${id}"`), next = S.html.indexOf('data-card="', at0 + 12);
+    if (!card && at0 < 0) { errors.push(`${w}: there is no such card`); continue; }
+    const part = card ? '' : S.html.slice(at0, next < 0 ? undefined : next);
+    if (!Array.isArray(l.groups)) { errors.push(`${w}: needs a list of groups`); continue; }
+    const seen = new Set();
+    for (const g of l.groups) {
+      if (!g.title || !g.rows === !g.items) errors.push(`${w}: a group needs a title, and either items or cols and rows`);
+      for (const r of g.rows || []) if (r.length !== (g.cols?.length || 0) + 1) errors.push(`${w}: row "${r[0]}" needs ${g.cols?.length} values (use '-' for an empty cell)`);
+      for (const n of g.rows ? g.rows.flatMap(r => r.slice(1)) : g.items || []) {
+        if (n === '-' || n.startsWith('=')) continue;
+        if (seen.has(n)) errors.push(`${w}: "${n}" is in it twice`);
+        seen.add(n);
+        if (card ? !(n in card.v) : !part.includes(`id="${n}"`)) errors.push(`${w}: there is no value "${n}" in the card`);
+      }
+    }
+    if (!card) continue;
+    for (const n of Object.keys(card.v)) if (!seen.has(n)) errors.push(`${w}: "${n}" is in no group`);
+    for (const i of Object.keys(l.short || {})) if (!card.eq[i]) errors.push(`${w}: short names equation ${i}, but there are ${card.eq.length} (from 0)`);
+    const checks = l.groups.filter(g => g.check);
+    if (!checks.length || !card.ex) continue;
+    const { vals } = FC.solve(FC.compile(card, FD.scope), { ...(card.def || {}), ...card.ex });
+    for (const g of checks) if (!g.rows.some(r => {
+      const own = r.slice(1).map(n => vals[n]);
+      const x = r.slice(1).every((n, i) => n === '-' || n.startsWith('=') || own[i] !== undefined) && g.check.f(own, vals, FD.scope().g);
+      return typeof x === 'string' ? x : Number.isFinite(x);
+    })) errors.push(`${w}: the check column "${g.check.title}" shows nothing for the example`);
+  }
+}
+
 // Formula cards: names that aren't constants, every variable in an equation, the equations compile, the links
 // point at real sections and functions, and the example gives no contradiction.
 function checkFormulas(at, f, S, L, sec) {
@@ -251,6 +462,10 @@ function checkFormulas(at, f, S, L, sec) {
   if (!FD || !Array.isArray(FD.cards) || typeof FD.scope !== 'function') { errors.push(`${at}: formulas "${f.formulas}" is not set by any of its scripts (needs {cards, scope})`); return; }
   const FC = vm.runInContext('FormulaCards', ctx);
   const constants = new Set(Object.keys(FD.scope()));
+  for (const [id, p] of Object.entries(S.picks || {})) {
+    for (const x of [id, p.when?.[0]]) if (x && !S.html.includes(`id="${x}"`)) errors.push(`${at}: solver picks: there is no input "${x}" in the page`);
+    checkPick(`${at}: solver picks: ${id}`, typeof p.list === 'string' ? FD.picks?.[p.list] : p.list);
+  }
   const ids = new Set();
   for (const card of FD.cards) {
     const w = `formula card ${card.id}`;
@@ -262,6 +477,11 @@ function checkFormulas(at, f, S, L, sec) {
       if (String(spec).split('|').length !== 3) errors.push(`${w}: variable "${n}" should be 'symbol|label|unit'`);
     }
     for (const k of ['def', 'ex', 'lim']) for (const n of Object.keys(card[k] || {})) if (!(n in card.v)) errors.push(`${w}: ${k} names "${n}", which is not a variable`);
+    for (const [n, list] of Object.entries(card.pick || {})) {
+      if (!(n in card.v)) errors.push(`${w}: pick names "${n}", which is not a variable`);
+      checkPick(`${w}: the menu of ${n}`, list);
+      if (list && !list.other) for (const k of ['def', 'ex']) if (n in (card[k] || {}) && !FC.pickName(list, card[k][n])) errors.push(`${w}: ${k} sets ${n} to ${card[k][n]}, which is not in its menu`);
+    }
     let C;
     try { C = FC.compile(card, FD.scope); } catch (e) { errors.push(`${w}: ${e.message}`); continue; }
     const used = new Set(C.eqs.flatMap(e => e.used));
