@@ -7,6 +7,38 @@
   const verdict = z => z < 2 ? 'Standard score below 2: they agree (the difference can easily be random).'
     : z <= 3 ? 'Standard score between 2 and 3: grey zone, maybe a real difference; more data needed.'
       : 'Standard score above 3: reject, the difference is real.';
+  // ---- Menus for numbers that stand for a choice (a card's pick; the format is in features/solver/formulas.js) ----
+  // They are also in FORMULAS['10060'].picks, for formulas-basics.js and for the inputs in SOLVERS['10060'].picks.
+  const disc = [1 / 2, 'Solid disc or cylinder (½)'], ring = [1, 'Ring, hoop or thin-walled pipe (1)'];
+  const ball = [2 / 5, 'Solid ball (2/5)'], shell = [2 / 3, 'Hollow ball, thin shell (2/3)'];
+  const typed = 'Other: type the number';
+  const R = 8.314462618;   // as PHYS.R in solver.js
+  const P = {
+    // I/(M·R²) about the centre
+    wheel: { items: [disc, ring], other: typed },
+    roll: { items: [disc, ring, ball, shell], other: typed },
+    body: { items: [[0, 'Slides or hangs, doesn’t roll (0)'], disc, ring, ball, shell], other: typed },
+    // k in ω₀² = k·g/L, k = M·d·L/I with d from the pivot to the centre of mass
+    pendulum: { items: [[1, 'Small weight on a string (1)'], [3 / 2, 'Rod or ruler hanging from its end (3/2)'],
+      [2 / 3, 'Disc hanging from its rim, L = radius (2/3)'], [1 / 2, 'Ring hanging from its rim, L = radius (1/2)']], other: typed },
+    // Kinds of gas
+    dof: { items: [[3, 'Monatomic: He, Ne, Ar (3)'], [5, 'Diatomic: H₂, N₂, O₂, air (5)'], [6, 'Polyatomic: H₂O, CH₄ (6)']], other: typed },
+    gamma: { items: [[5 / 3, 'Monatomic: He, Ne, Ar (5/3)'], [7 / 5, 'Diatomic: H₂, N₂, O₂, air (7/5)'], [4 / 3, 'Polyatomic: H₂O, CH₄ (4/3)']], other: typed },
+    CV: { items: [[1.5 * R, 'Monatomic: He, Ne, Ar (3/2 R)'], [2.5 * R, 'Diatomic: H₂, N₂, O₂, air (5/2 R)'], [3 * R, 'Polyatomic: H₂O, CH₄ (3R)']], other: typed },
+    molarHeat: { items: [[1.5 * R, 'Monatomic at constant V (3/2 R)'], [2.5 * R, 'Monatomic at constant p, or diatomic at constant V (5/2 R)'],
+      [3.5 * R, 'Diatomic at constant p (7/2 R)']], other: typed },
+    molarMass: { items: [[2.016e-3, 'Hydrogen H₂ (2.016 g/mol)'], [4.003e-3, 'Helium He (4.003 g/mol)'], [16.04e-3, 'Methane CH₄ (16.04 g/mol)'],
+      [18.02e-3, 'Water H₂O (18.02 g/mol)'], [20.18e-3, 'Neon Ne (20.18 g/mol)'], [28.01e-3, 'Nitrogen N₂ (28.01 g/mol)'], [28.97e-3, 'Air (28.97 g/mol)'],
+      [32.00e-3, 'Oxygen O₂ (32.00 g/mol)'], [39.95e-3, 'Argon Ar (39.95 g/mol)'], [44.01e-3, 'Carbon dioxide CO₂ (44.01 g/mol)']], other: 'Other: type the molar mass' },
+    // Directions and angles
+    sameWay: { items: [[1, 'Same way (+1)'], [-1, 'Opposite ways (−1)']] },
+    path: { items: [[-90, 'Falls straight down (−90°)'], [90, 'Lifted straight up (90°)'], [0, 'Along a level table (0°)']], other: 'On a slope: type the angle (− going down)' },
+    pullAngle: { items: [[0, 'Along a level floor (0°)'], [90, 'Lifted straight up (90°)']], other: 'Up a slope: type the angle' },
+    onCircle: { items: [[0, 'At the bottom (0°)'], [90, 'Level with the centre (90°)'], [180, 'At the top (180°)']], other: 'Somewhere else: type the angle' },
+    rodAngle: { items: [[0, 'Hanging straight down (0°)'], [90, 'Horizontal (90°)']], other: 'In between: type the angle' },
+  };
+  // The same in g/mol, for the molecule speed calculator.
+  P.molarMassG = { ...P.molarMass, items: P.molarMass.items.map(([x, t]) => [Number((x * 1e3).toPrecision(6)), t]) };
   // Course rounding: the uncertainty to 1 significant digit, or 2 if it starts with 1, 2 or 3; the value to the same place.
   const courseRound = (x, dx) => {
     const ex = Math.floor(Math.log10(dx)), first = Math.floor(dx / 10 ** ex + 1e-9);
@@ -160,9 +192,10 @@
       eq: ['vf^2 = mus*g*r', 'tand(bk) = vb^2/(g*r)', 'vmax^2 = g*r*(sind(bk) + mus*cosd(bk))/(cosd(bk) - mus*sind(bk))', 'vrot^2 = g*r/mus'], ex: { r: 50, mus: 0.6, bk: 15 },
       cmp: ['force-circ', 'force-rotor'], py: ['forces.py:flat_curve_max_speed', 'forces.py:banked_curve_speed', 'forces.py:banked_curve_bank_angle', 'forces.py:banked_curve_max_speed', 'forces.py:rotor_min_speed', 'forces.py:centripetal_force'] },
     { mod: 'mod-forces', id: 'force-vertical-circle', title: 'Vertical circle on a string',
-      note: 'φ is measured from the bottom: 0 bottom, 90 string horizontal, 180 top.',
+      note: 'φ is measured from the bottom.',
       v: { m: 'm|mass|kg', rc: 'R|radius (string length)|m', vb: 'v_bottom|speed at the bottom|m/s', phi: 'φ|angle from the bottom|deg', vp: 'v|speed at φ|m/s', T: 'T|string tension at φ|N ±', vtop: 'v_top,min|slowest speed at the top|m/s', vbmin: 'v_bottom,min|slowest bottom speed to loop|m/s' },
       eq: ['vp^2 = vb^2 - 2*g*rc*(1 - cosd(phi))', 'T = m*vp^2/rc + m*g*cosd(phi)', 'vtop^2 = g*rc', 'vbmin^2 = 5*g*rc'], ex: { m: 0.5, rc: 1, vb: 8, phi: 180 },
+      pick: { phi: P.onCircle },
       cmp: ['force-circ'], py: ['forces.py:vertical_circle_speed', 'forces.py:vertical_circle_tension', 'forces.py:vertical_circle_min_speed_top', 'work_energy.py:string_force_swinging_pendulum'] },
     { mod: 'mod-forces', id: 'force-drag-quad', title: 'Quadratic drag and terminal velocity',
       v: { rho: 'ρ|density of the air/fluid|kg/m³', CD: 'C_D|drag coefficient|', A: 'A|cross-section area|m²', D: 'D|drag constant, f = Dv²|kg/m', v: 'v|speed|m/s', f: 'f|drag force|N', m: 'm|mass|kg', vt: 'v_t|terminal velocity|m/s', th: 'θ|slope angle (sliding without friction)|deg', vs: 'v_t,slope|terminal velocity on the slope|m/s', m2: 'm₂|another mass, same shape|kg', vt2: 'v_t,2|its terminal velocity|m/s' },
@@ -176,6 +209,7 @@
       note: 'F pulls block A; B is tied behind A and C behind B (m_C = 0 for two blocks). φ = 0 on a floor, the slope angle, or 90 when lifted straight up. Same μ_k for all.',
       v: { F: 'F|pull on block A|N', mA: 'm_A|block A (pulled)|kg', mB: 'm_B|block B|kg', mC: 'm_C|block C|kg', mu: 'μ_k|friction (0: smooth)|', phi: 'φ|direction of motion above horizontal|deg', a: 'a|acceleration|m/s² ±', TAB: 'T_AB|rope between A and B|N', TBC: 'T_BC|rope between B and C|N' },
       eq: ['(mA + mB + mC)*a = F - (mA + mB + mC)*g*(sind(phi) + mu*cosd(phi))', 'TAB = F*(mB + mC)/(mA + mB + mC)', 'TBC = F*mC/(mA + mB + mC)'], def: { mC: 0, mu: 0, phi: 0 }, ex: { F: 30, mA: 3, mB: 2, mC: 1 },
+      pick: { phi: P.pullAngle },
       cmp: ['force-atwood', 'force-cm'], py: ['forces.py:blocks_in_a_row'] },
     { mod: 'mod-forces', id: 'force-slope-horizontal', title: 'Horizontal push on a block on a slope',
       note: 'F is horizontal, pushing towards the slope; the block moves up the slope (friction down the slope).',
@@ -194,9 +228,10 @@
 
     // ---------------- Equations of motion ----------------
     { mod: 'mod-ode', id: 'ode-pendulum', title: 'Pendulum at a large amplitude (exact period)',
-      note: 'ω₀² = k·g/L: k = 1 for a simple pendulum, k = 1.5 for a ruler hanging from its end.',
-      v: { L: 'L|length|m', kf: 'k|shape factor|', w0: 'ω₀|small-angle angular frequency|rad/s', th0: 'θ₀|amplitude|deg', T0: 'T₀|small-angle period|s', T: 'T|exact period|s', ratio: 'T/T₀|ratio|' },
+      note: 'Choose what is swinging: its shape sets k in ω₀² = k·g/L.',
+      v: { L: 'L|length|m', kf: 'k|shape: what is swinging|', w0: 'ω₀|small-angle angular frequency|rad/s', th0: 'θ₀|amplitude|deg', T0: 'T₀|small-angle period|s', T: 'T|exact period|s', ratio: 'T/T₀|ratio|' },
       eq: ['w0^2 = kf*g/L', 'T0 = 2*pi/w0', 'T = 4/w0*ellipK(sind(th0/2))', 'ratio = T/T0'], def: { kf: 1 }, ex: { L: 1, th0: 60 },
+      pick: { kf: P.pendulum },
       cmp: ['eom-pendulum'], py: ['simulation.py:pendulum_period_exact', 'simulation.py:pendulum_period_small_angle', 'simulation.py:ruler_pendulum_period', 'simulation.py:pendulum_period_numeric', 'rotation.py:physical_pendulum_period_large_angle'] },
     { mod: 'mod-ode', id: 'ode-resonance', title: 'Spring oscillator and resonance estimate',
       v: { m: 'm|mass|kg', k: 'k|spring constant|N/m', w0: 'ω₀|natural angular frequency|rad/s', T: 'T|period|s', b: 'b|damping, F = −bv|kg/s', A: 'A|driving force amplitude|N', amp: 'x_max|amplitude at resonance|m' },
@@ -275,6 +310,7 @@
       note: 'Smooth loop, released from rest H above its bottom; θ from the bottom (180 = top). A pendulum is the same with R = L (n = string tension); with a nail d below the pivot it goes round a circle R = L − d (so it gets round if d ≥ d_min).',
       v: { m: 'm|mass|kg', Rr: 'R|loop radius|m', H: 'H|start height above the bottom|m', th: 'θ|angle from the bottom|deg', v: 'v|speed at θ|m/s', n: 'n|normal force (string tension) at θ|N ±', thc: 'θ_c|angle where it loses contact (if R < H < 2.5R)|deg', Hmin: 'H_min|lowest start that gets over the top|m', Lp: 'L|pendulum length|m', th0: 'θ₀|pendulum release angle|deg', Rmax: 'R_max|largest circle it gets round from H|m', dmin: 'd_min|nail at least this far below the pivot|m' },
       eq: ['v^2 = 2*g*(H - Rr*(1 - cosd(th)))', 'n = m*v^2/Rr + m*g*cosd(th)', 'cosd(thc) = (2 - 2*H/Rr)/3', 'Hmin = 2.5*Rr', 'H = Lp*(1 - cosd(th0))', 'H = 2.5*Rmax', 'dmin = Lp - Rmax'], ex: { m: 0.1, Rr: 0.5, H: 1, th: 90 },
+      pick: { th: P.onCircle },
       cmp: ['work-conservation', 'force-circ', 'work-vcircle'], py: ['work_energy.py:loop_speed_and_normal_force', 'work_energy.py:loop_lose_contact_angle', 'work_energy.py:pendulum_nail_min_distance', 'work_energy.py:string_force_swinging_pendulum'] },
 
     // ---------------- Rotation ----------------
@@ -291,25 +327,30 @@
       eq: ['tau = r*F*sind(phi)', 'tau = I*al', 'Wr = tau*dth', 'P = tau*w', 'K = 0.5*I*w^2', 'alr = 3*g*sind(th)/(2*L)'], def: { phi: 90 }, ex: { r: 0.5, F: 20, I: 0.4, w: 10 },
       cmp: ['rot-torque', 'rot-newton2', 'rot-work-power', 'rot-energy'], py: ['rotation.py:torque_magnitude', 'rotation.py:angular_acceleration_from_torque', 'rotation.py:rod_angular_acceleration', 'rotation.py:work_torque', 'rotation.py:power_torque', 'rotation.py:rotational_kinetic_energy'] },
     { mod: 'mod-rotation', id: 'rot-pulley', title: 'Weight on a string round a pulley with mass',
-      note: 'I = c·M·R² (c = ½ for a solid disc, 1 for a ring).',
-      v: { m: 'm|hanging mass|kg', M: 'M|pulley mass|kg', cf: 'c|shape factor|', a: 'a|acceleration|m/s²', T: 'T|string tension|N', h: 'h|drop|m', v: 'v|speed after the drop|m/s', Rr: 'R|pulley radius|m', w: 'ω|pulley angular velocity|rad/s' },
+      note: 'The pulley’s shape sets c in I = c·M·R².',
+      v: { m: 'm|hanging mass|kg', M: 'M|pulley mass|kg', cf: 'c|shape (I = cMR²)|', a: 'a|acceleration|m/s²', T: 'T|string tension|N', h: 'h|drop|m', v: 'v|speed after the drop|m/s', Rr: 'R|pulley radius|m', w: 'ω|pulley angular velocity|rad/s' },
       eq: ['a = m*g/(m + cf*M)', 'T = cf*M*a', 'v^2 = 2*a*h', 'v = w*Rr'], def: { cf: 0.5 }, ex: { m: 1, M: 2, h: 1, Rr: 0.1 },
+      pick: { cf: P.wheel },
       cmp: ['rot-newton2'], py: ['rotation.py:pulley_hanging_mass', 'rotation.py:pulley_omega_vs_drop'] },
     { mod: 'mod-rotation', id: 'rot-drum', title: 'Cable pulled off a drum',
-      v: { F: 'F|pull|N', s: 's|cable pulled out|m', M: 'M|drum mass|kg', Rr: 'R|drum radius|m', cf: 'c|shape factor (I = cMR²)|', w: 'ω|drum angular velocity|rad/s', v: 'v|cable speed|m/s' },
+      v: { F: 'F|pull|N', s: 's|cable pulled out|m', M: 'M|drum mass|kg', Rr: 'R|drum radius|m', cf: 'c|shape (I = cMR²)|', w: 'ω|drum angular velocity|rad/s', v: 'v|cable speed|m/s' },
       eq: ['F*s = 0.5*cf*M*Rr^2*w^2', 'v = Rr*w'], def: { cf: 0.5 }, ex: { F: 9, s: 2, M: 50, Rr: 0.06 },
+      pick: { cf: P.wheel },
       cmp: ['rot-energy'], py: ['rotation.py:cable_unwound_from_drum'] },
     { mod: 'mod-rotation', id: 'rot-block-cylinder', title: 'Hanging block pulls a cylinder rolling up a slope',
-      v: { mb: 'm_b|hanging block|kg', mc: 'm_c|cylinder|kg', cf: 'c|shape factor of the cylinder|', d: 'd|distance moved|m', th: 'θ|slope angle|deg', v: 'v|speed after d|m/s' },
+      v: { mb: 'm_b|hanging block|kg', mc: 'm_c|cylinder|kg', cf: 'c|shape of the cylinder (I = cMR²)|', d: 'd|distance moved|m', th: 'θ|slope angle|deg', v: 'v|speed after d|m/s' },
       eq: ['mb*g*d - mc*g*d*sind(th) = 0.5*mb*v^2 + 0.5*(1 + cf)*mc*v^2'], def: { cf: 0.5 }, ex: { mb: 1, mc: 1, d: 0.1, th: 30 },
+      pick: { cf: P.wheel },
       cmp: ['rot-rolling'], py: ['rotation.py:block_pulls_rolling_cylinder'] },
     { mod: 'mod-rotation', id: 'rot-rolling-friction', title: 'Rolling down a slope: friction, acceleration, speed',
-      v: { M: 'M|mass|kg', th: 'θ|slope angle|deg', cf: 'c|shape factor (I = cMR²)|', f: 'f|static friction force|N', a: 'a|acceleration|m/s²', h: 'h|height dropped|m', v: 'v|speed|m/s', K: 'K|total kinetic energy|J' },
+      v: { M: 'M|mass|kg', th: 'θ|slope angle|deg', cf: 'c|shape (I = cMR²)|', f: 'f|static friction force|N', a: 'a|acceleration|m/s²', h: 'h|height dropped|m', v: 'v|speed|m/s', K: 'K|total kinetic energy|J' },
       eq: ['f = cf/(1 + cf)*M*g*sind(th)', 'a = g*sind(th)/(1 + cf)', 'v^2 = 2*g*h/(1 + cf)', 'K = 0.5*(1 + cf)*M*v^2'], def: { cf: 0.4 }, ex: { M: 2, th: 30, h: 1 },
+      pick: { cf: P.roll },
       cmp: ['rot-rolling', 'rot-race'], py: ['rotation.py:rolling_friction_force', 'rotation.py:rolling_acceleration_slope', 'rotation.py:rolling_speed_after_height', 'rotation.py:rolling_kinetic_energy', 'rotation.py:rolling_shape_factor'] },
     { mod: 'mod-rotation', id: 'rot-bowling', title: 'Bowling ball: sliding until it rolls',
-      v: { v0: 'v₀|start speed (not spinning)|m/s', mu: 'μ_k|kinetic friction|', cf: 'c|shape factor (2/5 solid ball)|', t: 't|time sliding|s', vr: 'v_roll|speed when it rolls|m/s', s: 's|distance sliding|m' },
+      v: { v0: 'v₀|start speed (not spinning)|m/s', mu: 'μ_k|kinetic friction|', cf: 'c|shape (I = cMR²)|', t: 't|time sliding|s', vr: 'v_roll|speed when it rolls|m/s', s: 's|distance sliding|m' },
       eq: ['t = cf*v0/(mu*g*(1 + cf))', 'vr = v0/(1 + cf)', 's = v0*t - 0.5*mu*g*t^2'], def: { cf: 0.4 }, ex: { v0: 8, mu: 0.1 },
+      pick: { cf: P.roll },
       cmp: ['rot-sliding'], py: ['rotation.py:bowling_ball_slide'] },
     { mod: 'mod-rotation', id: 'rot-yoyo', title: 'Yo-yo critical angle and a tilted stick',
       v: { ra: 'r|axle radius|m', Ro: 'R|outer radius|m', phic: 'φ_c|critical string angle|deg', m: 'm|stick mass|kg', th: 'θ|stick tilt from vertical|deg', F: 'F|finger force at the top|N' },
@@ -317,8 +358,9 @@
       cmp: ['rot-yoyo', 'rot-torque'], py: ['rotation.py:yoyo_critical_angle', 'rotation.py:finger_force_tilted_stick'] },
     { mod: 'mod-rotation', id: 'rot-bullet-disc', title: 'Bullet into a disc, then the disc swings up',
       note: 'The bullet sticks at the rim. Angular momentum about the axis, then energy.',
-      v: { mb: 'm|bullet|kg', v: 'v|bullet speed|m/s', M: 'M|disc mass|kg', Rr: 'R|disc radius|m', cf: 'c|shape factor|', I: 'I|disc + bullet|kg·m²', w: 'ω₀|angular velocity after the hit|rad/s', thm: 'θ_max|largest angle the bullet turns up|deg', th: 'θ|angle of the bullet from the bottom|deg', al: 'α|angular acceleration there|rad/s²' },
+      v: { mb: 'm|bullet|kg', v: 'v|bullet speed|m/s', M: 'M|disc mass|kg', Rr: 'R|disc radius|m', cf: 'c|shape (I = cMR²)|', I: 'I|disc + bullet|kg·m²', w: 'ω₀|angular velocity after the hit|rad/s', thm: 'θ_max|largest angle the bullet turns up|deg', th: 'θ|angle of the bullet from the bottom|deg', al: 'α|angular acceleration there|rad/s²' },
       eq: ['I = (cf*M + mb)*Rr^2', 'mb*v*Rr = I*w', '0.5*I*w^2 = mb*g*Rr*(1 - cosd(thm))', 'al = mb*g*sind(th)/(Rr*(cf*M + mb))'], def: { cf: 0.5 }, ex: { mb: 0.01, v: 300, M: 5, Rr: 0.2 },
+      pick: { cf: P.wheel },
       cmp: ['rot-conservation', 'rot-angmom'], py: ['rotation.py:bullet_into_disc_omega', 'rotation.py:bullet_speed_from_omega', 'rotation.py:max_angle_mass_on_rim', 'rotation.py:angular_acceleration_mass_on_rim'] },
     { mod: 'mod-rotation', id: 'rot-grab-rod', title: 'Person jumps and grabs a hanging rod: how high it swings',
       note: 'Only the horizontal speed has a lever arm about the pivot at the top of the rod.',
@@ -326,8 +368,9 @@
       eq: ['v^2 = v0^2 + 2*g*H', 'L = m*v0*l', 'I = M*l^2/3 + m*l^2', 'L = I*w0', 'h = I*w0^2/((2*m + M)*g)'], ex: { m: 60, v0: 3, H: 2, M: 30, l: 4 },
       cmp: ['rot-conservation'], py: ['rotation.py:person_grabs_rod'] },
     { mod: 'mod-rotation', id: 'rot-flywheel-energy', title: 'Flywheel energy and angular momentum',
-      v: { M: 'M|mass|kg', Rr: 'R|radius|m', cf: 'c|shape factor (I = cMR²)|', I: 'I|moment of inertia|kg·m²', w1: 'ω₁|angular velocity before|rad/s', w2: 'ω₂|angular velocity after|rad/s', E1: 'E|energy stored at ω₁|J', Ed: 'E_delivered|energy given off ω₁ → ω₂|J ±', L: 'L|angular momentum at ω₁|kg·m²/s' },
+      v: { M: 'M|mass|kg', Rr: 'R|radius|m', cf: 'c|shape (I = cMR²)|', I: 'I|moment of inertia|kg·m²', w1: 'ω₁|angular velocity before|rad/s', w2: 'ω₂|angular velocity after|rad/s', E1: 'E|energy stored at ω₁|J', Ed: 'E_delivered|energy given off ω₁ → ω₂|J ±', L: 'L|angular momentum at ω₁|kg·m²/s' },
       eq: ['I = cf*M*Rr^2', 'E1 = 0.5*I*w1^2', 'Ed = 0.5*I*(w1^2 - w2^2)', 'L = I*w1', 'E1 = L^2/(2*I)'], def: { cf: 0.5 }, ex: { M: 100, Rr: 0.5, w1: 3000 * 2 * Math.PI / 60, w2: 1500 * 2 * Math.PI / 60 },
+      pick: { cf: P.wheel },
       cmp: ['store-flywheel', 'rot-energy', 'rot-angmom'], py: ['rotation.py:flywheel_energy_disc', 'rotation.py:flywheel_energy_delivered', 'rotation.py:flywheel_I_from_energy', 'rotation.py:angular_momentum_rigid', 'rotation.py:kinetic_energy_from_angular_momentum'] },
     { mod: 'mod-rotation', id: 'rot-swing', title: 'Swing: speed and bearing force at the bottom',
       v: { M: 'M|mass|kg', h: 'h|drop of the centre of mass|m', IO: 'I_O|moment of inertia about the axis|kg·m²', rcm: 'r_cm|axis to centre of mass|m', w: 'ω|angular velocity at the bottom|rad/s', F: 'F|force on the bearing|N' },
@@ -345,17 +388,20 @@
       note: 'Released from rest horizontally; θ from the vertical (0 = hanging down). The block sticks to the end at the bottom. Catching: a horizontal rod falls h and one end catches a bar (handstand: Δy_cm = L/2).',
       v: { M: 'M|rod mass|kg', L: 'L|rod length|m', I: 'I|about the end, ML²/3|kg·m²', th: 'θ|angle from the vertical|deg', w: 'ω|angular velocity at θ|rad/s', vcm: 'v_cm|speed of the centre of mass|m/s', vend: 'v_end|speed of the free end|m/s', mb: 'm|block hit at the bottom|kg', w2: 'ω₂|angular velocity just after the hit|rad/s', hf: 'h|fall before catching the bar|m', vf: 'v|speed when it catches|m/s', wg: 'ω_bar|angular velocity just after catching|rad/s', rise: 'Δy_cm|how high the centre of mass then rises|m' },
       eq: ['I = M*L^2/3', 'w^2 = 3*g*cosd(th)/L', 'vcm = w*L/2', 'vend = w*L', 'I*w = (I + mb*L^2)*w2', 'vf^2 = 2*g*hf', 'wg = 3*vf/(2*L)', 'rise = L^2*wg^2/(6*g)'], def: { th: 0 }, ex: { M: 6, L: 1, mb: 1, hf: 0.5 },
+      pick: { th: P.rodAngle },
       cmp: ['rot-energy', 'rot-conservation', 'rot-inertia-table', 'rot-falling-rod', 'rot-catch'], py: ['rotation.py:rod_swing_down', 'rotation.py:rod_hits_block', 'rotation.py:gymnast_catches_bar', 'rotation.py:I_rod_end'] },
     { mod: 'mod-rotation', id: 'rot-pull-roll', title: 'Pulling a rolling body: at the axle or at the top',
       note: 'Horizontal force y above the centre (0: at the axle, R: at the top), rolling without slipping from rest.',
-      v: { F: 'F|pull|N', M: 'M|mass|kg', Rr: 'R|radius|m', y: 'y|height of the force above the centre|m ±', cf: 'c|shape factor (I = cMR²)|', a: 'a|acceleration of the centre|m/s² ±', f: 'f|static friction (+: backwards)|N ±', s: 's|distance moved|m', v: 'v|speed after s|m/s', w: 'ω|angular velocity after s|rad/s' },
+      v: { F: 'F|pull|N', M: 'M|mass|kg', Rr: 'R|radius|m', y: 'y|height of the force above the centre|m ±', cf: 'c|shape (I = cMR²)|', a: 'a|acceleration of the centre|m/s² ±', f: 'f|static friction (+: backwards)|N ±', s: 's|distance moved|m', v: 'v|speed after s|m/s', w: 'ω|angular velocity after s|rad/s' },
       eq: ['M*(1 + cf)*a = F*(1 + y/Rr)', 'f = F - M*a', 'v^2 = 2*a*s', 'w = v/Rr'], def: { cf: 0.5, y: 0 }, ex: { F: 10, M: 2, Rr: 0.1, s: 1 },
+      pick: { cf: P.roll },
       cmp: ['rot-rolling', 'rot-newton2', 'rot-force-point'], py: ['rotation.py:pull_rolling_body'] },
 
     // ---------------- Thermodynamics 1 ----------------
     { mod: 'mod-thermo1', id: 'heat-q', title: 'Heat, heat capacity, latent heat and heating time',
       v: { m: 'm|mass|kg', cs: 'c|specific heat|J/(kg·K)', dT: 'ΔT|temperature change|K ±', Q: 'Q|heat|J ±', n: 'n|amount of substance|mol', Cm: 'C|molar heat capacity|J/(mol·K)', Qn: 'Q|heat n·C·ΔT|J ±', P: 'P|heating power|W', t: 't|time to give Q|s', Lh: 'L|latent heat|J/kg', QL: 'Q_L|heat to melt/boil m|J' },
       eq: ['Q = m*cs*dT', 'Qn = n*Cm*dT', 'Q = P*t', 'QL = m*Lh'], def: { cs: 4190 }, ex: { m: 1.5, dT: 80, P: 2000, Lh: 2256e3 },
+      pick: { Cm: P.molarHeat },
       cmp: ['heat-heat', 'heat-phase'], py: ['heat.py:heat_mass', 'heat.py:heat_moles', 'heat.py:temperature_change_from_heat', 'heat.py:heating_time', 'heat.py:time_to_heat', 'heat.py:heat_latent', 'heat.py:mass_phase_changed'] },
     { mod: 'mod-thermo1', id: 'heat-mix', title: 'Mixing two bodies: final temperature and entropy',
       v: { m1: 'm₁|mass 1|kg', c1: 'c₁|specific heat 1|J/(kg·K)', T1: 'T₁|start temperature 1|K', m2: 'm₂|mass 2|kg', c2: 'c₂|specific heat 2|J/(kg·K)', T2: 'T₂|start temperature 2|K', Tf: 'T_f|final temperature|K', dS: 'ΔS|total entropy change|J/K' },
@@ -380,19 +426,22 @@
     { mod: 'mod-thermo1', id: 'gas-molecules', title: 'Molecules: amount, speeds, energy, mean free path',
       v: { mg: 'm|gas mass|kg', Mm: 'M|molar mass|kg/mol', n: 'n|amount|mol', N: 'N|number of molecules|', mm: 'm₁|mass of one molecule|kg', T: 'T|temperature|K', vrms: 'v_rms|rms speed|m/s', vav: 'v_av|mean speed|m/s', vmp: 'v_mp|most probable speed|m/s', Kav: 'K_av|average energy per molecule|J', Kt: 'K_tot|total translational energy|J', p: 'p|pressure|Pa', rm: 'r|molecule radius|m', lam: 'λ|mean free path|m' },
       eq: ['n = mg/Mm', 'N = n*NA', 'mm = Mm/NA', 'vrms^2 = 3*kB*T/mm', 'vav^2 = 8*kB*T/(pi*mm)', 'vmp^2 = 2*kB*T/mm', 'Kav = 1.5*kB*T', 'Kt = 1.5*n*R*T', 'lam = kB*T/(4*pi*sqrt(2)*rm^2*p)'], ex: { Mm: 0.028, T: 300, mg: 0.1, p: 101325, rm: 1.5e-10 },
+      pick: { Mm: P.molarMass },
       cmp: ['gas-kinetic', 'gas-speeds'], py: ['gas.py:moles_from_mass', 'gas.py:molecules_from_moles', 'gas.py:molecule_mass', 'gas.py:v_rms_gas', 'gas.py:v_av_gas', 'gas.py:v_mp_gas', 'gas.py:temperature_from_v_rms', 'gas.py:average_translational_KE', 'gas.py:total_translational_KE', 'gas.py:temperature_from_KE', 'gas.py:mean_free_path'] },
     { mod: 'mod-thermo1', id: 'gas-vdw', title: 'Van der Waals gas',
       v: { n: 'n|amount|mol', V: 'V|volume|m³', T: 'T|temperature|K', a: 'a|attraction|Pa·m⁶/mol²', b: 'b|molecule volume|m³/mol', p: 'p|pressure (van der Waals)|Pa', pid: 'p_ideal|ideal-gas pressure|Pa' },
       eq: ['(p + a*n^2/V^2)*(V - n*b) = n*R*T', 'pid = n*R*T/V'], ex: { n: 1, V: 1e-3, T: 300, a: 0.364, b: 4.27e-5 },
       cmp: ['gas-real'], py: ['gas.py:van_der_waals_pressure'] },
     { mod: 'mod-thermo1', id: 'gas-dof', title: 'Degrees of freedom: C_V, C_p, γ and internal energy',
-      v: { d: 'd|degrees of freedom (3, 5, 6)|', CV: 'C_V|molar heat capacity, constant V|J/(mol·K)', Cp: 'C_p|molar heat capacity, constant p|J/(mol·K)', gam: 'γ|C_p/C_V|', n: 'n|amount|mol', T: 'T|temperature|K', U: 'E|internal energy|J', dT: 'ΔT|temperature change|K ±', Qv: 'Q|heat at constant volume|J ±' },
+      v: { d: 'd|kind of gas (degrees of freedom)|', CV: 'C_V|molar heat capacity, constant V|J/(mol·K)', Cp: 'C_p|molar heat capacity, constant p|J/(mol·K)', gam: 'γ|C_p/C_V|', n: 'n|amount|mol', T: 'T|temperature|K', U: 'E|internal energy|J', dT: 'ΔT|temperature change|K ±', Qv: 'Q|heat at constant volume|J ±' },
       eq: ['CV = d/2*R', 'Cp = CV + R', 'gam = Cp/CV', 'U = n*CV*T', 'Qv = n*CV*dT'], ex: { d: 5, n: 2, dT: 30 },
+      pick: { d: P.dof },
       cmp: ['gas-equipartition', 'first-cp'], py: ['gas.py:C_V_from_dof', 'gas.py:C_p_from_dof', 'gas.py:gamma_from_dof', 'gas.py:C_V_from_gamma', 'gas.py:internal_energy_ideal_gas', 'gas.py:heat_gas_constant_volume'] },
     { mod: 'mod-thermo1', id: 'gas-maxwell', title: 'Maxwell–Boltzmann: f(v) and the fraction between two speeds',
       note: 'The fraction is exact (error function); f(v)·Δv at the middle speed is the quick estimate for a narrow range.',
       v: { Mm: 'M|molar mass|kg/mol', mm: 'm₁|mass of one molecule|kg', T: 'T|temperature|K', vmp: 'v_mp|most probable speed|m/s', v: 'v|a speed|m/s', fv: 'f(v)|distribution at v|s/m', v1: 'v₁|from speed|m/s', v2: 'v₂|to speed|m/s', fr: 'fraction|of the molecules between v₁ and v₂|', fapp: 'f·Δv|estimate: f at the middle × (v₂ − v₁)|' },
       eq: ['mm = Mm/NA', 'vmp^2 = 2*kB*T/mm', 'fv = 4/sqrt(pi)*v^2/vmp^3*exp(-(v^2/vmp^2))', 'fr = (erf(v2/vmp) - 2/sqrt(pi)*v2/vmp*exp(-(v2^2/vmp^2))) - (erf(v1/vmp) - 2/sqrt(pi)*v1/vmp*exp(-(v1^2/vmp^2)))', 'fapp = 4/sqrt(pi)*((v1 + v2)/2)^2/vmp^3*exp(-((v1 + v2)^2/(4*vmp^2)))*(v2 - v1)'], ex: { Mm: 0.032, T: 250, v: 300, v1: 100, v2: 150 },
+      pick: { Mm: P.molarMass },
       cmp: ['gas-speeds', 'gas-fraction'], py: ['gas.py:maxwell_boltzmann', 'gas.py:fraction_in_speed_range', 'gas.py:fraction_in_speed_range_exact', 'gas.py:fraction_in_speed_range_trapezoid', 'gas.py:v_mp_gas'] },
 
     // ---------------- Thermodynamics 2 ----------------
@@ -400,10 +449,12 @@
       note: 'W is the work done BY the gas.',
       v: { Q: 'Q|heat into the gas|J ±', W: 'W|work by the gas|J ±', dE: 'ΔE|change of internal energy|J ±', n: 'n|amount|mol', CV: 'C_V|molar heat capacity|J/(mol·K)', dT: 'ΔT|temperature change|K ±' },
       eq: ['dE = Q - W', 'dE = n*CV*dT'], ex: { Q: 500, W: 200 },
+      pick: { CV: P.CV },
       cmp: ['first-law', 'first-systems'], py: ['thermodynamics.py:first_law_dE', 'thermodynamics.py:first_law_Q', 'thermodynamics.py:first_law_W', 'thermodynamics.py:internal_energy_change'] },
     { mod: 'mod-thermo2', id: 'first-adiabatic', title: 'Adiabatic process: p, V, T and work',
       v: { p1: 'p₁|pressure before|Pa', V1: 'V₁|volume before|m³', T1: 'T₁|temperature before|K', p2: 'p₂|pressure after|Pa', V2: 'V₂|volume after|m³', T2: 'T₂|temperature after|K', gam: 'γ|C_p/C_V|', W: 'W|work by the gas|J ±' },
       eq: ['p1*V1^gam = p2*V2^gam', 'T1*V1^(gam - 1) = T2*V2^(gam - 1)', 'p1*V1/T1 = p2*V2/T2', 'W = (p1*V1 - p2*V2)/(gam - 1)'], def: { gam: 1.4 }, ex: { p1: 101325, V1: 1e-3, T1: 293.15, V2: 1e-4 },
+      pick: { gam: P.gamma },
       cmp: ['first-adiabatic'], py: ['thermodynamics.py:adiabatic_T2', 'thermodynamics.py:adiabatic_p2', 'thermodynamics.py:adiabatic_V2_from_T', 'thermodynamics.py:work_adiabatic', 'thermodynamics.py:process_adiabatic'] },
     { mod: 'mod-thermo2', id: 'first-work', title: 'Work: straight line in the pV diagram, isothermal',
       v: { V1: 'V₁|volume before|m³', p1: 'p₁|pressure before|Pa', V2: 'V₂|volume after|m³', p2: 'p₂|pressure after|Pa', W: 'W|work, straight line|J ±', n: 'n|amount (isothermal)|mol', T: 'T|temperature (isothermal)|K', Wi: 'W_iso|work, isothermal V₁ → V₂|J ±' },
@@ -412,6 +463,7 @@
     { mod: 'mod-thermo2', id: 'second-otto', title: 'Otto cycle and engines in series',
       v: { r: 'r|compression ratio V_max/V_min|', gam: 'γ|C_p/C_V|', eo: 'e|Otto efficiency|', Qin: 'Q_in|heat into the first engine|J', Qout: 'Q_out|heat out of the last engine|J', es: 'e|total efficiency in series|', Wtot: 'W|total work|J', TC: 'T_C|cold reservoir|K', TH: 'T_H|hot reservoir for a Carnot engine with e|K' },
       eq: ['eo = 1 - 1/r^(gam - 1)', 'es = 1 - Qout/Qin', 'Wtot = Qin - Qout', 'eo = 1 - TC/TH'], def: { gam: 1.4 }, ex: { r: 8, Qin: 1000 },
+      pick: { gam: P.gamma },
       cmp: ['second-otto', 'second-engine'], py: ['thermodynamics.py:otto_efficiency', 'thermodynamics.py:engines_in_series_efficiency', 'thermodynamics.py:carnot_T_H_from_efficiency', 'thermodynamics.py:heat_engine_heats'] },
     { mod: 'mod-thermo2', id: 'second-freezer', title: 'Fridge or freezer vs Carnot, K_P = K_R + 1',
       v: { Pel: 'P_el|electric power|W', Prem: 'P_C|heat removed per second|W', Ti: 'T_C|inside|K', Tr: 'T_H|room|K', KR: 'K_R|coefficient of performance (fridge)|', KP: 'K_P|as a heat pump|', KC: 'K_Carnot|best possible fridge|', ratio: 'K/K_Carnot|how good it is|' },
@@ -429,6 +481,7 @@
     { mod: 'mod-thermo2', id: 'second-entropy-gas', title: 'Entropy: ideal gas between two states, heating, heat flow',
       v: { n: 'n|amount|mol', CV: 'C_V|molar heat capacity|J/(mol·K)', T1: 'T₁|temperature before|K', T2: 'T₂|temperature after|K', V1: 'V₁|volume before|m³', V2: 'V₂|volume after|m³', dS: 'ΔS|gas|J/K ±', m: 'm|mass heated T₁ → T₂|kg', cs: 'c|its specific heat|J/(kg·K)', dSh: 'ΔS|heating m|J/K ±', Lh: 'L|latent heat|J/kg', dSp: 'ΔS|phase change of m at T₁|J/K', Q: 'Q|heat flowing hot → cold|J', Th: 'T_hot|hot body|K', Tc: 'T_cold|cold body|K', dSt: 'ΔS_total|of the heat flow|J/K ±', S1: 'S₁|entropy before (TS diagram, at T₁)|J/K ±', S2: 'S₂|entropy after|J/K ±', Qts: 'Q|heat T₁·(S₂ − S₁), isothermal|J ±' },
       eq: ['dS = n*CV*ln(T2/T1) + n*R*ln(V2/V1)', 'dSh = m*cs*ln(T2/T1)', 'dSp = m*Lh/T1', 'dSt = Q/Tc - Q/Th', 'Qts = T1*(S2 - S1)'], ex: { n: 1, CV: 12.47, T1: 300, T2: 600, V1: 0.01, V2: 0.02 },
+      pick: { CV: P.CV },
       cmp: ['second-entropy', 'second-entropy-iso', 'second-ts', 'second-law'], py: ['thermodynamics.py:entropy_ideal_gas', 'thermodynamics.py:entropy_isothermal_gas', 'thermodynamics.py:entropy_heating', 'thermodynamics.py:entropy_phase_change', 'thermodynamics.py:entropy_heat_flow', 'thermodynamics.py:entropy_change_isothermal', 'thermodynamics.py:heat_from_TS'] },
     { mod: 'mod-thermo2', id: 'pump-scop', title: 'Seasonal COP (SCOP), and heat pump vs gas boiler',
       note: 'Three periods of the year: heating power, how long, COP (read from the COP graph). Pick h for the times and kWh for the energies.',
@@ -515,9 +568,10 @@
       eq: ['Bax = N*mu0*I*Rr^2/(2*(Rr^2 + y^2)^1.5)', 'Bs = mu0*N*I/(2*Ls)*((Ls/2 - x)/sqrt((Ls/2 - x)^2 + Rr^2) + (Ls/2 + x)/sqrt((Ls/2 + x)^2 + Rr^2))', 'Bl = mu0*N/Ls*I', 'Bc = (1 + chi)*Bl', 'Bt = mu0*N*I/(2*pi*rt)'], def: { N: 1, y: 0, x: 0, chi: 0 }, ex: { I: 2, Rr: 0.05, N: 100, Ls: 0.2 },
       cmp: ['magfield-loop', 'magfield-solenoid', 'magfield-toroid', 'induct-materials'], py: ['magnetism.py:B_loop_axis', 'magnetism.py:B_loop_center', 'magnetism.py:B_solenoid_finite_axis', 'magnetism.py:B_solenoid', 'magnetism.py:B_toroid', 'induction.py:B_coil_with_core'] },
     { mod: 'mod-mag', id: 'mag-two-coils', title: 'Two coaxial coils: field on the axis',
-      note: 'Coil 1 at x = 0, coil 2 at x = d. s = 1 if the currents go the same way, −1 if opposite.',
-      v: { I1: 'I₁|current in coil 1|A', I2: 'I₂|current in coil 2|A', Rr: 'R|coil radius|m', N: 'N|turns per coil|', d: 'd|distance between the coils|m', x: 'x|point on the axis|m ±', s: 's|same way 1, opposite −1|±', B: 'B|field (+: coil 1’s direction)|T ±' },
+      note: 'Coil 1 at x = 0, coil 2 at x = d. s = +1 when the currents go the same way round, −1 when they are opposite.',
+      v: { I1: 'I₁|current in coil 1|A', I2: 'I₂|current in coil 2|A', Rr: 'R|coil radius|m', N: 'N|turns per coil|', d: 'd|distance between the coils|m', x: 'x|point on the axis|m ±', s: 's|directions of the two currents|±', B: 'B|field (+: coil 1’s direction)|T ±' },
       eq: ['B = N*mu0*I1*Rr^2/(2*(Rr^2 + x^2)^1.5) + s*N*mu0*I2*Rr^2/(2*(Rr^2 + (x - d)^2)^1.5)'], def: { N: 1, s: 1 }, ex: { I1: 2, I2: 1, Rr: 0.05, d: 0.1, x: 0.05, s: -1 },
+      pick: { s: P.sameWay },
       cmp: ['magfield-loop'], py: ['magnetism.py:B_two_coils_axis'] },
     { mod: 'mod-mag', id: 'mag-parallel', title: 'Long straight wires: field and force between them',
       v: { I1: 'I₁|current 1|A', I2: 'I₂|current 2|A', d: 'd|distance between them|m', l: 'l|length|m', F: 'F|force (same direction: attract)|N', r: 'r|distance from wire 1|m', Bw: 'B|field from wire 1|T', Bt: 'B_top|field at the top side of a loop|T ±', Bb: 'B_bottom|field at the bottom side|T ±', Lh: 'L|horizontal side of the loop|m', Fl: 'F_loop|net force on the loop (+: up)|N ±', q: 'q|charge moving parallel to wire 1, at r (size)|C', vq: 'v|its speed|m/s', Fq: 'F_q|magnetic force on it|N' },
@@ -567,5 +621,5 @@
     sqrt: Math.sqrt, cbrt: Math.cbrt, abs: Math.abs, exp: Math.exp, ln: Math.log, log10: Math.log10, floor: Math.floor,
   });
 
-  FORMULAS['10060'] = { cards, scope };
+  FORMULAS['10060'] = { cards, scope, picks: P };
 })();

@@ -92,6 +92,10 @@
 .sv .field input:focus-visible,.sv .field select:focus-visible,.sv .field textarea:focus-visible{outline:3px solid #e8590c;outline-offset:1px}
 .sv .field input::placeholder{color:var(--soft);opacity:.8}
 .sv .input-unit-row{display:flex;gap:5px}
+.sv .field [hidden]{display:none}
+.sv .field select.pick{text-overflow:ellipsis}
+/* A menu of choices gets the whole row, so its text can be read. */
+.sv .field:has(> select.pick),.sv .field:has(> .unc-wrap > select.pick){grid-column:1/-1}
 .sv .input-unit-row input{flex:1}
 .sv .input-unit-row select{width:84px;flex:none;padding:0 4px;font-size:13px}
 .sv .btn-row{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px;align-items:center}
@@ -210,6 +214,79 @@
 @keyframes fc-flash{0%,30%{box-shadow:0 0 0 4px var(--go)}100%{box-shadow:0 0 0 4px transparent}}
 @media (prefers-reduced-motion:reduce){.sv .card.flash{animation:none;outline:3px solid var(--go)}}
 
+/* Groups of boxes in a card (layout): a heading with its boxes, or a table with a row for each object */
+.sv .fg{container-type:inline-size;margin:0 0 20px}
+.sv .fg:last-of-type{margin-bottom:0}
+.sv .fg-h{margin:0 0 8px;padding-bottom:4px;border-bottom:1.5px solid color-mix(in srgb,var(--line) 30%,transparent);font-size:15px;font-weight:700;line-height:1.3}
+.sv .fg-note{margin:0 0 8px;font-size:13.5px;color:var(--soft);max-width:75ch}
+.sv .fg .f-eqs{margin:0 0 10px}
+.sv .fg .form-grid{grid-template-columns:repeat(auto-fill,minmax(210px,1fr))}
+.sv .fg .form-grid .field{justify-content:flex-end}
+.sv .fg .form-grid .field label{display:block}
+.sv .fg .form-grid .field label .unit{margin-left:6px}
+@container (max-width:440px){.sv .fg .form-grid{grid-template-columns:repeat(auto-fill,minmax(150px,1fr))}.sv .fg .input-unit-row input{padding:6px}.sv .fg .input-unit-row select{width:62px;padding:0}}
+.sv .fg-table{display:grid;grid-template-columns:minmax(64px,max-content) repeat(var(--cols),minmax(0,1fr));gap:0 12px}
+.sv .fg-head,.sv .fg-row{display:grid;grid-column:1/-1;grid-template-columns:subgrid;align-items:start;padding:8px 0}
+.sv .fg-head{padding:0;font-size:13.5px;font-weight:600;color:var(--soft)}
+.sv .fg-row+.fg-row{border-top:1.5px solid color-mix(in srgb,var(--line) 15%,transparent)}
+.sv .fg-name{font-size:14px;font-weight:700;padding-top:32px}
+.sv .fg-text{font-size:13.5px;color:var(--soft);padding-top:32px}
+.sv .fg-check{padding-top:32px;font:600 14px/1.4 "JetBrains Mono",ui-monospace,monospace;overflow-wrap:anywhere}
+.sv .fg-check>span{display:none}
+/* In a table the row and the column already say what a box is, so its label is only the symbol. */
+.sv .fg-row .field label .lb{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.sv .fg-row .field{position:relative}
+.sv .fg-row .field label{min-height:22px;flex-wrap:nowrap;white-space:nowrap}
+.sv .fg-row .field:has(> select.pick),.sv .fg-row .field:has(> .unc-wrap > select.pick){grid-column:auto}
+.sv .fg-row .input-unit-row select{width:72px}
+.sv .fg-row.off>:is(.field,.fg-name){opacity:.55}
+.sv .fg-row.off:is(:hover,:focus-within)>*{opacity:1}
+/* Too narrow for the columns: each row becomes a block with its boxes side by side and their full labels. */
+@container (max-width:439px){
+  .sv :is(.fg-c1,.fg-c2){display:block}
+  .sv :is(.fg-c1,.fg-c2) .fg-head,.sv :is(.fg-c1,.fg-c2) .fg-text:empty{display:none}
+  .sv :is(.fg-c1,.fg-c2) .fg-row{grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px 12px;padding:10px 0}
+  .sv :is(.fg-c1,.fg-c2) :is(.fg-name,.fg-check,.fg-text){grid-column:1/-1;padding-top:0}
+  .sv :is(.fg-c1,.fg-c2) .fg-check:has(output:empty){display:none}
+  .sv :is(.fg-c1,.fg-c2) .fg-check>span{display:inline;margin-right:8px;font:500 13.5px Figtree,system-ui,sans-serif;color:var(--soft)}
+  .sv :is(.fg-c1,.fg-c2) .field label{white-space:normal;flex-wrap:wrap}
+  .sv :is(.fg-c1,.fg-c2) .field label .lb{position:static;width:auto;height:auto;clip-path:none;white-space:normal}
+  .sv :is(.fg-c1,.fg-c2) .field:has(> select.pick){grid-column:1/-1}
+}
+@container (max-width:619px){
+  .sv :is(.fg-c3){display:block}
+  .sv :is(.fg-c3) .fg-head,.sv :is(.fg-c3) .fg-text:empty{display:none}
+  .sv :is(.fg-c3) .fg-row{grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px 12px;padding:10px 0}
+  .sv :is(.fg-c3) :is(.fg-name,.fg-check,.fg-text){grid-column:1/-1;padding-top:0}
+  .sv :is(.fg-c3) .fg-check:has(output:empty){display:none}
+  .sv :is(.fg-c3) .fg-check>span{display:inline;margin-right:8px;font:500 13.5px Figtree,system-ui,sans-serif;color:var(--soft)}
+  .sv :is(.fg-c3) .field label{white-space:normal;flex-wrap:wrap}
+  .sv :is(.fg-c3) .field label .lb{position:static;width:auto;height:auto;clip-path:none;white-space:normal}
+  .sv :is(.fg-c3) .field:has(> select.pick){grid-column:1/-1}
+}
+@container (max-width:719px){
+  .sv .fg-c4{display:block}
+  .sv .fg-c4 .fg-head,.sv .fg-c4 .fg-text:empty{display:none}
+  .sv .fg-c4 .fg-row{grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px 12px;padding:10px 0}
+  .sv .fg-c4 :is(.fg-name,.fg-check,.fg-text){grid-column:1/-1;padding-top:0}
+  .sv .fg-c4 .fg-check:has(output:empty){display:none}
+  .sv .fg-c4 .fg-check>span{display:inline;margin-right:8px;font:500 13.5px Figtree,system-ui,sans-serif;color:var(--soft)}
+  .sv .fg-c4 .field label{white-space:normal;flex-wrap:wrap}
+  .sv .fg-c4 .field label .lb{position:static;width:auto;height:auto;clip-path:none;white-space:normal}
+  .sv .fg-c4 .field:has(> select.pick){grid-column:1/-1}
+}
+@container (max-width:899px){
+  .sv .fg-c5{display:block}
+  .sv .fg-c5 .fg-head,.sv .fg-c5 .fg-text:empty{display:none}
+  .sv .fg-c5 .fg-row{grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px 12px;padding:10px 0}
+  .sv .fg-c5 :is(.fg-name,.fg-check,.fg-text){grid-column:1/-1;padding-top:0}
+  .sv .fg-c5 .fg-check:has(output:empty){display:none}
+  .sv .fg-c5 .fg-check>span{display:inline;margin-right:8px;font:500 13.5px Figtree,system-ui,sans-serif;color:var(--soft)}
+  .sv .fg-c5 .field label{white-space:normal;flex-wrap:wrap}
+  .sv .fg-c5 .field label .lb{position:static;width:auto;height:auto;clip-path:none;white-space:normal}
+  .sv .fg-c5 .field:has(> select.pick){grid-column:1/-1}
+}
+
 /* Subcategories inside a topic (solver-groups.js): buttons under the header, one group shown at a time */
 .sv .sg-nav{display:flex;flex-wrap:wrap;gap:8px;margin:-4px 0 30px}
 .sv .sg-nav button{display:inline-flex;align-items:center;gap:8px;min-height:36px;padding:0 14px;border:1.5px solid color-mix(in srgb,var(--line) 35%,transparent);border-radius:999px;background:var(--card);color:var(--ink);font-size:14px;font-weight:600}
@@ -266,3 +343,43 @@
 .sv.unc-on .unc-wrap .unc-in{min-height:34px;font-size:13px}
 .sv .fc-unc,.sv .unc-note{margin:6px 0 0;font-size:13px;color:var(--soft)}
 .sv .unc-note.warn{color:inherit}
+
+/* Data arrays (arrays.js) */
+.sv-arr{display:inline-flex;align-items:center;gap:7px;min-height:44px;padding:0 14px;border:2px solid var(--line);border-radius:10px;background:var(--card);font-weight:600;font-size:15px}
+.sv-arr[hidden]{display:none}
+.sv-arr:hover{background:var(--code)}
+.sv-arr span{font-family:"JetBrains Mono",ui-monospace,monospace}
+.sv .da-ex{display:flex;flex-wrap:wrap;align-items:center;gap:8px}
+.sv .da-ex>span{font-size:13.5px;font-weight:600;color:var(--soft)}
+.sv .da-h{margin:20px 0 6px;font-size:16px}
+.sv .da-p{margin:6px 0;font-size:14px;color:var(--soft);max-width:75ch}
+.sv .da-p b{color:var(--ink)}
+.sv .da-var{display:grid;grid-template-columns:110px minmax(0,1fr) 150px 40px;gap:10px;align-items:start;padding:8px 0}
+.sv .da-vals label .unit{overflow-wrap:anywhere}
+.sv .da-var.bad .da-vals .unit{color:var(--sv-err);font-weight:700}
+.sv .da-del{min-height:40px;margin-top:24px;border:2px solid transparent;border-radius:8px;background:none;font-size:20px;line-height:1}
+.sv .da-del:hover{border-color:var(--line);background:var(--code)}
+.sv .da-modes{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0 14px}
+.sv .da-opts .form-grid{margin-bottom:10px;grid-template-columns:repeat(auto-fill,minmax(190px,1fr))}
+.sv .da-opts .da-wide{grid-column:span 2}
+.sv .da-const{align-self:flex-start;border:0;padding:2px 0;background:none;text-decoration:underline;font-size:13px;color:var(--sv-accent)}
+.sv .da-out .da-p{color:var(--ink)}
+.sv .da-res{margin:0;font-size:15px;overflow-wrap:anywhere}
+.sv .da-out .btn-row{margin:8px 0 12px}
+.sv .da-tbl th{text-transform:none!important;letter-spacing:0!important}
+.sv .da-tbl{margin-top:10px;max-height:420px;overflow:auto}
+.sv .da-cmp,.sv .da-py{margin-top:14px}
+.sv .da-cmp summary,.sv .da-py summary{cursor:pointer;font-weight:600;min-height:32px}
+.sv .da-py pre{margin:10px 0 0;padding:12px 14px;border-radius:8px;background:var(--code);font-size:13px;line-height:1.5;overflow-x:auto}
+.sv .da-refs{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px}
+.sv .da-plot{margin:14px 0 0;max-width:720px;background:var(--card);border-radius:8px;padding:8px}
+.sv .da-plot svg{display:block;width:100%;height:auto}
+.sv .da-plot text{font-size:12px;fill:var(--soft)}
+.sv .da-plot text.n{font-size:13.5px;font-weight:600;fill:var(--ink)}
+.sv .da-plot .g{stroke:var(--sv-canvas-grid);stroke-width:1}
+.sv .da-plot .a{stroke:var(--sv-canvas-axis);stroke-width:1.5}
+.sv .da-plot .c{fill:none;stroke:var(--sv-plot-3);stroke-width:2}
+.sv .da-plot .p{fill:var(--sv-plot-1);stroke:var(--card);stroke-width:2;pointer-events:none}
+.sv .da-plot .h{fill:transparent}
+.sv .da-plot figcaption{font-size:13.5px;color:var(--soft);padding:4px 6px;font-variant-numeric:tabular-nums}
+@media (max-width:720px){.sv .da-var{grid-template-columns:minmax(0,1fr) minmax(0,1fr) 40px}.sv .da-vals{grid-column:1/-1;grid-row:2}.sv .da-opts .da-wide{grid-column:1/-1}}

@@ -20,6 +20,15 @@ DIAGRAMS['10060'] = {
     ['dg-induct', 'Lenz: B(t) ↔ I(t)'],
     ['dg-efield', 'Field lines, heat engines'],
     ['dg-mech', 'Mechanics builder'],
+    ['dg-graph', 'Graph builder'],
+    // Filled in by features/diagrams/figures.js, with the examples and the list in diagrams-figures.js
+    ['dg-cycle', 'pV and TS cycles'],
+    ['dg-match', 'Which graph fits?'],
+    ['dg-throws', 'Compare throws'],
+    ['dg-heat', 'Heating curves'],
+    ['dg-loops', 'Coils and current loops'],
+    ['dg-stack', 'Stacked boxes'],
+    ['dg-read', 'How to read a figure'],
   ],
 
   html: `
@@ -562,6 +571,7 @@ rod, 1, -0.5, -1, 0.5, -1</textarea>
           <button class="btn btn-primary btn-sm" data-act="drawDgInduct">Analyze &amp; Plot</button>
           <button class="btn btn-sm" data-act="presetDgInd2024Q26">Dec 2024 Q26</button>
           <button class="btn btn-sm" data-act="presetDgInd2025Jun24">June 2025 Q24</button>
+          <button class="btn btn-sm" data-act="presetDgInd2025Q23">Dec 2025 Q23–24</button>
         </div>
         <div class="out-box" id="dgIndOut"></div>
       </div>
@@ -622,8 +632,38 @@ rod, 1, -0.5, -1, 0.5, -1</textarea>
 </div>
 <!-- PANE 12: MECHANICS BUILDER (filled by MechanicsBuilder in features/diagrams/mechanics.js) -->
 <div class="diag-pane" id="dg-mech"></div>
+<!-- PANE 13: GRAPH BUILDER (filled by GraphBuilder in features/diagrams/graph.js) -->
+<div class="diag-pane" id="dg-graph"></div>
+<!-- PANES 14-20: filled by FigurePads in features/diagrams/figures.js -->
+<div class="diag-pane" id="dg-cycle"></div>
+<div class="diag-pane" id="dg-match"></div>
+<div class="diag-pane" id="dg-throws"></div>
+<div class="diag-pane" id="dg-heat"></div>
+<div class="diag-pane" id="dg-loops"></div>
+<div class="diag-pane" id="dg-stack"></div>
+<div class="diag-pane" id="dg-read"></div>
 </section>
 `,
+
+  // The example buttons of the Graph builder (features/diagrams/graph.js; the scene is described in graph-engine.js).
+  // expect: [quantity, place, value] or [quantity, from, to, change], in SI units, checked by `npm run check`.
+  graphs: [
+    { name: 'Braking car, a(t) → v(0)', expect: ['v', 0, 9], scene: {
+      y: { q: 'a', unit: 'm/s²', min: '-3', max: '0', step: '0.5' }, x: { q: 't', unit: 's', min: '0', max: '10', step: '2' }, ux: '', uy: '',
+      pts: [[0, 0], [2, 0], [5, -3], [8, 0], [10, 0]], known: [{ q: 'v', at: '8', v: '0', u: '' }], par: {}, units: {}, t: '0', t1: '' } },
+    { name: 'v(t) → distance and acceleration', expect: ['x', 0, 10, 28], scene: {
+      y: { q: 'v', unit: 'm/s', min: '0', max: '5', step: '1' }, x: { q: 't', unit: 's', min: '0', max: '10', step: '1' }, ux: '', uy: '0.1',
+      pts: [[0, 0], [2, 4], [6, 4], [10, 0]], known: [{ q: 'x', at: '0', v: '0', u: '' }], par: {}, units: {}, t: '10', t1: '' } },
+    { name: 'F(t) → impulse and speed', expect: ['v', 0.004, 12.5], scene: {
+      y: { q: 'F', unit: 'N', min: '0', max: '1000', step: '200' }, x: { q: 't', unit: 'ms', min: '0', max: '4', step: '1' }, ux: '', uy: '',
+      pts: [[0, 0], [1, 800], [2, 800], [4, 0]], known: [{ q: 'v', at: '0', v: '0', u: '' }], par: { m: { v: '160 g', u: '' } }, units: {}, t: '4', t1: '' } },
+    { name: 'P(t) → work', expect: ['W', 0, 60, 90000], scene: {
+      y: { q: 'P', unit: 'kW', min: '0', max: '2', step: '0.5' }, x: { q: 't', unit: 's', min: '0', max: '60', step: '10' }, ux: '', uy: '',
+      pts: [[0, 0], [20, 2], [40, 2], [60, 1]], known: [], par: {}, units: { W: 'kJ' }, t: '60', t1: '' } },
+    { name: 'p(V) → work done by a gas', expect: ['W', 0.001, 0.003, 300], scene: {
+      y: { q: 'pr', unit: 'kPa', min: '0', max: '250', step: '50' }, x: { q: 'vol', unit: 'L', min: '0', max: '4', step: '1' }, ux: '', uy: '',
+      pts: [[1, 200], [3, 100]], known: [], par: {}, units: {}, t: '3', t1: '' } },
+  ],
 
   // The example buttons of the Mechanics builder (features/diagrams/mechanics.js). expect: the answer, checked by
   // `npm run check` (a number, or text that the formula must be).
@@ -669,6 +709,21 @@ rod, 1, -0.5, -1, 0.5, -1</textarea>
       objs: [
         { id: 'o1', t: 'surf', name: 'Slope 1', x: 90, y: 340, len: 460, inc: true, th: 'θ', deg: 30, up: 'r', mu: 'μ' },
         { id: 'o2', t: 'block', name: 'Block', m: 'm', on: 'o1', u: 330, x: 0, y: 0, F: '', Fdir: '+', Fang: '' },
+      ] } },
+    { name: 'Charge on a string in an electric field (Q20)', expect: '3·q·E', scene: { mode: 'ropes', state: 'moves', view: 'top', sense: 'auto', ref: 'o2', find: 'T', vals: {},
+      objs: [
+        { id: 'o1', t: 'fix', name: 'O', x: 390, y: 270 },
+        { id: 'o2', t: 'block', name: 'Block', m: 'm', q: 'q', on: null, u: 0, x: 220, y: 270, F: '', Fdir: '+', Fang: '' },
+        { id: 'o3', t: 'rope', name: 'String', T: 'T', l: 'l', len: 170, from: 'right', a0: '180', g0: 180, a1: '90', g1: 90, pts: [{ o: 'o1', at: 'c' }, { o: 'o2', at: 'c' }] },
+        { id: 'o4', t: 'field', name: 'Field', E: 'E', ang: '90', x: 500, y: 200 },
+      ] } },
+    { name: 'Charged ball hanging in a field', expect: 22.163, scene: { mode: 'ropes', state: 'verge', view: 'side', sense: 'auto', ref: 'o2', find: 'θ',
+      vals: { m: { v: '5.0 g', u: '' }, q: { v: '1.0 µC', u: '' }, E: { v: '20 kN/C', u: '' } },
+      objs: [
+        { id: 'o1', t: 'fix', name: 'Ceiling', x: 280, y: 60 },
+        { id: 'o2', t: 'round', name: 'Ball', shape: 'ball', m: 'm', q: 'q', r: '', I: '', roll: true, on: null, u: 0, x: 340, y: 240, F: '', Fdir: '+', Fang: '' },
+        { id: 'o3', t: 'rope', name: 'String', T: 'T', l: 'l', len: 185, from: 'down', a0: 'θ', g0: 22, a1: '0', g1: 0, pts: [{ o: 'o1', at: 'c' }, { o: 'o2', at: 'c' }] },
+        { id: 'o4', t: 'field', name: 'Field', E: 'E', ang: '0', x: 480, y: 110 },
       ] } },
   ],
 
@@ -1325,7 +1380,7 @@ rod, 1, -0.5, -1, 0.5, -1</textarea>
         const rows = forces.map((f, i) => {
           const rad = f.ang * Math.PI / 180;
           const t = f.px * f.F * Math.sin(rad) - f.py * f.F * Math.cos(rad);
-          return `<tr class="mono"><td>F${i + 1}</td><td>(${fmt(f.px, 2)}, ${fmt(f.py, 2)})</td><td>${fmt(f.F, 3)} @ ${fmt(f.ang, 1)}°</td><td><strong>${fmt(t, 4)} RF</strong></td></tr>`;
+          return `<tr class="mono"><td>F${i + 1}</td><td>(${fmt(f.px, 2)}, ${fmt(f.py, 2)})</td><td>${fmt(f.F, 3)} @ ${fmt(f.ang, 3)}°</td><td><strong>${fmt(t, 4)} RF</strong></td></tr>`;
         }).join('');
         setOut('dgTqOut', `${resGrid([['Net Torque τ_net', `${fmt(tau, 4)} R·F`, true], ['|τ_net| & Sense', `${fmt(Math.abs(tau), 4)} R·F • ${dir}`, true]])}<div class="tbl-wrap" style="margin-top:6px"><table class="data-tbl"><thead><tr><th>#</th><th>Point (R)</th><th>Force</th><th>τ_z</th></tr></thead><tbody>${rows}</tbody></table></div>`, 'ok');
         return;
@@ -1800,11 +1855,12 @@ rod, 1, -0.5, -1, 0.5, -1</textarea>
         : preset === 'pulse2025'
           ? '<strong>June 2025 Q24:</strong> Positive constant I ⇒ B slopes down linearly; I = 0 ⇒ B holds flat plateau; Negative I ⇒ B slopes back up to 0!'
           : preset === 'ramp2025'
-            ? '<strong>Dec 2025 Q23–24:</strong> Linearly increasing B(t) ⇒ CONSTANT induced current I (switch +B to INTO for CCW!).'
+            ? '<strong>Dec 2025 Q23–24:</strong> Linearly increasing B(t) ⇒ CONSTANT induced current I' + (outPos ? ' (here +B points OUT; in the exam it points INTO the page, which gives CCW).' : ', counterclockwise because B grows into the page. Its size: ε = a²·dB/dt, I = ε/R.')
             : '<strong>EM W5 Ex 4:</strong> I(t) = I₀cos(ωt) ⇒ induced EMF is sinusoidal I_ind ∝ sin(ωt) (90° out of phase!).';
       setOut('dgIndOut', `<div class="callout ok" style="margin:0">${msg}</div>`, 'ok');
     }
     function presetDgInd2024Q26() { $('dgIndPreset').value = 'sin2024'; $('dgIndSign').value = 'out'; drawDgInduct(); }
+    function presetDgInd2025Q23() { $('dgIndPreset').value = 'ramp2025'; $('dgIndSign').value = 'in'; drawDgInduct(); }
     function presetDgInd2025Jun24() { $('dgIndPreset').value = 'pulse2025'; $('dgIndSign').value = 'out'; drawDgInduct(); }
 
     // ---------- 11. E-FIELD LINES & THERMO DEVICE SCHEMATIC VALIDATOR ----------
@@ -1965,6 +2021,8 @@ rod, 1, -0.5, -1, 0.5, -1</textarea>
     });
 
     const mech = MechanicsBuilder($('dg-mech'), { colors: kit.colors, presets: this.mechanics });
+    const graph = GraphBuilder($('dg-graph'), { colors: kit.colors, presets: this.graphs });
+    const figures = FigurePads(root, { colors: kit.colors, data: this.figures });
 
     return {
       draw: {
@@ -1972,9 +2030,9 @@ rod, 1, -0.5, -1, 0.5, -1</textarea>
         'dg-ang': drawDgAng, 'dg-torque': drawDgTorque, 'dg-fbd': drawDgFbd,
         'dg-kin': drawDgKin, 'dg-pulley': drawDgPulley, 'dg-orbit': drawDgOrbit,
         'dg-induct': drawDgInduct, 'dg-efield': () => { drawDgEfield(); drawDgThermo(); },
-        'dg-mech': mech.draw,
+        'dg-mech': mech.draw, 'dg-graph': graph.draw, ...figures.draw,
       },
-      actions: { calcBBox, clearDgAng, clearDgElec, drawDgAng, drawDgBtraj, drawDgEfield, drawDgElec, drawDgFbd, drawDgInduct, drawDgKin, drawDgOrbit, drawDgPulley, drawDgThermo, drawDgTorque, drawDgWires, presetDgAng2024Q10, presetDgBt2024Q21, presetDgBt2024Q25, presetDgBt2025Q21, presetDgBtTrainQ20, presetDgElec2025Q19, presetDgElecW1Ex1, presetDgElecW2Ex1, presetDgElecW2Ex6, presetDgFbd2024Q7, presetDgFbd2025Jun13, presetDgFbd2025Q6, presetDgInd2024Q26, presetDgInd2025Jun24, presetDgKin2025Q3, presetDgKin2026Q5, presetDgMoi2017, presetDgMoi2026, presetDgOrb2024Q9, presetDgPul2024Q5, presetDgPul2026Q7, presetDgTq2025Q9, presetDgWire2025Q20, presetDgWireW4Ex3, presetDgWireW4Ex4, presetDgWireW4Ex6, presetDgXvaBird, presetDgXvaThrow, toggleDgKinMode, toggleDgPulMode, toggleDgTqMode, toggleDgWireMode },
+      actions: { calcBBox, clearDgAng, clearDgElec, drawDgAng, drawDgBtraj, drawDgEfield, drawDgElec, drawDgFbd, drawDgInduct, drawDgKin, drawDgOrbit, drawDgPulley, drawDgThermo, drawDgTorque, drawDgWires, presetDgAng2024Q10, presetDgBt2024Q21, presetDgBt2024Q25, presetDgBt2025Q21, presetDgBtTrainQ20, presetDgElec2025Q19, presetDgElecW1Ex1, presetDgElecW2Ex1, presetDgElecW2Ex6, presetDgFbd2024Q7, presetDgFbd2025Jun13, presetDgFbd2025Q6, presetDgInd2024Q26, presetDgInd2025Jun24, presetDgInd2025Q23, presetDgKin2025Q3, presetDgKin2026Q5, presetDgMoi2017, presetDgMoi2026, presetDgOrb2024Q9, presetDgPul2024Q5, presetDgPul2026Q7, presetDgTq2025Q9, presetDgWire2025Q20, presetDgWireW4Ex3, presetDgWireW4Ex4, presetDgWireW4Ex6, presetDgXvaBird, presetDgXvaThrow, toggleDgKinMode, toggleDgPulMode, toggleDgTqMode, toggleDgWireMode },
     };
   },
 };

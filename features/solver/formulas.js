@@ -20,6 +20,22 @@
 //   cmp    compendium sections that explain it, ['force-incline', ...]
 //   py     the Python functions it covers, ['forces.py:incline_pull_force', ...]
 //   note   optional one-line hint under the title
+//   pick   optional { name: list } for a variable whose number stands for a choice (a shape, a kind of gas, a
+//          direction): the box becomes a menu, so nobody has to know that 1.5 means a ruler. A list is
+//          { items: [[value, 'text'], ...], other: 'text' }: the values are in the variable's SI unit, and other is
+//          the menu entry that brings the number box back (leave it out if only the items make sense).
+//   layout optional: how to group the card's boxes, so values that belong together are next to each other. It only
+//          moves the boxes: ids, equations and results are not touched. For a card without one, the course's list
+//          SOLVERS['<id>'].layout[card id] is used (courses/10060-physics/solver-layout.js). The format:
+//            { groups: [group, ...], short: { equation number: 'text' }, eqs: 'top' or 'groups' }
+//          A group is { title, note, items: ['m', 'v'] }, boxes under a heading, or a table with one row for each
+//          object (or before / after) and one column for each kind of value:
+//            { title: 'Bodies', cols: ['Mass', 'Speed'], rows: [['Body 1', 'm1', 'v1'], ['Body 2', 'm2', 'v2']] }
+//          '-' leaves a cell empty and '=text' writes text in it. optional: true dims a row while its first value is
+//          0. check: { title, unit, f([row's values], all values, g) } adds a last column worked out for each row
+//          (a number in SI units, or text), to see which object has a wrong number.
+//          short: text shown instead of a long equation (numbered from 0 in eq). eqs: 'groups' puts each equation
+//          under the last group it uses a value of; that is the default when there is no table.
 //
 // Uncertainties: with the ± switch of the Solver on (class unc-on on the page), every variable also gets a σ box.
 // Fill in σ for the values you know, and each calculated value gets its uncertainty by linear propagation for
@@ -97,11 +113,17 @@ const FormulaCards = (() => {
       const used = names.filter(n => new RegExp(`(^|[^\\w.])${n}(?![\\w])`).test(text));
       return { text, used, f: vals => fn(...cv, ...names.map(n => vals[n])) };
     });
+    for (const [i, text] of Object.entries(card.layout?.short || {})) if (eqs[i]) eqs[i].short = text;
     return { card, vars, eqs, refresh };
   }
 
   const resid = (eq, vals) => { try { const [a, b] = eq.f(vals); const d = a - b, s = Math.max(Math.abs(a), Math.abs(b)); return { d, s, ok: Number.isFinite(d) }; } catch { return { ok: false }; } };
   const holds = (eq, vals, tol = 1e-6) => { const r = resid(eq, vals); return r.ok && Math.abs(r.d) <= tol * r.s + 1e-300; };
+
+  // How big the equation is: the most it changes when one of its values is set to 0. Needed when a side
+  // is exactly 0 (v^2 with v = 0), where round-off in the other side is not a contradiction.
+  const size = (eq, vals) => { const { d } = resid(eq, vals); return Math.max(0, ...eq.used.map(n => { const r = resid(eq, { ...vals, [n]: 0 }); return r.ok ? Math.abs(r.d - d) : 0; })); };
+  const clashes = (eq, vals) => { const r = resid(eq, vals); return !holds(eq, vals, 2e-3) && !(r.ok && Math.abs(r.d) <= 1e-9 * size(eq, vals)); };
 
   // All roots of one equation in one unknown x: scan for sign changes (log-spaced for magnitudes,
   // linear for angles in degrees), then bisect, and keep the roots where the equation really holds.
@@ -159,7 +181,7 @@ const FormulaCards = (() => {
       }
     }
     // Over-determined: a check with a loose tolerance, since typed values are rounded.
-    const bad = C.eqs.filter(eq => eq.used.every(n => n in vals) && !holds(eq, vals, 2e-3));
+    const bad = C.eqs.filter(eq => eq.used.every(n => n in vals) && clashes(eq, vals));
     return { vals, how, others, bad, chain };
   }
 
@@ -248,21 +270,143 @@ const FormulaCards = (() => {
     let s = text.replace(/\b(sind|cosd|tand|asind|acosd|atand)\(/g, (_, f) => f.slice(0, -1) + '(')
       .replace(/\bsqrt\(/g, '√(').replace(/\bpi\b/g, 'π').replace(/\beps0\b/g, 'ε₀').replace(/\bmu0\b/g, 'μ₀')
       .replace(/\bkB\b/g, 'k_B').replace(/\bNA\b/g, 'N_A').replace(/\bsigma\b/g, 'σ_SB').replace(/\bkC\b/g, 'k')
-      .replace(/\^\(?(-?[\d.]+)\)?/g, (m, p) => SUP[p] || '^' + p).replace(/\*/g, '·');
+      .replace(/\^(?:\((-?[\d.]+)\)|(-?[\d.]+))/g, (m, a, b) => SUP[a ?? b] || '^' + (a ?? b)).replace(/\*/g, '·');
     s = s.replace(/\b[A-Za-z_]\w*\b/g, w => sym[w] !== undefined ? sym[w] : w);
     return esc(s);
+  }
+
+  // ---- Choices instead of numbers (card.pick) ----
+  // Which item of a list has the value x: its index, or -1. The tolerance is for values rounded to 6 digits.
+  const pickIndex = (list, x, tol = 1e-5) => list.items.findIndex(([y]) => Math.abs(x - y) <= tol * Math.abs(y));
+  const pickName = (list, x, tol) => list?.items[pickIndex(list, x, tol)]?.[1] || '';
+  // The menu's entries. Its value is an item's index, 'x' for "other", or '' for "not given" (only if blank is set).
+  const pickOptions = (list, esc, blank) => (blank ? `<option value="">${esc(blank)}</option>` : '')
+    + list.items.map(([, text], i) => `<option value="${i}">${esc(text)}</option>`).join('')
+    + (list.other ? `<option value="x">${esc(list.other)}</option>` : '');
+
+  // The same menu for a number input of a course's own calculators (SOLVERS[...].picks). The input stays, hidden while
+  // an item is chosen, and still holds the number, so the calculator reads it as before. Whatever sets the input
+  // (an example button, a past exam) moves the menu along. when: [select, value] uses the menu only while that select
+  // has that value. changed() is called after a choice.
+  function pickInput(inp, list, esc, { when, changed } = {}) {
+    const field = inp.closest('.field'), box = inp.closest('.unc-wrap') || inp;
+    const sel = document.createElement('select');
+    sel.className = 'pick';
+    sel.innerHTML = pickOptions(list, esc);
+    sel.setAttribute('aria-label', field?.querySelector('label')?.textContent.trim() || inp.id);
+    box.before(sel);
+    const native = Object.getOwnPropertyDescriptor(HTMLInputElement.prototype, 'value');
+    const show = () => {
+      const on = !when || when[0].value === when[1];
+      sel.hidden = !on;
+      box.hidden = on && sel.value !== 'x';
+    };
+    const sync = () => {
+      const s = native.get.call(inp).trim(), k = s === '' ? -1 : pickIndex(list, Number(s));
+      sel.value = k < 0 ? 'x' : String(k);
+      show();
+    };
+    Object.defineProperty(inp, 'value', { configurable: true, get() { return native.get.call(this); }, set(v) { native.set.call(this, v); sync(); } });
+    sel.addEventListener('change', () => {
+      if (sel.value !== 'x') {
+        native.set.call(inp, String(list.items[sel.value][0]));
+        const s = box !== inp && box.querySelector('.unc-in'); if (s) s.value = '';   // a choice has no uncertainty
+      }
+      show();
+      if (sel.value === 'x') { inp.focus(); inp.select(); }
+      changed?.();
+    });
+    when?.[0].addEventListener('change', sync);
+    sync();
+  }
+
+  // An equation as shown on the page: its short text (layout.short) if it has one.
+  const show = (eq, C, esc) => eq.short ? esc(eq.short) : pretty(eq.text, C, esc);
+
+  // ---- Groups of boxes (card.layout; the format is at the top) ----
+  // Moves the boxes of a card into its groups. find(name) gives the .field of a name (a variable of a formula card, or
+  // the id of an input in the course's own cards). eqs: a formula card's equations, in the order of its .f-eqs.
+  // Returns the table rows, for the check column and the dimmed rows: [{ group, names, el, out }].
+  const cells = g => g.rows ? g.rows.flatMap(r => r.slice(1)) : g.items;
+  const isBox = n => n !== '-' && !n.startsWith('=');
+  function arrange(cardEl, layout, find, esc, eqs) {
+    const rows = [], secs = [];
+    for (const g of layout.groups) {
+      const fields = new Map(cells(g).filter(isBox).map(n => [n, find(n)]));
+      const first = [...fields.values()].find(Boolean); if (!first) continue;
+      const sec = document.createElement('section');
+      sec.className = 'fg';
+      sec.innerHTML = `<h3 class="fg-h">${esc(g.title)}</h3>${g.note ? `<p class="fg-note">${esc(g.note)}</p>` : ''}`;
+      first.closest('.form-grid').before(sec);
+      if (g.rows) {
+        const n = g.cols.length + (g.check ? 1 : 0), t = document.createElement('div');
+        t.className = `fg-table fg-c${Math.min(n, 5)}`;
+        t.style.setProperty('--cols', n);
+        t.innerHTML = `<div class="fg-head" aria-hidden="true"><span></span>${[...g.cols, ...(g.check ? [g.check.title] : [])].map(x => `<span>${esc(x)}</span>`).join('')}</div>`;
+        for (const [name, ...ns] of g.rows) {
+          const r = document.createElement('div');
+          r.className = 'fg-row'; r.setAttribute('role', 'group'); r.setAttribute('aria-label', name);
+          r.innerHTML = `<span class="fg-name">${esc(name)}</span>`;
+          for (const x of ns) {
+            if (isBox(x)) { if (fields.get(x)) r.append(fields.get(x)); }
+            else r.insertAdjacentHTML('beforeend', `<span class="fg-text">${x === '-' ? '' : esc(x.slice(1))}</span>`);
+          }
+          if (g.check) r.insertAdjacentHTML('beforeend', `<div class="fg-check"><span>${esc(g.check.title)}</span><output></output></div>`);
+          t.append(r);
+          rows.push({ group: g, names: ns, el: r, out: r.querySelector('output') });
+        }
+        sec.append(t);
+        if (n > 2) cardEl.classList.add('fg-wide');
+      } else {
+        const grid = document.createElement('div');
+        grid.className = 'form-grid';
+        grid.append(...[...fields.values()].filter(Boolean));
+        sec.append(grid);
+      }
+      secs.push({ sec, names: [...fields.keys()] });
+    }
+    for (const grid of cardEl.querySelectorAll('.form-grid')) if (!grid.children.length) grid.remove();
+    const box = eqs && cardEl.querySelector('.f-eqs');
+    if (box) {
+      const codes = [...box.children], seen = new Set();
+      const split = (layout.eqs || (layout.groups.some(g => g.rows) ? 'top' : 'groups')) === 'groups';
+      eqs.forEach((e, i) => {
+        if (seen.has(codes[i].textContent)) { codes[i].remove(); return; }   // two equations with the same short text
+        seen.add(codes[i].textContent);
+        const to = split && secs.findLast(s => e.used.some(n => s.names.includes(n)));
+        if (!to) return;
+        let list = to.sec.querySelector('.f-eqs');
+        if (!list) { list = document.createElement('div'); list.className = 'f-eqs'; to.sec.querySelector('.form-grid, .fg-table').before(list); }
+        list.append(codes[i]);
+      });
+      if (!box.children.length) box.remove();
+    }
+    return rows;
+  }
+  // After a calculation: the check column, and the rows that are not used.
+  function updateRows(rows, vals, g) {
+    for (const { group, names, el, out } of rows) {
+      const own = names.map(n => isBox(n) ? vals[n] : undefined);
+      if (group.optional) el.classList.toggle('off', own[0] === 0);
+      if (!out) continue;
+      const ready = names.every((n, i) => !isBox(n) || own[i] !== undefined);
+      const x = ready && !(group.optional && own[0] === 0) ? group.check.f(own, vals, g) : '';
+      out.textContent = typeof x === 'number' ? (Number.isFinite(x) ? `${fmt(x, 4)} ${group.check.unit || ''}`.trim() : '') : x || '';
+    }
   }
 
   // ---- A card in the page ----
   function html(card, C, esc, opts) {
     const fields = C.vars.map(v => {
       const u = v.units ? `<select data-u="${esc(v.name)}" aria-label="Unit of ${esc(v.label)}">${v.units.map(([n]) => `<option>${esc(n)}</option>`).join('')}</select>` : '';
-      return `<div class="field"><label for="fc-${esc(card.id)}-${esc(v.name)}"><b class="sym">${esc(v.sym)}</b> ${esc(v.label)}${!v.units && v.unit ? `<span class="unit">${esc(v.unit)}</span>` : ''}</label>
-<div class="input-unit-row"><input id="fc-${esc(card.id)}-${esc(v.name)}" data-v="${esc(v.name)}" type="text" inputmode="decimal" autocomplete="off" placeholder="?"><input class="unc-in" data-s="${esc(v.name)}" type="text" inputmode="decimal" autocomplete="off" placeholder="± uncertainty" aria-label="Uncertainty of ${esc(v.label)}" title="Uncertainty (±) of ${esc(v.label)}, in the same unit">${u}</div></div>`;
+      const id = `fc-${esc(card.id)}-${esc(v.name)}`, list = card.pick?.[v.name];
+      const pick = list ? `<select class="pick" id="${id}-pick" data-pick="${esc(v.name)}">${pickOptions(list, esc, 'Not given: calculate it')}</select>\n` : '';
+      return `<div class="field"><label for="${id}${list ? '-pick' : ''}"><b class="sym">${esc(v.sym)}</b> <span class="lb">${esc(v.label)}</span>${!v.units && v.unit ? `<span class="unit">${esc(v.unit)}</span>` : ''}</label>
+${pick}<div class="input-unit-row"><input id="${id}"${list ? ` aria-label="${esc(v.label)}, number"` : ''} data-v="${esc(v.name)}" type="text" inputmode="decimal" autocomplete="off" placeholder="?"><input class="unc-in" data-s="${esc(v.name)}" type="text" inputmode="decimal" autocomplete="off" placeholder="± uncertainty" aria-label="Uncertainty of ${esc(v.label)}" title="Uncertainty (±) of ${esc(v.label)}, in the same unit">${u}</div></div>`;
     }).join('');
     return `<div class="card fcard" id="fc-${esc(card.id)}" data-fc="${esc(card.id)}"${card.cmp ? ` data-cmp="${esc(card.cmp.join(' '))}"` : ''}>
 <div class="card-head"><h2 class="card-title">${esc(card.title)}</h2><span class="card-sub">${esc(card.note || 'Fill in what you know; the blanks are calculated.')}</span><div class="card-refs fc-refs"></div></div>
-<div class="f-eqs">${C.eqs.map(e => `<code>${pretty(e.text, C, esc)}</code>`).join('')}</div>
+<div class="f-eqs">${C.eqs.map(e => `<code>${show(e, C, esc)}</code>`).join('')}</div>
 <div class="form-grid">${fields}</div>
 <div class="btn-row"><button class="btn btn-sm" type="button" data-act="clear">Clear</button>${card.ex ? '<button class="btn btn-sm" type="button" data-act="ex">Example</button>' : ''}</div>
 <div class="out-box fc-out" aria-live="polite"></div><div class="fc-py"></div></div>`;
@@ -270,7 +414,11 @@ const FormulaCards = (() => {
 
   // Wire up one card in the page. getG() gives the g chosen in the sidebar.
   function attach(el, C, esc, getG) {
-    const inputs = [...el.querySelectorAll('input[data-v]')];
+    const rows = C.card.layout ? arrange(el, C.card.layout, n => el.querySelector(`input[data-v="${n}"]`)?.closest('.field'), esc, C.eqs) : [];
+    // In the order of the variables, wherever the boxes were moved to.
+    const inputs = C.vars.map(v => el.querySelector(`input[data-v="${v.name}"]`));
+    const eqOf = n => { const text = r_.how[n]; return show(C.eqs.find(e => e.text === text), C, esc); };
+    let r_ = null;   // the last solution
     const sigIn = n => el.querySelector(`input[data-s="${n}"]`);
     const uncOn = () => !!el.closest('.unc-on');
     const unitOf = n => el.querySelector(`select[data-u="${n}"]`)?.value;
@@ -278,28 +426,49 @@ const FormulaCards = (() => {
     const parse = s => { s = s.trim().replace(',', '.').replace(/·10\^/g, 'e').replace(/×10\^/g, 'e'); if (!s) return NaN; const x = Number(s); if (Number.isFinite(x)) return x; try { return evalMath(s); } catch { return NaN; } };
     const x0 = n => parse(inputs.find(i => i.dataset.v === n).value);
     const setValues = (vals = {}) => { for (const [n, x] of Object.entries(vals)) { const i = inputs.find(i => i.dataset.v === n); if (i) i.value = fmt(fromSI(V(n), x, unitOf(n), getG()), 6); } };
+    // Menus (card.pick): the chosen item's exact value counts, and its number box is hidden.
+    const picks = new Map([...el.querySelectorAll('select[data-pick]')].map(s => [s.dataset.pick, s]));
+    const picked = n => { const s = picks.get(n); return s && s.value !== '' && s.value !== 'x' ? C.card.pick[n].items[s.value][0] : undefined; };
+    const showPick = n => {
+      const i = inputs.find(i => i.dataset.v === n);
+      i.closest('.input-unit-row').hidden = picked(n) !== undefined;
+      i.readOnly = !C.card.pick[n].other;
+    };
+    // Moves the menu to the number in the box (after an example, Clear, or a change from outside).
+    const syncPick = n => {
+      const s = picks.get(n); if (!s) return;
+      const i = inputs.find(i => i.dataset.v === n), x = parse(i.value), list = C.card.pick[n];
+      const k = Number.isFinite(x) ? pickIndex(list, toSI(V(n), x, unitOf(n), getG())) : -1;
+      s.value = !i.value.trim() ? '' : k >= 0 ? String(k) : list.other ? 'x' : '';
+      showPick(n);
+    };
+    const syncPicks = () => picks.forEach((_, n) => syncPick(n));
     setValues(C.card.def);
+    syncPicks();
     const out = el.querySelector('.fc-out');
     function run() {
       C.refresh();
       const given = {};
       for (const i of inputs) {
         if ('auto' in i.dataset) continue;
+        const p = picked(i.dataset.v);
+        if (p !== undefined) { given[i.dataset.v] = p; continue; }
         const x = parse(i.value);
         if (Number.isFinite(x)) given[i.dataset.v] = toSI(V(i.dataset.v), x, unitOf(i.dataset.v), getG());
       }
       for (const i of inputs) if ('auto' in i.dataset) { i.value = ''; delete i.dataset.auto; i.classList.remove('calc'); }
       // σ of the given values, in SI units (a σ box next to a calculated value is filled in by us, so it is skipped)
       const sig = {};
-      for (const i of el.querySelectorAll('input[data-s]')) {
+      for (const i of C.vars.map(v => sigIn(v.name))) {
         const n = i.dataset.s;
         if ('auto' in i.dataset) { i.value = ''; delete i.dataset.auto; i.classList.remove('calc'); continue; }
-        if (!uncOn() || !(n in given)) continue;
+        if (!uncOn() || !(n in given) || picked(n) !== undefined) continue;
         const s = Math.abs(parse(i.value));
         if (s > 0) { const u = unitOf(n), g = getG(); sig[n] = Math.abs(toSI(V(n), x0(n) + s, u, g) - toSI(V(n), x0(n), u, g)); }
       }
-      if (!Object.keys(given).length) { out.innerHTML = ''; return; }
-      const r = solve(C, given);
+      if (!Object.keys(given).length) { out.innerHTML = ''; updateRows(rows, given, getG()); return; }
+      const r = r_ = solve(C, given);
+      updateRows(rows, r.vals, getG());
       const P = Object.keys(sig).length ? propagate(C, given, r, sig) : null;
       const lines = [];
       for (const i of inputs) {
@@ -308,37 +477,56 @@ const FormulaCards = (() => {
         const v = V(n), u = unitOf(n) || v.unit;
         i.value = fmt(fromSI(v, r.vals[n], unitOf(n), getG()), 6); i.dataset.auto = ''; i.classList.add('calc');
         const alt = r.others[n] ? ` <span class="alt">(other solution${r.others[n].length > 1 ? 's' : ''}: ${r.others[n].map(x => fmt(fromSI(v, x, unitOf(n), getG()))).join(', ')})</span>` : '';
+        // A calculated value close to an item (the given values are rounded): say which one.
+        const name = pickName(C.card.pick?.[n], r.vals[n], 5e-3), is = name ? ` <span class="alt">≈ ${esc(name)}</span>` : '';
         const s = P?.unc[n];
         if (s > 0) {
           // σ in the unit shown (also right for °C, where only the offset differs)
           const xs = fromSI(v, r.vals[n], unitOf(n), getG()), su = Math.abs(fromSI(v, r.vals[n] + s, unitOf(n), getG()) - xs);
           const si = sigIn(n); if (si) { si.value = '± ' + fmt(su, 3); si.dataset.auto = ''; si.classList.add('calc'); }
-          lines.push(`<div class="fc-line"><b>${esc(v.sym)} = ${esc(roundUnc(xs, su))} ${esc(u)}</b>${alt}<small>unrounded ${fmt(xs)} ± ${fmt(su, 3)}, from ${pretty(r.how[n], C, esc)}</small></div>`);
+          lines.push(`<div class="fc-line"><b>${esc(v.sym)} = ${esc(roundUnc(xs, su))} ${esc(u)}</b>${is}${alt}<small>unrounded ${fmt(xs)} ± ${fmt(su, 3)}, from ${eqOf(n)}</small></div>`);
         } else
-        lines.push(`<div class="fc-line"><b>${esc(v.sym)} = ${fmt(fromSI(v, r.vals[n], unitOf(n), getG()))} ${esc(u)}</b>${alt}<small>from ${pretty(r.how[n], C, esc)}</small></div>`);
+        lines.push(`<div class="fc-line"><b>${esc(v.sym)} = ${fmt(fromSI(v, r.vals[n], unitOf(n), getG()))} ${esc(u)}</b>${is}${alt}<small>from ${eqOf(n)}</small></div>`);
       }
       const missing = C.vars.filter(v => !(v.name in r.vals));
       let h = lines.join('');
       if (missing.length && missing.length < C.vars.length) h += `<p class="fc-need">${lines.length ? 'To find the rest, fill' : 'Fill'} in more values (not found yet: ${missing.map(v => esc(v.sym)).join(', ')}).</p>`;
       if (P) h += `<p class="fc-unc">± from ${Object.keys(sig).map(n => esc(V(n).sym)).join(', ')}: independent uncertainties, σ = √Σ(∂f/∂x·σₓ)², rounded with the 1-2-3 rule.${P.failed.length ? ` Could not propagate ${P.failed.map(n => esc(V(n).sym)).join(', ')} (no nearby solution when nudged).` : ''}</p>`;
-      if (r.bad.length) h += `<p class="fc-bad">These don't agree with the values you gave: ${r.bad.map(e => pretty(e.text, C, esc)).join('; ')}. Clear one of the values.</p>`;
+      if (r.bad.length) h += `<p class="fc-bad">These don't agree with the values you gave: ${[...new Set(r.bad.map(e => show(e, C, esc)))].join('; ')}. Clear one of the values.</p>`;
       if (C.card.post) { try { const p = C.card.post(r.vals, fmt); if (p) h += `<p class="fc-post">${esc(p)}</p>`; } catch {} }
       out.innerHTML = h;
       out.className = 'out-box fc-out' + (r.bad.length ? ' warn' : lines.length ? ' ok' : '');
     }
-    el.addEventListener('input', e => { const i = e.target.closest('input[data-v], input[data-s]'); if (i) { delete i.dataset.auto; i.classList.remove('calc'); run(); } });
-    el.addEventListener('change', e => { if (e.target.closest('select[data-u]')) run(); });
+    el.addEventListener('input', e => { const i = e.target.closest('input[data-v], input[data-s]'); if (!i) return;
+      delete i.dataset.auto; i.classList.remove('calc');
+      const n = i.dataset.v, s = picks.get(n);
+      // Typing in a menu's number box means "other"; a change while the box is hidden comes from outside.
+      if (s) { if (picked(n) !== undefined) syncPick(n); else if (i.value.trim() && C.card.pick[n].other) s.value = 'x'; }
+      run();
+    });
+    el.addEventListener('change', e => {
+      const s = e.target.closest('select[data-pick]');
+      if (s) {
+        const n = s.dataset.pick, i = inputs.find(i => i.dataset.v === n), x = picked(n), si = sigIn(n);
+        for (const b of [i, si]) if (b) { b.value = ''; delete b.dataset.auto; b.classList.remove('calc'); }
+        if (x !== undefined) setValues({ [n]: x });
+        showPick(n);
+        run();
+        if (s.value === 'x') i.focus();
+      } else if (e.target.closest('select[data-u]')) run();
+    });
     el.addEventListener('click', e => {
       const b = e.target.closest('button[data-act]'); if (!b) return;
       for (const i of el.querySelectorAll('input[data-v], input[data-s]')) { i.value = ''; delete i.dataset.auto; i.classList.remove('calc'); }
       // Clear goes back to the starting values; Example fills in the example on top of them.
       setValues(C.card.def);
       if (b.dataset.act === 'ex') setValues(C.card.ex);
+      syncPicks();
       run();
     });
     run();
     return run;
   }
 
-  return { UNITS, compile, solve, propagate, roundUnc, html, attach, pretty, fmt };
+  return { UNITS, compile, solve, propagate, roundUnc, html, attach, arrange, pretty, show, fmt, pickInput, pickName };
 })();
