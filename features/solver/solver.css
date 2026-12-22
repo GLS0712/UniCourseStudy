@@ -92,6 +92,10 @@
 .sv .field input:focus-visible,.sv .field select:focus-visible,.sv .field textarea:focus-visible{outline:3px solid #e8590c;outline-offset:1px}
 .sv .field input::placeholder{color:var(--soft);opacity:.8}
 .sv .input-unit-row{display:flex;gap:5px}
+.sv .field [hidden]{display:none}
+.sv .field select.pick{text-overflow:ellipsis}
+/* A menu of choices gets the whole row, so its text can be read. */
+.sv .field:has(> select.pick),.sv .field:has(> .unc-wrap > select.pick){grid-column:1/-1}
 .sv .input-unit-row input{flex:1}
 .sv .input-unit-row select{width:84px;flex:none;padding:0 4px;font-size:13px}
 .sv .btn-row{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px;align-items:center}
@@ -209,6 +213,79 @@
 .sv .card.flash{animation:fc-flash 1.6s ease-out}
 @keyframes fc-flash{0%,30%{box-shadow:0 0 0 4px var(--go)}100%{box-shadow:0 0 0 4px transparent}}
 @media (prefers-reduced-motion:reduce){.sv .card.flash{animation:none;outline:3px solid var(--go)}}
+
+/* Groups of boxes in a card (layout): a heading with its boxes, or a table with a row for each object */
+.sv .fg{container-type:inline-size;margin:0 0 20px}
+.sv .fg:last-of-type{margin-bottom:0}
+.sv .fg-h{margin:0 0 8px;padding-bottom:4px;border-bottom:1.5px solid color-mix(in srgb,var(--line) 30%,transparent);font-size:15px;font-weight:700;line-height:1.3}
+.sv .fg-note{margin:0 0 8px;font-size:13.5px;color:var(--soft);max-width:75ch}
+.sv .fg .f-eqs{margin:0 0 10px}
+.sv .fg .form-grid{grid-template-columns:repeat(auto-fill,minmax(210px,1fr))}
+.sv .fg .form-grid .field{justify-content:flex-end}
+.sv .fg .form-grid .field label{display:block}
+.sv .fg .form-grid .field label .unit{margin-left:6px}
+@container (max-width:440px){.sv .fg .form-grid{grid-template-columns:repeat(auto-fill,minmax(150px,1fr))}.sv .fg .input-unit-row input{padding:6px}.sv .fg .input-unit-row select{width:62px;padding:0}}
+.sv .fg-table{display:grid;grid-template-columns:minmax(64px,max-content) repeat(var(--cols),minmax(0,1fr));gap:0 12px}
+.sv .fg-head,.sv .fg-row{display:grid;grid-column:1/-1;grid-template-columns:subgrid;align-items:start;padding:8px 0}
+.sv .fg-head{padding:0;font-size:13.5px;font-weight:600;color:var(--soft)}
+.sv .fg-row+.fg-row{border-top:1.5px solid color-mix(in srgb,var(--line) 15%,transparent)}
+.sv .fg-name{font-size:14px;font-weight:700;padding-top:32px}
+.sv .fg-text{font-size:13.5px;color:var(--soft);padding-top:32px}
+.sv .fg-check{padding-top:32px;font:600 14px/1.4 "JetBrains Mono",ui-monospace,monospace;overflow-wrap:anywhere}
+.sv .fg-check>span{display:none}
+/* In a table the row and the column already say what a box is, so its label is only the symbol. */
+.sv .fg-row .field label .lb{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.sv .fg-row .field{position:relative}
+.sv .fg-row .field label{min-height:22px;flex-wrap:nowrap;white-space:nowrap}
+.sv .fg-row .field:has(> select.pick),.sv .fg-row .field:has(> .unc-wrap > select.pick){grid-column:auto}
+.sv .fg-row .input-unit-row select{width:72px}
+.sv .fg-row.off>:is(.field,.fg-name){opacity:.55}
+.sv .fg-row.off:is(:hover,:focus-within)>*{opacity:1}
+/* Too narrow for the columns: each row becomes a block with its boxes side by side and their full labels. */
+@container (max-width:439px){
+  .sv :is(.fg-c1,.fg-c2){display:block}
+  .sv :is(.fg-c1,.fg-c2) .fg-head,.sv :is(.fg-c1,.fg-c2) .fg-text:empty{display:none}
+  .sv :is(.fg-c1,.fg-c2) .fg-row{grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px 12px;padding:10px 0}
+  .sv :is(.fg-c1,.fg-c2) :is(.fg-name,.fg-check,.fg-text){grid-column:1/-1;padding-top:0}
+  .sv :is(.fg-c1,.fg-c2) .fg-check:has(output:empty){display:none}
+  .sv :is(.fg-c1,.fg-c2) .fg-check>span{display:inline;margin-right:8px;font:500 13.5px Figtree,system-ui,sans-serif;color:var(--soft)}
+  .sv :is(.fg-c1,.fg-c2) .field label{white-space:normal;flex-wrap:wrap}
+  .sv :is(.fg-c1,.fg-c2) .field label .lb{position:static;width:auto;height:auto;clip-path:none;white-space:normal}
+  .sv :is(.fg-c1,.fg-c2) .field:has(> select.pick){grid-column:1/-1}
+}
+@container (max-width:619px){
+  .sv :is(.fg-c3){display:block}
+  .sv :is(.fg-c3) .fg-head,.sv :is(.fg-c3) .fg-text:empty{display:none}
+  .sv :is(.fg-c3) .fg-row{grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px 12px;padding:10px 0}
+  .sv :is(.fg-c3) :is(.fg-name,.fg-check,.fg-text){grid-column:1/-1;padding-top:0}
+  .sv :is(.fg-c3) .fg-check:has(output:empty){display:none}
+  .sv :is(.fg-c3) .fg-check>span{display:inline;margin-right:8px;font:500 13.5px Figtree,system-ui,sans-serif;color:var(--soft)}
+  .sv :is(.fg-c3) .field label{white-space:normal;flex-wrap:wrap}
+  .sv :is(.fg-c3) .field label .lb{position:static;width:auto;height:auto;clip-path:none;white-space:normal}
+  .sv :is(.fg-c3) .field:has(> select.pick){grid-column:1/-1}
+}
+@container (max-width:719px){
+  .sv .fg-c4{display:block}
+  .sv .fg-c4 .fg-head,.sv .fg-c4 .fg-text:empty{display:none}
+  .sv .fg-c4 .fg-row{grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px 12px;padding:10px 0}
+  .sv .fg-c4 :is(.fg-name,.fg-check,.fg-text){grid-column:1/-1;padding-top:0}
+  .sv .fg-c4 .fg-check:has(output:empty){display:none}
+  .sv .fg-c4 .fg-check>span{display:inline;margin-right:8px;font:500 13.5px Figtree,system-ui,sans-serif;color:var(--soft)}
+  .sv .fg-c4 .field label{white-space:normal;flex-wrap:wrap}
+  .sv .fg-c4 .field label .lb{position:static;width:auto;height:auto;clip-path:none;white-space:normal}
+  .sv .fg-c4 .field:has(> select.pick){grid-column:1/-1}
+}
+@container (max-width:899px){
+  .sv .fg-c5{display:block}
+  .sv .fg-c5 .fg-head,.sv .fg-c5 .fg-text:empty{display:none}
+  .sv .fg-c5 .fg-row{grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px 12px;padding:10px 0}
+  .sv .fg-c5 :is(.fg-name,.fg-check,.fg-text){grid-column:1/-1;padding-top:0}
+  .sv .fg-c5 .fg-check:has(output:empty){display:none}
+  .sv .fg-c5 .fg-check>span{display:inline;margin-right:8px;font:500 13.5px Figtree,system-ui,sans-serif;color:var(--soft)}
+  .sv .fg-c5 .field label{white-space:normal;flex-wrap:wrap}
+  .sv .fg-c5 .field label .lb{position:static;width:auto;height:auto;clip-path:none;white-space:normal}
+  .sv .fg-c5 .field:has(> select.pick){grid-column:1/-1}
+}
 
 /* Subcategories inside a topic (solver-groups.js): buttons under the header, one group shown at a time */
 .sv .sg-nav{display:flex;flex-wrap:wrap;gap:8px;margin:-4px 0 30px}

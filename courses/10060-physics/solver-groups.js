@@ -15,7 +15,7 @@
 SOLVERS['10060'].groups = {
   'mod-kinematics': [
     { id: 'basics', title: 'Building blocks', note: 'General formulas, one idea each: chain them to solve a question in any form.',
-      items: ['bb-const-acc', 'bb-projectile-t', 'bb-vector', 'bb-circle-kin', 'bb-proj-range', 'bb-relative-vel'] },
+      items: ['bb-const-acc', 'bb-projectile-t', 'bb-vector', 'bb-circle-kin', 'bb-proj-range', 'bb-relative-vel', 'bb-delta-v', 'bb-acc-split'] },
     { id: 'motion-1d', title: '1D motion & constant acceleration', note: 'SUVAT, graphs of a(t) and v(t), averages, free fall.',
       items: ['suvat', 'graph-integrator', 'kin-average', 'kin-vertical'] },
     { id: 'braking', title: 'Braking, two phases & catching up', note: 'Stopping distances, accelerate-then-brake, two objects meeting.',
@@ -26,6 +26,8 @@ SOLVERS['10060'].groups = {
       items: ['circular-relative', 'kin-circular', 'kin-river', 'kin-updown'] },
   ],
   'mod-uncertainty': [
+    { id: 'basics', title: 'Building blocks', note: 'Ratios, power laws, fractions and areas: small steps that many questions need.',
+      items: ['bb-scaling', 'bb-fraction', 'bb-geometry'] },
     { id: 'propagation', title: 'Error propagation & rounding', note: 'Sums, products and powers of measurements; the 1-2-3 rounding rule.',
       items: ['error-propagation', 'unc-sum-product', 'unc-power', 'unc-round'] },
     { id: 'statistics', title: 'Measurement series & statistics', note: 'Mean, standard deviation, SDOM, instrument error, normal distribution.',
@@ -37,7 +39,7 @@ SOLVERS['10060'].groups = {
   ],
   'mod-forces': [
     { id: 'basics', title: 'Building blocks', note: 'General formulas, one idea each: chain them to solve a question in any form.',
-      items: ['bb-newton2', 'bb-weight-slope', 'bb-friction', 'bb-hooke', 'bb-centripetal', 'bb-drag', 'bb-apparent-weight'] },
+      items: ['bb-newton2', 'bb-weight-slope', 'bb-friction', 'bb-hooke', 'bb-centripetal', 'bb-drag', 'bb-apparent-weight', 'bb-rope-pair', 'bb-strands', 'bb-there-and-back', 'bb-tilted-circle'] },
     { id: 'newton', title: "Newton's 2nd law & bodies in contact", note: 'Forces at angles, boxes pushed together or stacked.',
       items: ['force-two', 'force-boxes', 'force-stacked', 'force-train'] },
     { id: 'friction-slopes', title: 'Friction & slopes', note: 'Inclines, angled ropes on a floor, stopping on friction.',
@@ -61,7 +63,7 @@ SOLVERS['10060'].groups = {
   ],
   'mod-energy': [
     { id: 'basics', title: 'Building blocks', note: 'General formulas, one idea each: chain them to solve a question in any form.',
-      items: ['bb-work', 'bb-work-gravity', 'bb-work-area', 'bb-energies', 'bb-energy-balance', 'bb-energy-multi', 'bb-power', 'bb-momentum', 'bb-wall-bounce', 'bb-collision'] },
+      items: ['bb-work', 'bb-work-gravity', 'bb-work-area', 'bb-energies', 'bb-energy-balance', 'bb-energy-multi', 'bb-power', 'bb-momentum', 'bb-wall-bounce', 'bb-collision', 'bb-collision-any', 'bb-collision-2d', 'bb-string-swing', 'bb-flow'] },
     { id: 'work-power', title: 'Work, power & kinetic energy', note: 'Work done by a force, power, the work–energy theorem, hydro and wind power.',
       items: ['work-power', 'work-theorem', 'work-hydro-wind'] },
     { id: 'conservation', title: 'Energy conservation', note: 'Drops, pendulums, bungee jumps, and energy lost to friction.',
@@ -75,7 +77,7 @@ SOLVERS['10060'].groups = {
   ],
   'mod-rotation': [
     { id: 'basics', title: 'Building blocks', note: 'General formulas, one idea each: chain them to solve a question in any form.',
-      items: ['bb-rot-link', 'bb-inertia', 'bb-parallel-axis', 'bb-torque', 'bb-rot-energy', 'bb-energy-rot', 'bb-ang-impulse', 'bb-rolling'] },
+      items: ['bb-rot-link', 'bb-inertia', 'bb-parallel-axis', 'bb-torque', 'bb-rot-energy', 'bb-energy-rot', 'bb-ang-impulse', 'bb-rolling', 'bb-torque-sum', 'bb-two-parts', 'bb-pivot-swing', 'bb-spin-join', 'bb-angmom-point'] },
     { id: 'rot-motion', title: 'Rotational motion & energy', note: 'Constant angular acceleration, points on a turning body, swings.',
       items: ['rot-const-alpha', 'rot-point', 'rot-swing'] },
     { id: 'inertia-torque', title: 'Moment of inertia & torque', note: 'Building I, torque, pulleys and drums with mass, yo-yos.',
@@ -89,7 +91,7 @@ SOLVERS['10060'].groups = {
   ],
   'mod-thermo1': [
     { id: 'basics', title: 'Building blocks', note: 'General formulas, one idea each: chain them to solve a question in any form.',
-      items: ['bb-heat', 'bb-pressure', 'bb-ideal-gas', 'bb-gas-states', 'bb-kinetic', 'bb-expansion', 'bb-heat-flow'] },
+      items: ['bb-heat', 'bb-pressure', 'bb-ideal-gas', 'bb-gas-states', 'bb-kinetic', 'bb-expansion', 'bb-heat-flow', 'bb-layers', 'bb-heat-time', 'bb-heating-curve'] },
     { id: 'heat', title: 'Heat, phase changes & mixing', note: 'Heat capacity, latent heat, calorimetry.',
       items: ['water-heating', 'heat-q', 'heat-mix', 'heat-ice'] },
     { id: 'transfer', title: 'Expansion & heat transfer', note: 'Thermal expansion, conduction and radiation.',
@@ -99,7 +101,7 @@ SOLVERS['10060'].groups = {
   ],
   'mod-thermo2': [
     { id: 'basics', title: 'Building blocks', note: 'General formulas, one idea each: chain them to solve a question in any form.',
-      items: ['bb-first-law', 'bb-process-work', 'bb-adiabatic', 'bb-engine', 'bb-fridge', 'bb-entropy'] },
+      items: ['bb-first-law', 'bb-process-work', 'bb-adiabatic', 'bb-engine', 'bb-fridge', 'bb-entropy', 'bb-pv-line'] },
     { id: 'first-law', title: 'First law & gas processes', note: 'ΔE = Q − W, isobaric, isochoric, isothermal and adiabatic processes.',
       items: ['first-law', 'gas-process', 'first-adiabatic', 'first-work'] },
     { id: 'pv-diagrams', title: 'pV diagrams & cycles',
@@ -119,7 +121,7 @@ SOLVERS['10060'].groups = {
   ],
   'mod-elec': [
     { id: 'basics', title: 'Building blocks', note: 'General formulas, one idea each: chain them to solve a question in any form.',
-      items: ['bb-coulomb', 'bb-charge-field', 'bb-elec-energy', 'bb-ohm', 'bb-resistors', 'bb-resistivity'] },
+      items: ['bb-coulomb', 'bb-charge-field', 'bb-elec-energy', 'bb-ohm', 'bb-resistors', 'bb-resistivity', 'bb-field-sources', 'bb-charge-gravity'] },
     { id: 'charges', title: 'Point charges & superposition',
       items: ['point-charges', 'efield-coulomb'] },
     { id: 'fields', title: 'Fields, potential & charges in fields', note: 'Lines, planes and plates; charges accelerated, thrown or falling in a field.',

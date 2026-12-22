@@ -15,12 +15,13 @@ FEATURES.diagrams = {
     const D = DIAGRAMS[config.diagrams];
     if (!D) throw new Error(`No diagram studio called "${config.diagrams}" was loaded. Check "diagrams" and "scripts" in courses/courses.js.`);
     const saved = store.load() || {};
+    const ids = D.panes.map(p => p[0]);
     const deep = decodeURIComponent(location.hash.slice(1)).split('/')[2];
 
     el.innerHTML = `<div class="dg">
   <div class="dg-head">
     <p>Draw the situation from the question and read the answer off the drawing. Click the sketchpad to place things,
-    or type them in the lists; the exam buttons load a past question. Typing redraws by itself.</p>
+    or type them in the lists; the exam buttons load a past question. Typing redraws by itself.${ids.includes('dg-read') ? ' Not sure where to start with a graph or drawing? <button type="button" class="dg-link" data-goto="dg-read">How to read a figure</button>' : ''}</p>
   </div>
   <div class="dg-tabs" role="tablist" aria-label="Sketchpads">${D.panes.map(([id, name], i) =>
     `<button type="button" role="tab" data-pane="${esc(id)}" aria-controls="${esc(id)}"><span>${i + 1}</span>${esc(name)}</button>`).join('')}</div>
@@ -38,7 +39,6 @@ FEATURES.diagrams = {
     };
 
     const api = D.setup(root, { colors });
-    const ids = D.panes.map(p => p[0]);
     let active = null;
     const redraw = () => { try { api.draw[active]?.(); } catch (e) { console.warn(e); } };
     const run = names => {
@@ -64,6 +64,8 @@ FEATURES.diagrams = {
     const onClick = e => {
       const tab = e.target.closest('.dg-tabs button');
       if (tab) { show(tab.dataset.pane); return; }
+      const go = e.target.closest('[data-goto]'); // a button that opens another sketchpad
+      if (go) { show(go.dataset.goto); root.scrollIntoView({ block: 'start' }); return; }
       const b = e.target.closest('[data-act]');
       if (b) run(b.dataset.act);
     };
