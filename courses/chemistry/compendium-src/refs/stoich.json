@@ -1,0 +1,11 @@
+{
+ "stoich1": "stoi-mole",
+ "stoich2": "stoi-balance",
+ "stoich3": "stoi-mole",
+ "stoich4": "stoi-calc",
+ "stoich5": "stoi-calc",
+ "stoich6": "stoi-calc",
+ "stoich7": "stoi-solutions",
+ "stoich8": "stoi-solutions",
+ "stoich9": "stoi-oxnum"
+}

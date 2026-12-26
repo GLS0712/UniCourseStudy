@@ -1,0 +1,11 @@
+{
+ "states1": "stat-gas",
+ "states2": "stat-gas",
+ "states3": "stat-gas",
+ "states4": "stat-forces",
+ "states5": "stat-forces",
+ "states6": "stat-phase",
+ "states7": "stat-colligative",
+ "states8": "stat-colligative",
+ "states9": "stat-colligative"
+}

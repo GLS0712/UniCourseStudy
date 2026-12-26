@@ -1,0 +1,11 @@
+{
+ "kinetics1": "kin-rate",
+ "kinetics2": "kin-law",
+ "kinetics3": "kin-law",
+ "kinetics4": "kin-law",
+ "kinetics5": "kin-integrated",
+ "kinetics6": "kin-integrated",
+ "kinetics7": "kin-integrated",
+ "kinetics8": "kin-catalyst",
+ "kinetics9": "kin-arrhenius"
+}
