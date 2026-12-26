@@ -19,7 +19,7 @@ const QuestionGuide = (() => {
   // The values in a question, in SI units: [{ text, value, unit, id, name, si }].
   function values(G, s) {
     const all = G.units.map(u => `(${u[0]})`).join('|');
-    const find = cache['units'] ||= new RegExp(String.raw`(?<![\w.,^])(-?\d+(?:[.,]\d+)*)((?:\s*[·×x*∙⋅]\s*|\s+)10\s*\^?\s*\(?(-?\d+)\)?)?\s*(?:±\s*[\d.,]+\s*\)?\s*)?(?:${all})(?![\p{L}\p{N}/^]|-\d)`, 'gu');
+    const find = G.unitRe ||= new RegExp(String.raw`(?<![\w.,^])(-?\d+(?:[.,]\d+)*)((?:\s*[·×x*∙⋅]\s*|\s+)10\s*\^?\s*\(?(-?\d+)\)?)?\s*(?:±\s*[\d.,]+\s*\)?\s*)?(?:${all})(?![\p{L}\p{N}/^]|-\d)`, 'gu');
     const da = danish(s), out = [];
     for (const m of s.matchAll(find)) {
       const i = G.units.findIndex((_, k) => m[k + 4] !== undefined), u = G.units[i];
@@ -118,7 +118,7 @@ FEATURES.guide = {
     el.innerHTML = `<div class="qg">
 <section class="qg-ask" aria-label="The question">
 <label for="qg-text">Type or paste a question</label>
-<p class="qg-soft">In English or Danish. A few words are enough, for example “block slides down a rough slope”.</p>
+<p class="qg-soft">In English or Danish. A few words are enough, for example “${esc(G.example || 'block slides down a rough slope')}”.</p>
 <textarea id="qg-text" rows="7" spellcheck="false"></textarea>
 <div class="qg-row"><button class="btn" data-do="clear">Clear</button><button class="btn" data-do="all">All question types</button></div>
 <div class="qg-read" aria-live="polite"></div>
@@ -151,7 +151,7 @@ ${!r.asks.length && !r.values.length && !r.phrases.length && !arrays.length ? '<
 
     function verdict(t) {
       const n = t.steps.filter((s, i) => s.eq && needs(t, i)).length;
-      if (!t.steps.some(s => s.eq)) return ['No calculation', 'You answer it from directions or a drawing.'];
+      if (!t.steps.some(s => s.eq)) return ['No calculation', G.noCalc || 'You answer it from directions or a drawing.'];
       if (!n) return ['Nothing left to calculate', 'You have marked every formula as not needed.'];
       if (n === 1) return ['One formula is enough', 'Put in what you know and solve for the unknown.'];
       return [`${['', '', 'Two', 'Three', 'Four', 'Five'][n] || n} formulas, in this order`, 'The result of one step goes into the next.'];
@@ -191,13 +191,8 @@ ${links('Solved exam questions of this type', (t.ex || []).filter(id => CMP?.sec
       $out.innerHTML = `
 ${r.s && !ranked.length ? '<p class="qg-verdict"><b>No question type fits these words</b><span>Use the method below, or pick the situation that looks most like it.</span></p>' : ''}
 <h2 tabindex="-1">A method that works for any question</h2>
-<ol class="qg-steps">${METHOD.map(([h, p], i) => `<li><span class="n">${i + 1}</span><div><h4>${h}</h4><p>${p}</p></div></li>`).join('')}</ol>
-<h3>One formula or several?</h3>
-<p>Write the formula that contains what you are asked for. Cross off everything the question gives. Then look at what is left:</p>
-<dl class="qg-test"><dt>Only the thing you want</dt><dd><b>One formula is enough.</b> Solve for it.</dd>
-<dt>One more unknown</dt><dd><b>Two formulas.</b> Find that unknown first, with another formula that contains it and only values you know.</dd>
-<dt>Two or more unknowns</dt><dd><b>You need one equation for each unknown.</b> Use one equation per body or per direction, or a conservation law that skips what happens in between.</dd>
-<dt>A letter that is in no question value</dt><dd>It often cancels, as the mass does on a slope. Carry on with the letter.</dd></dl>
+<ol class="qg-steps">${(G.method || METHOD).map(([h, p], i) => `<li><span class="n">${i + 1}</span><div><h4>${h}</h4><p>${p}</p></div></li>`).join('')}</ol>
+${G.test || TEST}
 <p class="qg-links"><a href="${home}/solver/lookup">Formula lookup: pick what you have and what you need</a>${panes['dg-read'] ? `<a href="${home}/diagrams/dg-read">${esc(panes['dg-read'])}</a>` : ''}</p>
 <h2>Which situation is it?</h2>
 <div class="qg-groups">${G.groups.map(g => `<section><h3>${esc(g.title)}</h3><p>${math(g.law)}</p><ul>${G.types.filter(t => t.g === g.id).map(t => `<li><button data-type="${t.id}">${esc(t.t)}</button></li>`).join('')}</ul></section>`).join('')}</div>`;
@@ -211,6 +206,13 @@ ${r.s && !ranked.length ? '<p class="qg-verdict"><b>No question type fits these 
       ['Write the formula and count the unknowns', 'Use the test below to see if one formula is enough.'],
       ['Check the answer', 'Is the unit right, and is the size reasonable? Does it get larger when it should?'],
     ];
+
+    const TEST = `<h3>One formula or several?</h3>
+<p>Write the formula that contains what you are asked for. Cross off everything the question gives. Then look at what is left:</p>
+<dl class="qg-test"><dt>Only the thing you want</dt><dd><b>One formula is enough.</b> Solve for it.</dd>
+<dt>One more unknown</dt><dd><b>Two formulas.</b> Find that unknown first, with another formula that contains it and only values you know.</dd>
+<dt>Two or more unknowns</dt><dd><b>You need one equation for each unknown.</b> Use one equation per body or per direction, or a conservation law that skips what happens in between.</dd>
+<dt>A letter that is in no question value</dt><dd>It often cancels, as the mass does on a slope. Carry on with the letter.</dd></dl>`;
 
     const draw = () => S.type ? drawType(byId[S.type]) : drawAll();
     // Keep the address in step without loading the page again.
