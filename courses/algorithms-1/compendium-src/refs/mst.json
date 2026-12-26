@@ -1,0 +1,10 @@
+{
+ "mst1": "mst-definition",
+ "mst2": "mst-cut",
+ "mst3": "mst-cut",
+ "mst4": "mst-prim",
+ "mst5": "mst-kruskal",
+ "mst6": "mst-kruskal",
+ "mst7": "mst-prim",
+ "mst8": "mst-prim"
+}

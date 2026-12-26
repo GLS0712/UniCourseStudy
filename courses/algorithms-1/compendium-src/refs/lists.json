@@ -1,0 +1,12 @@
+{
+ "lists1": "lst-stackqueue",
+ "lists2": "lst-stackqueue",
+ "lists3": "lst-stackqueue",
+ "lists4": "lst-linked",
+ "lists5": "lst-linked",
+ "lists6": "lst-linked",
+ "lists7": "lst-dynamic",
+ "lists8": "lst-dynamic",
+ "lists9": "lst-trees",
+ "lists10": "lst-traversal"
+}

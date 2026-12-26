@@ -1,0 +1,15 @@
+<h1 id="hs">Hashing (extra)</h1>
+<p>Hash tables give fast dictionary operations. They are not on the week plan of DTU 02105 for 2026, so treat this short chapter as background.</p>
+
+<h2 id="hs-basics">Hash tables</h2>
+<p>A hash function \(h\) maps each key to one of \(m\) slots. Two keys with the same slot <strong>collide</strong>. The <strong>load factor</strong> is \(\alpha=n/m\).</p>
+
+<h2 id="hs-chaining">Chaining</h2>
+<p>Each slot holds a linked list of its keys.</p>
+<div class="formula">\[ \text{expected search }\Theta(1+\alpha)\ \text{(uniform hashing)},\qquad\text{worst case }\Theta(n) \]</div>
+
+<h2 id="hs-probing">Linear probing</h2>
+<p>All keys are stored in the table: if slot \(h(k)\) is taken, try the next one, wrapping around. It needs \(\alpha&lt;1\) and slows down sharply as the table fills, because occupied runs grow together.</p>
+<div class="example"><p class="h">Example: \(h(k)=k\bmod 7\)</p><p>Insert 10, 17, 3, 24. All hash to 3.</p><p class="answer">They occupy slots 3, 4, 5, 6 in that order.</p></div>
+<div class="note"><p>With probing, a deleted slot cannot simply be emptied, or later searches stop too early.</p></div>
+<div class="tip"><p>Keep the table size proportional to \(n\) by resizing, so that \(\alpha=O(1)\).</p></div>

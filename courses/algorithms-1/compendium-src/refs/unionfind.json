@@ -1,0 +1,10 @@
+{
+ "unionfind1": "uf-operations",
+ "unionfind2": "uf-quickfind",
+ "unionfind3": "uf-quickunion",
+ "unionfind4": "uf-weighted",
+ "unionfind5": "uf-weighted",
+ "unionfind6": "uf-compression",
+ "unionfind7": "uf-weighted",
+ "unionfind8": "uf-connectivity"
+}

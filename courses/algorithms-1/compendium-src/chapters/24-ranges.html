@@ -1,0 +1,37 @@
+<h1 id="rg">Partial sums and segment trees</h1>
+<p>A range query asks for the sum or minimum of \(A[a..b]\). The choice of structure depends on whether the array changes.</p>
+
+<h2 id="rg-prefix">Prefix sums</h2>
+<p>For a static array store \(P[i]=A[0]+\dots+A[i]\), built in \(\Theta(n)\).</p>
+<div class="formula">\[ \text{sum}(a,b)=P[b]-P[a-1]\quad(P[-1]=0),\qquad \Theta(1) \]</div>
+<div class="example"><p class="h">Example</p><p>\(A=[3,1,4,1,5,9]\) gives \(P=[3,4,8,9,14,23]\). Then sum(2,4) \(=P[4]-P[1]=14-4\).</p><p class="answer">10</p></div>
+<p>If \(A[i]\) changes, all of \(P[i..n-1]\) changes: \(\Theta(n)\).</p>
+
+<h2 id="rg-static">Static range minimum</h2>
+<p>Minimum cannot be "subtracted", so prefix values do not work.</p>
+<table><tr><th>Method</th><th>Preprocessing and space</th><th>Query</th></tr>
+<tr><td>scan the range</td><td>none</td><td>\(O(n)\)</td></tr>
+<tr><td>table of all ranges</td><td>\(\Theta(n^2)\)</td><td>\(\Theta(1)\)</td></tr>
+<tr><td>sparse table (lengths \(2^k\))</td><td>\(\Theta(n\log n)\)</td><td>\(\Theta(1)\)</td></tr></table>
+<p>With the sparse table, take the largest \(2^k\le b-a+1\) and return the minimum of the ranges of length \(2^k\) starting at \(a\) and ending at \(b\). They may overlap.</p>
+
+<h2 id="rg-segment">Segment trees</h2>
+<p>A binary tree over the array: the leaves are the elements and each internal node stores the sum (or minimum) of its two children. With \(n\) a power of two, use an array with the root at 1, children \(2k,2k+1\) and \(A[i]\) at index \(n+i\).</p>
+<div class="formula">\[ \text{space }\Theta(n),\quad\text{build }\Theta(n),\quad\text{update }O(\log n),\quad\text{query }O(\log n) \]</div>
+<p><strong>Update:</strong> change the leaf and recompute every ancestor. <strong>Query:</strong> climb from both ends, taking a node whenever it lies inside the range but its parent would not.</p>
+<pre>min(a, b):
+    a += n; b += n; best = infinity
+    while a &lt;= b:
+        if a is odd:  best = min(best, tree[a]); a += 1
+        if b is even: best = min(best, tree[b]); b -= 1
+        a //= 2; b //= 2
+    return best</pre>
+
+<h2 id="rg-query">Worked dynamic range minimum</h2>
+<div class="example long"><p class="h">\(A=[6,2,9,4,7,3,8,5]\)</p>
+<p>Levels, bottom up: pairs 2, 4, 3, 5; then 2, 3; root 2.</p>
+<p><strong>Query min(2,6):</strong> \(a=10, b=14\). \(b\) is even: take leaf 14 (8), \(b=13\). Move up: \(a=5, b=6\). Take node 5 (4) and node 6 (3). Then \(a&gt;b\).</p>
+<p class="answer">min(8, 4, 3) = 3</p>
+<p><strong>Update \(A[1]=10\):</strong> the path is leaf 9, node 4 (becomes 6), node 2 (becomes 4), root (becomes 3).</p></div>
+<div class="note"><p>Which to use: static sums → prefix sums; static minimum with many queries → sparse table; changing array → segment tree.</p></div>
+<div class="tip"><p>Pad with \(0\) (sums) or \(\infty\) (minimum) to make the length a power of two.</p></div>

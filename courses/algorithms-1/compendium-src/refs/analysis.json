@@ -1,0 +1,12 @@
+{
+ "analysis1": "an-notation",
+ "analysis2": "an-notation",
+ "analysis3": "an-growth",
+ "analysis4": "an-growth",
+ "analysis5": "an-loops",
+ "analysis6": "an-loops",
+ "analysis7": "an-loops",
+ "analysis8": "an-recurrences",
+ "analysis9": "an-experiments",
+ "analysis10": "an-cases"
+}

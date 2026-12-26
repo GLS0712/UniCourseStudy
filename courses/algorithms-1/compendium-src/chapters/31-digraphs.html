@@ -1,0 +1,24 @@
+<h1 id="dg">Directed graphs and topological order</h1>
+<p>In a directed graph every edge has a direction: it models dependencies, one-way streets and moves between states.</p>
+
+<h2 id="dg-terms">Terms</h2>
+<div class="formula">\[ \sum_v \text{outdeg}(v)=\sum_v\text{indeg}(v)=m \]</div>
+<p>A <strong>DAG</strong> is a directed acyclic graph. A graph is <strong>strongly connected</strong> if every vertex can reach every other; the maximal such parts are the strongly connected components. BFS and DFS work as before, following outgoing edges only, in \(\Theta(n+m)\).</p>
+
+<h2 id="dg-cycles">Cycle detection</h2>
+<p>During DFS a vertex is unvisited, active (on the recursion path) or finished. An edge to an <strong>active</strong> vertex is a <em>back edge</em>. The graph has a cycle exactly when DFS finds one.</p>
+<div class="note"><p>An edge to a <em>finished</em> vertex does not give a cycle.</p></div>
+
+<h2 id="dg-topsort">Topological sorting</h2>
+<p>A <strong>topological order</strong> lists the vertices so that every edge goes forwards. It exists exactly when the graph is a DAG, and it is often not unique.</p>
+<ul><li><strong>Source removal:</strong> repeatedly output a vertex with in-degree 0 and delete its edges. Keep in-degree counts and a queue. If vertices remain but none has in-degree 0, there is a cycle.</li>
+<li><strong>DFS:</strong> list the vertices in reverse order of finishing.</li></ul>
+<p>Both take \(\Theta(n+m)\).</p>
+<div class="example long"><p class="h">Example: a→b, a→c, b→d, c→d, c→f, d→e</p>
+<p>DFS from a in alphabetical order finishes e, d, b, f, c, a. Reversed: <strong>a, c, f, b, d, e</strong>.</p>
+<p>Source removal, choosing alphabetically, gives <strong>a, b, c, d, e, f</strong>. Both are valid.</p></div>
+
+<h2 id="dg-implicit">Implicit graphs and modelling</h2>
+<p>In an implicit graph the neighbours are computed when needed instead of being stored: puzzle positions, grid cells, pairs (position, items held). The running time is in terms of the states and moves actually explored.</p>
+<div class="tip"><p>To model a problem, say what the vertices are, what the edges are, which algorithm answers the question, and what \(n\) and \(m\) are in terms of the input.</p></div>
+<div class="example"><p class="h">Example: fewest moves through a W×H maze</p><p>Vertices: free cells. Edges: adjacent free cells. Algorithm: BFS from the start.</p><p class="answer">\(n\le WH\), \(m\le 2WH\), so \(O(WH)\).</p></div>

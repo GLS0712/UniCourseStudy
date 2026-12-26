@@ -1,0 +1,10 @@
+{
+ "ranges1": "rg-prefix",
+ "ranges2": "rg-prefix",
+ "ranges3": "rg-static",
+ "ranges4": "rg-static",
+ "ranges5": "rg-segment",
+ "ranges6": "rg-segment",
+ "ranges7": "rg-query",
+ "ranges8": "rg-query"
+}

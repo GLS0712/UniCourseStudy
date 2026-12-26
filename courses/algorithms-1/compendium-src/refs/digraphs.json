@@ -1,0 +1,10 @@
+{
+ "digraphs1": "dg-terms",
+ "digraphs2": "dg-terms",
+ "digraphs3": "dg-topsort",
+ "digraphs4": "dg-topsort",
+ "digraphs5": "dg-topsort",
+ "digraphs6": "dg-topsort",
+ "digraphs7": "dg-cycles",
+ "digraphs8": "dg-implicit"
+}

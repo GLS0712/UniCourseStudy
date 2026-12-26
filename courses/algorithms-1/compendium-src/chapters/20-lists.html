@@ -1,0 +1,40 @@
+<h1 id="lst">Stacks, queues, lists and trees</h1>
+<p>These are the basic building blocks. A data structure is described by the operations it offers and what each of them costs.</p>
+
+<h2 id="lst-stackqueue">Stacks and queues</h2>
+<p>A <strong>stack</strong> is last in, first out: <code>push(x)</code>, <code>pop()</code>, <code>isEmpty()</code>. In an array, keep the number of elements \(top\) and push and pop at that end.</p>
+<p>A <strong>queue</strong> is first in, first out: <code>enqueue(x)</code>, <code>dequeue()</code>. Use a <em>circular array</em> with head and tail indices that wrap around: <code>tail = (tail + 1) mod capacity</code>. All operations are \(\Theta(1)\).</p>
+<div class="example"><p class="h">Example: postfix evaluation with a stack</p>
+<p>Push numbers; an operator pops two values and pushes the result. For <code>3 4 + 5 *</code>: the stack is [3], [3,4], [7], [7,5], [35].</p>
+<p class="answer">35</p></div>
+
+<h2 id="lst-linked">Linked lists</h2>
+<p>Each node holds an element and a pointer <code>next</code>; a doubly linked list also has <code>prev</code>.</p>
+<table><tr><th>Operation</th><th>Array</th><th>Singly linked</th><th>Doubly linked</th></tr>
+<tr><td>access element \(i\)</td><td>\(\Theta(1)\)</td><td>\(\Theta(n)\)</td><td>\(\Theta(n)\)</td></tr>
+<tr><td>search for a value</td><td>\(\Theta(n)\)</td><td>\(\Theta(n)\)</td><td>\(\Theta(n)\)</td></tr>
+<tr><td>insert at the front</td><td>\(\Theta(n)\)</td><td>\(\Theta(1)\)</td><td>\(\Theta(1)\)</td></tr>
+<tr><td>delete a node given by pointer</td><td>\(\Theta(n)\)</td><td>\(\Theta(n)\)</td><td>\(\Theta(1)\)</td></tr></table>
+<p>Stacks and queues can also be built on linked lists (for a queue, keep a tail pointer).</p>
+
+<h2 id="lst-dynamic">Dynamic arrays</h2>
+<p>When the array is full, allocate one of twice the size and copy. When it is only a quarter full, halve it.</p>
+<div class="formula">\[ 1+2+4+\dots+\tfrac n2+\ldots&lt;2n\ \text{copies for } n \text{ appends}\;\Rightarrow\;\Theta(1)\text{ amortized per append} \]</div>
+<p><strong>Amortized</strong> cost is the average over a worst-case sequence of operations; one single operation may still take \(\Theta(n)\).</p>
+<div class="note"><p>Halving already at half full is bad: alternating append and delete at the boundary would copy everything every time.</p></div>
+
+<h2 id="lst-trees">Rooted trees</h2>
+<p>Every node except the <strong>root</strong> has one parent. A node without children is a <strong>leaf</strong>. The <strong>depth</strong> of a node is the number of edges from the root; the <strong>height</strong> of the tree is the largest depth. A binary tree has at most two children per node, a left and a right one.</p>
+<div class="formula">\[ \text{binary tree of height } h:\quad h+1\le n\le 2^{h+1}-1,\qquad h\ge\lfloor\log_2 n\rfloor \]</div>
+<p>A <strong>complete</strong> binary tree fills every level, except that the last may be filled only from the left.</p>
+
+<h2 id="lst-traversal">Tree traversals</h2>
+<table><tr><th>Traversal</th><th>Order</th></tr>
+<tr><td>preorder</td><td>node, left, right</td></tr>
+<tr><td>inorder</td><td>left, node, right</td></tr>
+<tr><td>postorder</td><td>left, right, node</td></tr>
+<tr><td>level order</td><td>by depth, using a queue</td></tr></table>
+<p>Each visits every node once: \(\Theta(n)\).</p>
+<div class="example"><p class="h">Example</p>
+<p>Root 50 with children 30 and 70; 30 has children 20, 40; 70 has 60, 80.</p>
+<p>Preorder 50 30 20 40 70 60 80. Inorder 20 30 40 50 60 70 80. Postorder 20 40 30 60 80 70 50.</p></div>

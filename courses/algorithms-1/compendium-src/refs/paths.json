@@ -1,0 +1,10 @@
+{
+ "paths1": "sp-relax",
+ "paths2": "sp-dijkstra",
+ "paths3": "sp-dijkstra",
+ "paths4": "sp-example",
+ "paths5": "sp-dijkstra",
+ "paths6": "sp-dag",
+ "paths7": "sp-negative",
+ "paths8": "sp-modelling"
+}

@@ -1,0 +1,29 @@
+<h1 id="hp">Priority queues and heaps</h1>
+<p>A priority queue always gives access to the element with the largest (or smallest) key. The binary heap implements it compactly in an array.</p>
+
+<h2 id="hp-pq">Priority queues</h2>
+<p>A <strong>max-priority queue</strong> supports <code>insert(x)</code>, <code>max()</code>, <code>extractMax()</code> and often <code>increaseKey(x, k)</code>. A min-priority queue (used by Dijkstra and Prim) is the mirror image with <code>decreaseKey</code>.</p>
+
+<h2 id="hp-structure">Binary heaps</h2>
+<p>A binary heap is a complete binary tree with the <strong>max-heap property</strong>: every node's key is at least as large as its children's keys. Stored level by level in \(A[1..n]\):</p>
+<div class="formula">\[ \text{parent}(i)=\lfloor i/2\rfloor \qquad \text{left}(i)=2i \qquad \text{right}(i)=2i+1 \qquad \text{height}=\lfloor\log_2 n\rfloor \]</div>
+<p>The maximum is \(A[1]\), and the leaves are at indices \(\lfloor n/2\rfloor+1,\dots,n\).</p>
+
+<h2 id="hp-operations">Insert and extract-max</h2>
+<p><strong>Insert:</strong> put the key at the end and <em>sift up</em>: swap with the parent while it is larger than the parent. <strong>Extract-max:</strong> remove the root, move the last element there and <em>sift down</em>: swap with the larger child while that child is larger. Both take \(O(\log n)\).</p>
+<div class="example"><p class="h">Example on [8, 3, 5, 1, 2]</p>
+<p>Insert 7: it goes to index 6, under 5, and swaps with it. Its new parent 8 is larger: <strong>[8, 3, 7, 1, 2, 5]</strong>.</p>
+<p>Extract-max on the original heap: move 2 to the root, giving [2, 3, 5, 1]. Swap with the larger child 5: <strong>[5, 3, 2, 1]</strong>, returning 8.</p></div>
+
+<h2 id="hp-build">Building a heap</h2>
+<p>Sift down the nodes \(i=\lfloor n/2\rfloor,\dots,1\) in that order. There are at most about \(n/2^{h+1}\) nodes of height \(h\), each costing \(O(h)\):</p>
+<div class="formula">\[ \sum_{h\ge0}\frac{n}{2^{h+1}}\,O(h)=O(n) \]</div>
+<div class="example"><p class="h">Example: [2, 8, 5, 3, 9, 1]</p>
+<p>i=3: 5 is already above 1. i=2: 8 swaps with 9, giving [2, 9, 5, 3, 8, 1]. i=1: 2 swaps with 9 and then with 8.</p>
+<p class="answer">[9, 8, 5, 3, 2, 1]</p></div>
+<div class="note"><p>Inserting the elements one at a time costs \(\Theta(n\log n)\) in the worst case; bottom-up building is \(\Theta(n)\).</p></div>
+
+<h2 id="hp-heapsort">Heapsort</h2>
+<ol><li>Build a max-heap.</li><li>Swap the root with the last element of the heap, shrink the heap by one and sift down.</li><li>Repeat until one element remains.</li></ol>
+<p>The time is \(\Theta(n\log n)\) in the worst case. It sorts in place but is not stable.</p>
+<div class="tip"><p>To get the \(k\) largest of \(n\) elements: build a heap and extract \(k\) times, \(O(n+k\log n)\).</p></div>
