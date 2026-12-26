@@ -1,0 +1,11 @@
+{
+ "sequences1": "seq-lazy",
+ "sequences2": "seq-lazy",
+ "sequences3": "seq-create",
+ "sequences4": "seq-create",
+ "sequences5": "seq-create",
+ "sequences6": "seq-create",
+ "sequences7": "seq-cache",
+ "sequences8": "seq-cache",
+ "sequences9": "seq-sieve"
+}

@@ -1,1 +1,24 @@
-[]
+[
+ [
+  "sequence",
+  "seq",
+  "lazy list"
+ ],
+ [
+  "union",
+  "tagged value",
+  "discriminated union"
+ ],
+ [
+  "higher-order function",
+  "first-class function"
+ ],
+ [
+  "tail recursion",
+  "accumulator"
+ ],
+ [
+  "map",
+  "dictionary"
+ ]
+]

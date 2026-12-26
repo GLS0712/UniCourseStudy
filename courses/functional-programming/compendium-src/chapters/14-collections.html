@@ -1,0 +1,53 @@
+<h1 id="col">Sets and maps</h1>
+<p>A set holds distinct elements and a map holds key-value pairs with distinct keys. Both are immutable and kept in order, so the element and key types must support comparison. Looking up, adding and removing take time proportional to the logarithm of the size.</p>
+
+<h2 id="col-set">Sets</h2>
+<pre><code>let s = Set.ofList [3; 1; 3; 2]          // set [1; 2; 3]
+let s2 = Set.add 2 s                     // unchanged: set [1; 2; 3]
+let u = Set.union s (set [4])            // set [1; 2; 3; 4]
+let i = Set.intersect s (set [2; 9])     // set [2]
+let d = Set.difference s (set [2])       // set [1; 3]
+let has = Set.contains 2 s               // true
+let sub = Set.isSubset (set [1]) s       // true
+let l = Set.toList (set [5; 2; 8])       // [2; 5; 8]
+let lo = Set.minElement s                // 1
+let n = Set.count s                      // 3</code></pre>
+<p><code>Set.map</code>, <code>filter</code>, <code>exists</code>, <code>forall</code> and <code>fold</code> work as for lists. <code>Set.map</code> may give a <em>smaller</em> set, because equal results are merged.</p>
+<pre><code>let small = Set.map (fun x -> x % 2) (set [1; 2; 3; 4])   // set [0; 1]</code></pre>
+
+<h2 id="col-map">Maps</h2>
+<pre><code>let m = Map.ofList [("a", 1); ("b", 2)]
+let m1 = Map.add "c" 3 m          // m is unchanged
+let m2 = Map.add "a" 10 m         // replaces the value of "a"
+let v = Map.find "b" m            // 2, raises an exception if missing
+let o = Map.tryFind "z" m         // None
+let c = Map.containsKey "a" m     // true
+let m3 = Map.remove "a" m
+let pairs = Map.toList m2         // [("a", 10); ("b", 2)]</code></pre>
+
+<h2 id="col-fold">Folding sets and maps</h2>
+<div class="formula"><pre><code>Set.fold     f state set      // f acc x      smallest element first
+Set.foldBack f set state      // f x acc      starts from the largest
+Map.fold     f state map      // f acc k v    smallest key first
+Map.foldBack f map state      // f k v acc    starts from the largest key
+Map.map      f map            // f k v        keeps the keys
+Map.filter   p map            // p k v</code></pre></div>
+<pre><code>let total = Map.fold (fun acc _ v -> acc + v) 0 m                 // 3
+let keys = Map.foldBack (fun k _ acc -> k :: acc) m []            // ["a"; "b"]
+let big = Map.filter (fun _ v -> v > 1) m                         // only "b"
+let tens = Map.map (fun _ v -> v * 10) m                          // a: 10, b: 20</code></pre>
+
+<h2 id="col-choosing">List, set or map?</h2>
+<table><tr><th>Need</th><th>Use</th></tr>
+<tr><td>order matters, or duplicates are allowed</td><td>list</td></tr>
+<tr><td>only membership matters</td><td>set</td></tr>
+<tr><td>look something up by a key</td><td>map</td></tr></table>
+<div class="example"><p class="h">Example: counting words</p>
+<pre><code>let count words =
+    let step m w =
+        match Map.tryFind w m with
+        | None   -> Map.add w 1 m
+        | Some n -> Map.add w (n + 1) m
+    List.fold step Map.empty words
+
+let c2 = count ["to"; "be"; "to"]     // be: 1, to: 2</code></pre></div>

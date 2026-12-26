@@ -1,0 +1,12 @@
+{
+ "trees1": "tre-binary",
+ "trees2": "tre-binary",
+ "trees3": "tre-binary",
+ "trees4": "tre-traversal",
+ "trees5": "tre-traversal",
+ "trees6": "tre-search",
+ "trees7": "tre-search",
+ "trees8": "tre-expr",
+ "trees9": "tre-general",
+ "trees10": "tre-general"
+}

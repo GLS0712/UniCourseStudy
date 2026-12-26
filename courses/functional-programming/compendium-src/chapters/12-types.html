@@ -1,0 +1,83 @@
+<h1 id="typ">Algebraic data types and type inference</h1>
+<p>A discriminated union describes a value that is one of several alternatives. Together with tuples and records it lets the types of a program mirror the concepts of the problem. The compiler infers the types, including polymorphic ones.</p>
+
+<h2 id="typ-unions">Discriminated unions</h2>
+<p>Each alternative has a <strong>constructor</strong>, which may carry data. Constructors start with a capital letter and are used both to build values and in patterns.</p>
+<pre><code>type Shape =
+    | Circle of float
+    | Rectangle of float * float
+
+let area = function
+    | Circle r         -> System.Math.PI * r * r
+    | Rectangle (w, h) -> w * h
+
+let a = area (Rectangle (2.0, 3.0))   // 6.0</code></pre>
+<p>A union with no data is an enumeration: <code>type Colour = Red | Green | Blue</code>. Values of a union can be compared when their parts can; constructors are ordered as they are declared, so <code>Red &lt; Blue</code>.</p>
+
+<h2 id="typ-option">The option type</h2>
+<p><code>'a option</code> is <code>None</code> or <code>Some v</code>. It is the type of a result that may be missing, and it forces the caller to handle both cases.</p>
+<pre><code>let rec tryFind p = function
+    | []               -> None
+    | x :: _ when p x  -> Some x
+    | _ :: xs          -> tryFind p xs
+
+let text =
+    match tryFind (fun x -> x > 2) [1; 2; 3] with
+    | Some v -> "found " + string v
+    | None   -> "nothing"</code></pre>
+
+<h2 id="typ-exceptions">Exceptions</h2>
+<p><code>failwith "msg"</code> raises an exception. An own exception is declared with <code>exception</code>, raised with <code>raise</code> and caught with <code>try ... with</code>. The branches of <code>try</code> and <code>with</code> must have the same type.</p>
+<pre><code>exception EmptyList
+
+let headOrFail = function
+    | []     -> raise EmptyList
+    | x :: _ -> x
+
+let safe =
+    try headOrFail ([]: int list) with
+    | EmptyList -> -1</code></pre>
+<p>Use <code>option</code> when a missing result is normal, and exceptions when the caller has broken a precondition.</p>
+
+<h2 id="typ-polymorphism">Polymorphism and constraints</h2>
+<p>A function that does not depend on what the elements are gets a <strong>type variable</strong> such as <code>'a</code>, and works for every type.</p>
+<pre><code>let rec len = function          // 'a list -> int
+    | []      -> 0
+    | _ :: xs -> 1 + len xs
+
+let both = len [1; 2] + len ["a"]    // 3</code></pre>
+<p>Some operations limit the type: <code>=</code> requires <code>'a : equality</code>, and <code>&lt;</code>, <code>compare</code>, <code>Set</code> and <code>Map</code> keys require <code>'a : comparison</code>. Functions support neither.</p>
+<pre><code>let rec contains x = function   // 'a -> 'a list -> bool when 'a : equality
+    | []      -> false
+    | y :: ys -> x = y || contains x ys</code></pre>
+
+<h2 id="typ-inference">Deriving a type by hand</h2>
+<ol><li>Give each argument and the result an unknown type.</li>
+<li>Collect what every expression requires: both branches equal, an applied value is a function, pattern types match the argument.</li>
+<li>Solve the equations. Unknowns that remain free become <code>'a</code>, <code>'b</code>, ...</li>
+<li>Add the constraints <code>equality</code> or <code>comparison</code>.</li></ol>
+<div class="formula"><p>If <code>f : t1 -> t2</code> and <code>e : t1</code>, then <code>f e : t2</code>.<br>
+<code>a -> b -> c</code> means <code>a -> (b -> c)</code>, and <code>f x y</code> means <code>(f x) y</code>.</p></div>
+<div class="example long"><p class="h">Example: the type of a higher-order function</p>
+<pre><code>let rec foo f p = function
+    | []      -> []
+    | x :: xs -> if p x then f x :: foo f p xs else foo f p xs</code></pre>
+<p>Let <code>x : a</code>. Then <code>p x</code> is a condition, so <code>p : a -> bool</code>. <code>f x</code> is some <code>b</code>, so <code>f : a -> b</code>, and it is consed onto the result, so the result is <code>b list</code>.</p>
+<p class="answer">foo : ('a -> 'b) -> ('a -> bool) -> 'a list -> 'b list</p></div>
+<p>A declaration that is not a function cannot always be generalised. <code>let g = List.map id</code> is rejected by the <em>value restriction</em>; write <code>let g xs = List.map id xs</code>.</p>
+
+<h2 id="typ-design">Designing a model with types</h2>
+<p>Start from the nouns of the problem. Use a type abbreviation for a name, a tuple or record for "has all of", a union for "is one of", and a list, set or map for "many".</p>
+<div class="example long"><p class="h">Example: a small library</p>
+<pre><code>type Isbn = string
+type Borrower = string
+type Status =
+    | Available
+    | Lent of Borrower
+type Library = Map&lt;Isbn, Status>
+
+let lend (isbn: Isbn) (who: Borrower) (lib: Library) : Library option =
+    match Map.tryFind isbn lib with
+    | Some Available -> Some (Map.add isbn (Lent who) lib)
+    | _              -> None</code></pre>
+<p>A map gives at most one status per book, and the union rules out a book that is both available and lent. The function returns a new library and does not change the old one.</p></div>

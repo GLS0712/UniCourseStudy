@@ -1,0 +1,79 @@
+<h1 id="lst">Tuples, records, lists and patterns</h1>
+<p>Tuples and records group a fixed number of values. Lists hold any number of values of one type. Pattern matching takes all of them apart, and the structure of a recursive function follows the structure of the list.</p>
+
+<h2 id="lst-tuples">Tuples</h2>
+<p>A tuple <code>(e1, e2, ..., en)</code> has the product type <code>t1 * t2 * ... * tn</code>. The parts may have different types.</p>
+<pre><code>let person = ("Ada", 36)          // string * int
+let (name, age) = person          // name = "Ada", age = 36
+let swap (x, y) = (y, x)          // 'a * 'b -> 'b * 'a
+let first = fst person            // "Ada"
+let second = snd person           // 36</code></pre>
+<p><code>f (x, y)</code> is a function with <em>one</em> argument, a pair. <code>fst</code> and <code>snd</code> only work on pairs. Tuples are compared from left to right: <code>(1, "z") &lt; (2, "a")</code> is true.</p>
+
+<h2 id="lst-records">Records</h2>
+<p>A record has named fields. The type is declared first. <code>{ r with ... }</code> makes a copy with some fields changed, and leaves <code>r</code> as it was.</p>
+<pre><code>type Student = { Name: string; Points: int }
+let s = { Name = "Bo"; Points = 7 }
+let t = { s with Points = 10 }     // s.Points is still 7
+let { Name = n } = t               // n = "Bo"
+let same = (s = { Name = "Bo"; Points = 7 })   // true</code></pre>
+<p>Equality of tuples, records, lists and unions is <strong>structural</strong>: two values are equal when their parts are equal.</p>
+
+<h2 id="lst-lists">Lists</h2>
+<p>A list is either empty, <code>[]</code>, or a <em>head</em> put in front of a <em>tail</em>, <code>x :: xs</code>. All elements have the same type, <code>'a list</code>.</p>
+<div class="formula"><p><code>[a; b; c]</code> = <code>a :: b :: c :: []</code> = <code>a :: (b :: (c :: []))</code></p></div>
+<pre><code>let xs = [1; 2; 3]
+let ys = 0 :: xs              // [0; 1; 2; 3], constant time
+let zs = xs @ [4; 5]          // [1; 2; 3; 4; 5], time proportional to length xs
+let r = [1 .. 5]              // [1; 2; 3; 4; 5]
+let st = [0 .. 2 .. 7]        // [0; 2; 4; 6]
+let sq = [ for i in 1 .. 4 -> i * i ]   // [1; 4; 9; 16]</code></pre>
+<div class="note"><p>Elements are separated by <code>;</code>. With commas, <code>[1, 2, 3]</code> is a list with <em>one</em> element, the tuple <code>(1, 2, 3)</code>.</p></div>
+
+<h2 id="lst-patterns">Pattern matching</h2>
+<table><tr><th>Pattern</th><th>Matches</th></tr>
+<tr><td><code>0</code>, <code>"a"</code>, <code>true</code></td><td>exactly that constant</td></tr>
+<tr><td><code>x</code></td><td>anything, and binds it to <code>x</code></td></tr>
+<tr><td><code>_</code></td><td>anything, without binding</td></tr>
+<tr><td><code>(p1, p2)</code></td><td>a pair whose parts match</td></tr>
+<tr><td><code>[]</code></td><td>the empty list</td></tr>
+<tr><td><code>x :: xs</code></td><td>a list with at least one element</td></tr>
+<tr><td><code>[x]</code></td><td>a list with exactly one element</td></tr>
+<tr><td><code>x :: y :: rest</code></td><td>at least two elements</td></tr>
+<tr><td><code>p1 | p2</code></td><td>either pattern (both bind the same names)</td></tr>
+<tr><td><code>p when c</code></td><td><code>p</code>, if the condition <code>c</code> holds</td></tr>
+<tr><td><code>p as z</code></td><td><code>p</code>, and names the whole value <code>z</code></td></tr></table>
+<p>Cases are tried from the top, and the first match wins. The compiler warns when cases are missing; if no case matches at run time, a <code>MatchFailureException</code> is raised.</p>
+<p>A name in a pattern always binds a new variable. It does not compare with an existing value, and the same name cannot appear twice. Use a guard:</p>
+<pre><code>let rec member1 x = function
+    | []                    -> false
+    | y :: _ when x = y     -> true
+    | _ :: ys               -> member1 x ys</code></pre>
+
+<h2 id="lst-recursion">Recursion on lists</h2>
+<p>Most list functions have one case for <code>[]</code> and one for <code>x :: xs</code>, with a recursive call on <code>xs</code>.</p>
+<div class="example long"><p class="h">Example: five standard functions</p>
+<pre><code>let rec length = function
+    | []      -> 0
+    | _ :: xs -> 1 + length xs
+
+let rec sum = function
+    | []      -> 0
+    | x :: xs -> x + sum xs
+
+let rec append xs ys =
+    match xs with
+    | []       -> ys
+    | x :: xs' -> x :: append xs' ys
+
+let rec zip = function
+    | ([], [])           -> []
+    | (x :: xs, y :: ys) -> (x, y) :: zip (xs, ys)
+    | _                  -> failwith "zip: different lengths"
+
+let rec insert x = function
+    | []                    -> [x]
+    | y :: ys when x &lt;= y   -> x :: y :: ys
+    | y :: ys               -> y :: insert x ys</code></pre>
+<p><code>insert</code> keeps a sorted list sorted. Folding it over a list gives insertion sort.</p></div>
+<div class="tip"><p>Method: write the type, then the case for <code>[]</code>, then ask: if the function already works on the tail <code>xs</code>, how do I get the answer for <code>x :: xs</code>?</p></div>

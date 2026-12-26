@@ -1,0 +1,55 @@
+<h1 id="hof">Higher-order functions</h1>
+<p>Functions are values: they can be passed as arguments, returned as results and stored in data. A higher-order function takes or returns a function. The library functions on lists capture the common recursion patterns once.</p>
+
+<h2 id="hof-closures">Anonymous functions and closures</h2>
+<p><code>fun x y -> e</code> is a function without a name. A function value is a <strong>closure</strong>: the code together with the values of the names it uses from the place where it was made.</p>
+<pre><code>let adder n = fun x -> x + n    // int -> int -> int
+let add5 = adder 5
+let v = add5 2                  // 7</code></pre>
+
+<h2 id="hof-currying">Currying and partial application</h2>
+<p>A <strong>curried</strong> function takes its arguments one at a time. Giving only some of them yields a new function.</p>
+<pre><code>let mul x y = x * y             // int -> int -> int
+let double = mul 2              // int -> int
+let inc = (+) 1                 // an operator used as a function
+let from10 = (-) 10             // fun x -> 10 - x
+let w = from10 3                // 7</code></pre>
+<table><tr><th></th><th>Declaration</th><th>Type</th></tr>
+<tr><td>curried</td><td><code>let f x y = x + y</code></td><td><code>int -> int -> int</code></td></tr>
+<tr><td>tupled</td><td><code>let g (x, y) = x + y</code></td><td><code>int * int -> int</code></td></tr></table>
+
+<h2 id="hof-compose">Pipelines and composition</h2>
+<div class="formula"><p><code>x |> f</code> = <code>f x</code><br><code>(f >> g) x</code> = <code>g (f x)</code><br><code>(f &lt;&lt; g) x</code> = <code>f (g x)</code></p></div>
+<pre><code>let res =
+    [1 .. 6]
+    |> List.filter (fun x -> x % 2 = 0)
+    |> List.map (fun x -> x * x)
+    |> List.sum                                // 56
+
+let incThenDouble = (fun x -> x + 1) >> (fun x -> x * 2)
+let eight = incThenDouble 3                    // 8</code></pre>
+
+<h2 id="hof-mapfilter">map, filter and relatives</h2>
+<table><tr><th>Function</th><th>Type</th><th>Result</th></tr>
+<tr><td><code>List.map f</code></td><td><code>('a -> 'b) -> 'a list -> 'b list</code></td><td>f applied to each element</td></tr>
+<tr><td><code>List.filter p</code></td><td><code>('a -> bool) -> 'a list -> 'a list</code></td><td>elements where p holds</td></tr>
+<tr><td><code>List.collect f</code></td><td><code>('a -> 'b list) -> 'a list -> 'b list</code></td><td>map, then concatenate</td></tr>
+<tr><td><code>List.choose f</code></td><td><code>('a -> 'b option) -> 'a list -> 'b list</code></td><td>the values under <code>Some</code></td></tr>
+<tr><td><code>List.exists p</code></td><td><code>('a -> bool) -> 'a list -> bool</code></td><td>some element satisfies p</td></tr>
+<tr><td><code>List.forall p</code></td><td><code>('a -> bool) -> 'a list -> bool</code></td><td>all do (true for <code>[]</code>)</td></tr>
+<tr><td><code>List.tryFind p</code></td><td><code>('a -> bool) -> 'a list -> 'a option</code></td><td>first match</td></tr></table>
+<pre><code>let c = List.collect (fun x -> [x; x]) [1; 2]                 // [1; 1; 2; 2]
+let h = List.choose (fun x -> if x > 1 then Some (10 * x) else None) [1; 2; 3]
+                                                              // [20; 30]
+let al = List.forall (fun x -> x > 0) []                      // true</code></pre>
+
+<h2 id="hof-fold">fold and foldBack</h2>
+<p>A fold goes through a list while building up a result. <code>fold</code> starts from the left, <code>foldBack</code> from the right.</p>
+<div class="formula"><p><code>List.fold f s [a; b; c]</code> = <code>f (f (f s a) b) c</code><br>
+<code>List.foldBack f [a; b; c] s</code> = <code>f a (f b (f c s))</code></p></div>
+<pre><code>let d1 = List.fold (-) 10 [1; 2; 3]          // ((10-1)-2)-3 = 4
+let d2 = List.foldBack (-) [1; 2; 3] 10      // 1-(2-(3-10)) = -8
+let rev xs = List.fold (fun acc x -> x :: acc) [] xs
+let same xs = List.foldBack (fun x acc -> x :: acc) xs []
+let mp f xs = List.foldBack (fun x acc -> f x :: acc) xs []</code></pre>
+<div class="note"><p>The order of the arguments differs. The function given to <code>fold</code> takes the accumulator first (<code>acc x</code>); the one given to <code>foldBack</code> takes the element first (<code>x acc</code>).</p></div>

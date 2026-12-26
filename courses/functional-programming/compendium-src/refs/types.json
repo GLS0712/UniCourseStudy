@@ -1,0 +1,16 @@
+{
+ "types1": "typ-unions",
+ "types2": "typ-unions",
+ "types3": "typ-option",
+ "types4": "typ-option",
+ "types5": "typ-exceptions",
+ "types6": "typ-polymorphism",
+ "types7": "typ-polymorphism",
+ "types8": "typ-polymorphism",
+ "types9": "typ-inference",
+ "types10": "typ-inference",
+ "types11": "typ-inference",
+ "types12": "typ-inference",
+ "types13": "typ-inference",
+ "types14": "typ-design"
+}

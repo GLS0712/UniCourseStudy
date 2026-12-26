@@ -1,1 +1,107 @@
-{}
+{
+ "bas-values": [
+  "binding shadowing scope"
+ ],
+ "bas-types": [
+  "integer division modulo float conversion"
+ ],
+ "bas-functions": [
+  "lambda application overloading"
+ ],
+ "bas-recursion": [
+  "base case mutual recursion rec"
+ ],
+ "bas-evaluation": [
+  "eager call by value trace"
+ ],
+ "lst-lists": [
+  "cons append range comprehension"
+ ],
+ "lst-patterns": [
+  "match guard wildcard"
+ ],
+ "lst-recursion": [
+  "length sum append zip insert"
+ ],
+ "typ-unions": [
+  "tagged values sum type constructor"
+ ],
+ "typ-option": [
+  "Some None"
+ ],
+ "typ-exceptions": [
+  "failwith raise try with"
+ ],
+ "typ-polymorphism": [
+  "generic type variable equality comparison"
+ ],
+ "typ-inference": [
+  "derive type value restriction"
+ ],
+ "typ-design": [
+  "domain modelling"
+ ],
+ "hof-currying": [
+  "partial application"
+ ],
+ "hof-compose": [
+  "pipe operator"
+ ],
+ "hof-mapfilter": [
+  "map filter collect choose exists forall"
+ ],
+ "hof-fold": [
+  "accumulate reduce foldBack"
+ ],
+ "col-set": [
+  "union intersect difference"
+ ],
+ "col-map": [
+  "dictionary key value tryFind"
+ ],
+ "tre-search": [
+  "BST binary search tree"
+ ],
+ "tre-expr": [
+  "abstract syntax interpreter"
+ ],
+ "tre-general": [
+  "rose tree file system"
+ ],
+ "eff-cost": [
+  "complexity big O running time"
+ ],
+ "eff-stack": [
+  "stack overflow heap memory"
+ ],
+ "eff-accumulator": [
+  "tail call loop"
+ ],
+ "eff-continuation": [
+  "CPS"
+ ],
+ "seq-lazy": [
+  "delay thunk Force"
+ ],
+ "seq-create": [
+  "initInfinite take yield"
+ ],
+ "seq-sieve": [
+  "primes Eratosthenes"
+ ],
+ "mod-signature": [
+  "fsi interface export"
+ ],
+ "mod-abstract": [
+  "encapsulation queue"
+ ],
+ "rea-induction": [
+  "proof correctness"
+ ],
+ "rea-testing": [
+  "FsCheck"
+ ],
+ "rea-lambda": [
+  "beta reduction alpha conversion normal form Church"
+ ]
+}

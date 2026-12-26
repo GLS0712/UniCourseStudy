@@ -1,0 +1,40 @@
+<h1 id="rea">Reasoning about programs</h1>
+<p>Pure functions behave like mathematical functions, so equals can be replaced by equals. That makes proofs by induction and property-based tests natural. The lambda calculus is the small core language behind functional programming.</p>
+
+<h2 id="rea-pure">Purity and immutability</h2>
+<p>A <strong>pure</strong> function gives the same result for the same argument and has no side effects. F# also allows mutation (<code>mutable</code>, arrays) and input/output, which break this kind of reasoning.</p>
+
+<h2 id="rea-induction">Structural induction</h2>
+<div class="formula"><p>Lists: show \(P([\,])\), and show \(P(xs)\Rightarrow P(x::xs)\).<br>
+Trees: show \(P(\text{Leaf})\), and show \(P(l)\wedge P(r)\Rightarrow P(\text{Node}(l,x,r))\).</p></div>
+<div class="example long"><p class="h">Example: length (xs @ ys) = length xs + length ys</p>
+<p>Induction on <code>xs</code>.</p>
+<p><strong>Base</strong> <code>xs = []</code>: <code>length ([] @ ys) = length ys = 0 + length ys = length [] + length ys</code>.</p>
+<p><strong>Step</strong> <code>x :: xs</code>, assuming the claim for <code>xs</code>:<br>
+<code>length ((x :: xs) @ ys)</code><br>
+= <code>length (x :: (xs @ ys))</code> (definition of <code>@</code>)<br>
+= <code>1 + length (xs @ ys)</code> (definition of <code>length</code>)<br>
+= <code>1 + length xs + length ys</code> (induction hypothesis)<br>
+= <code>length (x :: xs) + length ys</code> (definition of <code>length</code>).</p></div>
+<div class="tip"><p>For a function with an accumulator, prove a statement for <em>every</em> accumulator, for example <code>loop acc xs = acc + sum xs</code>. A statement about <code>acc = 0</code> only is too weak for the step.</p></div>
+
+<h2 id="rea-testing">Property-based testing</h2>
+<p>Instead of single examples, state a property that must hold for all inputs and let a tool such as FsCheck try it on many random ones. A property is a function that returns <code>bool</code>.</p>
+<pre class="noexec"><code>#r "nuget: FsCheck"
+open FsCheck
+let revTwice (xs: int list) = List.rev (List.rev xs) = xs
+Check.Quick revTwice</code></pre>
+<p>Useful kinds of property: doing and undoing gives the start value; a result satisfies an invariant; a fast function agrees with a simple one. A passing test does not prove the property; a failing one gives a counterexample.</p>
+
+<h2 id="rea-lambda">Lambda calculus</h2>
+<div class="formula">\[ t ::= x \mid \lambda x.\,t \mid t_1\,t_2 \]</div>
+<p>A variable, an abstraction (a function) and an application. Application groups to the left, and the body of a \(\lambda\) extends as far to the right as possible.</p>
+<p>An occurrence of \(x\) is <strong>bound</strong> if it is inside a \(\lambda x\), otherwise <strong>free</strong>. Renaming a bound variable does not change the meaning (\(\alpha\)-conversion): \(\lambda x.x\) and \(\lambda y.y\) are the same function.</p>
+<div class="formula">\[ (\lambda x.\,t)\;s\;\to_\beta\;t[s/x] \]</div>
+<p>\(\beta\)-reduction replaces the free \(x\) in \(t\) with \(s\). Rename bound variables first if a free variable of \(s\) would be captured. A term with no possible reduction is in <strong>normal form</strong>.</p>
+<div class="example long"><p class="h">Example: capture-avoiding reduction</p>
+<p>\((\lambda x.\lambda y.\,x)\;y\): replacing directly would give \(\lambda y.y\), which is wrong. Rename first:</p>
+<p>\((\lambda x.\lambda z.\,x)\;y\to\lambda z.\,y\)</p></div>
+<p>If a term has a normal form, it is unique up to renaming. <strong>Normal order</strong> (leftmost outermost first) finds it whenever it exists. <strong>Applicative order</strong> evaluates arguments first and may loop: with \(\Omega=(\lambda x.\,x\,x)(\lambda x.\,x\,x)\), the term \((\lambda y.\,z)\,\Omega\) reduces to \(z\) in normal order but never ends in applicative order. F# evaluates arguments first.</p>
+<div class="example"><p class="h">Church booleans</p>
+<p>\(\text{true}=\lambda a.\lambda b.\,a\) and \(\text{false}=\lambda a.\lambda b.\,b\). Then \(c\;s\;t\) means "if \(c\) then \(s\) else \(t\)".</p></div>

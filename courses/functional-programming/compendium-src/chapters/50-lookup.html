@@ -1,0 +1,54 @@
+<h1 id="look">Quick lookup</h1>
+<p>Short tables for use while solving exercises.</p>
+
+<h2 id="look-syntax">Syntax at a glance</h2>
+<table><tr><th>Want</th><th>Write</th></tr>
+<tr><td>function</td><td><code>let f x y = e</code></td></tr>
+<tr><td>recursive function</td><td><code>let rec f x = e</code></td></tr>
+<tr><td>anonymous function</td><td><code>fun x -> e</code></td></tr>
+<tr><td>match</td><td><code>match e with | p1 -> e1 | p2 -> e2</code></td></tr>
+<tr><td>list, cons, append</td><td><code>[1; 2]</code>, <code>x :: xs</code>, <code>xs @ ys</code></td></tr>
+<tr><td>tuple</td><td><code>(a, b)</code> : <code>t1 * t2</code></td></tr>
+<tr><td>record and copy</td><td><code>{ X = 1 }</code>, <code>{ r with X = 2 }</code></td></tr>
+<tr><td>union</td><td><code>type T = A | B of int * string</code></td></tr>
+<tr><td>not equal</td><td><code>&lt;></code></td></tr>
+<tr><td>exception</td><td><code>try e with | ex -> e2</code></td></tr></table>
+
+<h2 id="look-library">Library functions</h2>
+<table><tr><th>List</th><th>Meaning</th></tr>
+<tr><td><code>List.head / tail</code></td><td>first element / the rest (fail on <code>[]</code>)</td></tr>
+<tr><td><code>List.rev / sort / distinct</code></td><td>reverse / sort / remove duplicates</td></tr>
+<tr><td><code>List.sortBy f</code></td><td>sort by the key f gives</td></tr>
+<tr><td><code>List.sum / sumBy f</code></td><td>sum of elements / of f applied to them</td></tr>
+<tr><td><code>List.max / min / maxBy f</code></td><td>extremes (fail on <code>[]</code>)</td></tr>
+<tr><td><code>List.zip / unzip</code></td><td>pair up (equal lengths) / split pairs</td></tr>
+<tr><td><code>List.partition p</code></td><td>(those satisfying p, the others)</td></tr>
+<tr><td><code>List.init n f</code></td><td><code>[f 0; ...; f (n-1)]</code></td></tr>
+<tr><td><code>List.take n / skip n</code></td><td>first n / all but the first n</td></tr>
+<tr><td><code>List.map2 f</code></td><td>combine two lists elementwise</td></tr></table>
+
+<h2 id="look-templates">Templates</h2>
+<pre class="noexec"><code>// list                              // binary tree
+let rec f = function                 let rec g = function
+    | []      -> ...                     | Leaf -> ...
+    | x :: xs -> ... f xs ...            | Node (l, x, r) -> ... g l ... g r ...
+
+// accumulator                       // continuation
+let f xs =                           let rec h xs k =
+    let rec loop acc = function          match xs with
+        | []      -> acc                 | []      -> k ...
+        | x :: r  -> loop ... r          | x :: r  -> h r (fun res -> k ...)
+    loop ... xs</code></pre>
+<p><strong>Induction proof:</strong> state the claim and what you induct on, prove the base cases, state the induction hypothesis, prove the step, name the definition used in each line.</p>
+
+<h2 id="look-terms">Terms in English and Danish</h2>
+<table><tr><th>English</th><th>Danish</th></tr>
+<tr><td>recursion</td><td>rekursion</td></tr>
+<tr><td>pattern matching</td><td>mønstergenkendelse</td></tr>
+<tr><td>higher-order function</td><td>højereordens funktion</td></tr>
+<tr><td>discriminated union (tagged values)</td><td>mærkede værdier</td></tr>
+<tr><td>tail recursion</td><td>halerekursion</td></tr>
+<tr><td>accumulating parameter</td><td>akkumulerende parameter</td></tr>
+<tr><td>continuation</td><td>fortsættelse</td></tr>
+<tr><td>type inference</td><td>typeinferens</td></tr>
+<tr><td>finite tree</td><td>endeligt træ</td></tr></table>
