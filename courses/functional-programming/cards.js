@@ -278,12 +278,12 @@ let rec ft t e f =
     match t with
     | Lf -> e
     | Nd (l, a, r) -> f (ft l e f) a (ft r e f)`}],
-    ["L4", "What is `f [1; 2; 3; 4] (fun x -> x % 2 = 0) []`?", ["[4; 2]", "[2; 4]", "[4; 3; 2; 1]", "[]"], "It is a tail-recursive filter into the accumulator c. Elements that pass are put in front, so the order is reversed.", {c: `let rec f a b c =
+    ["L4, E2605 Q9", "What is `f [1; 2; 3; 4] (fun x -> x % 2 = 0) []`?", ["[4; 2]", "[2; 4]", "[4; 3; 2; 1]", "[]"], "It is a tail-recursive filter into the accumulator c. Elements that pass are put in front, so the order is reversed.", {c: `let rec f a b c =
     match a with
     | [] -> c
     | x :: xs -> if b x then f xs b (x :: c)
                  else f xs b c`}],
-    ["L4, E2512 Q10", "What is `f (fun x -> x > 2) (fun x -> x * 10) [1; 3; 5]`?", ["[1; 30; 50]", "[30; 50]", "[10; 3; 5]", "[10; 30; 50]"], "Elements where `a x` holds are replaced by `b x`; the others are kept. It equals `List.map (fun x -> if a x then b x else x)`.", {c: `let rec f a b c =
+    ["L4, E2512 Q12", "What is `f (fun x -> x > 2) (fun x -> x * 10) [1; 3; 5]`?", ["[1; 30; 50]", "[30; 50]", "[10; 3; 5]", "[10; 30; 50]"], "Elements where `a x` holds are replaced by `b x`; the others are kept. It equals `List.map (fun x -> if a x then b x else x)`.", {c: `let rec f a b c =
     match c with
     | [] -> []
     | x :: xs -> if a x then b x :: f a b xs
@@ -315,7 +315,7 @@ printf "%d" r`}],
     match xs with
     | [] -> k []
     | x :: rest -> h rest (fun r -> k (x :: r))`}],
-    ["L11, E2512 Q10", "What does `g (fun x -> x < 3) (fun x -> 0) [1; 5; 2] []` return?", ["[0; 5; 0]", "[0; 0; 5]", "[0; 5; 2]", "[5]"], "The accumulator collects results in reverse; the base case `List.rev` restores the order.", {c: `let rec g a b c acc =
+    ["L11, E2512 Q14", "What does `g (fun x -> x < 3) (fun x -> 0) [1; 5; 2] []` return?", ["[0; 5; 0]", "[0; 0; 5]", "[0; 5; 2]", "[5]"], "The accumulator collects results in reverse; the base case `List.rev` restores the order.", {c: `let rec g a b c acc =
     match c with
     | [] -> List.rev acc
     | x :: xs -> g a b xs ((if a x then b x else x) :: acc)`}],
@@ -376,7 +376,7 @@ let expN x k =
         | 0 -> acc
         | n -> loop (n - 1) (n * acc)
     loop n 0`}],
-    ["L11, E2512 Q10", "This should work like `map`. What is wrong?", ["The result comes out reversed; the base case must return List.rev acc", "It is not tail recursive because of ::", "`acc` gets the wrong type from the empty list", "`f` is applied twice to every element"], "Each element is put in front of acc, so the first element ends up last.", {c: `let rec mapTR f xs acc =
+    ["L11, E2512 Q14", "This should work like `map`. What is wrong?", ["The result comes out reversed; the base case must return List.rev acc", "It is not tail recursive because of ::", "`acc` gets the wrong type from the empty list", "`f` is applied twice to every element"], "Each element is put in front of acc, so the first element ends up last.", {c: `let rec mapTR f xs acc =
     match xs with
     | [] -> acc
     | x :: rest -> mapTR f rest (f x :: acc)`}],
@@ -460,11 +460,11 @@ let isY pair =
     if b = 0 then failwith "zero denominator"
     else F (1, (a, b))`}],
     ["L9, E2512 Q6", "Fractions are stored as `F (sign, (a, b))` and always shortened. Which number can still have two representations if nothing more is done?", ["Zero: F (1, (0, 1)) and F (-1, (0, 1))", "One: F (1, (1, 1)) and F (-1, (-1, 1))", "A half: F (1, (1, 2)) and F (1, (2, 4))", "No number can, shortening is enough"], "Force the sign of 0 to 1, e.g. `if a = 0 then 1 else ...`. Then structural equality is correct.", {}],
-    ["L9", "The signature says `type Complex` with `[<Sealed>]`, and the user writes `match z with Std (a, b) -> a`. What happens?", ["It does not compile: the signature hides the constructors", "It works, since union constructors are always public", "It compiles but fails at run time", "It works only if z was made with StdComplex"], "Only what the signature lists is visible. Offer functions such as Re and Im.", {}],
+    ["L9, E2605 Q8", "The signature says `type Complex` with `[<Sealed>]`, and the user writes `match z with Std (a, b) -> a`. What happens?", ["It does not compile: the signature hides the constructors", "It works, since union constructors are always public", "It compiles but fails at run time", "It works only if z was made with StdComplex"], "Only what the signature lists is visible. Offer functions such as Re and Im.", {}],
     ["L8", "What is wrong with the `Let` case?", ["The body is evaluated in the old environment, so the new name is not found", "Map.add changes the old environment permanently", "The value must be added before it is evaluated", "Let cannot be nested inside another Let"], "Use the extended environment: `eval body (Map.add s v env)`.", {c: `    | Let (s, a, body) ->
         let env1 = Map.add s (eval a env) env
         eval body env`}],
-    ["L4, E2512 Q10", "What is wrong with this `filter`?", ["The elements that fail the test drop the rest of the list too", "It is missing the rec keyword", "The guard cannot call a function", "The result is returned in reverse order"], "The last case must continue: `| _ :: xs -> filter p xs`.", {c: `let rec filter p = function
+    ["L4", "What is wrong with this `filter`?", ["The elements that fail the test drop the rest of the list too", "It is missing the rec keyword", "The guard cannot call a function", "The result is returned in reverse order"], "The last case must continue: `| _ :: xs -> filter p xs`.", {c: `let rec filter p = function
     | [] -> []
     | x :: xs when p x -> x :: filter p xs
     | _ -> []`}],
@@ -482,13 +482,13 @@ let isY pair =
     ["L9, E2612 Q12", "In a derivation for `ft`, why may the type of the node value `a` stay a free variable 'a?", ["No operation is applied to it: it is only passed on to f", "Values in trees are always generic in F#", "It is bound by a pattern, and patterns never restrict types", "Because ft is declared with rec"], "The argument for \"most general\": every constraint comes from the code, and nothing else forces 'a or 'b to be anything special (no =, <, +).", {}],
     ["L9, E2612 Q12", "What is the first step of a type derivation on the exam?", ["Give a fresh type variable to the function, each parameter and the result, then collect constraints line by line", "Run the function on an example and read off the types of the values", "Assume all parameters are int and generalise afterwards", "Write the type annotations into the code and compile it"], "Then solve the constraints, and end with: no other constraints exist, so this is the most general type.", {}],
     ["L4, E2612 Q13", "Which arguments make `ft et ee ef` have type int?", ["et = Nd (Lf, 1, Lf), ee = 0, ef = fun l a r -> l + a + r", "et = Nd (1, Lf, Lf), ee = 0, ef = fun l a r -> l + a + r", "et = Lf, ee = Lf, ef = fun l a r -> a", "et = Nd (Lf, 1, Lf), ee = 0, ef = fun a b -> a + b"], "The constructor order is left, value, right; ef takes three arguments; ee and the result of ef are int.", {}],
-    ["L9, E2512 Q10", "What is the principal type of `f`?", ["('a -> bool) -> ('a -> 'a) -> 'a list -> 'a list", "('a -> bool) -> ('a -> 'b) -> 'a list -> 'b list", "('a -> bool) -> ('a -> 'a) -> 'a list -> 'a", "('a -> 'b) -> ('a -> 'b) -> 'a list -> 'b list"], "`b x` and `x` are both consed onto the same list, so b must return the same type as x.", {c: `let rec f a b c =
+    ["L9, E2512 Q12", "What is the principal type of `f`?", ["('a -> bool) -> ('a -> 'a) -> 'a list -> 'a list", "('a -> bool) -> ('a -> 'b) -> 'a list -> 'b list", "('a -> bool) -> ('a -> 'a) -> 'a list -> 'a", "('a -> 'b) -> ('a -> 'b) -> 'a list -> 'b list"], "`b x` and `x` are both consed onto the same list, so b must return the same type as x.", {c: `let rec f a b c =
     match c with
     | [] -> []
     | x :: xs -> if a x then b x :: f a b xs
                  else x :: f a b xs`}],
-    ["L4, E2512 Q10", "Which arguments make `f ea eb ec` have type (int -> int) list?", ["ea = (fun g -> g 0 = 0), eb = id, ec = [ (fun x -> x + 1) ]", "ea = (fun x -> x > 0), eb = (fun x -> x + 1), ec = [ 1; 2 ]", "ea = (fun g -> true), eb = (fun g -> g 1), ec = [ (fun x -> x) ]", "ea = id, eb = id, ec = [ (fun x -> x) ]"], "'a must be int -> int: ec is a list of such functions, ea takes one and gives bool, eb maps one to one.", {c: `// f : ('a -> bool) -> ('a -> 'a) -> 'a list -> 'a list`}],
-    ["L9", "What is the principal type of `f`?", ["'a list -> ('a -> bool) -> 'a list -> 'a list", "'a list -> ('a -> bool) -> 'b list -> 'b list", "'a list -> ('b -> bool) -> 'a list -> 'a list", "'a list -> ('a -> 'a) -> 'a list -> 'a list"], "`x` comes from a, is tested by b and is consed onto c, so all three share the element type.", {c: `let rec f a b c =
+    ["L4, E2512 Q13", "Which arguments make `f ea eb ec` have type (int -> int) list?", ["ea = (fun g -> g 0 = 0), eb = id, ec = [ (fun x -> x + 1) ]", "ea = (fun x -> x > 0), eb = (fun x -> x + 1), ec = [ 1; 2 ]", "ea = (fun g -> true), eb = (fun g -> g 1), ec = [ (fun x -> x) ]", "ea = id, eb = id, ec = [ (fun x -> x) ]"], "'a must be int -> int: ec is a list of such functions, ea takes one and gives bool, eb maps one to one.", {c: `// f : ('a -> bool) -> ('a -> 'a) -> 'a list -> 'a list`}],
+    ["L9, E2605 Q9", "What is the principal type of `f`?", ["'a list -> ('a -> bool) -> 'a list -> 'a list", "'a list -> ('a -> bool) -> 'b list -> 'b list", "'a list -> ('b -> bool) -> 'a list -> 'a list", "'a list -> ('a -> 'a) -> 'a list -> 'a list"], "`x` comes from a, is tested by b and is consed onto c, so all three share the element type.", {c: `let rec f a b c =
     match a with
     | [] -> c
     | x :: xs -> if b x then f xs b (x :: c)
@@ -543,13 +543,13 @@ let isY pair =
     ["L5, E2512 Q3", "Which is the standard way to add `x` to the list stored under key `k` in a map?", ["match Map.tryFind k m with Some l -> Map.add k (x :: l) m | None -> Map.add k [x] m", "Map.add k x m", "(Map.find k m) <- x :: Map.find k m", "Map.map (fun _ l -> x :: l) m"], "Look up, extend, add back. `Map.change` does the same in one call.", {}],
     ["L2, E2512 Q4", "How is lcm computed from gcd without overflow for larger numbers?", ["a / gcd a b * b", "a * b * gcd a b", "gcd a b / (a * b)", "a % b * gcd a b"], "Divide first: the division is exact, and the intermediate result stays small.", {}],
     ["L9, E2512 Q6", "Which declaration adds `+` to the type Fraction?", ["static member (+) (x: Fraction, y: Fraction) = add x y", "let (+) x y = add x y inside the union declaration", "member (+) y = add this y", "override (+) (x, y) = add x y"], "A type augmentation: `type Fraction with static member (+) (x, y) = ...` or write the members indented under the union cases.", {}],
-    ["L9", "What does `[<Sealed>] type Complex` with `static member ...` lines in a signature give?", ["An abstract type whose listed operators and functions are all a user can use", "A type that nobody can create values of", "A type whose constructors are public", "A class that can be inherited from"], "The implementation file then declares the union and the same members.", {}],
+    ["L9, E2605 Q8", "What does `[<Sealed>] type Complex` with `static member ...` lines in a signature give?", ["An abstract type whose listed operators and functions are all a user can use", "A type that nobody can create values of", "A type whose constructors are public", "A class that can be inherited from"], "The implementation file then declares the union and the same members.", {}],
     ["L9, E2512 Q6", "In a module implementation, which order makes `toFrac (1,3) + toFrac (2,5) * toFrac (-1,1)` easy?", ["Type with its members after the helper functions gcd, lcm, add and mul on pairs", "The members first, then the helper functions", "One big match inside toPair", "Separate types for positive and negative fractions"], "F# reads top to bottom: a function must be declared before it is used.", {}],
-    ["L9", "Complex numbers may be stored as Std or Polar. How is `+` implemented?", ["Convert both to standard form with a helper, then add the components", "Add r and phi of the two numbers", "Only allow + when both are Std", "Multiply in polar form and convert back"], "Write `toStd` and `toPolar` helpers once; every member then starts by converting.", {}],
+    ["L9, E2605 Q8", "Complex numbers may be stored as Std or Polar. How is `+` implemented?", ["Convert both to standard form with a helper, then add the components", "Add r and phi of the two numbers", "Only allow + when both are Std", "Multiply in polar form and convert back"], "Write `toStd` and `toPolar` helpers once; every member then starts by converting.", {}],
     ["L7, E2512 Q7", "What is the case for inserting `x` into `Node (l, v, r, h)` when x < v?", ["let l' = insert x l in node (l', v, r), where node computes the height", "node (insert x l, x, r)", "insert x l", "Node (l, v, r, h + 1)"], "A smart constructor `node` that computes `1 + max (height l) (height r)` keeps the height right everywhere.", {}],
     ["L4, E2512 Q8", "Which line builds a search tree from a list with `insertT`?", ["List.fold insertT Leaf xs", "List.map insertT xs", "List.fold insertT xs Leaf", "List.iter (insertT Leaf) xs"], "insertT : Tree -> 'a -> Tree has exactly the shape fold needs: state, then element.", {}],
     ["L7, E2512 Q9", "How is \"stop with an error if the tree becomes unbalanced\" added to insert?", ["Compute the difference of the two new subtree heights in each node and failwith if its absolute value is over 1", "Check only the height of the root afterwards", "Count the nodes on each side of the root", "Catch the StackOverflowException"], "Do the check where the node is rebuilt, so every node on the insertion path is tested.", {}],
-    ["L11, E2512 Q10", "Which is the recipe for a tail-recursive version of a function that builds a list?", ["An accumulator that collects in reverse, and List.rev (or your own tail-recursive reverse) in the base case", "Append each new element with acc @ [x]", "Use two recursive calls", "Replace :: with @"], "`::` and one reverse are linear; `acc @ [x]` is quadratic. If no library is allowed, write `rev` with its own accumulator.", {}],
+    ["L11, E2512 Q14", "Which is the recipe for a tail-recursive version of a function that builds a list?", ["An accumulator that collects in reverse, and List.rev (or your own tail-recursive reverse) in the base case", "Append each new element with acc @ [x]", "Use two recursive calls", "Replace :: with @"], "`::` and one reverse are linear; `acc @ [x]` is quadratic. If no library is allowed, write `rev` with its own accumulator.", {}],
     ["L12, E2512 Q11", "Which expression finds the first Heron value x with |a − x²| < p?", ["Seq.find (fun x -> abs (a - x * x) < p) (heron a a)", "Seq.filter (fun x -> abs (a - x * x) < p) (heron a a)", "List.find (fun x -> a - x * x < p) (Seq.toList (heron a a))", "Seq.takeWhile (fun x -> abs (a - x * x) < p) (heron a a)"], "`find` returns the element; `filter` returns another (infinite) sequence; toList never ends.", {}],
     ["L7, E2605 Q7", "The inorder list of a tree is in hand. How do you test that it is strictly increasing?", ["xs |> List.pairwise |> List.forall (fun (a, b) -> a < b)", "xs = List.rev xs", "List.sum xs > 0", "xs |> List.exists (fun a -> a < List.head xs)"], "`List.sort xs = xs` also works for checking the order, but it allows duplicates.", {}],
     ["L11", "An accumulator alone cannot make this tree function tail recursive. Which technique can?", ["Continuations: pass the rest of the work as a function", "Adding a second accumulator for the right subtree value", "Using `when` guards", "Declaring it with `and`"], "Two recursive calls: the second goes inside the continuation of the first. An explicit list of trees still to visit also works.", {c: `let rec depth t =
