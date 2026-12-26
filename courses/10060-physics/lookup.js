@@ -15,7 +15,6 @@
 //           you can type there (the rest are only results); leave it out when any of them can be left blank.
 //   skip    Calculators that are not one formula (graphs, lists, simulations), so the lookup leaves them out.
 // `npm run check` checks the names, and that every hand-written calculator is in cards or skip.
-const LOOKUPS = {};
 LOOKUPS['10060'] = {
   groups: [
     { title: 'Motion', items: [

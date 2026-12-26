@@ -237,6 +237,8 @@ function checkSolver(at, f) {
   checkGroups(at, f, S);
   if (S.arrays) checkArrays(at, S);
   checkSolverLinks(at, f, S);
+  // The course's own tests of its calculators, if it has any: a list of what went wrong.
+  if (S.tests) try { errors.push(...S.tests().map(e => `${at}: ${e}`)); } catch (e) { errors.push(`${at}: solver tests: ${e.stack}`); }
 }
 
 // The Data arrays calculator: its card is there, its formulas can be read, and its examples give what they expect.

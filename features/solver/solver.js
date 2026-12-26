@@ -26,6 +26,8 @@
 // The ± Uncertainties switch in the bar shows a σ box next to the inputs (class unc-on on the solver), and the
 // results then carry their propagated uncertainty. The formula cards do this themselves (features/solver/formulas.js);
 // the course's own cards are told with SOLVERS[...].uncertainty(on). The choice is remembered.
+// A course without uncertainties sets SOLVERS[...].uncertainty to false, and the switch is left out.
+// Optional: SOLVERS[...].tests() returns a list of errors (texts), run by scripts/check.mjs.
 const SOLVERS = {};
 FEATURES.solver = {
   label: 'Solver',
@@ -274,12 +276,12 @@ FEATURES.solver = {
     function setUnc(on, quiet) {
       solverEl.classList.toggle('unc-on', on);
       uncBtn.setAttribute('aria-pressed', String(on));
-      try { S.uncertainty?.(on); } catch (err) { console.warn('Solver uncertainty:', err); }
+      try { if (S.uncertainty) S.uncertainty(on); } catch (err) { console.warn('Solver uncertainty:', err); }
       runs.forEach(r => r());
       if (!quiet) { saved.unc = on; save(); }
     }
     uncBtn.addEventListener('click', () => setUnc(uncBtn.getAttribute('aria-pressed') !== 'true'));
-    setUnc(!!saved.unc, true);
+    setUnc(!!saved.unc && S.uncertainty !== false, true);
 
     // ---- Formula lookup: from the quantities you have and need to a calculator ----
     function mountLookup() {
@@ -343,13 +345,13 @@ FEATURES.solver = {
         const f = fn && [...codeEl.querySelectorAll(`#cfiles button[data-f="${CSS.escape(file)}"]`)].find(x => x.textContent === fn);
         if (f) f.click();
       }
-      solverEl.hidden = v !== 'solver'; codeEl.hidden = !code; lookupEl.hidden = !look; uncBtn.hidden = v !== 'solver'; el.querySelectorAll('.sv-arr').forEach(b => { b.hidden = code; });
+      solverEl.hidden = v !== 'solver'; codeEl.hidden = !code; lookupEl.hidden = !look; uncBtn.hidden = v !== 'solver' || S.uncertainty === false; el.querySelectorAll('.sv-arr').forEach(b => { b.hidden = code; });
       el.querySelectorAll('.sv-seg button').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.v === v)));
       const hint = el.querySelector('#sv-hint');
       if (hint) hint.textContent = code
         ? 'The course\'s Python files. Search, read and run them, or use Edit a copy to change a function for the question.'
         : look ? 'Pick what the question gives and what it asks for, and get the calculators that connect them.'
-        : 'Fill in what the question gives and leave the unknowns blank: the solver picks the formula. Units can be changed next to each value. Turn on ± Uncertainties to give values as x ± σ.';
+        : 'Fill in what the question gives and leave the unknowns blank: the solver picks the formula. Units can be changed next to each value.' + (S.uncertainty === false ? '' : ' Turn on ± Uncertainties to give values as x ± σ.');
       saved.view = v; save();
       // Keep the address in step without reloading the tab.
       const want = `#${encodeURIComponent(course.id)}/${encodeURIComponent(tab || config.id || 'solver')}${v === 'solver' ? '' : '/' + v}`;

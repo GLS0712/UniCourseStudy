@@ -12,6 +12,7 @@
 //   eq     equations as text, 'a*b = c', with ^ for powers. Angles in degrees use sind/cosd/tand/asind/...
 //          The calculator constants (g, G, R, kB, e, eps0, mu0, ...) can be used by name; so variable names
 //          must not be one of those (use r or Rr for a radius, cs for a specific heat, En for an energy ...).
+//   units  optional unit menus of the course's own, { unit: [[name, factor], ...] } in the format of UNITS below
 //   lim    optional { name: [lowest, highest] } for the solutions to keep (angles in degrees go 0..180,
 //          or −180..180 with ±, unless lim says otherwise)
 //   def    optional starting values, { name: value } (in the variable's SI unit)
@@ -89,16 +90,16 @@ const FormulaCards = (() => {
   const erf = x => { const t = 1 / (1 + 0.3275911 * Math.abs(x)); const y = 1 - (((((1.061405429 * t - 1.453152027) * t) + 1.421413741) * t - 0.284496736) * t + 0.254829592) * t * Math.exp(-x * x); return x >= 0 ? y : -y; };
   const ellipK = k => { let a = 1, b = Math.sqrt(1 - k * k); for (let i = 0; i < 30; i++) [a, b] = [(a + b) / 2, Math.sqrt(a * b)]; return Math.PI / (2 * a); };
 
-  function parseVar(name, spec) {
+  function parseVar(name, spec, own) {
     const [sym, label, unitRaw = ''] = spec.split('|');
     const neg = /(^|\s)±/.test(unitRaw), max = /(^|\s)max$/.test(unitRaw);
     const unit = unitRaw.replace(/(^|\s)max$/, '').replace(/(^|\s)±/g, '').trim();
-    return { name, sym, label, unit, units: UNITS[unit] || null, neg, max };
+    return { name, sym, label, unit, units: own?.[unit] || UNITS[unit] || null, neg, max };
   }
 
   // Compile a card: its variables, and each equation as a function of all variables returning [lhs, rhs].
   function compile(card, scopeFn) {
-    const vars = Object.entries(card.v).map(([n, s]) => ({ ...parseVar(n, s), lim: card.lim?.[n] }));
+    const vars = Object.entries(card.v).map(([n, s]) => ({ ...parseVar(n, s, card.units), lim: card.lim?.[n] }));
     const names = vars.map(v => v.name);
     const clash = names.filter(n => RESERVED.has(n));
     if (clash.length) console.warn(`Formula card ${card.id}: variable names ${clash.join(', ')} clash with constants`);
