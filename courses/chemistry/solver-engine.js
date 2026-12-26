@@ -262,7 +262,7 @@ const CHEM = (() => {
       return o;
     };
     const solve = (left, charge) => {
-      const o = base(left), rest = Object.keys(left).filter(e => !(e in o)).sort((a, b) => (EL[b].en || 0) - (EL[a].en || 0));
+      const o = base(left), rest = Object.keys(left).filter(e => !(e in o)).sort((a, b) => (EL[b].en || 0) - (EL[a].en || 0) || groupNo(b) - groupNo(a));
       while (rest.length > 1 && rest[0] in NEG) { const e = rest.shift(); o[e] = NEG[e]; }
       if (rest.length > 1) return null;
       const s = Object.entries(o).reduce((a, [e, x]) => a + x * left[e], 0);
@@ -281,7 +281,7 @@ const CHEM = (() => {
       if (g === 'CO' && !/\(CO\)|^[A-Z][a-z]?\(CO/.test(text)) continue;
       const times = Math.min(...Object.entries(cx).map(([e, n]) => Math.floor((left[e] || 0) / n)));
       const count = fragmentCount(text, g), k = Math.min(times, count);
-      if (!k || (els.filter(e => !(e in cx)).length === 0 && g !== 'NH4')) continue;
+      if (!k || (els.filter(e => !(e in cx)).length === 0 && !['NH4', 'SCN', 'NCS'].includes(g))) continue;
       for (const [e, n] of Object.entries(cx)) { out.push({ e, n: n * k, ox: ox[e] }); left[e] -= n * k; charge -= ox[e] * n * k; if (!left[e]) delete left[e]; }
     }
     if (Object.keys(left).length) {
@@ -381,7 +381,7 @@ const CHEM = (() => {
     if (charge > el.Z) fail(`${sym} only has ${el.Z} electrons`);
     // Cations lose the outermost shell first (4s before 3d); anions fill up the next free place.
     for (let k = 0; k < charge; k++) { const o = Object.keys(c).filter(o => c[o]).sort((a, b) => b[0] - a[0] || LS.indexOf(b[1]) - LS.indexOf(a[1]))[0]; c[o]--; }
-    for (let k = 0; k < -charge; k++) { const o = ORDER.find(o => (c[o] || 0) < CAP[o[1]] && !(o[1] === 's' && c[o] === undefined && false)); c[o] = (c[o] || 0) + 1; }
+    for (let k = 0; k < -charge; k++) { const o = ORDER.find(o => (c[o] || 0) < CAP[o[1]]); c[o] = (c[o] || 0) + 1; }
     for (const o of Object.keys(c)) if (!c[o]) delete c[o];
     const sorted = Object.keys(c).sort((a, b) => a[0] - b[0] || LS.indexOf(a[1]) - LS.indexOf(b[1]));
     const count = { s: 0, p: 0, d: 0, f: 0 }; let unpaired = 0, total = 0;
@@ -425,10 +425,12 @@ const CHEM = (() => {
       if (f.atoms.H || f.atoms[heavy[0]] === 2) fail(f.atoms.H ? `${f.key} has more than one central atom. Give each one below: its bonded atoms and lone pairs.` : 'Two equal atoms: linear, bond angle 180° does not apply, nonpolar.');
       A = heavy[0]; X[A] = f.atoms[A] - 1;
     } else {
-      const c = heavy.filter(e => f.atoms[e] === 1).sort((a, b) => (EL[a].en ?? 9) - (EL[b].en ?? 9));
+      if (f.text === 'SiO2') fail('SiO₂ is a network solid, not a molecule: every Si has 4 single bonds to O (tetrahedral, sp³).');
+      const c = f.text === 'N2O' ? ['N'] : heavy.filter(e => f.atoms[e] === 1).sort((a, b) => (EL[a].en ?? 9) - (EL[b].en ?? 9));
       if (!c.length) fail(`${f.key} has more than one central atom. Give each one below: its bonded atoms and lone pairs.`);
       A = c[0];
       for (const e of els) if (e !== A) X[e] = f.atoms[e];
+      if (f.text === 'N2O') X.N = 1;
       if (heavy.length > 1 && A === 'C' && nHeavy > 2 && f.atoms.H > 0 && !f.atoms.O && heavy.some(e => ['N'].includes(e))) fail(`${f.key} has more than one central atom. Give each one below.`);
       // In oxoacids the hydrogens sit on oxygens
       if (X.H && X.O >= X.H && A !== 'O') { hOnO = X.H; delete X.H; }
@@ -494,16 +496,17 @@ const CHEM = (() => {
     const L = Object.entries(lig); if (!L.length) fail('No ligands inside the brackets');
     const ox = q - L.reduce((a, [n, k]) => a + LIG[n][0] * k, 0), cn = L.reduce((a, [n, k]) => a + LIG[n][2] * k, 0);
     const field = L.reduce((a, [n, k]) => a + LIG[n][1] * LIG[n][2] * k, 0) / cn;
-    const r = dMetal(M, ox, cn, field, wantSpin);
+    // Co3+ is low spin with every ligand in the course except fluoride
+    const r = dMetal(M, ox, cn, M === 'Co' && ox === 3 && !lig.F ? Math.max(field, 1.3) : field, wantSpin);
     return { ...r, lig: L.map(([n, k]) => ({ n, k, charge: LIG[n][0], dent: LIG[n][2], name: LIG[n][3], field: LIG[n][1] })), q, isomers: isomers(L.map(([n, k]) => [n, k, LIG[n][2]]), r.geometry) };
   }
   function dMetal(M, ox, cn, field, wantSpin = '', geo = '') {
     const g = groupNo(M); if (g < 3 || g > 12) fail(`${M} is not a d-block metal`);
     const d = g - ox; if (d < 0 || d > 10) fail(`${M} can't have oxidation number ${oxText(ox)}`);
     const heavy = period(M) > 4;
-    const geometry = geo || (cn === 6 ? 'octahedral' : cn === 4 ? (d === 8 && (heavy || field > 1.2) ? 'square planar' : 'tetrahedral') : cn === 2 ? 'linear' : `coordination number ${cn}`);
+    const geometry = geo || (cn === 6 ? 'octahedral' : cn === 4 ? (d === 8 && (heavy || field > 1.2) || d === 9 && field >= 1 ? 'square planar' : 'tetrahedral') : cn === 2 ? 'linear' : `coordination number ${cn}`);
     const matters = geometry === 'octahedral' && d >= 4 && d <= 7;
-    const strong = field > 1.2 || heavy || (M === 'Co' && ox === 3 && field >= 0 && !(field === 0 && cn === 6 && false) && field >= .8);
+    const strong = field > 1.2 || heavy;
     const spin = !matters ? '' : wantSpin || (strong ? 'low' : 'high');
     let t2g, eg, unpaired;
     const fill = (k, n) => k <= n ? k : 2 * n - k;
