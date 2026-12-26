@@ -1,0 +1,11 @@
+{
+ "redox1": "redx-basics",
+ "redox2": "redx-basics",
+ "redox3": "redx-cells",
+ "redox4": "redx-cells",
+ "redox5": "redx-gibbs",
+ "redox6": "redx-gibbs",
+ "redox7": "redx-nernst",
+ "redox8": "redx-electrolysis",
+ "redox9": "redx-corrosion"
+}

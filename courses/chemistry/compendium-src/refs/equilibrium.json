@@ -1,0 +1,11 @@
+{
+ "equilibrium1": "equi-constant",
+ "equilibrium2": "equi-constant",
+ "equilibrium3": "equi-q",
+ "equilibrium4": "equi-constant",
+ "equilibrium5": "equi-lechatelier",
+ "equilibrium6": "equi-lechatelier",
+ "equilibrium7": "equi-ksp",
+ "equilibrium8": "equi-ksp",
+ "equilibrium9": "equi-ksp"
+}

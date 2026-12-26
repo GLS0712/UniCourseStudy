@@ -1,0 +1,11 @@
+{
+ "thermo1": "ther-enthalpy",
+ "thermo2": "ther-enthalpy",
+ "thermo3": "ther-hess",
+ "thermo4": "ther-hess",
+ "thermo5": "ther-entropy",
+ "thermo6": "ther-gibbs",
+ "thermo7": "ther-gibbs",
+ "thermo8": "ther-gibbs",
+ "thermo9": "ther-k"
+}
