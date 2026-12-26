@@ -1,52 +1,255 @@
 <h1 id="sort">Searching and sorting</h1>
-<p>Searching in sorted data is very fast, which is one reason to sort. This chapter covers binary search, insertion sort and merge sort.</p>
+<p>Searching in a sorted array is much faster than in an unsorted one, and many other problems become easy after sorting. This chapter covers linear and binary search, insertion sort, merge sort, the divide and conquer paradigm, and problems that are solved by "sort first".</p>
+<table><tr><th>Algorithm</th><th>Time, worst case</th><th>Best case</th><th>Extra space</th><th>Requires</th></tr>
+<tr><td>Linear search</td><td>\(\Theta(n)\)</td><td>\(\Theta(1)\)</td><td>\(\Theta(1)\)</td><td>nothing</td></tr>
+<tr><td>Binary search</td><td>\(\Theta(\log n)\)</td><td>\(\Theta(1)\)</td><td>\(\Theta(1)\) as a loop</td><td>sorted array</td></tr>
+<tr><td>Insertion sort</td><td>\(\Theta(n^2)\)</td><td>\(\Theta(n)\)</td><td>\(\Theta(1)\)</td><td></td></tr>
+<tr><td>Merge two sorted arrays</td><td>\(\Theta(|A_1|+|A_2|)\)</td><td></td><td>\(\Theta(|A_1|+|A_2|)\)</td><td>both sorted</td></tr>
+<tr><td>Merge sort</td><td>\(\Theta(n\log n)\)</td><td>\(\Theta(n\log n)\)</td><td>\(\Theta(n)\)</td><td></td></tr>
+<tr><td>Rank k (selection)</td><td>\(\Theta(n)\)</td><td></td><td></td><td>linear-time median</td></tr></table>
 
 <h2 id="sort-linear">Linear search</h2>
-<p>Compare the key with one element after the other: \(\Theta(n)\) in the worst case. It works on any array or list.</p>
+<p><strong>The searching problem.</strong> Given a sorted array \(A\) and a number \(x\), determine if \(x\) appears in the array. <strong>Linear search</strong> checks each entry against \(x\). It takes \(\Theta(n)\) time in the worst case (\(x\) is last or missing) and does not need the array to be sorted.</p>
 
 <h2 id="sort-binary">Binary search</h2>
-<p>In a <strong>sorted</strong> array, compare with the middle element and keep only the half that can contain the key.</p>
-<pre>lo = 0; hi = n - 1
-while lo &lt;= hi:
-    m = (lo + hi) // 2
-    if A[m] == key: return m
-    if A[m] &lt; key:  lo = m + 1
-    else:           hi = m - 1
-return not found</pre>
-<div class="formula">\[ \text{rounds}\le\lfloor\log_2 n\rfloor+1=\Theta(\log n) \]</div>
-<div class="example"><p class="h">Example: search for 23</p>
-<p>\(A=[2,5,8,12,16,23,38,56,72,91]\). lo=0, hi=9: \(A[4]=16&lt;23\), so lo=5. Then \(A[7]=56&gt;23\), so hi=6. Then \(A[5]=23\).</p>
-<p class="answer">Found at index 5 after three comparisons with middle elements.</p></div>
+<p><strong>Idea.</strong> Compare \(x\) with the middle entry. Since the array is sorted, one comparison rules out half of the entries.</p>
+<pre>BINARYSEARCH(A, i, j, x)               // first call: BINARYSEARCH(A, 0, n-1, x)
+  if j &lt; i return false
+  m = ⌊(i+j)/2⌋
+  if A[m] = x return true
+  elseif A[m] &lt; x return BINARYSEARCH(A, m+1, j, x)
+  else return BINARYSEARCH(A, i, m-1, x)     // A[m] &gt; x</pre>
+<figure><!--fig { t:'array', cell:29, rows:[
+{ name:'i=0, j=14', v:[1,4,7,12,16,18,25,28,31,33,36,42,45,47,50], on:[7], marks:{7:'28 < 36'} },
+{ name:'i=8, j=14', v:[1,4,7,12,16,18,25,28,31,33,36,42,45,47,50], on:[11], off:[0,1,2,3,4,5,6,7], marks:{11:'42: too big'} },
+{ name:'i=8, j=10', v:[1,4,7,12,16,18,25,28,31,33,36,42,45,47,50], on:[9], off:[0,1,2,3,4,5,6,7,11,12,13,14], marks:{9:'33 < 36'} },
+{ name:'i=10, j=10', v:[1,4,7,12,16,18,25,28,31,33,36,42,45,47,50], ok:[10], off:[0,1,2,3,4,5,6,7,8,9,11,12,13,14], marks:{10:'found'} }] } --><figcaption>Search for x = 36. The dark entry is A[m]; pale entries are ruled out.</figcaption></figure>
+<div class="example"><p class="h">Unsuccessful search: x = 20 in the same array</p>
+<table><tr><th>i</th><th>j</th><th>m</th><th>A[m]</th><th>Next</th></tr>
+<tr><td>0</td><td>14</td><td>7</td><td>28</td><td>28 &gt; 20: left, j = 6</td></tr>
+<tr><td>0</td><td>6</td><td>3</td><td>12</td><td>12 &lt; 20: right, i = 4</td></tr>
+<tr><td>4</td><td>6</td><td>5</td><td>18</td><td>18 &lt; 20: right, i = 6</td></tr>
+<tr><td>6</td><td>6</td><td>6</td><td>25</td><td>25 &gt; 20: left, j = 5</td></tr>
+<tr><td>6</td><td>5</td><td></td><td></td><td>j &lt; i: return false</td></tr></table>
+<p class="answer">The entries looked at are 28, 12, 18, 25. At the end, \(A[j]=18&lt;20&lt;A[i]=25\): i is the place where 20 would be inserted.</p></div>
+<p><strong>Why it is correct.</strong> Invariant: if \(x\) is in \(A\), it is in \(A[i..j]\). If \(A[m]&lt;x\), everything in \(A[i..m]\) is also smaller than \(x\), because the array is sorted, so it can be dropped. When the interval is empty, \(x\) is not in the array.</p>
+<p><strong>Running time,</strong> by unrolling the recurrence \(T(n)=T(n/2)+c\), \(T(1)=d\):</p>
+<div class="formula">\[ T(n)=T\!\left(\tfrac n2\right)+c=T\!\left(\tfrac n4\right)+2c=\cdots=T\!\left(\tfrac n{2^k}\right)+kc=\cdots=T(1)+c\log_2 n=O(\log n) \]
+<p>At most \(\lfloor\log_2 n\rfloor+1\) entries are compared with \(x\): 4 for n = 15, 5 for n = 16, 10 for n = 1000, 20 for n = 1 000 000.</p></div>
+<div class="tip"><p><strong>By hand, and to rule out options.</strong> Write a line per call with \(i,j,m,A[m]\). The first entry looked at is always \(A[\lfloor(n-1)/2\rfloor]\). For a given list of compared entries: every entry must lie between the closest smaller and the closest larger entry seen before it. A sequence like 28, 12, 31 is impossible.</p></div>
+<div class="note"><p><strong>Traps.</strong> The array must be sorted. Continue with \(m+1\) or \(m-1\); with \(m\) the search may never stop. Binary search needs access to \(A[m]\) in constant time, so it does not give \(O(\log n)\) on a linked list.</p></div>
 
 <h2 id="sort-insertion">Insertion sort</h2>
-<p>Keep \(A[0..i-1]\) sorted and move \(A[i]\) left to its place.</p>
-<pre>for i = 1 to n-1:
+<p><strong>The sorting problem.</strong> Given \(A[0..n-1]\), return the same values in sorted order. <strong>Insertion sort</strong> works left to right in rounds. Before round \(i\), \(A[0..i-1]\) is sorted. Round \(i\) moves \(A[i]\) to the left until it is in place, so that \(A[0..i]\) is sorted.</p>
+<pre>INSERTIONSORT(A, n)
+  for i = 1 to n-1
     j = i
-    while j &gt; 0 and A[j-1] &gt; A[j]:
-        swap A[j-1], A[j]
-        j = j - 1</pre>
-<p>An <strong>inversion</strong> is a pair in the wrong order. Each swap removes exactly one, so the running time is \(\Theta(n+\text{inversions})\): \(\Theta(n)\) on sorted input and \(\Theta(n^2)\) on reverse-sorted input, with \(n(n-1)/2\) swaps.</p>
-<div class="example"><p class="h">Example: [5, 2, 4, 6, 1, 3]</p>
-<table><tr><th>Inserted</th><th>Array afterwards</th></tr>
-<tr><td>2</td><td>2 5 4 6 1 3</td></tr>
-<tr><td>4</td><td>2 4 5 6 1 3</td></tr>
-<tr><td>6</td><td>2 4 5 6 1 3</td></tr>
-<tr><td>1</td><td>1 2 4 5 6 3</td></tr>
-<tr><td>3</td><td>1 2 3 4 5 6</td></tr></table>
-<p class="answer">9 swaps in total, the number of inversions.</p></div>
+    while j &gt; 0 and A[j-1] &gt; A[j]
+      swap A[j] and A[j-1]
+      j = j - 1</pre>
+<figure><!--fig { t:'array', gap:7, rows:[
+{ name:'start', v:[33,4,25,5,20,45], off:[1,2,3,4,5] },
+{ name:'i=1, insert 4', v:[4,33,25,5,20,45], on:[0], off:[2,3,4,5] },
+{ name:'i=2, insert 25', v:[4,25,33,5,20,45], on:[1], off:[3,4,5] },
+{ name:'i=3, insert 5', v:[4,5,25,33,20,45], on:[1], off:[4,5] },
+{ name:'i=4, insert 20', v:[4,5,20,25,33,45], on:[2], off:[5] },
+{ name:'i=5, insert 45', v:[4,5,20,25,33,45], on:[5] }] } --><figcaption>Array after each round. Dark = the inserted entry, pale = not looked at yet. Swaps: 1 + 1 + 2 + 2 + 0 = 6.</figcaption></figure>
+<p><strong>Running time.</strong> Inserting \(A[i]\) takes at most \(c\cdot i\) time:</p>
+<div class="formula">\[ T(n)=\sum_{i=1}^{n-1}ci=c\sum_{i=1}^{n-1}i=\frac{cn(n-1)}2=O(n^2) \]</div>
+<p>An <strong>inversion</strong> is a pair of positions \(i&lt;j\) with \(A[i]&gt;A[j]\). A swap of two neighbours removes exactly one inversion, so <strong>number of swaps = number of inversions</strong>, and the time is \(\Theta(n+\text{inversions})\).</p>
+<table><tr><th>Input</th><th>Swaps</th><th>Time</th></tr>
+<tr><td>sorted (best case)</td><td>0</td><td>\(\Theta(n)\): one comparison per round</td></tr>
+<tr><td>reverse sorted (worst case)</td><td>\(n(n-1)/2\), for n = 5: 10</td><td>\(\Theta(n^2)\)</td></tr>
+<tr><td>every entry at most k places from its sorted place, k constant</td><td>at most a constant number per entry</td><td>\(\Theta(n)\)</td></tr></table>
+<div class="tip"><p><strong>Recognise it in a multiple-choice question.</strong> After round \(i\): (1) the first \(i+1\) entries are the <em>original</em> first \(i+1\) entries in sorted order, and (2) the rest is untouched. Check (2) first, it is the fastest. To count swaps without running it: for each entry, count the larger entries to its left, and add up.</p></div>
 
 <h2 id="sort-merge">Merge sort</h2>
-<p>Divide and conquer: split into halves, sort each recursively, and <strong>merge</strong> by repeatedly taking the smaller of the two front elements. Merging \(a\) and \(b\) elements takes \(\Theta(a+b)\).</p>
-<div class="formula">\[ T(n)=2T(n/2)+\Theta(n)=\Theta(n\log n) \]</div>
-<p>The recursion tree has \(\Theta(\log n)\) levels, and all merges on one level cost \(\Theta(n)\) together.</p>
-<div class="example"><p class="h">Example: [38, 27, 43, 3, 9, 82, 10, 1]</p>
-<p>Pairs: [27,38] [3,43] [9,82] [1,10]. Fours: [3,27,38,43] [1,9,10,82].</p>
-<p class="answer">Result: [1, 3, 9, 10, 27, 38, 43, 82].</p></div>
+<h3 id="sort-merging">Merging two sorted arrays</h3>
+<p>Scan both arrays from the left. In each step, copy the smaller of the two front entries to the new array and move forward in that array. When one array is used up, copy the rest of the other.</p>
+<figure><!--fig { t:'stack', gap:8, items:[
+{ t:'row', gap:30, items:[ { t:'array', idx:false, rows:[{ v:[1,12,16,31,36,42,47,50], on:[3], off:[0,1,2], marks:{3:'front'} }] }, { t:'array', idx:false, rows:[{ v:[4,7,18,25,28,33,45,51], on:[2], off:[0,1], marks:{2:'front'} }] } ] },
+{ t:'array', idx:false, rows:[{ name:'new array', v:[1,4,7,12,16,'','','','','','','','','','',''], ok:[0,1,2,3,4] }] }] } --><figcaption>After 5 steps. Next: compare 31 and 18, copy 18, and move forward in the right array.</figcaption></figure>
+<p><strong>Time:</strong> every step takes \(O(1)\) time and moves forward in one array, so \(O(|A_1|+|A_2|)\). There are at most \(|A_1|+|A_2|-1\) comparisons.</p>
+<pre>MERGE(A, i, m, j)                      // A[i..m] and A[m+1..j] are sorted
+  a = i;  b = m+1;  B = new array of length j-i+1
+  for k = 0 to j-i
+    if b &gt; j or (a ≤ m and A[a] ≤ A[b])
+      B[k] = A[a];  a = a + 1
+    else
+      B[k] = A[b];  b = b + 1
+  copy B to A[i..j]</pre>
+<h3 id="sort-mergesort">The algorithm</h3>
+<div class="cols"><div><pre>MERGESORT(A, i, j)
+  if i &lt; j
+    m = ⌊(i+j)/2⌋
+    MERGESORT(A, i, m)
+    MERGESORT(A, m+1, j)
+    MERGE(A, i, m, j)</pre></div><div><p>If the array has at most one entry, it is sorted. Otherwise split into halves, sort each half recursively, and merge. With an odd number of entries the <em>left</em> half gets the extra one, because \(m\) is rounded down.</p></div></div>
+<figure><!--fig { t:'stack', gap:9, items:[
+{ t:'row', gap:9, items:[16,31,1,36,47,50,42,12,7,4,51,28,45,25,18,33].map(function(x){return ({ t:'array', cell:25, idx:false, rows:[{ v:[x] }] })}) },
+{ t:'row', gap:16, items:[[16,31],[1,36],[47,50],[12,42],[4,7],[28,51],[25,45],[18,33]].map(function(v){return ({ t:'array', cell:25, idx:false, rows:[{ v }] })}) },
+{ t:'row', gap:26, items:[[1,16,31,36],[12,42,47,50],[4,7,28,51],[18,25,33,45]].map(function(v){return ({ t:'array', cell:25, idx:false, rows:[{ v }] })}) },
+{ t:'row', gap:40, items:[[1,12,16,31,36,42,47,50],[4,7,18,25,28,33,45,51]].map(function(v){return ({ t:'array', cell:25, idx:false, rows:[{ v }] })}) },
+{ t:'array', cell:25, idx:false, rows:[{ v:[1,4,7,12,16,18,25,28,31,33,36,42,45,47,50,51], ok:[0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15] }] }] } --><figcaption>Merge sort on 16 numbers, read downwards: single entries, then sorted pairs, fours, eights, and the result.</figcaption></figure>
+<h3 id="sort-mergetime">Running time from the recursion tree</h3>
+<div class="formula">\[ T(n)=\begin{cases}2T(n/2)+cn & n&gt;1\\ d & n=1\end{cases}\qquad\Longrightarrow\qquad T(n)=cn\log_2 n+dn=\Theta(n\log n) \]</div>
+<figure><svg xmlns="http://www.w3.org/2000/svg" width="585" height="252" viewBox="-2 -20 585 252" font-family="Inter, sans-serif"><line x1="367.5" y1="117" x2="393.75" y2="145" stroke="#5b6673"/><line x1="367.5" y1="117" x2="341.25" y2="145" stroke="#5b6673"/><line x1="262.5" y1="117" x2="288.75" y2="145" stroke="#5b6673"/><line x1="262.5" y1="117" x2="236.25" y2="145" stroke="#5b6673"/><line x1="157.5" y1="117" x2="183.75" y2="145" stroke="#5b6673"/><line x1="157.5" y1="117" x2="131.25" y2="145" stroke="#5b6673"/><line x1="52.5" y1="117" x2="78.75" y2="145" stroke="#5b6673"/><line x1="52.5" y1="117" x2="26.25" y2="145" stroke="#5b6673"/><line x1="315" y1="71" x2="367.5" y2="99" stroke="#5b6673"/><line x1="315" y1="71" x2="262.5" y2="99" stroke="#5b6673"/><line x1="105" y1="71" x2="157.5" y2="99" stroke="#5b6673"/><line x1="105" y1="71" x2="52.5" y2="99" stroke="#5b6673"/><line x1="210" y1="25" x2="315" y2="53" stroke="#5b6673"/><line x1="210" y1="25" x2="105" y2="53" stroke="#5b6673"/><text x="210" y="20" text-anchor="middle" font-size="12" fill="#1d1d1f" >cn</text><text x="105" y="66" text-anchor="middle" font-size="12" fill="#1d1d1f" >cn/2</text><text x="315" y="66" text-anchor="middle" font-size="12" fill="#1d1d1f" >cn/2</text><text x="52.5" y="112" text-anchor="middle" font-size="12" fill="#1d1d1f" >cn/4</text><text x="157.5" y="112" text-anchor="middle" font-size="12" fill="#1d1d1f" >cn/4</text><text x="262.5" y="112" text-anchor="middle" font-size="12" fill="#1d1d1f" >cn/4</text><text x="367.5" y="112" text-anchor="middle" font-size="12" fill="#1d1d1f" >cn/4</text><text x="26.25" y="158" text-anchor="middle" font-size="12" fill="#1d1d1f" >cn/8</text><text x="78.75" y="158" text-anchor="middle" font-size="12" fill="#1d1d1f" >cn/8</text><text x="131.25" y="158" text-anchor="middle" font-size="12" fill="#1d1d1f" >cn/8</text><text x="183.75" y="158" text-anchor="middle" font-size="12" fill="#1d1d1f" >cn/8</text><text x="236.25" y="158" text-anchor="middle" font-size="12" fill="#1d1d1f" >cn/8</text><text x="288.75" y="158" text-anchor="middle" font-size="12" fill="#1d1d1f" >cn/8</text><text x="341.25" y="158" text-anchor="middle" font-size="12" fill="#1d1d1f" >cn/8</text><text x="393.75" y="158" text-anchor="middle" font-size="12" fill="#1d1d1f" >cn/8</text><line x1="26.25" y1="163" x2="18.25" y2="176" stroke="#5b6673"/><line x1="26.25" y1="163" x2="34.25" y2="176" stroke="#5b6673"/><line x1="78.75" y1="163" x2="70.75" y2="176" stroke="#5b6673"/><line x1="78.75" y1="163" x2="86.75" y2="176" stroke="#5b6673"/><line x1="131.25" y1="163" x2="123.25" y2="176" stroke="#5b6673"/><line x1="131.25" y1="163" x2="139.25" y2="176" stroke="#5b6673"/><line x1="183.75" y1="163" x2="175.75" y2="176" stroke="#5b6673"/><line x1="183.75" y1="163" x2="191.75" y2="176" stroke="#5b6673"/><line x1="236.25" y1="163" x2="228.25" y2="176" stroke="#5b6673"/><line x1="236.25" y1="163" x2="244.25" y2="176" stroke="#5b6673"/><line x1="288.75" y1="163" x2="280.75" y2="176" stroke="#5b6673"/><line x1="288.75" y1="163" x2="296.75" y2="176" stroke="#5b6673"/><line x1="341.25" y1="163" x2="333.25" y2="176" stroke="#5b6673"/><line x1="341.25" y1="163" x2="349.25" y2="176" stroke="#5b6673"/><line x1="393.75" y1="163" x2="385.75" y2="176" stroke="#5b6673"/><line x1="393.75" y1="163" x2="401.75" y2="176" stroke="#5b6673"/><text x="210" y="194" text-anchor="middle" font-size="12" fill="#1d1d1f" >. . .</text><text x="13.125" y="222" text-anchor="middle" font-size="12" fill="#1d1d1f" >d</text><text x="39.375" y="222" text-anchor="middle" font-size="12" fill="#1d1d1f" >d</text><text x="65.625" y="222" text-anchor="middle" font-size="12" fill="#1d1d1f" >d</text><text x="91.875" y="222" text-anchor="middle" font-size="12" fill="#1d1d1f" >d</text><text x="118.125" y="222" text-anchor="middle" font-size="12" fill="#1d1d1f" >d</text><text x="144.375" y="222" text-anchor="middle" font-size="12" fill="#1d1d1f" >d</text><text x="170.625" y="222" text-anchor="middle" font-size="12" fill="#1d1d1f" >d</text><text x="196.875" y="222" text-anchor="middle" font-size="12" fill="#1d1d1f" >d</text><text x="223.125" y="222" text-anchor="middle" font-size="12" fill="#1d1d1f" >d</text><text x="249.375" y="222" text-anchor="middle" font-size="12" fill="#1d1d1f" >d</text><text x="275.625" y="222" text-anchor="middle" font-size="12" fill="#1d1d1f" >d</text><text x="301.875" y="222" text-anchor="middle" font-size="12" fill="#1d1d1f" >d</text><text x="328.125" y="222" text-anchor="middle" font-size="12" fill="#1d1d1f" >d</text><text x="354.375" y="222" text-anchor="middle" font-size="12" fill="#1d1d1f" >d</text><text x="380.625" y="222" text-anchor="middle" font-size="12" fill="#1d1d1f" >d</text><text x="406.875" y="222" text-anchor="middle" font-size="12" fill="#1d1d1f" >d</text><text x="470" y="-6" text-anchor="middle" font-size="12" fill="#1d1d1f" font-weight="600">level sum</text><text x="470" y="20" text-anchor="middle" font-size="12" fill="#1d1d1f" >cn</text><text x="470" y="66" text-anchor="middle" font-size="12" fill="#1d1d1f" >cn</text><text x="470" y="112" text-anchor="middle" font-size="12" fill="#1d1d1f" >cn</text><text x="470" y="158" text-anchor="middle" font-size="12" fill="#1d1d1f" >cn</text><text x="470" y="194" text-anchor="middle" font-size="12" fill="#1d1d1f" >cn</text><text x="470" y="222" text-anchor="middle" font-size="12" fill="#1d1d1f" >dn</text><path d="M508 8h7V200h-7" fill="none" stroke="#5b6673"/><text x="550" y="108" text-anchor="middle" font-size="12" fill="#1d1d1f" >log₂ n</text><text x="550" y="123" text-anchor="middle" font-size="12" fill="#1d1d1f" >levels</text></svg><figcaption>Recursion tree of merge sort. The number in a node is the time for that call without its recursive calls. Sum: cn log₂ n + dn.</figcaption></figure>
+<p>The node of a call holds the time for its own merge. At depth \(k\) there are \(2^k\) calls with \(cn/2^k\) each, so every level costs \(cn\). There are \(\log_2 n\) levels with merging, and \(n\) leaves of cost \(d\). The splitting and the merging happen for every input, so best and worst case are both \(\Theta(n\log n)\).</p>
+<p><strong>Space:</strong> \(\Theta(n)\) for the array used in the merging, plus \(\Theta(\log n)\) for the waiting calls.</p>
+<div class="tip"><p><strong>Merge sort by hand.</strong> Draw the splitting downwards with \(m=\lfloor(i+j)/2\rfloor\), then write the merged arrays upwards. The actual order of work is depth first: the left half is completely sorted before the right half is touched. For \([5,2,8,1,9,3,7]\) the split is \([5,2,8,1]\) and \([9,3,7]\), then \([5,2],[8,1],[9,3],[7]\). Pairs: \([2,5],[1,8],[3,9],[7]\). Then \([1,2,5,8],[3,7,9]\), and \([1,2,3,5,7,8,9]\).</p></div>
 
-<h2 id="sort-compare">Comparing the sorts</h2>
-<table><tr><th>Algorithm</th><th>Best</th><th>Worst</th><th>Extra space</th><th>Stable</th></tr>
-<tr><td>Insertion sort</td><td>\(\Theta(n)\)</td><td>\(\Theta(n^2)\)</td><td>\(\Theta(1)\)</td><td>yes</td></tr>
-<tr><td>Merge sort</td><td>\(\Theta(n\log n)\)</td><td>\(\Theta(n\log n)\)</td><td>\(\Theta(n)\)</td><td>yes</td></tr>
-<tr><td>Heapsort</td><td>\(\Theta(n\log n)\)*</td><td>\(\Theta(n\log n)\)</td><td>\(\Theta(1)\)</td><td>no</td></tr></table>
-<p>* for distinct keys. A sort is <strong>stable</strong> if elements with equal keys keep their original order.</p>
-<div class="tip"><p>Insertion sort is a good choice for small or nearly sorted inputs.</p></div>
+<h2 id="sort-divide">Divide and conquer</h2>
+<p>A way to design algorithms, in three parts:</p>
+<table><tr><th></th><th>In general</th><th>Merge sort</th><th>Binary search</th><th>Maximal subarray</th></tr>
+<tr><th>Divide</th><td>split the problem into subproblems</td><td>split the array into halves</td><td>compare with the middle</td><td>split into halves</td></tr>
+<tr><th>Conquer</th><td>solve the subproblems recursively</td><td>sort each half</td><td>search in one half</td><td>best subarray in each half</td></tr>
+<tr><th>Combine</th><td>combine the solutions</td><td>merge the halves</td><td>nothing to do</td><td>also try subarrays across the middle</td></tr>
+<tr><th>Time</th><td>a recurrence</td><td>\(2T(\frac n2)+\Theta(n)\)</td><td>\(T(\frac n2)+\Theta(1)\)</td><td>\(2T(\frac n2)+\Theta(n)\)</td></tr></table>
+<p><strong>Proof pattern:</strong> induction on the size. Show that the smallest case is right; assume that the recursive calls are right, since their inputs are smaller; show that the combine step is right. <strong>Time:</strong> number of subproblems · T(size of one) + time to divide and combine, solved as in <a data-see="an-recurrences"></a>. The maximal subarray is in <a data-see="an-subarray"></a>.</p>
+
+<h2 id="sort-compare">Comparing the sorting algorithms</h2>
+<table><tr><th>Algorithm</th><th>Best</th><th>Worst</th><th>Extra space</th><th>Stable</th><th>Good for</th></tr>
+<tr><td>Insertion sort</td><td>\(\Theta(n)\)</td><td>\(\Theta(n^2)\)</td><td>\(\Theta(1)\)</td><td>yes</td><td>small or nearly sorted input</td></tr>
+<tr><td>Merge sort</td><td>\(\Theta(n\log n)\)</td><td>\(\Theta(n\log n)\)</td><td>\(\Theta(n)\)</td><td>yes</td><td>a safe choice for large input</td></tr>
+<tr><td>Heapsort, <a data-see="hp-heapsort"></a></td><td>\(\Theta(n\log n)\)*</td><td>\(\Theta(n\log n)\)</td><td>\(\Theta(1)\)</td><td>no</td><td>large input, little memory</td></tr></table>
+<p>* for different keys. A sort is <strong>stable</strong> if entries with equal keys keep their original order. Insertion sort is stable because it stops at equal entries (the test is strict, &gt;). Merge sort is stable because MERGE takes the left entry when two are equal (≤).</p>
+<div class="example"><p class="h">Which algorithm?</p>
+<p>(a) One million numbers, and only the last 3 are out of place. (b) One million numbers in random order. (c) As (b), but there is no room for a second array.</p>
+<p class="answer">(a) Insertion sort: at most 3 long insertions, \(\Theta(n)\). (b) Merge sort. (c) Heapsort.</p></div>
+
+<h2 id="sort-applications">Problems that become easy after sorting</h2>
+<p>If a problem on an array can be solved by testing all pairs in \(\Theta(n^2)\) time, ask: would it be easy if the array were sorted? Sorting costs \(\Theta(n\log n)\), so the total is \(\Theta(n\log n)\) if the rest is no slower.</p>
+<table><tr><th>Problem on A[0..n-1]</th><th>Simple</th><th>With sorting</th><th>What to do after sorting</th></tr>
+<tr><td>Duplicate</td><td>\(\Theta(n^2)\)</td><td>\(\Theta(n\log n)\)</td><td>compare neighbours</td></tr>
+<tr><td>Closest pair</td><td>\(\Theta(n^2)\)</td><td>\(\Theta(n\log n)\)</td><td>smallest difference of neighbours</td></tr>
+<tr><td>2-sum</td><td>\(\Theta(n^2)\)</td><td>\(\Theta(n\log n)\)</td><td>binary search for \(-A[i]\)</td></tr>
+<tr><td>3-sum</td><td>\(\Theta(n^3)\)</td><td>\(\Theta(n^2\log n)\), or \(\Theta(n^2)\)</td><td>binary search per pair, or two pointers per entry</td></tr>
+<tr><td>Median, rank k</td><td></td><td>\(\Theta(n\log n)\)</td><td>read off the index</td></tr>
+<tr><td>As many stones as possible</td><td></td><td>\(\Theta(n\log n)\)</td><td>take the lightest first</td></tr></table>
+
+<div class="example long"><p class="h" style="break-after:avoid">Exercise 2: Duplicates and closest pair</p><p class="src" style="break-after:avoid">Weekplan: Searching and sorting, exercise 2</p>
+<p><strong>Is \(A[i]=A[j]\) for some \(i\ne j\)?</strong> In \(\Theta(n^2)\): two nested loops over all pairs \(i&lt;j\). In \(\Theta(n\log n)\): sort with merge sort, then scan and test if \(A[i]=A[i+1]\). Equal entries stand next to each other in a sorted array, so no duplicate is missed.</p>
+<p><strong>Closest pair, \(|A[i]-A[j]|\) minimal:</strong> sort, then return the neighbours with the smallest difference \(A[i+1]-A[i]\). If \(x\le y\le z\) stand in this order, then \(z-x\ge y-x\), so a closest pair can always be found among neighbours.</p>
+<figure><!--fig { t:'row', arrow:true, gap:44, items:[ { t:'array', idx:false, rows:[{ v:[14,3,27,9,20,12] }] }, { t:'array', idx:false, rows:[{ v:[3,9,12,14,20,27], ok:[2,3] }] } ], text:['A','sorted: differences 6, 3, 2, 6, 7'] } --></figure>
+<p class="answer">Both: merge sort Θ(n log n) + scan Θ(n) = Θ(n log n).</p></div>
+
+<div class="example long"><p class="h" style="break-after:avoid">Exercise 5: 2-sum and 3-sum</p><p class="src" style="break-after:avoid">Weekplan: Searching and sorting, exercise 5</p>
+<p><strong>2-sum:</strong> are there entries \(i\ne j\) with \(A[i]+A[j]=0\)? <strong>3-sum:</strong> three entries with \(A[i]+A[j]+A[k]=0\)?</p>
+<table style="break-inside:auto"><thead><tr><th>Problem</th><th>Algorithm</th><th>Time</th></tr></thead>
+<tr><td>2-sum</td><td>test all pairs \(i&lt;j\)</td><td>\(\Theta(n^2)\)</td></tr>
+<tr><td>2-sum</td><td>Sort. For every \(i\): binary search for \(-A[i]\) in \(A[i+1..n-1]\).</td><td>\(n\log n+n\cdot\log n=\Theta(n\log n)\)</td></tr>
+<tr><td>3-sum</td><td>test all triples \(i&lt;j&lt;k\)</td><td>\(\Theta(n^3)\)</td></tr>
+<tr><td>3-sum</td><td>Sort. For every pair \(i&lt;j\): binary search for \(-(A[i]+A[j])\) in \(A[j+1..n-1]\).</td><td>\(\Theta(n^2\log n)\)</td></tr>
+<tr><td>3-sum</td><td>Sort. For every \(i\): scan with two pointers.</td><td>\(\Theta(n^2)\)</td></tr></table>
+<p>Searching only to the right of \(i\) (or \(j\)) makes sure that no entry is used twice, for example a single 0. No pair is lost, since one of its two entries comes first.</p>
+<div class="cols"><div><pre>3SUM(A, n)
+  sort A
+  for i = 0 to n-3
+    l = i+1;  r = n-1
+    while l &lt; r
+      s = A[i] + A[l] + A[r]
+      if s = 0 return true
+      if s &lt; 0 then l = l+1
+      else r = r-1
+  return false</pre></div><div>
+<figure><!--fig { t:'array', rows:[
+{ v:[-7,-3,1,2,5,9], on:[0], ok:[1,5], marks:{0:'i',1:'l',5:'r'} },
+{ v:[-7,-3,1,2,5,9], on:[0], ok:[2,5], off:[1], marks:{0:'i',2:'l',5:'r'} },
+{ v:[-7,-3,1,2,5,9], on:[0], ok:[2,4], off:[1,5], marks:{0:'i',2:'l',4:'r'} },
+{ v:[-7,-3,1,2,5,9], on:[0], ok:[3,4], off:[1,2,5], marks:{0:'i',3:'l',4:'r'} }] } --><figcaption>Sums: -1 (l moves), 3 (r moves), -1 (l moves), 0: found.</figcaption></figure></div></div>
+<p><strong>Why two pointers are correct:</strong> if \(s&lt;0\), then \(A[l]\) together with the largest remaining entry \(A[r]\) is too small, so \(A[l]\) is in no solution with this \(i\) and can be dropped. If \(s&gt;0\), then \(A[r]\) can be dropped in the same way. Each step drops one entry, so a scan is \(\Theta(n)\), and there are \(n\) scans.</p>
+<p class="answer">The same scan without \(A[i]\) solves 2-sum in Θ(n) on an array that is already sorted.</p></div>
+
+<h2 id="sort-selection">Rank, partition and quicksort</h2>
+<p>Let \(A[0..n-1]\) hold different integers. The integer of <strong>rank</strong> \(k\) is the \(k\)th smallest. The <strong>median</strong> is the integer with rank \(\lfloor(n-1)/2\rfloor\).</p>
+<div class="note"><p>The median is the middle one only if ranks are counted from 0: rank 0 is the smallest and rank \(k\) is entry \(k\) of the sorted array. That is used here. If a question counts from 1, use entry \(k-1\).</p></div>
+<p><strong>Partition:</strong> split \(A\) into \(A_{low}\), all integers ≤ the median, and \(A_{high}\), all integers &gt; the median. Then \(|A_{low}|=\lceil n/2\rceil\) and \(|A_{high}|=\lfloor n/2\rfloor\). Assume that a linear-time algorithm for the median is given.</p>
+<div class="example long"><p class="h" style="break-after:avoid">Exercise 6: Selection, partition and quicksort</p><p class="src" style="break-after:avoid">Weekplan: Searching and sorting, exercise 6</p>
+<p><strong>6.1 Rank k in \(O(n\log n)\):</strong> sort with merge sort and return entry \(k\).</p>
+<p><strong>6.2 Partition in \(O(n)\):</strong> find the median \(M\) in \(O(n)\). Scan \(A\) and append each entry to \(A_{low}\) if it is ≤ \(M\), otherwise to \(A_{high}\).</p>
+<p><strong>6.3 Sort by recursive partition (quicksort):</strong></p>
+<div class="cols"><div><pre>QUICKSORT(A)
+  if |A| ≤ 1 return A
+  partition A into Alow, Ahigh
+  return QUICKSORT(Alow)
+         followed by QUICKSORT(Ahigh)</pre></div>
+<div><pre>SELECT(A, k)
+  if |A| = 1 return A[0]
+  partition A into Alow, Ahigh
+  if k &lt; |Alow| return SELECT(Alow, k)
+  else return SELECT(Ahigh, k-|Alow|)</pre></div></div>
+<p>Everything in \(A_{low}\) is smaller than everything in \(A_{high}\), so there is nothing to merge. Two halves and \(\Theta(n)\) for the partition: \(T(n)=2T(n/2)+\Theta(n)=\Theta(n\log n)\).</p>
+<p><strong>6.4 Rank k in \(O(n)\):</strong> SELECT continues in <em>one</em> half only.</p>
+<div class="formula">\[ T(n)=T(n/2)+cn\le cn\left(1+\tfrac12+\tfrac14+\cdots\right)\le2cn=O(n) \]</div>
+<figure><!--fig { t:'row', arrow:true, gap:30, items:[
+{ t:'array', idx:false, rows:[{ v:[9,3,14,6,1,12,8], on:[6] }] },
+{ t:'array', idx:false, rows:[{ v:[9,14,12], on:[2] }] },
+{ t:'array', idx:false, rows:[{ v:[9,12], on:[0] }] },
+{ t:'array', idx:false, rows:[{ v:[9], ok:[0] }] }], text:['k=4, median 8','k=4-4=0, median 12','k=0, median 9','result'] } --><figcaption>SELECT(A, 4). First step: Alow = [3,6,1,8] has 4 entries and 4 &lt; 4 is false, so continue in Ahigh with k = 0. Then twice in Alow.</figcaption></figure>
+<p class="answer">Rank 4 is 9. Check: sorted, A is 1, 3, 6, 8, 9, 12, 14.</p></div>
+<div class="note"><p>The even split is essential. If quicksort splits around an arbitrary entry instead of the median, one part may hold \(n-1\) entries every time, and then \(T(n)=T(n-1)+\Theta(n)=\Theta(n^2)\).</p></div>
+
+<h2 id="sort-exercises">Exercises: searching and sorting</h2>
+<div class="example long"><p class="h" style="break-after:avoid">Exercise 1.1 and 1.3: Insertion sort and merge sort by hand</p><p class="src" style="break-after:avoid">Weekplan: Searching and sorting, exercises 1.1 and 1.3</p>
+<p><strong>Insertion sort</strong> on \([31,41,59,26,41,58]\):</p>
+<figure><!--fig { t:'array', gap:6, rows:[
+{ name:'i=1, insert 41', v:[31,41,59,26,41,58], on:[1], off:[2,3,4,5] },
+{ name:'i=2, insert 59', v:[31,41,59,26,41,58], on:[2], off:[3,4,5] },
+{ name:'i=3, insert 26', v:[26,31,41,59,41,58], on:[0], off:[4,5] },
+{ name:'i=4, insert 41', v:[26,31,41,41,59,58], on:[3], off:[5] },
+{ name:'i=5, insert 58', v:[26,31,41,41,58,59], on:[4] }] } --><figcaption>Swaps: 0 + 0 + 3 + 1 + 1 = 5. In round 4, the new 41 stops to the right of the old 41 (stable).</figcaption></figure>
+<p><strong>Merge sort</strong> on \([3,41,52,26,38,57,9,49]\):</p>
+<figure><!--fig { t:'stack', gap:9, items:[
+{ t:'row', gap:9, items:[3,41,52,26,38,57,9,49].map(function(x){return ({ t:'array', cell:26, idx:false, rows:[{ v:[x] }] })}) },
+{ t:'row', gap:16, items:[[3,41],[26,52],[38,57],[9,49]].map(function(v){return ({ t:'array', cell:26, idx:false, rows:[{ v }] })}) },
+{ t:'row', gap:28, items:[[3,26,41,52],[9,38,49,57]].map(function(v){return ({ t:'array', cell:26, idx:false, rows:[{ v }] })}) },
+{ t:'array', cell:26, idx:false, rows:[{ v:[3,9,26,38,41,49,52,57], ok:[0,1,2,3,4,5,6,7] }] }] } --></figure></div>
+
+<div class="example"><p class="h">Exercise 1.2: Sort in the opposite order</p><p class="src">Weekplan: Searching and sorting, exercise 1.2</p>
+<p>The pseudocode of insertion sort gives increasing order (non-decreasing, since equal entries may occur). Only the comparison decides the order. Change the test to <code>while j &gt; 0 and A[j-1] &lt; A[j]</code>, and the largest entries move to the left: decreasing (non-increasing) order. Running time and stability are unchanged.</p></div>
+
+<div class="example"><p class="h">Exercise 1.4: Recursive insertion sort</p><p class="src">Weekplan: Searching and sorting, exercise 1.4</p>
+<p>Sort \(A[0..n-2]\) recursively, then insert \(A[n-1]\), which takes at most \(cn\) time:</p>
+<p>\[ T(n)=T(n-1)+cn,\ T(1)=d\quad\Rightarrow\quad T(n)=d+c(2+3+\cdots+n)=\Theta(n^2) \]</p>
+<p class="answer">The same worst case as the loop version. There are n levels and not log n, since the size only shrinks by 1.</p></div>
+
+<div class="example"><p class="h">Exercise 1.5: Insertion sort with binary search</p><p class="src">Weekplan: Searching and sorting, exercise 1.5</p>
+<p>\(A[0..i-1]\) is sorted, so binary search can find the place of \(A[i]\) with \(O(\log i)\) comparisons. That works, and the total number of comparisons drops to \(O(n\log n)\). But all larger entries must still be moved one place to the right, up to \(i\) moves in round \(i\).</p>
+<p class="answer">The worst case is still Θ(n²). The best case becomes worse: Θ(n log n) instead of Θ(n), if every round does a full binary search.</p></div>
+
+<div class="example"><p class="h">Exercise 3: Stones</p><p class="src">Weekplan: Searching and sorting, exercise 3</p>
+<p>Given the weights of \(N\) stones and a limit \(W\), how many stones can be carried at most?</p>
+<p><strong>Algorithm:</strong> sort the weights. Take stones from the lightest and up, as long as the sum is at most \(W\). Return the number taken. Example: weights 5, 2, 8, 3, 4 and \(W=10\): 2 + 3 + 4 = 9, and 5 more is too much, so 3 stones.</p>
+<p><strong>Why:</strong> the \(k\) lightest stones weigh at most as much as any other \(k\) stones. So if any \(k\) stones can be carried, the \(k\) lightest can.</p>
+<p class="answer">\(\Theta(N\log N)\) for the sorting and \(O(N)\) for the scan: \(\Theta(N\log N)\).</p></div>
+
+<div class="example"><p class="h">Exercise 4: Merge sort is correct</p><p class="src">Weekplan: Searching and sorting, exercise 4</p>
+<p>Claim: MERGESORT(A, i, j) sorts \(A[i..j]\). Induction on the size \(s=j-i+1\). MERGE may be assumed correct.</p>
+<p><strong>Base, \(s\le1\):</strong> the algorithm does nothing, and an array with at most one entry is sorted.</p>
+<p><strong>Step, \(s\ge2\):</strong> assume that all arrays smaller than \(s\) are sorted correctly. Since \(i\le m&lt;j\), both \(A[i..m]\) and \(A[m+1..j]\) have at least one and fewer than \(s\) entries. By the assumption both calls sort their part. MERGE then combines two sorted arrays into one sorted array with the same entries. So \(A[i..j]\) is sorted.</p></div>
+<!-- index
+linear search | sort-linear
+binary search | sort-binary
+BINARYSEARCH | sort-binary
+insertion sort | sort-insertion, sort-exercises
+inversion | sort-insertion
+merge (two sorted arrays) | sort-merge
+merge sort | sort-merge, sort-exercises
+recursion tree | sort-merge, an-recurrences
+divide and conquer | sort-divide
+stable sort | sort-compare
+sorting algorithms compared | sort-compare
+duplicates | sort-applications
+closest pair | sort-applications
+2-sum | sort-applications
+3-sum | sort-applications
+two pointers | sort-applications
+rank | sort-selection
+median | sort-selection
+partition | sort-selection
+quicksort | sort-selection
+selection in linear time | sort-selection
+Stones | sort-exercises
+correctness of merge sort | sort-exercises
+insertion sort with binary search | sort-exercises
+-->

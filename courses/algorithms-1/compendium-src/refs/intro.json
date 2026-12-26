@@ -4,5 +4,18 @@
  "intro3": "int-peaks",
  "intro4": "int-peaks-fast",
  "intro5": "int-peaks-fast",
- "intro6": "int-peaks-2d"
+ "intro6": "int-peaks-2d",
+ "intro7": "int-peaks",
+ "intro8": "int-peaks-fast",
+ "intro9": "int-peaks",
+ "intro10": "int-algorithm",
+ "intro11": "int-exercises",
+ "intro12": "int-exercises",
+ "intro13": "int-peaks",
+ "intro14": "int-loops",
+ "intro15": "int-loops",
+ "intro16": "int-loops",
+ "intro17": "int-exercises",
+ "intro18": "int-exercises",
+ "intro19": "int-exercises"
 }

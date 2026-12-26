@@ -82,5 +82,80 @@
  ],
  "hs-probing": [
   "open addressing clustering"
+ ],
+ "sort-applications": [
+  "two sum 3-sum duplicates"
+ ],
+ "sort-selection": [
+  "quickselect median k-th smallest"
+ ],
+ "an-subarray": [
+  "Kadane maximum subarray"
+ ],
+ "an-loops": [
+  "nested loops running time of code"
+ ],
+ "lst-linked": [
+  "singly doubly linked list pointer"
+ ],
+ "hp-heapsort": [
+  "in place sorting"
+ ],
+ "uf-linkedlists": [
+  "relabel smaller set"
+ ],
+ "uf-compression": [
+  "inverse Ackermann log star"
+ ],
+ "st-delete": [
+  "successor predecessor remove"
+ ],
+ "st-balanced": [
+  "red-black AVL"
+ ],
+ "rg-sums": [
+  "range sum add"
+ ],
+ "rg-updates": [
+  "dynamic partial sums sum tree"
+ ],
+ "gr-components": [
+  "flood fill"
+ ],
+ "gr-cycle": [
+  "cycle detection"
+ ],
+ "gr-paths": [
+  "count shortest paths"
+ ],
+ "gr-euler": [
+  "Eulerian tour Hamilton"
+ ],
+ "gr-diameter": [
+  "longest path in tree"
+ ],
+ "dg-scc": [
+  "strongly connected Kosaraju"
+ ],
+ "dg-cycles": [
+  "DAG back edge"
+ ],
+ "dg-implicit": [
+  "state space puzzle game"
+ ],
+ "mst-cut": [
+  "cut property cycle property"
+ ],
+ "mst-ties": [
+  "equal weights unique MST"
+ ],
+ "sp-negative": [
+  "negative cycle"
+ ],
+ "sp-modelling": [
+  "safest path product of probabilities"
+ ],
+ "look-byhand": [
+  "methods trace by hand"
  ]
 }

@@ -1,33 +1,242 @@
 <h1 id="uf">Union-find</h1>
-<p>Union-find maintains a collection of disjoint sets that can be merged. It answers "are these two connected?" while connections are being added.</p>
+<p style="break-after:avoid">Union-find keeps track of a family of disjoint sets that are merged over time. It answers "are these two in the same set?" and is the tool for connectivity while edges are being <em>added</em>. The chapter improves one idea step by step.</p>
+<table><tr><th>Data structure</th><th>UNION</th><th>FIND</th><th>What is stored</th></tr>
+<tr><td>quick find</td><td>\(O(n)\)</td><td>\(O(1)\)</td><td>id[i] = representative of i</td></tr>
+<tr><td>quick union</td><td>\(O(n)\)</td><td>\(O(n)\)</td><td>p[i] = parent of i in a tree. Precisely \(O(d)\), \(d\) = depth</td></tr>
+<tr><td>weighted quick union</td><td>\(O(\log n)\)</td><td>\(O(\log n)\)</td><td>p[i], and sz[i] = size of the tree with root i</td></tr>
+<tr><td>+ path compression</td><td colspan="2">\(O(n+m\,\alpha(m,n))\) for \(m\) operations in total</td><td>as above. FIND also changes p</td></tr>
+<tr><td>linked lists and weights</td><td>\(O(\min(|S(i)|,|S(j)|))\)</td><td>\(O(1)\)</td><td>one list per set</td></tr></table>
+<p>INIT(n) takes \(O(n)\) time and the space is \(O(n)\) in all of them.</p>
 
-<h2 id="uf-operations">Operations</h2>
-<p><code>INIT(n)</code> makes \(n\) one-element sets, <code>FIND(i)</code> returns a representative of the set containing \(i\), and <code>UNION(i, j)</code> merges the sets of \(i\) and \(j\).</p>
+<h2 id="uf-operations">The operations</h2>
+<ul><li><strong>INIT(n)</strong>: make the sets {0}, {1}, ..., {n−1}.</li>
+<li><strong>UNION(i, j)</strong>: merge the set that contains i with the set that contains j. If they are already in the same set, nothing happens.</li>
+<li><strong>FIND(i)</strong>: return a <strong>representative</strong> of the set that contains i. All elements of a set give the same representative, so i and j are in the same set exactly when FIND(i) = FIND(j).</li></ul>
+<p>Example: UNION(5, 0) turns {1, 0, 6}, {8, 3, 2, 7}, {4, 5} into {1, 0, 6, 4, 5}, {8, 3, 2, 7}.</p>
+<p>Each UNION that changes something makes the number of sets one smaller. So after INIT(n) at most \(n-1\) UNIONs do something. Sets can never be split again.</p>
+<p>Used for dynamic connectivity, Kruskal's algorithm (<a data-see="mst-kruskal"></a>), unification in compilers, games such as Hex and Go.</p>
 
-<h2 id="uf-connectivity">Dynamic connectivity</h2>
-<p>For each new edge \((u,v)\) call <code>UNION(u, v)</code>. Then \(u\) and \(v\) are in the same connected component exactly when <code>FIND(u) == FIND(v)</code>. Edge deletions are not supported.</p>
+<h2 id="uf-quickfind">Quick find</h2>
+<p style="break-after:avoid">Idea: write the representative of every element directly in an array id[0..n−1].</p>
+<div class="cols" style="break-inside:avoid"><pre style="break-inside:avoid">INIT(n):
+  for k = 0 to n-1: id[k] = k
 
-<h2 id="uf-quickfind">Quick-find</h2>
-<p>Store <code>id[i]</code>, the label of the set. <code>FIND</code> is \(\Theta(1)\); <code>UNION</code> scans the array and relabels one set, \(\Theta(n)\).</p>
+FIND(i):
+  return id[i]</pre>
+<pre style="break-inside:avoid">UNION(i, j):
+  iID = FIND(i)
+  jID = FIND(j)
+  if iID != jID:
+      for k = 0 to n-1:
+          if id[k] == iID: id[k] = jID</pre></div>
+<p>All elements in <em>i's</em> set get the number of <em>j's</em> set. FIND is \(O(1)\). UNION reads the whole array: \(O(n)\), even if the set is small. Merging everything takes \(n-1\) UNIONs, \(O(n^2)\).</p>
+<div class="example"><p class="h" style="break-after:avoid">Exercise 1.1: quick find by hand</p>
+<p style="break-after:avoid">INIT(7), then the UNIONs in the table. New values are bold.</p>
+<table><tr><th>Operation</th><th>iID, jID</th><th>0</th><th>1</th><th>2</th><th>3</th><th>4</th><th>5</th><th>6</th></tr>
+<tr><td>INIT(7)</td><td></td><td>0</td><td>1</td><td>2</td><td>3</td><td>4</td><td>5</td><td>6</td></tr>
+<tr><td>UNION(3, 4)</td><td>3, 4</td><td>0</td><td>1</td><td>2</td><td><strong>4</strong></td><td>4</td><td>5</td><td>6</td></tr>
+<tr><td>UNION(5, 0)</td><td>5, 0</td><td>0</td><td>1</td><td>2</td><td>4</td><td>4</td><td><strong>0</strong></td><td>6</td></tr>
+<tr><td>UNION(4, 5)</td><td>4, 0</td><td>0</td><td>1</td><td>2</td><td><strong>0</strong></td><td><strong>0</strong></td><td>0</td><td>6</td></tr>
+<tr><td>UNION(4, 3)</td><td>0, 0: no change</td><td>0</td><td>1</td><td>2</td><td>0</td><td>0</td><td>0</td><td>6</td></tr>
+<tr><td>UNION(0, 1)</td><td>0, 1</td><td><strong>1</strong></td><td>1</td><td>2</td><td><strong>1</strong></td><td><strong>1</strong></td><td><strong>1</strong></td><td>6</td></tr>
+<tr><td>UNION(2, 6)</td><td>2, 6</td><td>1</td><td>1</td><td><strong>6</strong></td><td>1</td><td>1</td><td>1</td><td>6</td></tr>
+<tr><td>UNION(0, 4)</td><td>1, 1: no change</td><td>1</td><td>1</td><td>6</td><td>1</td><td>1</td><td>1</td><td>6</td></tr>
+<tr><td>UNION(6, 0)</td><td>6, 1</td><td>1</td><td>1</td><td><strong>1</strong></td><td>1</td><td>1</td><td>1</td><td><strong>1</strong></td></tr>
+</table>
+<p><strong>By hand:</strong> look up id[i] and id[j] <em>first</em>, and write them down. Then replace every copy of the first number by the second.</p>
+<p class="src" style="break-before:avoid">Weekplan: Union find, exercise 1.1</p></div>
+<div class="note"><p><strong>Exercise 2: a version that does not work.</strong> If the loop tests <code>id[k] == id[i]</code> and sets <code>id[k] = id[j]</code>, without saving the values first, then id[i] itself changes when k reaches i. Elements after i with the old number are no longer found.</p>
+<p>Example with id = 0 0 2 (the sets {0, 1} and {2}): UNION(0, 2) sets id[0] = 2. Then id[1] = 0 is compared with the <em>new</em> id[0] = 2 and is skipped. Result 2 0 2: element 1 was left behind. The fix is to save iID and jID before the loop.</p></div>
 
-<h2 id="uf-quickunion">Quick-union</h2>
-<p>Each set is a tree with parent pointers <code>p[i]</code>; a root points to itself and is the representative. <code>FIND</code> follows parents to the root and <code>UNION</code> links one root to the other. Both cost the depth of the tree, which can be \(\Theta(n)\).</p>
+<h2 id="uf-quickunion">Quick union</h2>
+<p style="break-after:avoid">Idea: keep each set as a <strong>rooted tree</strong> of parent references. The representative is the root. Merge two sets by changing <em>one</em> reference.</p>
+<div class="cols" style="break-inside:avoid"><pre style="break-inside:avoid">INIT(n):
+  for k = 0 to n-1: p[k] = k
 
-<h2 id="uf-weighted">Weighted quick-union</h2>
-<p>Keep the size of each tree and attach the root of the <strong>smaller</strong> tree under the root of the larger. A node's depth grows only when its tree at least doubles, so</p>
-<div class="formula">\[ \text{depth}\le\log_2 n\;\Rightarrow\;\text{FIND and UNION take }O(\log n) \]</div>
-<div class="example"><p class="h">Example: elements 0 to 5 (on a tie, the second root goes under the first)</p>
-<table><tr><th>Operation</th><th>parent[0..5]</th></tr>
-<tr><td>start</td><td>0 1 2 3 4 5</td></tr>
-<tr><td>union(0,1)</td><td>0 0 2 3 4 5</td></tr>
-<tr><td>union(2,3)</td><td>0 0 2 2 4 5</td></tr>
-<tr><td>union(1,3)</td><td>0 0 0 2 4 5</td></tr>
-<tr><td>union(4,5)</td><td>0 0 0 2 4 4</td></tr>
-<tr><td>union(0,4)</td><td>0 0 0 2 0 4</td></tr></table></div>
+FIND(i):
+  while i != p[i]:
+      i = p[i]
+  return i</pre>
+<pre style="break-inside:avoid">UNION(i, j):
+  ri = FIND(i)
+  rj = FIND(j)
+  if ri != rj:
+      p[ri] = rj</pre></div>
+<p>A root has p[root] = root. In UNION(i, j) the root of <em>i's</em> tree becomes a child of the root of <em>j's</em> tree. (The elements i and j themselves are not connected.)</p>
+<div class="example"><p class="h" style="break-after:avoid">Example from the lecture</p>
+<p style="break-after:avoid">INIT(9), UNION(3,2), (2,7), (5,4), (8,3), (1,0), (6,1), (7,3), (5,0), (6,2). The marked node got a new parent.</p>
+<figure><!--fig {"t":"row","items":[{"t":"tree","roots":["0","1",["4","5"],"6",["7",["2","3"],"8+"]],"space":2,"gap":36},{"t":"tree","roots":[["0","1","6+"],["4","5"],["7",["2","3"],"8"]],"space":2,"gap":36},{"t":"tree","roots":[["0","1",["4+","5"],"6"],["7",["2","3"],"8"]],"space":2,"gap":36},{"t":"tree","roots":[["7",["0+","1",["4","5"],"6"],["2","3"],"8"]],"space":2,"gap":36}],"text":["after UNION(8,3)","after UNION(6,1); (7,3) changes nothing","after UNION(5,0)","after UNION(6,2)"],"gap":34} --></figure>
+<p>At the end p = 7 0 7 2 0 4 0 7 7 for the elements 0 to 8.</p></div>
+<p><strong>Time:</strong> INIT \(O(n)\). FIND and UNION take \(O(d)\), where \(d\) is the depth of the tree. In the worst case \(d=n-1\).</p>
+<div class="example"><p class="h" style="break-after:avoid">Exercise 1.5: as deep as possible with quick union</p>
+<p>UNION(0,1), UNION(0,2), UNION(0,3), ..., UNION(0,n−1). Each time the root of the whole tree is put below a new single node, so the depth grows by 1. The result is a path of depth \(n-1\) with 0 at the bottom. UNION(0,1), UNION(1,2), UNION(2,3), ... gives the same path.</p>
+<p class="src" style="break-before:avoid">Weekplan: Union find, exercise 1.5</p></div>
+<h3>From the array to the trees and back</h3>
+<p>Elements with p[i] = i are roots. Draw them first, then hang every other i below p[i]. The number of roots is the number of sets. The depth of i is the number of steps to its root.</p>
+<div class="note"><p>A valid p has no cycle: from every element you must reach a root. An array such as p = 1 2 0 can never appear.</p></div>
+
+<h2 id="uf-weighted">Weighted quick union</h2>
+<p style="break-after:avoid">Idea: keep the trees low by always hanging the <strong>smaller</strong> tree below the <strong>larger</strong> one. An extra array sz has sz[r] = number of nodes in the tree with root r. FIND is unchanged. INIT also sets sz[k] = 1.</p>
+<div class="cols" style="break-inside:avoid"><pre style="break-inside:avoid">UNION(i, j):
+  ri = FIND(i)
+  rj = FIND(j)
+  if ri != rj:
+      if sz[ri] &lt; sz[rj]:
+          p[ri] = rj
+          sz[rj] = sz[ri] + sz[rj]
+      else:
+          p[rj] = ri
+          sz[ri] = sz[ri] + sz[rj]</pre>
+<div class="note"><p><strong>Equal sizes:</strong> this code puts the root of <em>j's</em> tree below the root of <em>i's</em>. The weekplan exercise uses the opposite rule. Read the tie rule in the question first. "Size" is the number of nodes, not the height.</p></div></div>
+<div class="example"><p class="h" style="break-after:avoid">Example from the lecture (equal sizes: rj goes below ri)</p>
+<p style="break-after:avoid">INIT(9), UNION(3,2), (2,7), (5,4), (8,3), (1,0), (6,1), (7,3), (5,1), (6,3).</p>
+<figure><!--fig {"t":"row","items":[{"t":"tree","roots":["0","1",["3","2","7","8+"],["5","4"],"6"],"space":2,"gap":36},{"t":"tree","roots":[["1","0","6+"],["3","2","7","8"],["5","4"]],"space":2,"gap":36},{"t":"tree","roots":[["1","0",["5+","4"],"6"],["3","2","7","8"]],"space":2,"gap":36},{"t":"tree","roots":[["1","0",["3+","2","7","8"],["5","4"],"6"]],"space":2,"gap":36}],"text":["after UNION(8,3)","after UNION(6,1); (7,3) changes nothing","after UNION(5,1)","after UNION(6,3)"],"gap":34} --></figure>
+<p>UNION(5,1): the tree of 5 has 2 nodes and the tree of 1 has 3, so 5 goes below 1. UNION(6,3): sizes 5 and 4, so 3 goes below 1. At the end p = 1 1 3 1 5 1 1 3 3, with depth 2.</p></div>
+<div class="formula"><p><strong>Lemma.</strong> With weighted quick union the depth of every node is at most \(\log_2 n\). So FIND and UNION take \(O(\log n)\).</p>
+<p><strong>Proof.</strong> Take a node i. Its depth is 0 at the start. It grows by 1 only when i's tree is hung below another tree that is <em>at least as large</em>. Then the new tree is at least twice as large as i's old tree. The size starts at 1 and can never pass \(n\), so it can double at most \(\log_2 n\) times.</p></div>
+<div class="example"><p class="h" style="break-after:avoid">Exercise 1.6: as deep as possible with weighted quick union</p>
+<p style="break-after:avoid">Always merge two trees of <em>equal</em> size. For \(n=8\): first pairs, then fours, then all.</p>
+<figure><!--fig {"t":"row","items":[{"t":"tree","roots":[["0","1"],["2","3"],["4","5"],["6","7+"]],"space":2,"gap":36},{"t":"tree","roots":[["0","1",["2","3"]],["4","5",["6+","7"]]],"space":2,"gap":36},{"t":"tree","roots":[["0","1",["2","3"],["4+","5",["6","7"]]]],"space":2,"gap":36}],"text":["UNION(0,1), (2,3), (4,5), (6,7)","UNION(0,2), (4,6)","UNION(0,4)"],"gap":34} --></figure>
+<p class="answer">Depth \(3=\log_2 8\). In general a tree of depth \(d\) needs at least \(2^d\) nodes, so the largest possible depth is \(\lfloor\log_2 n\rfloor\).</p>
+<p class="src" style="break-before:avoid">Weekplan: Union find, exercise 1.6</p></div>
+<div class="tip"><p style="break-after:avoid"><strong>Can this p come from weighted quick union (without path compression)?</strong></p>
+<ol><li>Is every depth at most \(\lfloor\log_2 n\rfloor\)? If not, the answer is no.</li>
+<li>For each node, sort the sizes of its children's subtrees from small to large. Start with 1 (the node itself). Each next child may be at most as large as the sum so far; then add it. If this fails somewhere, the answer is no. If it holds for all nodes, the answer is yes (when the tie rule is free).</li></ol>
+<p>Example: a root with one child whose subtree has 2 nodes fails, since 2 &gt; 1. A root with children of size 1 and 2 is fine: 1 ≤ 1, then 2 ≤ 2.</p></div>
 
 <h2 id="uf-compression">Path compression</h2>
-<p>During <code>FIND</code>, point every node on the path directly to the root. In the example, <code>find(5)</code> walks 5 → 4 → 0 and sets <code>parent[5] = 0</code>. Combined with weighting, \(m\) operations on \(n\) elements cost</p>
-<div class="formula">\[ O(n+m\,\alpha(m,n)) \]</div>
-<p>where \(\alpha\) is the inverse Ackermann function, at most about 4 in practice.</p>
-<div class="note"><p>Always link <em>roots</em>. Setting <code>p[i] = j</code> for arbitrary elements \(i, j\) breaks the sets apart.</p></div>
-<div class="tip"><p>The height bound \(\log_2 n\) is for union by size without compression; a single operation can still take \(\Theta(\log n)\) with both.</p></div>
+<p style="break-after:avoid">Idea: FIND(i) walks from i to the root anyway. Let every node on that path become a child of the root. Next time the way is short.</p>
+<figure><!--fig {"t":"row","arrow":true,"gap":40,"items":[{"t":"tree","gap":36,"root":["13",["1*",["3*",["6*",["8","10"],["9*","11","12"]],"7"],"4","5"],"2"]},{"t":"tree","gap":36,"root":["13",["9+","11","12"],["6+",["8","10"]],["3+","7"],["1","4","5"],"2"]}],"text":["before","after FIND(9)"]} -->
+<figcaption>The path 9, 6, 3, 1 is lifted to the root. The subtrees that hang on these nodes follow along unchanged.</figcaption></figure>
+<div class="cols" style="break-inside:avoid"><div><p style="break-after:avoid"><strong>Exercise 1.7:</strong> walk the path twice.</p><pre style="break-inside:avoid">FIND(i):
+  r = i
+  while r != p[r]:  r = p[r]
+  while i != r:
+      next = p[i]
+      p[i] = r
+      i = next
+  return r</pre></div>
+<div><p style="break-after:avoid"><strong>Exercise 6 (hard):</strong> recursively, in few lines.</p><pre style="break-inside:avoid">FIND(i):
+  if p[i] != i:
+      p[i] = FIND(p[i])
+  return p[i]</pre><p>The call returns the root, and each node on the path stores it on the way back.</p></div></div>
+<p class="src" style="break-before:avoid">Weekplan: Union find, exercises 1.7 and 6</p>
+<ul><li>One single FIND is not faster: it is still \(O(d)\). It is the <em>later</em> FINDs that gain.</li>
+<li>It works with both quick union and weighted quick union. The sizes sz of the roots do not change.</li>
+<li>UNION calls FIND, so UNION also compresses both paths.</li>
+<li>Only nodes <em>on the path</em> move. The children of these nodes that lie off the path do not become children of the root.</li></ul>
+<div class="formula"><p><strong>Theorem (Tarjan 1975).</strong> With path compression (and weights), any sequence of \(m\) FIND and UNION operations on \(n\) elements takes</p>
+\[ O(n+m\,\alpha(m,n)) \]
+<p>time. \(\alpha\) is the inverse of Ackermann's function. It grows extremely slowly: \(\alpha(m,n)\le5\) for all practical input. <strong>Theorem (Fredman and Saks).</strong> \(O(n+m)\) is not possible.</p></div>
+<p>So the time per operation is <em>almost</em> constant when averaged over the sequence, but not \(O(1)\).</p>
+
+<h2 id="uf-connectivity">Dynamic connectivity</h2>
+<p style="break-after:avoid">Maintain a graph where edges are added:</p>
+<table><tr><th>Operation</th><th>With union-find</th><th>Time, weighted quick union</th></tr>
+<tr><td>INIT(n): graph with \(n\) vertices, no edges</td><td>INIT(n)</td><td>\(O(n)\)</td></tr>
+<tr><td>INSERT(u, v): add the edge (u, v)</td><td>UNION(u, v)</td><td>\(O(\log n)\)</td></tr>
+<tr><td>CONNECTED(u, v): is there a path?</td><td>FIND(u) == FIND(v)</td><td>\(O(\log n)\)</td></tr></table>
+<p>The sets are the connected components. Union-find knows <em>that</em> two vertices are connected, but not the path between them, and it cannot delete edges.</p>
+<p><strong>Useful extras:</strong> for the number of components, start a counter at \(n\) and subtract 1 at each UNION that merges two different sets. For the size of a component use sz[FIND(v)]. If FIND(u) = FIND(v) <em>before</em> the edge (u, v) is added, the edge closes a cycle.</p>
+<div class="example long"><p class="h" style="break-after:avoid">Exercise 3: dynamic connected components with graph search instead</p>
+<p style="break-after:avoid"><strong>Solution A:</strong> store the graph in adjacency lists. INSERT adds the edge. CONNECTED(u, v) runs BFS or DFS from u and checks whether v is reached. <strong>Solution B:</strong> after every INSERT, run a search in the whole graph and store a component number at each vertex.</p>
+<table><tr><th></th><th>INSERT</th><th>CONNECTED</th><th>Space</th></tr>
+<tr><td>A: search when asked</td><td>\(O(1)\)</td><td>\(O(n+m)\)</td><td>\(O(n+m)\)</td></tr>
+<tr><td>B: search after each edge</td><td>\(O(n+m)\)</td><td>\(O(1)\)</td><td>\(O(n+m)\)</td></tr>
+<tr><td>quick find</td><td>\(O(n)\)</td><td>\(O(1)\)</td><td>\(O(n)\)</td></tr>
+<tr><td>weighted quick union</td><td>\(O(\log n)\)</td><td>\(O(\log n)\)</td><td>\(O(n)\)</td></tr></table>
+<p class="answer">\(n\) vertices, \(m\) edges so far. Union-find is much faster when both operations are frequent, and it need not store the edges. Graph search wins only if almost all operations are of one kind, or if edges can be deleted.</p>
+<p class="src" style="break-before:avoid">Weekplan: Union find, exercise 3</p></div>
+
+<h2 id="uf-linkedlists">Union-find with linked lists and weights</h2>
+<p style="break-after:avoid">A better variant of quick find: each set is a singly linked list. The first element is the representative, and every element has a reference to it. Per set we also store the tail and, for 7.2, the size.</p>
+<figure><svg xmlns="http://www.w3.org/2000/svg" width="430" height="88" viewBox="-22 0 430 88" font-family="Inter, sans-serif"><g fill="none" stroke="#5b6673" stroke-width="1.1">
+<path d="M112 46Q84 26 58 44"/><path d="M192 46Q120 8 54 43"/><path d="M272 46Q150 -8 50 42"/><path d="M352 46Q180 -26 46 42"/></g>
+<path d="M54 45l8 -7 2 7z" fill="#5b6673"/>
+<rect x="30" y="46" width="44" height="24" fill="#fbe3cb" stroke="#b0682a" stroke-width="2.2"/><text x="52" y="62.5" text-anchor="middle" font-size="12" fill="#1d1d1f">7</text><path d="M74 58H104" stroke="#5b6673" stroke-width="1.2"/><path d="M110 58l-8 -3.5v7z" fill="#5b6673"/><rect x="110" y="46" width="44" height="24" fill="#fff" stroke="#5b6673" stroke-width="1.2"/><text x="132" y="62.5" text-anchor="middle" font-size="12" fill="#1d1d1f">1</text><path d="M154 58H184" stroke="#5b6673" stroke-width="1.2"/><path d="M190 58l-8 -3.5v7z" fill="#5b6673"/><rect x="190" y="46" width="44" height="24" fill="#fff" stroke="#5b6673" stroke-width="1.2"/><text x="212" y="62.5" text-anchor="middle" font-size="12" fill="#1d1d1f">14</text><path d="M234 58H264" stroke="#5b6673" stroke-width="1.2"/><path d="M270 58l-8 -3.5v7z" fill="#5b6673"/><rect x="270" y="46" width="44" height="24" fill="#fff" stroke="#5b6673" stroke-width="1.2"/><text x="292" y="62.5" text-anchor="middle" font-size="12" fill="#1d1d1f">4</text><path d="M314 58H344" stroke="#5b6673" stroke-width="1.2"/><path d="M350 58l-8 -3.5v7z" fill="#5b6673"/><rect x="350" y="46" width="44" height="24" fill="#fff" stroke="#5b6673" stroke-width="1.2"/><text x="372" y="62.5" text-anchor="middle" font-size="12" fill="#1d1d1f">8</text>
+<text x="52" y="84" text-anchor="middle" font-size="10.5" fill="#1d1d1f">head = representative</text><text x="372" y="84" text-anchor="middle" font-size="10.5" fill="#1d1d1f">tail</text></svg>
+<figcaption>The set {1, 4, 7, 8, 14} with representative 7.</figcaption></figure>
+<div class="example long"><p class="h" style="break-after:avoid">Exercise 7</p>
+<p><strong>7.1 UNION(i, j) in \(O(|S(i)|)\).</strong> INIT(n) makes \(n\) lists with one element: \(O(n)\). FIND(i) returns the reference to the representative: \(O(1)\). UNION(i, j), if the representatives differ: hang i's list after the <em>tail</em> of j's list (\(O(1)\)), walk through i's list and set each representative to that of j, and update the tail. We touch only the elements in \(S(i)\).</p>
+<p><strong>7.2 UNION in \(O(\min(|S(i)|,|S(j)|))\).</strong> Store the size of the set at the representative. Always append the <em>smaller</em> list to the larger, and add the sizes.</p>
+<p style="break-after:avoid"><strong>7.3 (hard) \(p\) FINDs and \(m\) UNIONs take \(O(p+m\log n)\).</strong> The FINDs take \(O(p)\). For the UNIONs, count how often elements get a new representative:</p>
+<ul><li>When this happens to an element, it was in the smaller set, so its set becomes at least twice as large. That can happen at most \(\log_2 n\) times for each element.</li>
+<li>\(m\) UNIONs involve at most \(2m\) elements that are not alone in their set at the end. The others are never changed.</li></ul>
+<p class="answer">At most \(2m\log_2 n\) changes, plus \(O(1)\) per UNION: \(O(p+m\log n)\) in total (and \(O(n)\) for INIT).</p>
+<p>One UNION can still take \(\Theta(n)\), when two halves are merged. The bound is amortized.</p>
+<p class="src" style="break-before:avoid">Weekplan: Union find, exercise 7</p></div>
+
+<h2 id="uf-exercises">Exercises: union-find</h2>
+<div class="tip"><p style="break-after:avoid"><strong>Recipe for "run union-find by hand":</strong></p><ol>
+<li>Note which variant it is, who becomes the child, and what happens when the sizes are equal.</li>
+<li>For each UNION(i, j), first go up to the <em>roots</em> of i and j. The same root: write "no change".</li>
+<li>Weighted: write the size next to every root and update it.</li>
+<li>Change exactly one entry in p (quick union), or all entries of one set (quick find).</li>
+<li>At the end, compare with the options. In each option count the roots and check one deep element.</li></ol>
+<p>The usual mistake is to link i to j, instead of root to root.</p></div>
+<div class="example long"><p class="h" style="break-after:avoid">Exercise 1.2: quick union by hand</p>
+<p style="break-after:avoid">INIT(7), UNION(3,4), (5,0), (4,5), (4,3), (0,1), (2,6), (0,4), (6,0). The root of i's tree goes below the root of j's tree. The first figure is after two operations.</p>
+<figure><!--fig {"t":"row","items":[{"t":"tree","roots":[["0","5+"],"1","2",["4","3"],"6"],"space":2,"gap":36},{"t":"tree","roots":[["0",["4+","3"],"5"],"1","2","6"],"space":2,"gap":36},{"t":"tree","roots":[["1",["0+",["4","3"],"5"]],"2","6"],"space":2,"gap":36},{"t":"tree","roots":[["1",["0",["4","3"],"5"]],["6","2+"]],"space":2,"gap":36},{"t":"tree","roots":[["1",["0",["4","3"],"5"],["6+","2"]]],"space":2,"gap":36}],"text":["UNION(5,0)","UNION(4,5)","UNION(0,1)","UNION(2,6)","UNION(6,0)"],"gap":26} --></figure>
+<p>UNION(4,3) and UNION(0,4) change nothing. At the end p = 1 1 6 4 0 0 1. The depth is 3 (element 3).</p>
+<p class="src" style="break-before:avoid">Weekplan: Union find, exercise 1.2</p></div>
+<div class="example long"><p class="h" style="break-after:avoid">Exercise 1.3: the same sequence with weighted quick union</p>
+<p style="break-after:avoid">Here, when the sizes are equal, the root of <em>i's</em> tree goes below the root of <em>j's</em>.</p>
+<figure><!--fig {"t":"row","items":[{"t":"tree","roots":[["0","5+"],"1","2",["4","3"],"6"],"space":2,"gap":36},{"t":"tree","roots":[["0",["4+","3"],"5"],"1","2","6"],"space":2,"gap":36},{"t":"tree","roots":[["0","1+",["4","3"],"5"],"2","6"],"space":2,"gap":36},{"t":"tree","roots":[["0","1",["4","3"],"5"],["6","2+"]],"space":2,"gap":36},{"t":"tree","roots":[["0","1",["4","3"],"5",["6+","2"]]],"space":2,"gap":36}],"text":["UNION(5,0)","UNION(4,5)","UNION(0,1)","UNION(2,6)","UNION(6,0)"],"gap":26} --></figure>
+<p>The difference comes at UNION(0,1): the tree of 0 has 4 nodes and the tree of 1 has one, so 1 goes below 0. At the end p = 0 0 6 4 0 0 0 and the depth is 2.</p>
+<p class="src" style="break-before:avoid">Weekplan: Union find, exercise 1.3</p></div>
+<div class="example"><p class="h" style="break-after:avoid">Exercise 1.4: path compression on the final tree of exercise 1.2</p>
+<figure><!--fig {"t":"row","gap":36,"items":[{"t":"tree","roots":[["1",["0",["4","3"],"5"],["6","2"]]],"space":2,"gap":36},{"t":"tree","roots":[["1",["0","5"],"3+","4+",["6","2"]]],"space":2,"gap":36}],"text":["before","after FIND(3)"]} --></figure>
+<ul><li><strong>A leaf, x = 3:</strong> the path is 3, 4, 0, 1. Then 3 and 4 become children of the root 1 (0 already is one). 5 stays below 0.</li>
+<li><strong>An internal node of depth 1, x = 0:</strong> its parent is already the root. Nothing changes.</li>
+<li><strong>An internal node of height 1, x = 4:</strong> the path is 4, 0, 1. Then 4 becomes a child of 1 and takes 3 along, so 3 gets depth 2.</li></ul>
+<p class="src" style="break-before:avoid">Weekplan: Union find, exercise 1.4</p></div>
+<div class="example"><p class="h" style="break-after:avoid">Lecture exercise: quick union with 7 elements</p>
+<p style="break-after:avoid">INIT(7), UNION(0,1), (2,3), (5,1), (5,0), (0,3), (5,2), (4,3), (4,6).</p>
+<table><tr><th>Operation</th><th>p[0..6]</th><th>Roots found</th></tr>
+<tr><td>UNION(0, 1)</td><td><strong>1</strong> 1 2 3 4 5 6</td><td>0 and 1</td></tr>
+<tr><td>UNION(2, 3)</td><td>1 1 <strong>3</strong> 3 4 5 6</td><td>2 and 3</td></tr>
+<tr><td>UNION(5, 1)</td><td>1 1 3 3 4 <strong>1</strong> 6</td><td>5 and 1</td></tr>
+<tr><td>UNION(5, 0)</td><td>1 1 3 3 4 1 6</td><td>1 and 1: no change</td></tr>
+<tr><td>UNION(0, 3)</td><td>1 <strong>3</strong> 3 3 4 1 6</td><td>1 and 3</td></tr>
+<tr><td>UNION(5, 2)</td><td>1 3 3 3 4 1 6</td><td>3 and 3: no change</td></tr>
+<tr><td>UNION(4, 3)</td><td>1 3 3 3 <strong>3</strong> 1 6</td><td>4 and 3</td></tr>
+<tr><td>UNION(4, 6)</td><td>1 3 3 <strong>6</strong> 3 1 6</td><td>3 and 6</td></tr>
+</table></div>
+<div class="example"><p class="h" style="break-after:avoid">Exercise 4: computer network</p>
+<p>\(N\) computers. ADDCABLE(A, B) connects two of them, and CONNECTED(A, B) asks if there is a series of cables between them. There are \(M\) operations.</p>
+<p>This is dynamic connectivity: INIT(N), ADDCABLE is UNION(A, B), CONNECTED is FIND(A) == FIND(B).</p>
+<p class="answer">Weighted quick union: \(O(N+M\log N)\) in total. With path compression \(O(N+M\,\alpha(M,N))\). Space \(O(N)\).</p>
+<p class="src" style="break-before:avoid">Weekplan: Union find, exercise 4</p></div>
+<div class="example long"><p class="h" style="break-after:avoid">Exercise 5 (hard): zombie invasion</p>
+<p style="break-after:avoid">A \(k\times k\) grid of walls. The walls collapse one by one. After each collapse, tell if there is a path of collapsed walls from the top to the bottom.</p>
+<div class="cols" style="break-inside:avoid"><div><p style="break-after:avoid">Use union-find with \(k^2+2\) elements: one per cell, plus TOP and BOTTOM. When a cell collapses:</p>
+<ol><li>Mark it as collapsed.</li><li>UNION it with each neighbour that has collapsed (at most 4).</li><li>In the first row: UNION with TOP. In the last row: UNION with BOTTOM.</li><li>There is a path exactly when FIND(TOP) = FIND(BOTTOM).</li></ol></div>
+<figure><!--fig {"t":"grid","cell":24,"rows":[["#","","#","#",""],["#","","","#","#"],["","#","","#","#"],["#","#","","","#"],["#","","#","","#"]],"ok":[[0,1],[1,1],[1,2],[2,2],[3,2],[3,3],[4,3]]} --><figcaption>Dark: standing walls. Marked: a path of collapsed walls from top to bottom.</figcaption></figure></div>
+<p class="answer">INIT takes \(O(k^2)\). Each collapse makes at most 6 UNIONs and 2 FINDs on \(k^2+2\) elements: \(O(\log k^2)=O(\log k)\). Space \(O(k^2)\).</p>
+<p>The two extra elements are the trick. Without them we would have to compare all \(k\) cells in the top row with all \(k\) in the bottom row.</p>
+<p class="src" style="break-before:avoid">Weekplan: Union find, exercise 5</p></div>
+<div class="note"><p style="break-after:avoid"><strong>True or false?</strong></p><ul>
+<li>"FIND takes \(O(1)\) time in quick union." False, that is quick <em>find</em>.</li>
+<li>"In weighted quick union with \(n=9\) elements the depth can be 4." False: at most \(\lfloor\log_2 9\rfloor=3\).</li>
+<li>"UNION in weighted quick union is \(O(1)\)." False: changing the reference is \(O(1)\), but first it needs two FINDs.</li>
+<li>"With path compression every FIND takes \(O(\alpha(m,n))\)." False: only on average over the sequence.</li></ul></div>
+<!-- index
+union-find | uf, uf-operations
+disjoint sets | uf-operations
+representative of a set | uf-operations
+quick find | uf-quickfind
+quick union | uf-quickunion
+weighted quick union | uf-weighted
+depth at most log n (lemma) | uf-weighted
+path compression | uf-compression
+recursive path compression | uf-compression
+inverse Ackermann function, Tarjan's theorem | uf-compression
+dynamic connectivity | uf-connectivity
+connected components, dynamic | uf-connectivity
+number of components with a counter | uf-connectivity
+union-find with linked lists | uf-linkedlists
+run union-find by hand | uf-exercises
+can this array be a union-find structure? | uf-weighted, uf-quickunion
+computer network | uf-exercises
+zombie invasion (paths in a grid) | uf-exercises
+-->

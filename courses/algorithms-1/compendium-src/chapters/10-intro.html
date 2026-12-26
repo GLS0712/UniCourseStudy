@@ -1,28 +1,244 @@
 <h1 id="int">Algorithms and peak finding</h1>
-<p>An algorithm is a precise method for solving a problem; a data structure organises data so that the method can work fast. This chapter sets up the ideas and follows one problem from a simple solution to a much faster one.</p>
+<p>This chapter defines the basic words (problem, algorithm, data structure), shows how to describe an algorithm and count its steps, and follows one problem, finding a peak, from a linear to a logarithmic solution. The same step from "look at everything" to "throw half away" returns in binary search, search trees and segment trees.</p>
+<table><tr><th>Algorithm</th><th>Finds</th><th>Time (worst case)</th><th>Idea</th></tr>
+<tr><td>FINDMAX</td><td>index of a largest entry</td><td>\(\Theta(n)\)</td><td>scan, remember the best index</td></tr>
+<tr><td>PEAK1</td><td>the first (leftmost) peak</td><td>\(\Theta(n)\)</td><td>test every entry from the left</td></tr>
+<tr><td>PEAK2 = FINDMAX</td><td>a peak that is a maximum</td><td>\(\Theta(n)\)</td><td>a maximal entry is a peak</td></tr>
+<tr><td>PEAK3</td><td>some peak</td><td>\(\Theta(\log n)\)</td><td>look at the middle, go towards a larger neighbour</td></tr>
+<tr><td>2D peak, middle column</td><td>some peak in an \(n\times n\) matrix</td><td>\(\Theta(n\log n)\)</td><td>PEAK3 on the column maxima</td></tr>
+<tr><td>2D peak, quadrants</td><td>some peak in an \(n\times n\) matrix</td><td>\(\Theta(n)\)</td><td>scan a cross, continue in one quadrant</td></tr></table>
 
-<h2 id="int-algorithm">Algorithms and correctness</h2>
-<p>A problem specifies which <strong>inputs</strong> are allowed and which <strong>output</strong> each must give. An algorithm is <strong>correct</strong> if, on every valid input, it <em>terminates</em> and returns the required output. Then ask how much <strong>time</strong> and <strong>space</strong> it uses as a function of the input size \(n\).</p>
-<div class="tip"><p>Testing can show that an algorithm is wrong, never that it is right. To argue correctness, find something that stays true in every round of a loop or every recursive call (an invariant).</p></div>
+<h2 id="int-algorithm">Algorithms, data structures and correctness</h2>
+<ul>
+<li><strong>Algorithmic problem:</strong> a precisely defined relation between input and output.</li>
+<li><strong>Algorithm:</strong> a method that solves an algorithmic problem, in discrete and unambiguous steps. It is the mathematical abstraction of a program.</li>
+<li><strong>Data structure:</strong> a method for organising data so that it supports queries and updates.</li>
+<li><strong>Correct:</strong> on <em>every</em> valid input the algorithm stops and gives an output that the problem allows.</li>
+</ul>
+<p>An algorithm can be described in natural language, in pseudocode or as a program. A good exam answer has three parts: the algorithm, why it is correct, and its running time.</p>
+<div class="tip"><p><strong>How to argue correctness.</strong> Find an <strong>invariant</strong>: a statement that is true before the first round (or call), and stays true from one round to the next. At the end the invariant must give the result. For recursive algorithms this is a proof by induction on the input size. One failing input is enough to show that an algorithm is wrong; tests alone never show that it is right.</p></div>
 
-<h2 id="int-peaks">Peak finding</h2>
-<p>In an array \(A[0..n-1]\), position \(i\) is a <strong>peak</strong> if it is at least as large as its neighbours. The two end positions have only one neighbour. Every non-empty array has a peak (the maximum is one), and there may be several.</p>
-<div class="formula">\[ A[i-1]\le A[i]\ge A[i+1] \]</div>
-<p>Scanning from the left and returning the first peak takes \(\Theta(n)\) time in the worst case (an increasing array).</p>
+<h2 id="int-findmax">Find max and counting steps</h2>
+<p><strong>Problem.</strong> Input: an array \(A[0..n-1]\). Output: an index \(i\) such that \(A[i]\ge A[j]\) for all \(j\ne i\).</p>
+<div class="cols"><div><pre>FINDMAX(A, n)
+  max = 0
+  for i = 0 to n-1
+    if (A[i] &gt; A[max]) max = i
+  return max</pre></div>
+<div><p><strong>Note:</strong> <code>max</code> is an <em>index</em>, not a value. Because the test is strict (&gt;), the <em>first</em> of several equal maxima is returned. With ≥ it would be the last one.</p></div></div>
+<p><strong>Invariant:</strong> after round \(i\), \(A[\mathit{max}]\) is a largest entry of \(A[0..i]\). After round \(n-1\) this is the whole array.</p>
+<p><strong>Running time.</strong> Give every line a constant cost and multiply by how often it runs: the first line \(c_4\), the loop \(n\cdot c_5\), the return \(c_6\).</p>
+<div class="formula">\[ T(n)=c_4+n\,c_5+c_6=\Theta(n) \]</div>
+<p>A <strong>step</strong> is reading or writing memory, an arithmetic or boolean operation, a comparison, or program flow (if, while, for, a function call). Each takes constant time.</p>
 
-<h2 id="int-peaks-fast">A logarithmic peak algorithm</h2>
-<ol>
-<li>Look at the middle position \(m\).</li>
-<li>If \(A[m]\) is a peak, return \(m\).</li>
-<li>Otherwise some neighbour is larger. Recurse on the half on that side.</li>
-</ol>
-<p><strong>Why it works:</strong> the chosen half contains a value larger than the one just outside it, so the largest value of that half is a peak of the whole array. The half shrinks each time, so</p>
-<div class="formula">\[ T(n)=T(n/2)+\Theta(1)=\Theta(\log n) \]</div>
-<div class="example"><p class="h">Example</p>
-<p>\(A=[1,3,5,7,9,6,2]\). The middle is position 3 (value 7). Its right neighbour 9 is larger, so search \([9,6,2]\) (positions 4 to 6). Its middle is position 5 (value 6); the left neighbour 9 is larger, so search \([9]\).</p>
-<p class="answer">Position 4 (value 9) is a peak.</p></div>
+<h2 id="int-peaks">Peaks and the two linear algorithms</h2>
+<div class="formula"><p>\(A[i]\) is a <strong>peak</strong> if it is at least as large as its neighbours:</p>
+<p>\(A[i-1]\le A[i]\ge A[i+1]\) for \(1\le i\le n-2\), &nbsp; \(A[0]\ge A[1]\) for \(i=0\), &nbsp; \(A[n-2]\le A[n-1]\) for \(i=n-1\).</p></div>
+<figure><!--fig { t:'array', rows:[{ v:[1,3,7,15,17,11,2,3,6,8,7,5,9,5,23], ok:[4,9,12,14], marks:{4:'PEAK1',14:'max'} }] } --><figcaption>The standard example. All peaks are marked: indices 4, 9, 12 and 14. PEAK1 returns 4, FINDMAX returns 14.</figcaption></figure>
+<p><strong>There is always a peak</strong> (for \(n\ge1\)): a maximal entry is at least as large as all others, also its neighbours. This is also why FINDMAX solves the peak problem.</p>
+<pre>PEAK1(A, n)
+  if A[0] ≥ A[1] return 0
+  for i = 1 to n-2
+    if A[i-1] ≤ A[i] ≥ A[i+1] return i
+  if A[n-2] ≤ A[n-1] return n-1</pre>
+<p>PEAK1 takes \(T(n)=c_1+(n-2)c_2+c_3=\Theta(n)\) in the worst case (no peak before the last index, so a strictly increasing array). In the best case, \(A[0]\ge A[1]\), it takes \(\Theta(1)\). FINDMAX always takes \(\Theta(n)\). In measurements both are straight lines; FINDMAX is a constant factor faster, which the notation does not show.</p>
+<div class="note"><p><strong>Traps.</strong> "Peak" uses ≥, so equal neighbours are allowed and in an array of equal numbers every entry is a peak. An end entry has one neighbour to compare with. A peak is an index; a question may ask for the index or the value.</p></div>
 
-<h2 id="int-peaks-2d">Peaks in a grid</h2>
-<p>In an \(n\times n\) grid a peak is at least as large as its up to four neighbours. Find the largest value in the middle column (\(\Theta(n)\)). If a horizontal neighbour is larger, continue in that half of the columns; otherwise it is a peak.</p>
-<div class="formula">\[ \text{columns halved }\Theta(\log n)\text{ times},\ \Theta(n)\text{ work each}\;\Rightarrow\;\Theta(n\log n) \]</div>
-<div class="note"><p>Following only the neighbour of an arbitrary element of the middle column does not work. It must be the column's <em>maximum</em>, so that no climb can cross back over the column.</p></div>
+<h2 id="int-peaks-fast">The logarithmic peak algorithm</h2>
+<p><strong>Idea.</strong> Look at any entry. If a neighbour is larger, the array increases in that direction. Either it keeps increasing until the end, and the end is a peak, or it stops increasing somewhere, and that place is a peak. So one half is guaranteed to contain a peak, and we can forget the other half.</p>
+<pre>PEAK3(A, i, j)                         // first call: PEAK3(A, 0, n-1)
+  m = ⌊(i+j)/2⌋
+  if A[m] ≥ neighbours return m
+  elseif A[m-1] &gt; A[m]                 // larger to the left
+    return PEAK3(A, i, m-1)
+  elseif A[m] &lt; A[m+1]                 // larger to the right
+    return PEAK3(A, m+1, j)</pre>
+<figure><!--fig { t:'array', rows:[
+{ name:'PEAK3(A,0,14)', v:[1,3,7,15,17,11,2,3,6,8,7,5,9,5,23], on:[7], marks:{7:'m=7'} },
+{ name:'PEAK3(A,8,14)', v:[1,3,7,15,17,11,2,3,6,8,7,5,9,5,23], on:[11], off:[0,1,2,3,4,5,6,7], marks:{11:'m=11'} },
+{ name:'PEAK3(A,8,10)', v:[1,3,7,15,17,11,2,3,6,8,7,5,9,5,23], ok:[9], off:[0,1,2,3,4,5,6,7,11,12,13,14], marks:{9:'m=9'} }], cell:29 } --><figcaption>At m=7 only the right neighbour (6) is larger than 3. At m=11 both 7 and 9 are larger than 5; here the left half is chosen. At m=9, 8 is a peak.</figcaption></figure>
+<p>When both neighbours are larger, both halves contain a peak and either may be chosen. The pseudocode tests the left side first. Going right at m=11 would give PEAK3(A,12,14) with m=13, and then index 12 or 14.</p>
+<p><strong>Why it is correct.</strong> Invariant for every call PEAK3(A, i, j): the interval is not empty, and the entries at its two borders are larger than the entries next to them outside the interval:</p>
+<div class="formula">\[ (i=0\ \text{or}\ A[i-1]&lt;A[i])\quad\text{and}\quad(j=n-1\ \text{or}\ A[j]&gt;A[j+1]) \]</div>
+<p>It holds at the start. A step to the left happens only if \(A[m-1]&gt;A[m]\), which is the invariant for the new border \(j=m-1\); the step to the right is symmetric. So a maximal entry of \(A[i..j]\) is a peak of the whole array, and the interval always contains a peak. When only one entry is left, the invariant says that it is a peak, so the algorithm stops with a correct answer.</p>
+<p><strong>Running time.</strong> A call takes constant time besides the recursive call. The interval has size at most \(n/2,\ n/4,\dots,\ n/2^k\) after \(1,2,\dots,k\) recursive calls, and it has size \(\le1\) after about \(\log_2 n\) of them.</p>
+<div class="formula">\[ T(n)=T(n/2)+\Theta(1)=O(\log n),\qquad \text{at most }\lfloor\log_2 n\rfloor+1\text{ calls} \]</div>
+<div class="tip"><p><strong>Running PEAK3 by hand.</strong> Write a line per call: \(i,\ j,\ m,\ A[m-1],\ A[m],\ A[m+1]\).</p>
+<ol><li>Compute \(m=\lfloor(i+j)/2\rfloor\) from the <em>current</em> \(i,j\) (indices in the whole array).</li>
+<li>Compare with both neighbours in the whole array, also if a neighbour lies outside \(i..j\). Skip a neighbour that does not exist.</li>
+<li>Go to \((i,m-1)\) or \((m+1,j)\). Index \(m\) itself is never included again.</li></ol>
+<p>Quick check of an answer: the returned index must be a peak, and it need not be the first or the largest one.</p></div>
+
+<h2 id="int-peaks-2d">Peaks in a matrix</h2>
+<p>In an \(n\times n\) matrix, \(M[i,j]\) is a peak if it is no smaller than its neighbours to the north, east, south and west (those that exist). Testing every entry takes \(O(n^2)\) time, because there are \(n^2\) entries with at most 4 neighbours each.</p>
+<h3 id="int-2d-column">Middle column: \(O(n\log n)\)</h3>
+<ol><li>Let \(m\) be the middle column of the current columns \(a..b\). Find its maximum, in row \(r\).</li>
+<li>If \(M[r,m-1]&gt;M[r,m]\), continue with columns \(a..m-1\). Else if \(M[r,m+1]&gt;M[r,m]\), continue with \(m+1..b\).</li>
+<li>Otherwise return \((r,m)\).</li></ol>
+<figure><!--fig { t:'row', arrow:true, gap:34, items:[
+{ t:'grid', idx:true, cell:23, rows:[[10,4,34,18,5],[15,30,7,48,27],[44,12,39,49,8],[46,50,43,53,13],[37,26,38,11,35]], on:[[3,2]], ok:[[3,1]] },
+{ t:'grid', idx:true, cell:23, rows:[[10,4,34,18,5],[15,30,7,48,27],[44,12,39,49,8],[46,50,43,53,13],[37,26,38,11,35]], on:[[3,0]], ok:[[3,1]], off:[[0,2],[0,3],[0,4],[1,2],[1,3],[1,4],[2,2],[2,3],[2,4],[3,2],[3,3],[3,4],[4,2],[4,3],[4,4]] },
+{ t:'grid', idx:true, cell:23, rows:[[10,4,34,18,5],[15,30,7,48,27],[44,12,39,49,8],[46,50,43,53,13],[37,26,38,11,35]], on:[[3,1]], off:[[0,0],[1,0],[2,0],[3,0],[4,0],[0,2],[0,3],[0,4],[1,2],[1,3],[1,4],[2,2],[2,3],[2,4],[3,2],[3,3],[3,4],[4,2],[4,3],[4,4]] }],
+text:['column 2: max 43, go left','column 0: max 46, go right','column 1: 50 is a peak'] } --></figure>
+<p><strong>Why it works.</strong> It is PEAK3 on the array of column maxima. If the left neighbour of the maximum of column \(m\) is larger, then the maximum of column \(m-1\) is larger too, so the same invariant holds. When it stops, \(M[r,m]\) is largest in its column (north and south are fine) and no smaller than east and west. <strong>Time:</strong> at most \(\log_2 n+1\) rounds with \(\Theta(n)\) each, \(O(n\log n)\).</p>
+<div class="note"><p>It must be the <em>maximum</em> of the middle column. If we follow a larger neighbour of an arbitrary entry, the half we choose may have its largest entry on the border, next to something larger outside.</p></div>
+<h3 id="int-2d-quadrant">Quadrants: \(O(n)\)</h3>
+<p>Keep the best entry \(b\) seen so far. In the current square:</p>
+<ol><li>Scan the <strong>cross</strong>: the middle row and the middle column of the square. Let \(b\) be the largest of the cross and the old \(b\).</li>
+<li>If no neighbour of \(b\) is larger, return \(b\).</li>
+<li>Otherwise let \(b\) be a larger neighbour. It is not on the cross. Continue in the quadrant that contains it (without the cross).</li></ol>
+<figure><!--fig { t:'row', arrow:true, gap:40, items:[
+{ t:'grid', idx:true, cell:23, rows:[[10,4,34,18,5],[15,30,7,48,27],[44,12,39,49,8],[46,50,43,53,13],[37,26,38,11,35]], on:[[2,3]], ok:[[2,0],[2,1],[2,2],[2,4],[0,2],[1,2],[3,2],[4,2]] },
+{ t:'grid', idx:true, cell:23, rows:[[10,4,34,18,5],[15,30,7,48,27],[44,12,39,49,8],[46,50,43,53,13],[37,26,38,11,35]], on:[[3,3]], ok:[[3,4],[4,3]], off:[[0,0],[0,1],[0,2],[0,3],[0,4],[1,0],[1,1],[1,2],[1,3],[1,4],[2,0],[2,1],[2,2],[2,3],[2,4],[3,0],[3,1],[3,2],[4,0],[4,1],[4,2]] }],
+text:['cross: b = 49, below it 53 is larger','lower right quadrant: b = 53 is a peak'] } --></figure>
+<p><strong>Why it works.</strong> \(b\) is at least as large as everything scanned, and all entries next to the current square have been scanned (or do not exist). So a larger neighbour of \(b\) is an unscanned entry inside the square. When the square is a single entry, that entry is \(b\) and has no larger neighbour, so the algorithm always stops with a peak.</p>
+<div class="formula">\[ T(n)=T(n/2)+cn\le cn\left(1+\tfrac12+\tfrac14+\cdots\right)\le 2cn=O(n) \]</div>
+
+<h2 id="int-loops">Loops and recursion</h2>
+<p>Four functions with a counter <code>x</code>. In Python <code>range(n)</code> is \(0,\dots,n-1\) (n rounds) and <code>range(i,n)</code> is \(i,\dots,n-1\) (n-i rounds).</p>
+<div class="cols"><div><pre>def loop1(n):
+  x = 0
+  for i in range(n):
+    for j in range(n):
+      x += 1
+  return x
+
+def loop2(n):
+  x = 0
+  for i in range(n): x += 1
+  for j in range(n): x += 1
+  return x</pre></div><div><pre>def loop3(n):
+  x = 0
+  for i in range(n):
+    if (i == n-1):
+      for j in range(n):
+        x += 1
+  return x
+
+def loop4(n):
+  x = 0
+  for i in range(n):
+    for j in range(i,n): x += 1
+  return x</pre></div></div>
+<table><tr><th>Function</th><th>n = 4</th><th>n = 10</th><th>n = 1000</th><th>As a function of n</th><th>Why</th></tr>
+<tr><td>loop1</td><td>16</td><td>100</td><td>1 000 000</td><td>\(n^2\)</td><td>nested: multiply</td></tr>
+<tr><td>loop2</td><td>8</td><td>20</td><td>2000</td><td>\(2n\)</td><td>one after the other: add</td></tr>
+<tr><td>loop3</td><td>4</td><td>10</td><td>1000</td><td>\(n\)</td><td>the inner loop runs once, for \(i=n-1\)</td></tr>
+<tr><td>loop4</td><td>10</td><td>55</td><td>500 500</td><td>\(n(n+1)/2\)</td><td>\(n+(n-1)+\cdots+1\)</td></tr></table>
+<p class="src">Weekplan: Warmup, exercise 1</p>
+<figure><!--fig { t:'row', gap:60, items:[
+{ t:'grid', idx:true, cell:20, rows:[['•','•','•','•'],['•','•','•','•'],['•','•','•','•'],['•','•','•','•']] },
+{ t:'grid', idx:true, cell:20, rows:[['','','',''],['','','',''],['','','',''],['•','•','•','•']] },
+{ t:'grid', idx:true, cell:20, rows:[['•','•','•','•'],['','•','•','•'],['','','•','•'],['','','','•']] }], text:['loop1: 16','loop3: 4','loop4: 10'] } --><figcaption>Every dot is one execution of x += 1 for n = 4. Row = i, column = j. Drawing this for a small n is a safe way to find the formula.</figcaption></figure>
+<h3 id="int-recursion">Recursion</h3>
+<p>A function is <strong>recursive</strong> if it calls itself. To find out what it computes, look at the base case, then assume that the recursive call is right and add what the last line does.</p>
+<div class="example"><p class="h">What does f(A, n) compute?</p>
+<div class="cols"><div><pre>def f(A, n):
+  if (n == 0): return 0
+  else: return f(A, n-1) + A[n-1]</pre></div><div><pre>def g(A, n):         # iterative
+  s = 0
+  for i in range(n): s = s + A[i]
+  return s</pre></div></div>
+<p>f(A,0) = 0, the sum of no entries. If f(A,n-1) is the sum of \(A[0..n-2]\), then f(A,n) adds \(A[n-1]\). For \(A=[4,1,7]\): f(A,3) = f(A,2)+7 = (f(A,1)+1)+7 = ((0+4)+1)+7 = 12.</p>
+<p class="answer">f is the sum of the array. Both versions take Θ(n) time. The recursive one also uses Θ(n) space, because n calls wait for each other; the iterative one uses Θ(1) extra space.</p>
+<p class="src">Weekplan: Warmup, exercise 2</p></div>
+
+<h2 id="int-exercises">Exercises: peaks and warm-up</h2>
+<div class="example long"><p class="h" style="break-after:avoid">Exercise 1: Find peaks by hand</p><p class="src" style="break-after:avoid">Weekplan: Introduction, exercise 1</p>
+<p>\(A=[2,1,3,7,3,11,1,5,7,10]\), \(n=10\). Find all peaks, the peaks returned by the linear algorithms, and all possible runs of PEAK3.</p>
+<figure><!--fig { t:'array', rows:[{ v:[2,1,3,7,3,11,1,5,7,10], ok:[0,3,5,9] }] } --></figure>
+<p><strong>Peaks:</strong> index 0 (value 2), 3 (7), 5 (11) and 9 (10). <strong>PEAK1</strong> returns 0. <strong>FINDMAX</strong> returns 5.</p>
+<p><strong>PEAK3</strong>, left when both directions are possible: (0,9) → (0,3) → (0,0), returns index 0. All possible runs:</p>
+<table><tr><th>Call 1</th><th>Call 2</th><th>Call 3</th><th>Call 4</th><th>Returns</th></tr>
+<tr><td rowspan="3">(0,9), m=4: 3 has 7 on the left and 11 on the right, both possible</td><td rowspan="2">(0,3), m=1: 1 has 2 and 3, both possible</td><td>(0,0), m=0</td><td></td><td>0</td></tr>
+<tr><td>(2,3), m=2: right</td><td>(3,3), m=3</td><td>3</td></tr>
+<tr><td>(5,9), m=7: 5 has 1 and 7, right</td><td>(8,9), m=8: right</td><td>(9,9), m=9</td><td>9</td></tr></table>
+<p class="answer">PEAK3 can return 0, 3 or 9, but never 5, although 5 is the maximum.</p></div>
+
+<div class="example"><p class="h">Exercise 2: Valleys</p><p class="src">Weekplan: Introduction, exercise 2</p>
+<p>\(A[i]\) is a valley if it is no larger than its neighbours: \(A[i-1]\ge A[i]\le A[i+1]\), and only the existing neighbour counts at the ends. Input: an array \(A[0..n-1]\). Output: an index \(i\) such that \(A[i]\) is a valley. Peaks of the array \(-A\) are exactly the valleys of \(A\), so all three algorithms work with the comparisons turned around, in the same time.</p></div>
+
+<div class="example"><p class="h">Exercise 3: Algorithms and applications</p><p class="src">Weekplan: Introduction, exercise 3</p>
+<ul><li><strong>A data structure:</strong> an array gives access to \(A[i]\) in \(\Theta(1)\) time and is compact, but inserting or deleting in the middle takes \(\Theta(n)\) and the size is fixed.</li>
+<li><strong>Only the optimal or exact answer will do:</strong> an account balance, or checking a password. <strong>An approximation is enough:</strong> a route that is almost the shortest, a film recommendation.</li>
+<li><strong>Other measures than time:</strong> space (memory), energy, amount of communication over a network, cache misses or disk accesses, number of processors, amount of randomness.</li></ul></div>
+
+<div class="example long"><p class="h" style="break-after:avoid">Exercise 4: Properties of peaks</p><p class="src" style="break-after:avoid">Weekplan: Introduction, exercise 4</p>
+<p><strong>At least one peak.</strong> Let \(A[i]\) be a maximal entry; it exists since \(n\ge1\). It is at least as large as all entries, in particular its neighbours, so it is a peak.</p>
+<p><strong>At most n peaks,</strong> and this is reached when all entries are equal.</p>
+<p><strong>With "strictly larger" in the definition:</strong></p>
+<ul><li>There may be no peak at all, for example in \([5,5]\).</li>
+<li>Two neighbours cannot both be peaks, so there are at most \(\lceil n/2\rceil\), reached by \([2,1,2,1,2]\).</li>
+<li>PEAK3 no longer works in general. If the middle entry equals its neighbours, we do not know which side has a peak. In an array of equal numbers with one larger entry hidden somewhere, every algorithm must in the worst case look at about all entries, so \(O(\log n)\) is impossible.</li>
+<li>If neighbours are always different, the two definitions agree and PEAK3 works in \(O(\log n)\).</li></ul></div>
+
+<div class="example long"><p class="h" style="break-after:avoid">Exercise 5: Worst cases, an iterative version, and a proof</p><p class="src" style="break-after:avoid">Weekplan: Introduction, exercises 5.3 to 5.5</p>
+<table><tr><th>Algorithm</th><th>Worst-case input</th></tr>
+<tr><td>PEAK1</td><td>strictly increasing: the only peak is the last entry</td></tr>
+<tr><td>FINDMAX</td><td>every array: it always scans all n entries</td></tr>
+<tr><td>PEAK3</td><td>arrays where no middle entry is a peak until one entry is left, for example strictly increasing arrays (always right)</td></tr></table>
+<pre>PEAK3ITERATIVE(A, n)
+  i = 0
+  j = n-1
+  while true
+    m = ⌊(i+j)/2⌋
+    if m &gt; 0 and A[m-1] &gt; A[m]            // test the index before reading
+      j = m-1
+    elseif m &lt; n-1 and A[m] &lt; A[m+1]
+      i = m+1
+    else return m</pre>
+<p>Time \(O(\log n)\), extra space \(\Theta(1)\), while the recursive version has \(O(\log n)\) calls waiting on the stack.</p>
+<p><strong>Proof that PEAK3 always finds a peak,</strong> by induction on the size \(s=j-i+1\) of the interval, with the invariant from <a data-see="int-peaks-fast"></a>. <em>Base, \(s=1\):</em> then \(m=i=j\), and the invariant says that both neighbours are smaller or missing, so \(m\) is a peak and is returned. <em>Step, \(s&gt;1\):</em> either \(m\) is a peak and is returned, or the call continues in a smaller interval. The interval is not empty: if \(A[m-1]&gt;A[m]\) then \(m\ne i\), because the invariant gives \(A[i-1]&lt;A[i]\), and the right side is similar. The invariant holds for the new interval, so by induction that call returns a peak.</p></div>
+
+<div class="example"><p class="h">Exercise 6: ArrayFun</p><p class="src">Weekplan: Introduction, exercise 6</p>
+<pre>ARRAYFUN(A, n)
+  for i = 0 to n-1
+    for j = 0 to n-1
+      if A[i] + A[j] = 0 then return true
+  return false</pre>
+<p><strong>What it computes:</strong> whether two entries have sum 0. Note that \(i=j\) is allowed, so a single entry 0 also gives true. <strong>Time:</strong> \(\Theta(n^2)\) in the worst case, when there is no such pair and all \(n^2\) pairs are tested. The best case is \(\Theta(1)\).</p>
+<p><strong>With <code>j = i+1</code>:</strong> it tests whether two entries at <em>different</em> positions have sum 0. There are \((n-1)+(n-2)+\cdots+0=n(n-1)/2\) pairs, so it is still \(\Theta(n^2)\) in the worst case. A faster solution is in <a data-see="sort-applications"></a>.</p></div>
+
+<p>Exercise 7 (peaks in a matrix) is solved in <a data-see="int-peaks-2d"></a>. The puzzles below are from the warm-up sheet.</p>
+
+<div class="example long"><p class="h" style="break-after:avoid">Warm-up 4: Linearthritis (one bad element, group tests)</p><p class="src" style="break-after:avoid">Weekplan: Warmup, exercise 4</p>
+<p>One of 128 programmers is ill. A test tells whether the ill one is in a chosen group. Use few tests.</p>
+<p><strong>At most 7 tests:</strong> test half of the remaining group. If the answer is yes, continue with that half, otherwise with the other half. The sizes are 128, 64, 32, 16, 8, 4, 2, 1, so 7 tests. <strong>For n programmers:</strong> \(\lceil\log_2 n\rceil\) tests. Fewer cannot be guaranteed, since \(t\) yes/no answers can only tell \(2^t\) cases apart.</p>
+<p><strong>With k rooms at the same time:</strong> split into \(k+1\) groups of (almost) equal size and put \(k\) of them in the rooms. If a room says yes, continue with its group; if all say no, continue with the last group. A round divides the size by \(k+1\).</p>
+<p class="answer">\(\lceil\log_{k+1} n\rceil\) rounds are enough. For n = 128 and k = 3: 128 → 32 → 8 → 2 → 1, so 4 rounds.</p></div>
+
+<div class="example long"><p class="h" style="break-after:avoid">Warm-up 5: Zombie duels (max, min and second largest with few comparisons)</p><p class="src" style="break-after:avoid">Weekplan: Warmup, exercise 5</p>
+<p>A duel compares two of n zombies. Count duels.</p>
+<p><strong>Strongest, n-1 duels:</strong> let the winner so far meet the next one (FINDMAX). Every duel removes one zombie.</p>
+<p><strong>Strongest and weakest, at most 3n/2 duels:</strong> first pair up all zombies, \(n/2\) duels. The strongest is among the \(n/2\) winners: \(n/2-1\) more duels. The weakest is among the \(n/2\) losers: \(n/2-1\) more. In total \(3n/2-2\) for even \(n\). For odd \(n\) the zombie left over joins both groups, and the total is \(3(n-1)/2\).</p>
+<p><strong>Strongest and second strongest, at most \(n+\log_2 n\) duels:</strong> play a knockout tournament, \(n-1\) duels and \(\lceil\log_2 n\rceil\) rounds. The second strongest can only have lost to the strongest, so it is one of the at most \(\lceil\log_2 n\rceil\) opponents that the strongest met. Find the best of them with \(\lceil\log_2 n\rceil-1\) duels.</p>
+<figure><!--fig { t:'tree', gap:38, root:['8*',['8*',['8*','3+','8*'],['5+','5','1']],['7+',['7','7','2'],['6','4','6']]] } --><figcaption>Every node is the winner of a duel. The strongest (8, dark) met 3, 5 and 7. The best of these three, 7, is the second strongest. Duels: 7 + 2 = 9.</figcaption></figure>
+<p class="answer">Total \(n-1+\lceil\log_2 n\rceil-1\le n+\log_2 n\).</p></div>
+
+<div class="example"><p class="h">Warm-up 6: Ants on a stick</p><p class="src">Weekplan: Warmup, exercise 6</p>
+<p>100 ants walk with 1 cm/s on a stick of 100 cm. When two meet, both turn around. At the end of the stick they fall off. How long can it take until all have fallen?</p>
+<p><strong>Idea:</strong> the ants look alike. "Both turn around" gives the same picture as "both walk on through each other". So the set of positions at every time is the same as if no ant ever turned. An ant that never turns falls off after at most 100 seconds. An ant that starts at one end and points to the other needs the whole 100 cm.</p>
+<p class="answer">The maximum is 100 seconds, for any number of ants.</p></div>
+<!-- index
+algorithm (definition) | int-algorithm
+algorithmic problem | int-algorithm
+data structure (definition) | int-algorithm
+correctness | int-algorithm
+invariant | int-algorithm, int-peaks-fast
+FINDMAX | int-findmax
+step (elementary operation) | int-findmax
+peak | int-peaks
+PEAK1, PEAK2, PEAK3 | int-peaks, int-peaks-fast
+2D peaks (matrix) | int-peaks-2d
+nested loops, counting | int-loops
+recursion | int-loops
+sum of an array, recursive | int-loops
+valley | int-exercises
+ArrayFun | int-exercises
+Linearthritis (group tests) | int-exercises
+Zombie duels | int-exercises
+maximum and minimum with 3n/2 comparisons | int-exercises
+second largest element | int-exercises
+Ants on a stick | int-exercises
+iterative peak algorithm | int-exercises
+-->

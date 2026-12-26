@@ -1,29 +1,233 @@
 <h1 id="hp">Priority queues and heaps</h1>
-<p>A priority queue always gives access to the element with the largest (or smallest) key. The binary heap implements it compactly in an array.</p>
+<p style="break-after:avoid">A priority queue always gives access to the element with the <em>largest</em> key. A <strong>heap</strong> is a tree, stored in an array, that does this with \(O(\log n)\) time per operation. It also gives a sorting algorithm, heapsort, that needs no extra array.</p>
+<table><tr><th>Structure</th><th>MAX</th><th>EXTRACTMAX</th><th>INCREASEKEY</th><th>INSERT</th><th>Space</th></tr>
+<tr><td>linked list</td><td>\(O(n)\)</td><td>\(O(n)\)</td><td>\(O(1)\)</td><td>\(O(1)\)</td><td>\(O(n)\)</td></tr>
+<tr><td>sorted linked list</td><td>\(O(1)\)</td><td>\(O(1)\)</td><td>\(O(n)\)</td><td>\(O(n)\)</td><td>\(O(n)\)</td></tr>
+<tr><td><strong>heap</strong></td><td>\(O(1)\)</td><td>\(O(\log n)\)</td><td>\(O(\log n)\)</td><td>\(O(\log n)\)</td><td>\(O(n)\)</td></tr></table>
+<table><tr><th>Other tasks with a heap</th><th>Time</th><th>Remark</th></tr>
+<tr><td>build a heap from an array, bottom-up</td><td>\(O(n)\)</td><td>BUBBLEDOWN from the last node to the root</td></tr>
+<tr><td>build a heap by \(n\) insertions (top-down)</td><td>\(O(n\log n)\)</td><td></td></tr>
+<tr><td>heapsort</td><td>\(O(n\log n)\)</td><td>in place, \(O(1)\) extra space</td></tr>
+<tr><td>search for a given key, or for the minimum in a max-heap</td><td>\(O(n)\)</td><td>the heap is <em>not</em> sorted</td></tr></table>
 
 <h2 id="hp-pq">Priority queues</h2>
-<p>A <strong>max-priority queue</strong> supports <code>insert(x)</code>, <code>max()</code>, <code>extractMax()</code> and often <code>increaseKey(x, k)</code>. A min-priority queue (used by Dijkstra and Prim) is the mirror image with <code>decreaseKey</code>.</p>
+<p style="break-after:avoid">A priority queue maintains a dynamic set \(S\). Each element x has a key <code>x.key</code> and satellite data <code>x.data</code>.</p>
+<ul><li><strong>MAX()</strong>: return the element with the largest key.</li>
+<li><strong>EXTRACTMAX()</strong>: return and <em>remove</em> the element with the largest key.</li>
+<li><strong>INCREASEKEY(x, k)</strong>: set x.key = k, where \(k\ge\) x.key.</li>
+<li><strong>INSERT(x)</strong>: add x to \(S\).</li></ul>
+<p>A <strong>min-priority queue</strong> is the mirror image, with MIN, EXTRACTMIN and DECREASEKEY. Uses: scheduling, Dijkstra's algorithm (<a data-see="sp-dijkstra"></a>), Prim's algorithm (<a data-see="mst-prim"></a>), Huffman compression.</p>
+<p><strong>Two simple solutions.</strong> In an unsorted linked list, insert at the head and search linearly for the largest key. In a list sorted with the largest key first, the maximum is at the head, but INSERT and INCREASEKEY must search for the right place. One of the two sides always costs \(O(n)\). The heap gets both down to \(O(\log n)\).</p>
 
-<h2 id="hp-structure">Binary heaps</h2>
-<p>A binary heap is a complete binary tree with the <strong>max-heap property</strong>: every node's key is at least as large as its children's keys. Stored level by level in \(A[1..n]\):</p>
-<div class="formula">\[ \text{parent}(i)=\lfloor i/2\rfloor \qquad \text{left}(i)=2i \qquad \text{right}(i)=2i+1 \qquad \text{height}=\lfloor\log_2 n\rfloor \]</div>
-<p>The maximum is \(A[1]\), and the leaves are at indices \(\lfloor n/2\rfloor+1,\dots,n\).</p>
+<h2 id="hp-structure">Heaps</h2>
+<p>A <strong>heap</strong> is an almost complete binary tree (<a data-see="lst-trees"></a>) with one element in each node, that satisfies <strong>heap-order</strong>:</p>
+<div class="formula"><p>For every node v: all keys in the left and in the right subtree are \(\le\) v.key. (It is enough that every node is \(\le\) its parent.)</p></div>
+<p style="break-after:avoid">This is a <strong>max-heap</strong>. In a <strong>min-heap</strong> it is \(\ge\), and the smallest key is at the root. "Heap" means max-heap here.</p>
+<figure><!--fig {"t":"heap","v":[31,20,16,7,11,13,10,3,5,2,9,12],"array":true} --><figcaption>A heap with \(n=12\). The small numbers are the array indices. \(H[0]\) is not used.</figcaption></figure>
+<p><strong>Array representation:</strong> \(H[1..n]\) holds the nodes in <em>level order</em>: level by level, from left to right. No pointers are needed:</p>
+<div class="formula">\[ \text{PARENT}(x)=\lfloor x/2\rfloor \qquad \text{LEFT}(x)=2x \qquad \text{RIGHT}(x)=2x+1 \]
+<p>Height \(\lfloor\log_2 n\rfloor\). Leaves: indices \(\lfloor n/2\rfloor+1,\dots,n\). A child exists only if its index is \(\le n\).</p></div>
+<p>Each step is \(O(1)\) and the space is \(O(n)\). It is called an <strong>implicit</strong> data structure, because the shape lies in the order of the elements only. (With pointers for parent, left and right it is also \(O(1)\) and \(O(n)\), but uses more memory.)</p>
+<h3>Is this a heap?</h3>
+<ol><li><strong>Shape</strong> (for a tree): all levels full, except that the last may lack nodes <em>on the right</em>. An array always has the right shape.</li>
+<li><strong>Order</strong>: for \(i=2,\dots,n\) check \(H[i]\le H[\lfloor i/2\rfloor]\). One violation is enough to say no.</li></ol>
+<div class="example"><p class="h" style="break-after:avoid">Exercises 1.1 and 1.2: which are heaps?</p>
+<figure><!--fig {"t":"row","gap":3,"items":[{"t":"tree","gap":36,"root":["16",["13",["7","4",null],"5"],["11","9","1"]]},{"t":"tree","gap":36,"root":["20",["18",["16","13","4"],["15*","7","19*"]],["14",["11","2",null],"10"]]},{"t":"tree","gap":36,"root":["9",["8*",["6","3","2"],null],["7",["5","1",null],"4"]]}],"text":["(a) heap","(b) no: 19 is below 15","(c) no: 8 has no right child"]} --></figure>
+<p style="break-after:avoid">In (c) the order is fine, but the tree is not almost complete.</p>
+<table><tr><th>Array (index 0 unused)</th><th>Heap?</th><th>Reason</th></tr>
+<tr><td>[−, 9, 7, 8, 3, 4]</td><td>yes</td><td>7, 8 ≤ 9 and 3, 4 ≤ 7</td></tr>
+<tr><td>[−, 12, 4, 7, 1, 2, 10]</td><td>no</td><td>\(H[6]=10\) is larger than its parent \(H[3]=7\)</td></tr>
+<tr><td>[−, 5, 7, 8, 3]</td><td>no</td><td>\(H[2]=7\) is larger than the root 5</td></tr></table>
+<p class="src" style="break-before:avoid">Weekplan: Priority queues, exercises 1.1 and 1.2</p></div>
+<div class="tip"><p style="break-after:avoid"><strong>Where can an element be? (max-heap, different keys)</strong></p>
+<ul><li>Largest: index 1. Second largest: index 2 or 3. Third largest: index 2 to 7.</li>
+<li>The \(k\)-th largest has all its ancestors above it in size, so its depth is at most \(k-1\).</li>
+<li>Smallest: always in a leaf, anywhere in \(\lfloor n/2\rfloor+1,\dots,n\). Finding it takes \(\Theta(n)\).</li>
+<li>Two nodes where neither is an ancestor of the other can have either order.</li></ul></div>
 
-<h2 id="hp-operations">Insert and extract-max</h2>
-<p><strong>Insert:</strong> put the key at the end and <em>sift up</em>: swap with the parent while it is larger than the parent. <strong>Extract-max:</strong> remove the root, move the last element there and <em>sift down</em>: swap with the larger child while that child is larger. Both take \(O(\log n)\).</p>
-<div class="example"><p class="h">Example on [8, 3, 5, 1, 2]</p>
-<p>Insert 7: it goes to index 6, under 5, and swaps with it. Its new parent 8 is larger: <strong>[8, 3, 7, 1, 2, 5]</strong>.</p>
-<p>Extract-max on the original heap: move 2 to the root, giving [2, 3, 5, 1]. Swap with the larger child 5: <strong>[5, 3, 2, 1]</strong>, returning 8.</p></div>
+<h2 id="hp-operations">Insert, extract-max, increase-key</h2>
+<p style="break-after:avoid">Every operation breaks the heap-order in at most one place and then repairs it along one path.</p>
+<div class="cols" style="break-inside:avoid"><pre style="break-inside:avoid">BUBBLEUP(x):       # key too large
+  while x > 1 and H[x] > H[PARENT(x)]:
+      swap H[x] and H[PARENT(x)]
+      x = PARENT(x)</pre>
+<pre style="break-inside:avoid">BUBBLEDOWN(x):     # key too small
+  while x has a child with key > H[x]:
+      c = the child with the LARGEST key
+      swap H[x] and H[c]
+      x = c</pre></div>
+<div class="cols" style="break-inside:avoid"><pre style="break-inside:avoid">MAX():
+  return H[1]
+
+EXTRACTMAX():
+  r = H[1]
+  H[1] = H[n]
+  n = n - 1
+  BUBBLEDOWN(1)
+  return r</pre>
+<pre style="break-inside:avoid">INSERT(x):
+  n = n + 1
+  H[n] = x
+  BUBBLEUP(n)
+
+INCREASEKEY(x, k):   # x is an index
+  H[x] = k
+  BUBBLEUP(x)</pre></div>
+<p><strong>Time:</strong> BUBBLEUP and BUBBLEDOWN move one level per swap. The height is \(\lfloor\log_2 n\rfloor\), so both take \(O(\log n)\). BUBBLEUP makes 1 comparison per level, BUBBLEDOWN 2.</p>
+
+<div class="example long"><p class="h" style="break-after:avoid">Example: one of each on the heap with 12 elements</p>
+<p style="break-after:avoid"><strong>INSERT(25)</strong> puts 25 at index 13. It passes 13 and 16 and stops below 31.</p>
+<figure><!--fig {"t":"row","arrow":true,"gap":34,"items":[{"t":"heap","v":[31,20,16,7,11,13,10,3,5,2,9,12,25],"on":[13]},{"t":"heap","v":[31,20,25,7,11,16,10,3,5,2,9,12,13],"ok":[3]}]} --></figure>
+<p style="break-after:avoid"><strong>EXTRACTMAX()</strong> returns 31 and moves the last element, 12, to the root. It swaps with 20 (the larger of 20 and 16). Its children are now 7 and 11, so it stops.</p>
+<figure><!--fig {"t":"row","arrow":true,"gap":34,"items":[{"t":"heap","v":[12,20,16,7,11,13,10,3,5,2,9],"on":[1]},{"t":"heap","v":[20,12,16,7,11,13,10,3,5,2,9],"ok":[2]}]} --></figure>
+<p><strong>INCREASEKEY(8, 22)</strong> on the original heap: \(H[8]\) goes from 3 to 22. It passes 7 (index 4) and 20 (index 2) and stops below 31. Result: [31, 22, 16, 20, 11, 13, 10, 7, 5, 2, 9, 12].</p></div>
+
+<h3 id="hp-operations-method">How to run a sequence by hand</h3>
+<ol><li>Draw the <em>tree</em>, not only the array. The next free place is the leftmost gap in the last level, or the first place on a new level.</li>
+<li>INSERT: write the key there, then compare with the parent only, upwards.</li>
+<li>EXTRACTMAX: strike out the <em>last</em> node and write its key in the root. Then compare the two children with each other, take the larger, and swap if it is larger than the key.</li>
+<li>Read the array level by level when the question asks for one.</li></ol>
+<p>Common mistakes: moving the larger child up into an empty root (this destroys the shape), swapping with the smaller child, and forgetting to continue after the first swap.</p>
+<div class="example"><p class="h" style="break-after:avoid">Example from the lecture: 2, 5, 7, 6, 4, E, E</p>
+<p style="break-after:avoid">A number means INSERT, E means EXTRACTMAX. The heap is empty at the start. The marked node is where the moved key ends.</p>
+<figure><!--fig {"t":"row","items":[{"t":"heap","v":[2],"ok":[1]},{"t":"heap","v":[5,2],"ok":[1]},{"t":"heap","v":[7,2,5],"ok":[1]},{"t":"heap","v":[7,6,5,2],"ok":[2]},{"t":"heap","v":[7,6,5,2,4],"ok":[5]},{"t":"heap","v":[6,4,5,2],"ok":[2]},{"t":"heap","v":[5,4,2],"ok":[3]}],"text":["insert 2","insert 5","insert 7","insert 6","insert 4","E returns 7","E returns 6"],"gap":30} --></figure>
+<p class="answer">Final array: [5, 4, 2].</p></div>
+<div class="example"><p class="h" style="break-after:avoid">Exercise 1.3: 4, 8, 11, 5, 21, E, 2, E</p>
+<table><tr><th>Operation</th><th>H[1..n] after it</th><th>What moved</th></tr>
+<tr><td>INSERT(4)</td><td>4</td><td>the only element</td></tr>
+<tr><td>INSERT(8)</td><td>8, 4</td><td>8 passes 4</td></tr>
+<tr><td>INSERT(11)</td><td>11, 4, 8</td><td>11 passes 8</td></tr>
+<tr><td>INSERT(5)</td><td>11, 5, 8, 4</td><td>5 passes 4</td></tr>
+<tr><td>INSERT(21)</td><td>21, 11, 8, 4, 5</td><td>21 passes 5 and 11</td></tr>
+<tr><td>EXTRACTMAX</td><td>11, 5, 8, 4</td><td>returns 21; 5 goes to the root and ends at index 2</td></tr>
+<tr><td>INSERT(2)</td><td>11, 5, 8, 4, 2</td><td>2 stays</td></tr>
+<tr><td>EXTRACTMAX</td><td>8, 5, 2, 4</td><td>returns 11; 2 goes to the root and ends at index 3</td></tr>
+</table>
+<p class="src" style="break-before:avoid">Weekplan: Priority queues, exercise 1.3</p></div>
+
+<div class="example long"><p class="h" style="break-after:avoid">Exercise 1.6: why the operations keep the heap a heap</p>
+<p><strong>Shape:</strong> nodes are only added or removed at index \(n\), the last place, so the tree stays almost complete.</p>
+<p><strong>INSERT and INCREASEKEY:</strong> a key got larger (or new) at x. The only possible violation is between x and its parent p. Swap them: x's key is larger than p's, and p's key was already at least as large as everything below. So the order holds at the old place, and the only possible violation is one level up. At the root there is no parent, so it ends.</p>
+<p><strong>EXTRACTMAX:</strong> the new root key may be too small. After a swap with the <em>largest</em> child c, the key of c is at least as large as its sibling, the moved key and all of c's subtree. The only possible violation is now below the moved key, one level down. At a leaf it ends.</p>
+<p class="src" style="break-before:avoid">Weekplan: Priority queues, exercise 1.6</p></div>
 
 <h2 id="hp-build">Building a heap</h2>
-<p>Sift down the nodes \(i=\lfloor n/2\rfloor,\dots,1\) in that order. There are at most about \(n/2^{h+1}\) nodes of height \(h\), each costing \(O(h)\):</p>
-<div class="formula">\[ \sum_{h\ge0}\frac{n}{2^{h+1}}\,O(h)=O(n) \]</div>
-<div class="example"><p class="h">Example: [2, 8, 5, 3, 9, 1]</p>
-<p>i=3: 5 is already above 1. i=2: 8 swaps with 9, giving [2, 9, 5, 3, 8, 1]. i=1: 2 swaps with 9 and then with 8.</p>
-<p class="answer">[9, 8, 5, 3, 2, 1]</p></div>
-<div class="note"><p>Inserting the elements one at a time costs \(\Theta(n\log n)\) in the worst case; bottom-up building is \(\Theta(n)\).</p></div>
+<p style="break-after:avoid">Given \(n\) numbers in \(H[1..n]\) in any order, rearrange them into a heap.</p>
+<table><tr><th></th><th>Top-down</th><th>Bottom-up</th></tr>
+<tr><td>Method</td><td>for \(i=1,2,\dots,n\): BUBBLEUP(i)</td><td>for \(i=n,\dots,2,1\): BUBBLEDOWN(i)</td></tr>
+<tr><td>Cost of a node</td><td>its <em>depth</em></td><td>its <em>height</em></td></tr>
+<tr><td>Why the sum is so</td><td>about \(n/2\) nodes lie at depth \(\log n\)</td><td>\(n/2\) nodes have height 0, \(n/4\) have height 1, \(n/8\) height 2, ...</td></tr>
+<tr><td>Total time</td><td>\(O(n\log n)\)</td><td>\(\boldsymbol{O(n)}\)</td></tr></table>
+<p>In the bottom-up method the leaves need no work, so start at \(i=\lfloor n/2\rfloor\). It is correct because when BUBBLEDOWN(i) runs, both subtrees of \(i\) are already heaps.</p>
+<div class="formula">\[ S=\tfrac n4\cdot1+\tfrac n8\cdot2+\tfrac n{16}\cdot3+\cdots \qquad S-\tfrac S2=\tfrac n4+\tfrac n8+\tfrac n{16}+\cdots\le\tfrac n2 \;\Rightarrow\; S\le n \]
+<p>Also \(S\ge n/4\) from the first term, so \(S=\Theta(n)\). (Exercise 4.2 of the weekplan.)</p></div>
+<div class="example long"><p class="h" style="break-after:avoid">Example: build a heap bottom-up from the lecture's array</p>
+<p style="break-after:avoid">Input [20, 7, 16, 9, 12, 13, 10, 5, 3, 2, 11, 31], \(n=12\). Start at \(i=6\). The dark node is \(i\), the marked node is where its key ends.</p>
+<figure><!--fig {"t":"row","items":[{"t":"heap","v":[20,7,16,9,12,13,10,5,3,2,11,31],"on":[6]},{"t":"heap","v":[20,7,16,9,12,31,10,5,3,2,11,13],"ok":[12]},{"t":"heap","v":[20,7,31,9,12,16,10,5,3,2,11,13],"ok":[6]},{"t":"heap","v":[20,12,31,9,11,16,10,5,3,2,7,13],"ok":[11]},{"t":"heap","v":[31,12,20,9,11,16,10,5,3,2,7,13],"ok":[3]},{"t":"heap","v":[31,12,20,7,11,16,10,5,3,2,9,13]}],"text":["start, i = 6","after i = 6: 13 below 31","after i = 5, 4 (no change), 3: 16 down","after i = 2: 7 down twice","after i = 1: 20 down once","to compare: top-down result"],"gap":18} --></figure>
+<p class="answer">[31, 12, 20, 9, 11, 16, 10, 5, 3, 2, 7, 13]</p>
+<p>Top-down on the same input gives [31, 12, 20, 7, 11, 16, 10, 5, 3, 2, 9, 13].</p></div>
+<div class="note"><p>The same numbers can form many different heaps. "Is this a heap with these elements?" and "is this the result of the bottom-up method?" are different questions. For the second one you must run the method.</p></div>
 
 <h2 id="hp-heapsort">Heapsort</h2>
-<ol><li>Build a max-heap.</li><li>Swap the root with the last element of the heap, shrink the heap by one and sift down.</li><li>Repeat until one element remains.</li></ol>
-<p>The time is \(\Theta(n\log n)\) in the worst case. It sorts in place but is not stable.</p>
-<div class="tip"><p>To get the \(k\) largest of \(n\) elements: build a heap and extract \(k\) times, \(O(n+k\log n)\).</p></div>
+<ol><li>Build a heap from \(H[1..n]\), bottom-up: \(O(n)\).</li>
+<li>Repeat \(n\) times: EXTRACTMAX, and put the result in the cell that was freed at the end of the heap: \(n\cdot O(\log n)\).</li></ol>
+<div class="cols" style="break-inside:avoid"><pre style="break-inside:avoid">HEAPSORT(H, n):
+  for i = n/2 down to 1: BUBBLEDOWN(i)
+  for m = n down to 2:
+      swap H[1] and H[m]
+      BUBBLEDOWN(1) in H[1..m-1]</pre>
+<div class="formula"><p>Time \(O(n)+O(n\log n)=O(n\log n)\) in the worst case.</p><p>Extra space \(O(1)\): it sorts <strong>in place</strong>. (Merge sort needs \(O(n)\) extra space.) It is not stable.</p></div></div>
+<div class="example"><p class="h" style="break-after:avoid">Example: sort 4, 9, 6, 2, 7</p>
+<figure><!--fig {"t":"row","items":[{"t":"array","idx":1,"cell":24,"rows":[{"v":[4,9,6,2,7]}]},{"t":"array","idx":1,"cell":24,"rows":[{"v":[9,7,6,2,4],"ok":[]}]},{"t":"array","idx":1,"cell":24,"rows":[{"v":[7,4,6,2,9],"ok":[4]}]},{"t":"array","idx":1,"cell":24,"rows":[{"v":[6,4,2,7,9],"ok":[3,4]}]},{"t":"array","idx":1,"cell":24,"rows":[{"v":[4,2,6,7,9],"ok":[2,3,4]}]},{"t":"array","idx":1,"cell":24,"rows":[{"v":[2,4,6,7,9],"ok":[1,2,3,4]}]}],"text":["input","heap","after 9","after 7","after 6","after 4"],"gap":40,"arrow":true} -->
+<figcaption>The marked cells are finished. The rest is a heap.</figcaption></figure></div>
+<p><strong>Recognise a heapsort snapshot:</strong> the end of the array holds the largest elements in sorted order, and the start is a max-heap of the remaining ones.</p>
+
+<h2 id="hp-extensions">More operations on a heap</h2>
+<p>In all of these, \(n\) is the number of elements, and the standard operations keep their running times.</p>
+<div class="example"><p class="h" style="break-after:avoid">Exercise 2.1: REMOVELARGEST(m) in \(O(m\log n)\)</p>
+<p>Call EXTRACTMAX \(m\) times. Each call takes \(O(\log n)\). The \(m\) largest elements of an unsorted array are found in \(O(n+m\log n)\): first build the heap.</p>
+<p class="src" style="break-before:avoid">Weekplan: Priority queues, exercise 2.1</p></div>
+<div class="example long"><p class="h" style="break-after:avoid">Exercise 2.2: DELETE(x) and FUSION(x, y) in \(O(\log n)\)</p>
+<p style="break-after:avoid">Here x is the <em>index</em> of the element.</p>
+<div class="cols" style="break-inside:avoid"><pre style="break-inside:avoid">DELETE(x):
+  H[x] = H[n]
+  n = n - 1
+  if x &lt;= n:
+      BUBBLEUP(x)
+      BUBBLEDOWN(x)</pre>
+<div><p>The last element takes the free place. It may be too large <em>or</em> too small for it, so we need both calls. At most one of them moves anything.</p>
+<p>In the heap with 12 elements, DELETE(4) puts 12 where 7 was. Its parent is 20 and its children 3 and 5, so it stays.</p></div></div>
+<p><strong>FUSION(x, y):</strong> compute \(k=\) x.key + y.key, delete x and y, and INSERT an element with key k. If y is moved while x is deleted, follow it to its new index (see satellite data below).</p>
+<p class="answer">A constant number of \(O(\log n)\) operations.</p>
+<p class="src" style="break-before:avoid">Weekplan: Priority queues, exercise 2.2</p></div>
+<div class="example"><p class="h" style="break-after:avoid">Exercise 2.3 (hard): THRESHOLD(k) in \(O(m)\), where \(m\) elements have key ≥ k</p>
+<div class="cols" style="break-inside:avoid"><pre style="break-inside:avoid">THRESHOLD(x, k):    # start with x = 1
+  if x > n or H[x] &lt; k: return
+  output H[x]
+  THRESHOLD(2x, k)
+  THRESHOLD(2x + 1, k)</pre>
+<figure><!--fig {"t":"heap","v":[31,20,16,7,11,13,10,3,5,2,9,12],"ok":[1,2,3,6,12],"on":[4,5,7]} --><figcaption>k = 12: marked nodes are output, dark nodes are where the search stops.</figcaption></figure></div>
+<p><strong>Correct:</strong> if \(H[x]&lt;k\), everything below x is also smaller than k, so nothing is missed.</p>
+<p><strong>Time:</strong> the elements that are output form a connected part at the top of the tree. We stop only at children of these, at most \(2m\) of them (or at the root). So at most \(2m+1\) calls: \(O(m)\), independent of \(n\).</p>
+<p class="src" style="break-before:avoid">Weekplan: Priority queues, exercise 2.3</p></div>
+<div class="example"><p class="h" style="break-after:avoid">Exercise 2.4 (hard): EXTRACTMIN in \(O(\log n)\)</p>
+<p>Keep the elements in <em>two</em> heaps: a max-heap and a min-heap. Each element also stores its index in both heaps, and the indices are updated at every swap. EXTRACTMIN removes the root of the min-heap and then calls DELETE on the same element in the max-heap. EXTRACTMAX does the opposite. INSERT inserts in both, and INCREASEKEY changes the key in both (up in the max-heap, down in the min-heap).</p>
+<p class="answer">Every operation does two heap operations: still \(O(\log n)\), and the space is \(O(n)\).</p>
+<p class="src" style="break-before:avoid">Weekplan: Priority queues, exercise 2.4</p></div>
+<div class="example"><p class="h" style="break-after:avoid">Exercise 3: satellite data in \(O(1)\) time from the index</p>
+<p style="break-after:avoid">Use a second array \(D\), where \(D[i]\) holds the data (or a reference to it) of the element with key \(H[i]\). Each time the heap moves or swaps keys in \(H\), do the same in \(D\).</p>
+<figure><!--fig {"t":"array","idx":1,"cell":44,"rows":[{"name":"H","v":[31,20,16,7]},{"name":"D","v":["Ida","Bo","Eva","Per"]}]} --></figure>
+<p>A swap still takes \(O(1)\), so no running time changes. If you also need the way back, from an element's id to its index (for INCREASEKEY or DELETE), keep an array <code>pos[id]</code> that is updated in the same swaps.</p>
+<p class="src" style="break-before:avoid">Weekplan: Priority queues, exercise 3</p></div>
+
+<h2 id="hp-exercises">Exercises: heaps</h2>
+<div class="example"><p class="h" style="break-after:avoid">Exercises 1.4 and 1.5: sorted arrays and the minimum</p>
+<p><strong>Is a sorted array a heap?</strong> Sorted in <em>decreasing</em> order: yes, since \(\lfloor i/2\rfloor&lt;i\) gives \(H[\lfloor i/2\rfloor]\ge H[i]\). Sorted in increasing order it is a min-heap, but not a max-heap (unless all keys are equal). The opposite is false: a heap need not be sorted, for example [9, 7, 8].</p>
+<p><strong>Where is the minimum of a max-heap?</strong> In a leaf, index \(\lfloor n/2\rfloor+1\) to \(n\). An internal node has a child that is no larger. (With equal keys, a copy of the minimum can also be higher up.)</p>
+<p class="src" style="break-before:avoid">Weekplan: Priority queues, exercises 1.4 and 1.5</p></div>
+<div class="example long"><p class="h" style="break-after:avoid">Exercise 1.7 (hard): merge \(k\) sorted arrays in \(O(n\log k)\)</p>
+<p style="break-after:avoid">There are \(n\) elements in total. Use a <em>min</em>-heap with at most one element from each array.</p>
+<ol><li>Insert the first element of each array, with the array's number and the position as satellite data.</li>
+<li>Repeat \(n\) times: EXTRACTMIN, write the element to the output, and insert the next element from the <em>same</em> array, if there is one.</li></ol>
+<p>Example with [2, 9], [3, 4], [1, 8]: the heap holds {2, 3, 1}, output 1, insert 8. Then {2, 3, 8}, output 2, insert 9. Then {9, 3, 8}, output 3, insert 4, and so on.</p>
+<p><strong>Why it works:</strong> the smallest remaining element is the first remaining one in its array, so it is in the heap.</p>
+<p class="answer">The heap has at most \(k\) elements, so each of the \(n\) rounds takes \(O(\log k)\): total \(O(n\log k)\), extra space \(O(k)\) besides the output.</p>
+<p>Alternative: merge the arrays in pairs, as merge sort does. There are \(\log k\) rounds of \(O(n)\).</p>
+<p class="src" style="break-before:avoid">Weekplan: Priority queues, exercise 1.7</p></div>
+<div class="example"><p class="h" style="break-after:avoid">Exercise 4.1: a complete binary tree of height \(h\) has \(2^{h+1}-1\) nodes</p>
+<p>Level \(d\) has \(2^d\) nodes, so \(n=1+2+4+\dots+2^h\). In binary this is the number \(11\dots1\) with \(h+1\) ones. Add 1 and it becomes \(100\dots0\) with \(h+1\) zeros, which is \(2^{h+1}\). So \(n=2^{h+1}-1\).</p>
+<p class="answer">Turned around: \(h=\log_2(n+1)-1=\Theta(\log n)\). An almost complete tree of height \(h\) has between \(2^h\) and \(2^{h+1}-1\) nodes, so its height is \(\lfloor\log_2 n\rfloor\).</p>
+<p class="src" style="break-before:avoid">Weekplan: Priority queues, exercise 4.1 (exercise 4.2 is in the section on building a heap)</p></div>
+<div class="example"><p class="h" style="break-after:avoid">Exercise 5: task delegation</p>
+<p>NEWTASK(i, d) adds a task with id i and difficulty d. REQUESTTASK() removes the most difficult task and returns its id.</p>
+<p>Use a max-heap with the difficulty as key and the id as satellite data. NEWTASK is INSERT, REQUESTTASK is EXTRACTMAX.</p>
+<p class="answer">\(O(\log N)\) per operation, \(O(N\log N)\) for \(N\) operations, space \(O(N)\).</p>
+<p class="src" style="break-before:avoid">Weekplan: Priority queues, exercise 5</p></div>
+<p>Exercise 6 of the same weekplan (sums in an array that changes) is solved in <a data-see="rg-sums"></a>.</p>
+<div class="tip"><p><strong>When to choose a heap:</strong> the problem repeats "take the largest (or smallest)" while elements are added or change. If all elements are known from the start and nothing is added, sorting once is enough. If you also need to search, find neighbours in the order, or list in sorted order, use a balanced search tree (<a data-see="st-balanced"></a>).</p></div>
+<!-- index
+priority queue | hp-pq
+heap, max-heap and min-heap | hp-structure
+heap-order | hp-structure
+array representation of a heap | hp-structure
+PARENT, LEFT, RIGHT | hp-structure
+implicit data structure | hp-structure
+BUBBLEUP and BUBBLEDOWN | hp-operations
+INSERT in a heap | hp-operations
+EXTRACTMAX | hp-operations
+INCREASEKEY | hp-operations
+build a heap, bottom-up and top-down | hp-build
+heapsort | hp-heapsort
+in-place sorting | hp-heapsort
+REMOVELARGEST | hp-extensions
+DELETE in a heap | hp-extensions
+FUSION | hp-extensions
+THRESHOLD | hp-extensions
+EXTRACTMIN in a max-heap | hp-extensions
+satellite data | hp-extensions
+minimum in a max-heap | hp-structure, hp-exercises
+sorted array as a heap | hp-exercises
+merge k sorted arrays | hp-exercises
+task delegation | hp-exercises
+m largest elements | hp-extensions
+-->

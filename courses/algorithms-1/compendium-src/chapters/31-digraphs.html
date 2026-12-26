@@ -1,24 +1,266 @@
-<h1 id="dg">Directed graphs and topological order</h1>
-<p>In a directed graph every edge has a direction: it models dependencies, one-way streets and moves between states.</p>
+<h1 id="dg">Directed graphs and topological sorting</h1>
+<p>In a directed graph every edge has a direction. It models one-way roads, links between pages, dependencies between tasks and moves between states. Search works as before, but follows edges forwards only. New questions appear: can the vertices be put in an order where all edges go forwards, and which vertices can reach each other both ways?</p>
+<table><tr><th>Question</th><th>Algorithm</th><th>Time</th><th>Where</th></tr>
+<tr><td>What can \(s\) reach? Fewest edges from \(s\)?</td><td>DFS or BFS; BFS</td><td>\(O(n+m)\)</td><td><a data-see="dg-search"></a></td></tr>
+<tr><td>Topological sorting</td><td>remove vertices with in-degree 0</td><td>\(O(n+m)\) with an in-degree table</td><td><a data-see="dg-topsort"></a></td></tr>
+<tr><td>Is \(G\) a DAG (no cycle)?</td><td>try to sort topologically</td><td>\(O(n+m)\)</td><td><a data-see="dg-cycles"></a></td></tr>
+<tr><td>Strongly connected components</td><td>two rounds of DFS</td><td>\(O(n+m)\)</td><td><a data-see="dg-scc"></a></td></tr>
+<tr><td>Fewest moves in a game or puzzle</td><td>BFS on an implicit graph</td><td>\(O\)(states + moves)</td><td><a data-see="dg-implicit"></a></td></tr>
+<tr><td>Transitive closure: all pairs \((v,w)\) with a path from \(v\) to \(w\)</td><td>one search from every vertex</td><td>\(O(n(n+m))\)</td><td><a data-see="dg-search"></a></td></tr></table>
 
 <h2 id="dg-terms">Terms</h2>
-<div class="formula">\[ \sum_v \text{outdeg}(v)=\sum_v\text{indeg}(v)=m \]</div>
-<p>A <strong>DAG</strong> is a directed acyclic graph. A graph is <strong>strongly connected</strong> if every vertex can reach every other; the maximal such parts are the strongly connected components. BFS and DFS work as before, following outgoing edges only, in \(\Theta(n+m)\).</p>
+<ul><li><strong>Directed graph</strong>: the edge \((v,u)\) goes from \(v\) to \(u\). We say that \(v\) <em>points to</em> \(u\).</li>
+<li><strong>Out-degree</strong> \(\deg^+(v)\): the number of edges out of \(v\). <strong>In-degree</strong> \(\deg^-(v)\): the number of edges into \(v\).</li>
+<li><strong>Path</strong> and <strong>cycle</strong>: as before, but every edge is followed in its direction. The two edges \((u,v)\) and \((v,u)\) together form a cycle of length 2.</li>
+<li><strong>DAG</strong>: directed acyclic graph, a directed graph without (directed) cycles.</li></ul>
+<figure><!--fig {"t": "graph", "at": {"0": [0.0, 0.0], "1": [0.56, 1.0], "2": [1.96, 1.19], "3": [0.96, 2.1], "4": [0.0, 3.0], "5": [2.85, 2.69], "6": [2.85, 0.77], "7": [5.69, 0.77], "8": [4.19, 0.77], "9": [4.19, 1.88], "10": [5.69, 1.88], "11": [4.19, 2.98], "12": [5.69, 2.98]}, "e": ["0 1", "0 4 - on", "2 0", "2 3 - on", "3 2", "3 4", "4 5 - on", "5 2 - on", "5 3", "6 0", "6 5", "6 8", "6 9", "7 6", "7 9", "8 6", "9 10 - ok", "10 12 - ok", "11 9 - ok", "12 9", "12 11 - ok"], "on": ["6"], "dir": true, "bend": {"7 6": -34}} --><figcaption>The example graph of this chapter, n = 13 and m = 21. Dark edges: the path 0, 4, 5, 2, 3. Warm edges: the cycle 9, 10, 12, 11, 9. Vertex 6 has out-degree 4 and in-degree 2.</figcaption></figure>
+<div class="formula">\[ \sum_{v\in V}\deg^-(v)=\sum_{v\in V}\deg^+(v)=m\qquad\quad 0\le m\le n(n-1) \]</div>
+<p><strong>Why:</strong> every edge has exactly one start vertex and exactly one end vertex. (No factor 2 here, unlike undirected graphs.)</p>
+<table><tr><th>Graph</th><th>Vertices</th><th>Edges</th><th>Typical question</th></tr>
+<tr><td>road network</td><td>intersections</td><td>(one-way) roads</td><td>shortest path</td></tr>
+<tr><td>web</td><td>pages</td><td>links</td><td>crawling = search, PageRank</td></tr>
+<tr><td>garbage collection</td><td>objects</td><td>references</td><td>which objects can be reached from a root? The rest is garbage.</td></tr>
+<tr><td>automaton</td><td>states</td><td>transitions with a letter</td><td>is there a path from start to accept that spells the word?</td></tr>
+<tr><td>scheduling</td><td>jobs, courses</td><td>must come before</td><td>is there a cycle? find an order</td></tr></table>
 
-<h2 id="dg-cycles">Cycle detection</h2>
-<p>During DFS a vertex is unvisited, active (on the recursion path) or finished. An edge to an <strong>active</strong> vertex is a <em>back edge</em>. The graph has a cycle exactly when DFS finds one.</p>
-<div class="note"><p>An edge to a <em>finished</em> vertex does not give a cycle.</p></div>
+<h2 id="dg-representation">Representation</h2>
+<p>Operations: <code>POINTSTO(v, u)</code>: does \(v\) point to \(u\)? <code>NEIGHBORS(v)</code>: all vertices that \(v\) points to. <code>INSERT(v, u)</code>: add the edge \((v,u)\) unless it is there.</p>
+<ul><li><strong>Adjacency matrix:</strong> \(A[i,j]=1\) if \(i\) points to \(j\), else 0. In general not symmetric. Row \(i\) shows the edges out of \(i\), column \(i\) the edges into \(i\).</li>
+<li><strong>Adjacency list:</strong> \(A[i]\) is a linked list of the vertices that \(i\) points to. Each edge is stored once.</li></ul>
+<table><tr><th>Data structure</th><th>POINTSTO</th><th>NEIGHBORS</th><th>INSERT</th><th>Space</th></tr>
+<tr><td>adjacency matrix</td><td>\(O(1)\)</td><td>\(O(n)\)</td><td>\(O(1)\)</td><td>\(O(n^2)\)</td></tr>
+<tr><td>adjacency list</td><td>\(O(\deg^+(v))\)</td><td>\(O(\deg^+(v))\)</td><td>\(O(\deg^+(v))\)</td><td>\(O(n+m)\)</td></tr></table>
+<p>The adjacency lists of the example graph:</p>
+<table><tr><td><strong>0</strong>: 1, 4</td><td><strong>3</strong>: 2, 4</td><td><strong>6</strong>: 0, 5, 8, 9</td><td><strong>9</strong>: 10</td><td><strong>12</strong>: 9, 11</td></tr><tr><td><strong>1</strong>: (empty)</td><td><strong>4</strong>: 5</td><td><strong>7</strong>: 6, 9</td><td><strong>10</strong>: 12</td><td></td></tr><tr><td><strong>2</strong>: 0, 3</td><td><strong>5</strong>: 2, 3</td><td><strong>8</strong>: 6</td><td><strong>11</strong>: 9</td><td></td></tr></table>
+<div class="note"><p>With adjacency lists it is cheap to find the edges <em>out of</em> \(v\) but not the edges <em>into</em> \(v\). For that, build the <strong>reverse graph</strong> \(G^R\), where every edge is turned around: for each \(v\) and each \(u\) in \(A[v]\), insert \(v\) into the list of \(u\). Time \(O(n+m)\).</p></div>
+<div class="example long"><p class="h" style="break-after:avoid">Exercise 1.1: Adjacency lists and matrices</p>
+<p class="src" style="break-after:avoid">Weekplan: Directed graphs, exercise 1.1 (graphs a and b)</p>
+<p style="break-inside:avoid">Graph (a) has 7 vertices and 12 edges: 0→2, 0→3, 0→5, 2→1, 3→1, 3→5, 4→0, 4→1, 4→6, 6→1, 6→3, 6→5.</p>
+<figure><!--fig {"t": "row", "items": [{"t": "graph", "at": {"0": [0.0, 0.0], "2": [3.61, 0.84], "5": [1.14, 2.05], "3": [2.51, 2.05], "1": [3.78, 2.05], "6": [1.61, 3.02], "4": [0.78, 4.36]}, "e": ["0 2", "0 3", "0 5", "2 1", "3 1", "3 5", "4 0", "4 1", "4 6", "6 1", "6 3", "6 5"], "dir": true, "unit": 52}, {"t": "grid", "rows": [[0, 0, 1, 1, 0, 1, 0], [0, 0, 0, 0, 0, 0, 0], [0, 1, 0, 0, 0, 0, 0], [0, 1, 0, 0, 0, 1, 0], [1, 1, 0, 0, 0, 0, 1], [0, 0, 0, 0, 0, 0, 0], [0, 1, 0, 1, 0, 1, 0]], "idx": true, "cell": 19, "ok": [[0, 2], [0, 3], [0, 5], [2, 1], [3, 1], [3, 5], [4, 0], [4, 1], [4, 6], [6, 1], [6, 3], [6, 5]]}], "gap": 60, "middle": true} --></figure>
+<table><tr><td><strong>0</strong>: 2, 3, 5</td><td><strong>2</strong>: 1</td><td><strong>4</strong>: 0, 1, 6</td><td><strong>6</strong>: 1, 3, 5</td></tr><tr><td><strong>1</strong>: (empty)</td><td><strong>3</strong>: 1, 5</td><td><strong>5</strong>: (empty)</td><td></td></tr></table>
+<p>Graph (b) has 6 vertices and 6 edges: 0→1, 0→3, 1→2, 2→5, 3→4, 4→5.</p>
+<figure><!--fig {"t": "row", "items": [{"t": "graph", "at": {"0": [0.0, 1.12], "1": [1.27, 0.0], "2": [3.2, 0.0], "3": [1.27, 2.12], "4": [3.2, 2.12], "5": [4.34, 1.12]}, "e": ["0 1", "0 3", "1 2", "2 5", "3 4", "4 5"], "dir": true, "unit": 45}, {"t": "grid", "rows": [[0, 1, 0, 1, 0, 0], [0, 0, 1, 0, 0, 0], [0, 0, 0, 0, 0, 1], [0, 0, 0, 0, 1, 0], [0, 0, 0, 0, 0, 1], [0, 0, 0, 0, 0, 0]], "idx": true, "cell": 19, "ok": [[0, 1], [0, 3], [1, 2], [2, 5], [3, 4], [4, 5]]}], "gap": 60, "middle": true} --></figure>
+<table><tr><td><strong>0</strong>: 1, 3</td><td><strong>2</strong>: 5</td><td><strong>4</strong>: 5</td></tr><tr><td><strong>1</strong>: 2</td><td><strong>3</strong>: 4</td><td><strong>5</strong>: (empty)</td></tr></table></div>
+
+<h2 id="dg-search">Search in directed graphs</h2>
+<p>DFS and BFS are the same as in <a data-see="gr-dfs"></a> and <a data-see="gr-bfs"></a>, with one change: from \(v\), look at the unmarked vertices that \(v\) <em>points to</em>. Both take \(O(n+m)\), since \(\sum_v\deg^+(v)=m\). BFS from \(s\) gives the fewest edges on a directed path from \(s\).</p>
+<p>A search from \(s\) marks exactly the vertices that can be reached <em>from</em> \(s\). To find all vertices that can reach \(s\), search from \(s\) in \(G^R\).</p>
+<p><strong>Transitive closure.</strong> For which pairs is there a path from \(v\) to \(w\)? Search from every vertex: \(n\) searches, \(O(n(n+m))\) in total.</p>
+<div class="example long"><p class="h" style="break-after:avoid">Exercise 1.2: DFS and BFS by hand</p>
+<p class="src" style="break-after:avoid">Weekplan: Directed graphs, exercise 1.2</p>
+<p style="break-inside:avoid">Neighbours are taken in increasing order. Graph (a) starts in 4, graph (c) starts in 5. Graph (c) has 16 edges: 0→4, 0→5, 2→0, 2→3, 3→1, 3→7, 4→0, 5→3, 5→9, 6→1, 6→2, 7→6, 8→5, 8→7, 8→9, 9→4.</p>
+<figure><!--fig {"t": "row", "items": [{"t": "graph", "at": {"0": [0.0, 0.0], "2": [3.61, 0.84], "5": [1.14, 2.05], "3": [2.51, 2.05], "1": [3.78, 2.05], "6": [1.61, 3.02], "4": [0.78, 4.36]}, "e": ["0 2 - on", "0 3 - on", "0 5", "2 1 - on", "3 1", "3 5 - on", "4 0 - on", "4 1", "4 6 - on", "6 1", "6 3", "6 5"], "on": ["4"], "dir": true, "unit": 52}, {"t": "graph", "at": {"0": [1.78, 0.0], "1": [4.91, 0.25], "2": [2.87, 0.43], "3": [2.94, 2.17], "4": [0.0, 2.2], "5": [2.26, 2.6], "6": [4.61, 2.36], "7": [3.15, 3.98], "8": [1.41, 3.98], "9": [0.98, 2.86]}, "e": ["0 4 - on", "0 5", "2 0 - on", "2 3", "3 1 - on", "3 7 - on", "4 0", "5 3 - on", "5 9 - on", "6 1", "6 2 - on", "7 6 - on", "8 5", "8 7", "8 9", "9 4"], "on": ["5"], "off": ["8"], "dir": true, "unit": 56}], "text": ["(a): DFS tree from 4", "(c): DFS tree from 5"], "gap": 50} --></figure>
+<table><tr><th>(a) DFS from 4</th><th>4</th><th>0</th><th>2</th><th>1</th><th>3</th><th>5</th><th>6</th></tr>
+<tr><td>discovery / finish</td><td>0 / 13</td><td>1 / 10</td><td>2 / 5</td><td>3 / 4</td><td>6 / 9</td><td>7 / 8</td><td>11 / 12</td></tr></table>
+<p>(a) BFS from 4: order 4, 0, 1, 6, 2, 3, 5. Distances: 4 has 0; 0, 1, 6 have 1; 2, 3, 5 have 2.</p>
+<table><tr><th>(c) DFS from 5</th><th>5</th><th>3</th><th>1</th><th>7</th><th>6</th><th>2</th><th>0</th><th>4</th><th>9</th></tr>
+<tr><td>discovery / finish</td><td>0 / 17</td><td>1 / 14</td><td>2 / 3</td><td>4 / 13</td><td>5 / 12</td><td>6 / 11</td><td>7 / 10</td><td>8 / 9</td><td>15 / 16</td></tr></table>
+<p>(c) BFS from 5:</p>
+<table><tr><th>Dequeue</th><th>5</th><th>3</th><th>9</th><th>1</th><th>7</th><th>4</th><th>6</th><th>0</th><th>2</th></tr>
+<tr><td>new</td><td>3, 9</td><td>1, 7</td><td>4</td><td>none</td><td>6</td><td>0</td><td>2</td><td>none</td><td>none</td></tr>
+<tr><td>distance of the dequeued vertex</td><td>0</td><td>1</td><td>1</td><td>2</td><td>2</td><td>2</td><td>3</td><td>3</td><td>4</td></tr></table>
+<p class="answer">Vertex 8 in (c) is never visited: no edge points to it.</p></div>
 
 <h2 id="dg-topsort">Topological sorting</h2>
-<p>A <strong>topological order</strong> lists the vertices so that every edge goes forwards. It exists exactly when the graph is a DAG, and it is often not unique.</p>
-<ul><li><strong>Source removal:</strong> repeatedly output a vertex with in-degree 0 and delete its edges. Keep in-degree counts and a queue. If vertices remain but none has in-degree 0, there is a cycle.</li>
-<li><strong>DFS:</strong> list the vertices in reverse order of finishing.</li></ul>
-<p>Both take \(\Theta(n+m)\).</p>
-<div class="example long"><p class="h">Example: a→b, a→c, b→d, c→d, c→f, d→e</p>
-<p>DFS from a in alphabetical order finishes e, d, b, f, c, a. Reversed: <strong>a, c, f, b, d, e</strong>.</p>
-<p>Source removal, choosing alphabetically, gives <strong>a, b, c, d, e, f</strong>. Both are valid.</p></div>
+<p>A <strong>topological sorting</strong> is an ordering \(v_0,v_1,\dots,v_{n-1}\) of all vertices from left to right such that every edge is directed to the right. Typical meaning: an order in which jobs can be done when some must come before others.</p>
+<div class="formula"><p><strong>The recursive algorithm.</strong> Find a vertex \(v\) with in-degree 0. Output \(v\). Recurse on \(G-\{v\}\). If no vertex has in-degree 0 while vertices remain, there is no topological sorting.</p></div>
+<p><strong>Correctness (lemma).</strong> \(G\) has a topological sorting ⇔ \(G\) has a vertex \(v\) with in-degree 0 and \(G-\{v\}\) has a topological sorting.</p>
+<ul><li>(⇒) The leftmost vertex of the sorting has in-degree 0, since an edge into it would come from the right. Removing it leaves a sorting of the rest.</li>
+<li>(⇐) Put \(v\) leftmost and then the sorting of \(G-\{v\}\). Edges out of \(v\) go right, there are no edges into \(v\), and all other edges go right already.</li></ul>
+<h3 id="dg-topsort-implementation">Implementation</h3>
+<table><tr><th></th><th>How</th><th>Time per vertex</th><th>Total</th></tr>
+<tr><td>Solution 1</td><td>Build \(G^R\). Scan its lists for an empty one: that vertex has in-degree 0. Remove it and its edges out. Repeat.</td><td>find: \(O(n)\)<br>remove: \(O(\deg^+(v))\)</td><td>\(O(n^2+m)=O(n^2)\)</td></tr>
+<tr><td>Solution 2</td><td>Keep a table with the in-degree of every vertex, and a linked list of all vertices with in-degree 0.</td><td>find: \(O(1)\)<br>remove: \(O(\deg^+(v))\)</td><td>\(O(n+\sum_v\deg^+(v))=O(n+m)\)</td></tr></table>
+<pre style="break-inside:avoid">TOPOLOGICAL-SORT(G)                          (solution 2)
+    deg[v] = 0 for all v
+    for each edge (v, u): deg[u] = deg[u] + 1
+    L = linked list of all v with deg[v] == 0
+    while L is not empty
+        remove the first vertex v from L and output v
+        for each u that v points to
+            deg[u] = deg[u] - 1              (this "removes" the edge)
+            if deg[u] == 0: insert u in L
+    if fewer than n vertices were output: "no topological sorting, G has a cycle"</pre>
+<div class="example long"><p class="h" style="break-after:avoid">Example: a DAG with 7 vertices</p>
+<p>Edges: 0→1, 0→2, 0→3, 1→3, 1→4, 2→5, 3→2, 3→5, 4→3, 6→3, 6→4, 6→5. The number under a vertex is its in-degree now. Dark: output in this step. Warm: the other vertices in the list L. Pale: already removed.</p>
+<p class="answer">Result: 0, 1, 6, 4, 3, 2, 5. (Also valid: 0, 6, 1, 4, 3, 2, 5 and 6, 0, 1, 4, 3, 2, 5.)</p>
+<figure><!--fig {"t": "row", "items": [{"t": "graph", "at": {"0": [0.7, 0], "1": [2.1, 0], "2": [0, 1], "3": [1.4, 1], "4": [2.8, 1], "5": [0.7, 2], "6": [2.1, 2]}, "e": ["0 1", "0 2", "0 3", "1 3", "1 4", "2 5", "3 2", "3 5", "4 3", "6 3", "6 4", "6 5"], "on": ["0"], "ok": ["6"], "dir": true, "unit": 40, "sub": {"0": "0", "1": "1", "2": "2", "3": "4", "4": "2", "5": "3", "6": "0"}}, {"t": "graph", "at": {"0": [0.7, 0], "1": [2.1, 0], "2": [0, 1], "3": [1.4, 1], "4": [2.8, 1], "5": [0.7, 2], "6": [2.1, 2]}, "e": ["0 1 - off", "0 2 - off", "0 3 - off", "1 3", "1 4", "2 5", "3 2", "3 5", "4 3", "6 3", "6 4", "6 5"], "on": ["1"], "ok": ["6"], "off": ["0"], "dir": true, "unit": 40, "sub": {"1": "0", "2": "1", "3": "3", "4": "2", "5": "3", "6": "0"}}, {"t": "graph", "at": {"0": [0.7, 0], "1": [2.1, 0], "2": [0, 1], "3": [1.4, 1], "4": [2.8, 1], "5": [0.7, 2], "6": [2.1, 2]}, "e": ["0 1 - off", "0 2 - off", "0 3 - off", "1 3 - off", "1 4 - off", "2 5", "3 2", "3 5", "4 3", "6 3", "6 4", "6 5"], "on": ["6"], "off": ["0", "1"], "dir": true, "unit": 40, "sub": {"2": "1", "3": "2", "4": "1", "5": "3", "6": "0"}}, {"t": "graph", "at": {"0": [0.7, 0], "1": [2.1, 0], "2": [0, 1], "3": [1.4, 1], "4": [2.8, 1], "5": [0.7, 2], "6": [2.1, 2]}, "e": ["0 1 - off", "0 2 - off", "0 3 - off", "1 3 - off", "1 4 - off", "2 5", "3 2", "3 5", "4 3", "6 3 - off", "6 4 - off", "6 5 - off"], "on": ["4"], "off": ["0", "1", "6"], "dir": true, "unit": 40, "sub": {"2": "1", "3": "1", "4": "0", "5": "2"}}], "text": ["1: output 0", "2: output 1", "3: output 6", "4: output 4"], "gap": 4} --></figure>
+<table><tr><th rowspan="2">Output</th><th colspan="7">In-degree after the step</th><th rowspan="2">List L after the step</th></tr>
+<tr><th>0</th><th>1</th><th>2</th><th>3</th><th>4</th><th>5</th><th>6</th></tr>
+<tr><td>(start)</td><td>0</td><td>1</td><td>2</td><td>4</td><td>2</td><td>3</td><td>0</td><td>0, 6</td></tr>
+<tr><td>0</td><td>–</td><td>0</td><td>1</td><td>3</td><td>2</td><td>3</td><td>0</td><td>1, 6</td></tr>
+<tr><td>1</td><td>–</td><td>–</td><td>1</td><td>2</td><td>1</td><td>3</td><td>0</td><td>6</td></tr>
+<tr><td>6</td><td>–</td><td>–</td><td>1</td><td>1</td><td>0</td><td>2</td><td>–</td><td>4</td></tr>
+<tr><td>4</td><td>–</td><td>–</td><td>1</td><td>0</td><td>–</td><td>2</td><td>–</td><td>3</td></tr>
+<tr><td>3</td><td>–</td><td>–</td><td>0</td><td>–</td><td>–</td><td>1</td><td>–</td><td>2</td></tr>
+<tr><td>2</td><td>–</td><td>–</td><td>–</td><td>–</td><td>–</td><td>0</td><td>–</td><td>5</td></tr>
+<tr><td>5</td><td>–</td><td>–</td><td>–</td><td>–</td><td>–</td><td>–</td><td>–</td><td>empty</td></tr></table>
+<figure><!--fig {"t": "graph", "at": {"0": [0, 0], "1": [1.3, 0], "6": [2.6, 0], "4": [3.9, 0], "3": [5.2, 0], "2": [6.5, 0], "5": [7.8, 0]}, "e": ["0 1", "0 2", "0 3", "1 3", "1 4", "2 5", "3 2", "3 5", "4 3", "6 3", "6 4", "6 5"], "dir": true, "bend": {"0 3": 30, "0 2": 44, "1 4": -24, "1 3": -40, "6 3": 20, "6 5": -34, "3 5": -20}, "sub": {"0": ""}, "subUp": ["0"]} --></figure>
+</div>
+<h3 id="dg-topsort-method">Topological sorting by hand</h3>
+<ol><li>Write the in-degree of every vertex under it (count arrowheads). Check that they add up to \(m\).</li>
+<li>Take a vertex with 0. If the task gives a rule (for example "smallest number first"), use it.</li>
+<li>Write the vertex in the output, cross it out, and lower the number of every vertex it points to.</li>
+<li>Repeat. If no 0 is left but vertices remain, the graph has a cycle among the remaining vertices.</li></ol>
+<div class="tip"><p><strong>Multiple choice: "which of these is a topological sorting?"</strong> Do not run the algorithm. For each option, look for one edge that goes backwards. Fast checks: the first vertex must have in-degree 0 and the last must have out-degree 0.</p></div>
+<p><strong>How many are there?</strong> Exactly one when each vertex in the sorting has an edge to the next one. More than one as soon as two neighbours in the ordering have no edge between them, since those two can be swapped.</p>
+<h3 id="dg-topsort-dfs">Extra: topological sorting with DFS</h3>
+<p>Run DFS from every unmarked vertex and write the vertices in <strong>reverse order of finish time</strong> (largest \(v.f\) first). In a DAG this is a topological sorting, in \(O(n+m)\). Reason: for an edge \((v,u)\), \(u\) finishes before \(v\), either because \(u\) is visited during the call of \(v\) or because \(u\) was finished already. (If \(u\) were still active, there would be a cycle.)</p>
+<p>In the 7-vertex example, DFS from 0 and then from 6 finishes the vertices in the order 5, 2, 3, 4, 1, 0, 6. Reversed: 6, 0, 1, 4, 3, 2, 5.</p>
+<div class="note"><p>Use reverse <em>finish</em> order, not discovery order. The discovery order here is 0, 1, 3, 2, 5, 4, 6, which is wrong because of the edge 4→3.</p></div>
+
+<h2 id="dg-cycles">DAGs and cycles</h2>
+<div class="formula"><p><strong>Theorem.</strong> \(G\) is a DAG if and only if \(G\) has a topological sorting.</p></div>
+<div class="example long"><p class="h" style="break-after:avoid">Exercise 6: Proof of the theorem</p>
+<p class="src" style="break-after:avoid">Weekplan: Directed graphs, exercise 6</p>
+<p style="break-inside:avoid"><strong>(⇐)</strong> Let \(G\) have a topological sorting. Following edges only moves to the right, so no path can return to its start. There is no cycle.</p>
+<p><strong>(⇒)</strong> Let \(G\) be a DAG. First, some vertex has in-degree 0: if not, start anywhere and keep walking backwards along an edge into the current vertex. After \(n\) steps, \(n+1\) vertices have been written down, so one is repeated, and the part between the two copies is a cycle. That is a contradiction.</p>
+<p>Now use induction on \(n\). For \(n=1\) it is clear. For \(n&gt;1\), take \(v\) with in-degree 0. \(G-\{v\}\) is also a DAG, because removing a vertex creates no cycle, so it has a topological sorting by induction. By the lemma in <a data-see="dg-topsort"></a>, \(G\) has one too.</p></div>
+<p><strong>Algorithm: is \(G\) a DAG?</strong> Compute a topological sorting. If it succeeds, answer yes, otherwise no. Time \(O(n+m)\).</p>
+<p><strong>To find a cycle</strong> when the algorithm gets stuck: every remaining vertex has an edge into it from a remaining vertex. Walk backwards along such edges until a vertex repeats.</p>
+<p><strong>With DFS (extra).</strong> During DFS from every unmarked vertex, a vertex is <em>unvisited</em>, <em>active</em> (on the recursion path) or <em>finished</em>. There is a cycle exactly when the search meets an edge to an <strong>active</strong> vertex, a <em>back edge</em>.</p>
+<div class="note"><p>An edge to a <em>finished</em> vertex gives no cycle. In the 7-vertex example, DFS meets 4→3 when 3 is finished, and there is no cycle. So the undirected rule "a marked neighbour that is not the parent" is wrong for directed graphs.</p></div>
+<div class="example long"><p class="h" style="break-after:avoid">Exercise 1.3: Which graphs are DAGs?</p>
+<p class="src" style="break-after:avoid">Weekplan: Directed graphs, exercise 1.3</p>
+<p style="break-inside:avoid">The graphs (a) and (c) are drawn in <a data-see="dg-search"></a>, with their edges listed there and in <a data-see="dg-representation"></a>.</p>
+<p><strong>(a) is a DAG.</strong> In-degrees at the start: 0:1, 1:4, 2:1, 3:2, 4:0, 5:3, 6:1 (sum 12). Only 4 has 0. Taking the smallest possible vertex each time:</p>
+<table><tr><th>Output</th><th>4</th><th>0</th><th>2</th><th>6</th><th>3</th><th>1</th><th>5</th></tr>
+<tr><td>in-degree 0 afterwards</td><td>0, 6</td><td>2, 6</td><td>6</td><td>3</td><td>1, 5</td><td>5</td><td>none</td></tr></table>
+<figure><!--fig {"t": "graph", "at": {"4": [0, 0], "0": [1.3, 0], "2": [2.6, 0], "6": [3.9, 0], "3": [5.2, 0], "1": [6.5, 0], "5": [7.8, 0]}, "e": ["0 2", "0 3", "0 5", "2 1", "3 1", "3 5", "4 0", "4 1", "4 6", "6 1", "6 3", "6 5"], "dir": true, "bend": {"4 6": 30, "4 1": 44, "0 3": -30, "0 5": -46, "2 1": -26, "6 1": 20, "6 5": 30, "3 5": -18}, "sub": {"4": ""}, "subUp": ["4"]} --></figure>
+<p class="answer">(a): 4, 0, 2, 6, 3, 1, 5 (one of 12 possible).</p>
+<p><strong>(c) is not a DAG.</strong> Vertex 8 is output first. Then no vertex has in-degree 0, and the algorithm stops.</p>
+<p class="answer">(c): a cycle is 0 → 4 → 0. Another is 5 → 3 → 7 → 6 → 2 → 0 → 5.</p></div>
+
+<div class="example"><p class="h" style="break-after:avoid">Exercise 1.5: Number of topological orderings</p>
+<p class="src" style="break-after:avoid">Weekplan: Directed graphs, exercise 1.5</p>
+<p style="break-inside:avoid">Graph (b): 0→1, 0→3, 1→2, 2→5, 3→4, 4→5. Vertex 0 must be first and 5 last. In between, 1 comes before 2 and 3 before 4, and the two chains can be mixed freely. Choose which 2 of the 4 middle places the chain 1, 2 gets: \(\binom42=6\).</p>
+<p>They are 012345, 013245, 013425, 031245, 031425, 034125.</p>
+<p class="answer">6 topological orderings.</p></div>
+
+<h2 id="dg-scc">Strongly connected components</h2>
+<p>\(v\) and \(u\) are <strong>strongly connected</strong> if there is a path from \(v\) to \(u\) <em>and</em> a path from \(u\) to \(v\). A <strong>strongly connected component</strong> (SCC) is a maximal set of strongly connected vertices. Every vertex is in exactly one SCC, possibly alone.</p>
+<figure><!--fig {"t": "graph", "at": {"0": [0.0, 0.0], "1": [0.56, 1.0], "2": [1.96, 1.19], "3": [0.96, 2.1], "4": [0.0, 3.0], "5": [2.85, 2.69], "6": [2.85, 0.77], "7": [5.69, 0.77], "8": [4.19, 0.77], "9": [4.19, 1.88], "10": [5.69, 1.88], "11": [4.19, 2.98], "12": [5.69, 2.98]}, "e": ["0 1", "0 4", "2 0", "2 3", "3 2", "3 4", "4 5", "5 2", "5 3", "6 0", "6 5", "6 8", "6 9", "7 6", "7 9", "8 6", "9 10", "10 12", "11 9", "12 9", "12 11"], "on": ["0", "2", "3", "4", "5"], "ok": ["9", "10", "11", "12"], "off": ["6", "8"], "dir": true, "bend": {"7 6": -34}} --><figcaption>The example graph has five components: {0, 2, 3, 4, 5} dark, {9, 10, 11, 12} warm, {6, 8} pale, and {1} and {7} alone.</figcaption></figure>
+<div class="formula"><p><strong>Theorem.</strong> The strongly connected components can be computed in \(O(n+m)\) time.</p></div>
+<p><strong>By hand.</strong></p>
+<ol><li>A vertex with in-degree 0 or out-degree 0 is alone. Remove it and look again.</li>
+<li>Every cycle lies inside one SCC. Two cycles that share a vertex are in the same SCC. Merge until nothing changes.</li>
+<li>To be sure about the SCC of \(v\): list what \(v\) can reach, and what can reach \(v\) (follow the arrows backwards). The SCC is the intersection.</li></ol>
+<p>If each SCC is shrunk to one vertex, the result is a DAG: a cycle between two components would have made them one component.</p>
+<p><strong>Extra: the linear-time algorithm.</strong> (1) Run DFS on \(G\) from every unmarked vertex and note the finish times. (2) Run DFS on the reverse graph \(G^R\), choosing start vertices in order of <em>decreasing</em> finish time. The vertices marked by each start in (2) are one SCC.</p>
+<div class="example"><p class="h" style="break-after:avoid">Example: the two rounds on the 13-vertex example graph</p>
+<p>Round 1 (starts 0, 6, 7) finishes in the order 1, 3, 2, 5, 4, 0, 8, 11, 12, 10, 9, 6, 7. Round 2 goes through it from the back, in \(G^R\):</p>
+<table><tr><th>Start</th><td>7</td><td>6</td><td>9</td><td>0</td><td>1</td></tr>
+<tr><th>Component</th><td>{7}</td><td>{6, 8}</td><td>{9, 10, 11, 12}</td><td>{0, 2, 3, 4, 5}</td><td>{1}</td></tr></table></div>
+<div class="example"><p class="h" style="break-after:avoid">Exercises 1.4 and 1.6: Components of (a), (c) and of a DAG</p>
+<p class="src">Weekplan: Directed graphs, exercises 1.4 and 1.6</p>
+<ul><li>(a) is a DAG, so every vertex is alone: 7 components.</li>
+<li>(c): 8 has in-degree 0 and 1 has out-degree 0, so both are alone. The cycle 0, 5, 3, 7, 6, 2, 0 joins six vertices, and the cycle 0, 5, 9, 4, 0 adds 9 and 4. Components: {0, 2, 3, 4, 5, 6, 7, 9}, {1}, {8}.</li>
+<li>A DAG has exactly \(n\) strongly connected components. Two different vertices in one SCC would have paths both ways, and that gives a cycle.</li></ul></div>
 
 <h2 id="dg-implicit">Implicit graphs and modelling</h2>
-<p>In an implicit graph the neighbours are computed when needed instead of being stored: puzzle positions, grid cells, pairs (position, items held). The running time is in terms of the states and moves actually explored.</p>
-<div class="tip"><p>To model a problem, say what the vertices are, what the edges are, which algorithm answers the question, and what \(n\) and \(m\) are in terms of the input.</p></div>
-<div class="example"><p class="h">Example: fewest moves through a W×H maze</p><p>Vertices: free cells. Edges: adjacent free cells. Algorithm: BFS from the start.</p><p class="answer">\(n\le WH\), \(m\le 2WH\), so \(O(WH)\).</p></div>
+<p>An <strong>implicit graph</strong> is not stored. It is given by a start vertex \(s\) and an algorithm that generates the neighbours of a vertex. BFS from \(s\) works on it and creates vertices when they are reached. Marked vertices are kept in an array or a dictionary. Used for games, puzzles and AI.</p>
+<p><strong>Rubik's cube:</strong> the vertices are the \(43\,252\,003\,274\,489\,856\,000\approx4.3\cdot10^{19}\) positions and the edges are the moves. Since 2010 it is known that 20 moves are always enough and sometimes needed.</p>
+<h3 id="dg-modelling-method">Recipe for modelling</h3>
+<ol><li><strong>Vertices:</strong> what must be remembered to know which moves are possible? That is one state = one vertex.</li>
+<li><strong>Edges:</strong> one legal move. Directed if it cannot be undone in one move.</li>
+<li><strong>Question:</strong> translate it. Can we get there: search. Fewest moves: BFS. An order for dependent tasks: topological sorting. Conflicting demands: look for a cycle. Splitting in two groups: bipartite.</li>
+<li><strong>Time:</strong> write \(n\) and \(m\) in the problem's own parameters and insert them in \(O(n+m)\).</li></ol>
+<div class="example long"><p class="h" style="break-after:avoid">Exercise 2: Snakes and ladders</p>
+<p class="src" style="break-after:avoid">Weekplan: Directed graphs, exercise 2</p>
+<p style="break-inside:avoid">An \(n\times n\) board has cells \(1\) to \(n^2\). In a round the piece moves 1 to 5 cells forward. If it stops at the bottom of a ladder it goes to the top, and if it stops at the top of a snake it goes to the bottom. Find the fewest rounds from cell 1 to cell \(n^2\).</p>
+<div class="cols"><figure><svg viewBox="0 0 204 204" width="204" height="204"><g transform="translate(2 2)"><rect x="0" y="0" width="40" height="40" fill="#fff" stroke="#5b6673"/><text x="4" y="12" font-size="10" font-weight="400">21</text><rect x="40" y="0" width="40" height="40" fill="#fff" stroke="#5b6673"/><text x="44" y="12" font-size="10" font-weight="400">22</text><rect x="80" y="0" width="40" height="40" fill="#fff" stroke="#5b6673"/><text x="84" y="12" font-size="10" font-weight="400">23</text><rect x="120" y="0" width="40" height="40" fill="#fbe3cb" stroke="#5b6673"/><text x="124" y="12" font-size="10" font-weight="600">24</text><rect x="160" y="0" width="40" height="40" fill="#fbe3cb" stroke="#5b6673"/><text x="164" y="12" font-size="10" font-weight="600">25</text><rect x="0" y="40" width="40" height="40" fill="#fff" stroke="#5b6673"/><text x="4" y="52" font-size="10" font-weight="400">20</text><rect x="40" y="40" width="40" height="40" fill="#fff" stroke="#5b6673"/><text x="44" y="52" font-size="10" font-weight="400">19</text><rect x="80" y="40" width="40" height="40" fill="#fff" stroke="#5b6673"/><text x="84" y="52" font-size="10" font-weight="400">18</text><rect x="120" y="40" width="40" height="40" fill="#fff" stroke="#5b6673"/><text x="124" y="52" font-size="10" font-weight="400">17</text><rect x="160" y="40" width="40" height="40" fill="#fff" stroke="#5b6673"/><text x="164" y="52" font-size="10" font-weight="400">16</text><rect x="0" y="80" width="40" height="40" fill="#fff" stroke="#5b6673"/><text x="4" y="92" font-size="10" font-weight="400">11</text><rect x="40" y="80" width="40" height="40" fill="#fff" stroke="#5b6673"/><text x="44" y="92" font-size="10" font-weight="400">12</text><rect x="80" y="80" width="40" height="40" fill="#fbe3cb" stroke="#5b6673"/><text x="84" y="92" font-size="10" font-weight="600">13</text><rect x="120" y="80" width="40" height="40" fill="#fbe3cb" stroke="#5b6673"/><text x="124" y="92" font-size="10" font-weight="600">14</text><rect x="160" y="80" width="40" height="40" fill="#fff" stroke="#5b6673"/><text x="164" y="92" font-size="10" font-weight="400">15</text><rect x="0" y="120" width="40" height="40" fill="#fff" stroke="#5b6673"/><text x="4" y="132" font-size="10" font-weight="400">10</text><rect x="40" y="120" width="40" height="40" fill="#fff" stroke="#5b6673"/><text x="44" y="132" font-size="10" font-weight="400">9</text><rect x="80" y="120" width="40" height="40" fill="#fff" stroke="#5b6673"/><text x="84" y="132" font-size="10" font-weight="400">8</text><rect x="120" y="120" width="40" height="40" fill="#fff" stroke="#5b6673"/><text x="124" y="132" font-size="10" font-weight="400">7</text><rect x="160" y="120" width="40" height="40" fill="#fff" stroke="#5b6673"/><text x="164" y="132" font-size="10" font-weight="400">6</text><rect x="0" y="160" width="40" height="40" fill="#fbe3cb" stroke="#5b6673"/><text x="4" y="172" font-size="10" font-weight="600">1</text><rect x="40" y="160" width="40" height="40" fill="#fff" stroke="#5b6673"/><text x="44" y="172" font-size="10" font-weight="400">2</text><rect x="80" y="160" width="40" height="40" fill="#fff" stroke="#5b6673"/><text x="84" y="172" font-size="10" font-weight="400">3</text><rect x="120" y="160" width="40" height="40" fill="#fbe3cb" stroke="#5b6673"/><text x="124" y="172" font-size="10" font-weight="600">4</text><rect x="160" y="160" width="40" height="40" fill="#fff" stroke="#5b6673"/><text x="164" y="172" font-size="10" font-weight="400">5</text><line x1="144.8" y1="184.0" x2="107.5" y2="109.4" stroke="#1b3a5c" stroke-width="2"/><path d="M104.8 104.0L111.6 109.8L105.4 113.0Z" fill="#1b3a5c"/><line x1="64.8" y1="144.0" x2="140.6" y2="68.2" stroke="#1b3a5c" stroke-width="2"/><path d="M144.8 64.0L141.4 72.3L136.5 67.4Z" fill="#1b3a5c"/><line x1="24.8" y1="104.0" x2="24.8" y2="30.0" stroke="#1b3a5c" stroke-width="2"/><path d="M24.8 24.0L28.3 32.3L21.3 32.3Z" fill="#1b3a5c"/><line x1="144.8" y1="104.0" x2="144.8" y2="30.0" stroke="#1b3a5c" stroke-width="2"/><path d="M144.8 24.0L148.3 32.3L141.3 32.3Z" fill="#1b3a5c"/><line x1="64.8" y1="24.0" x2="100.6" y2="59.8" stroke="#b0682a" stroke-width="2" stroke-dasharray="4 3"/><path d="M104.8 64.0L96.5 60.6L101.4 55.7Z" fill="#b0682a"/><line x1="64.8" y1="64.0" x2="26.7" y2="178.3" stroke="#b0682a" stroke-width="2" stroke-dasharray="4 3"/><path d="M24.8 184.0L24.1 175.0L30.7 177.2Z" fill="#b0682a"/><line x1="184.8" y1="64.0" x2="109.0" y2="139.8" stroke="#b0682a" stroke-width="2" stroke-dasharray="4 3"/><path d="M104.8 144.0L108.2 135.7L113.1 140.6Z" fill="#b0682a"/></g></svg><figcaption>Solid: ladders 4→13, 9→17, 11→21, 14→24. Dashed: snakes 22→18, 19→1, 16→8.</figcaption></figure>
+<div><p><strong>Vertices:</strong> the cells.</p><p><strong>Edges:</strong> from \(v\), for each \(k=1,\dots,5\) with \(v+k\le n^2\), an edge to the cell where the piece ends: the other end of the snake or ladder if one starts in \(v+k\), otherwise \(v+k\) itself. The edges are directed.</p><p><strong>Algorithm:</strong> BFS from 1 and return the distance of \(n^2\). One edge is one round, so the shortest path is the fewest rounds.</p></div></div>
+<p><strong>On the board:</strong> 3 rounds. 1 moves 3 to cell 4 and climbs to 13. 13 moves 1 to cell 14 and climbs to 24. 24 moves 1 to 25. BFS confirms that 25 is in layer 3.</p>
+<p class="answer">There are n² vertices and at most 5n² edges, so the time is O(n²).</p></div>
+
+<div class="note"><p>Do not make the ladder an edge of its own. Then a climb would cost an extra round, and the piece could also choose not to climb.</p></div>
+<div class="example long"><p class="h" style="break-after:avoid">Exercise 7: Three bottles</p>
+<p class="src" style="break-after:avoid">Weekplan: Directed graphs, exercise 7</p>
+<p style="break-inside:avoid">Bottles of 8, 5 and 3 litres; the first is full, the others empty. Pouring continues until one bottle is empty or the other is full. Get exactly 4 litres in one bottle.</p>
+<p><strong>7.1</strong> Shortest solution, 6 pourings (column = state after that many pourings, dark = the bottle poured from next, warm = the target):</p>
+<figure><!--fig {"t": "array", "cell": 40, "rows": [{"name": "8 L", "v": [8, 3, 3, 6, 6, 1, 1], "on": [0, 4], "ok": []}, {"name": "5 L", "v": [0, 5, 2, 2, 0, 5, 4], "on": [1, 3, 5], "ok": [6]}, {"name": "3 L", "v": [0, 0, 3, 0, 2, 2, 3], "on": [2], "ok": []}], "gap": 0} --></figure>
+<p><strong>7.2</strong> With \(n\) bottles of capacities \(d_1,\dots,d_n\) and target \(x\), use an implicit graph.</p>
+<ul><li><strong>Vertices:</strong> states \((a_1,\dots,a_n)\) with \(0\le a_i\le d_i\), the litres in each bottle.</li>
+<li><strong>Edges:</strong> one pouring from \(i\) to \(j\): move \(\min(a_i,\,d_j-a_j)\) litres. The neighbours are generated when needed. Directed, since a pouring cannot always be undone.</li>
+<li><strong>Algorithm:</strong> BFS from the start state. Stop at the first state with some \(a_i=x\), and follow the parents back to get the sequence. BFS visits states in order of distance, so it is a shortest sequence.</li></ul>
+<p><strong>Time.</strong> There are at most \(N=\prod_i(d_i+1)\) states and at most \(n(n-1)\) pourings from each, so BFS handles \(O(n^2N)\) edges. (Writing down each new state costs another factor \(n\).)</p>
+<p class="answer">BFS on the implicit graph, O(n²N) edges. For 8, 5, 3 only 16 states can be reached from the start.</p></div>
+
+<h2 id="dg-exercises">Exercises: directed graphs</h2>
+<div class="example"><p class="h" style="break-after:avoid">Exercise 3.1: Sorting by BFS distance</p>
+<p class="src" style="break-after:avoid">Weekplan: Directed graphs, exercise 3.1</p>
+<p style="break-inside:avoid">Suggestion: run BFS from a vertex \(s\) with in-degree 0 and sort the vertices by increasing distance. Is the result always a topological ordering?</p>
+<figure><!--fig {"t": "graph", "at": {"s": [0, 0.5], "a": [1.2, 0], "b": [2.4, 0], "t": [3.6, 0.5]}, "e": ["s a", "a b", "b t - on", "s t"], "on": ["b", "t"], "dir": true, "sub": {"s": "0", "a": "1", "b": "2", "t": "1"}} --><figcaption>BFS distances under the vertices. t comes before b, but there is an edge from b to t.</figcaption></figure>
+<p class="answer">No. In this graph the distances place t before b. Also, vertices that s cannot reach get no place at all.</p></div>
+
+<div class="example"><p class="h" style="break-after:avoid">Exercise 3.2: Is S a topological ordering?</p>
+<p class="src" style="break-after:avoid">Weekplan: Directed graphs, exercise 3.2</p>
+<p style="break-inside:avoid">Given \(G\) and an ordering \(S\) of its vertices. Make an array with \(pos[v]\) = the place of \(v\) in \(S\), in one pass over \(S\). Then go through all adjacency lists and check \(pos[v]&lt;pos[u]\) for every edge \((v,u)\). Answer yes if no edge fails. This is the definition: every edge must go to the right.</p>
+<p class="answer">Time O(n + m).</p></div>
+
+<div class="example"><p class="h" style="break-after:avoid">Exercise 3.3: Can the recursive algorithm produce every ordering?</p>
+<p class="src" style="break-after:avoid">Weekplan: Directed graphs, exercise 3.3</p>
+<p style="break-inside:avoid">Is there a topological ordering of a DAG that the recursive algorithm cannot produce, whatever choices it makes?</p>
+<p>No. Let \(S=v_0,v_1,\dots,v_{n-1}\) be any topological ordering. \(v_0\) has in-degree 0, so the algorithm may choose it first. The rest, \(v_1,\dots,v_{n-1}\), is a topological ordering of \(G-\{v_0\}\), so by induction the algorithm can continue with exactly these choices.</p>
+<p class="answer">No, every topological ordering can be produced.</p></div>
+
+<div class="example"><p class="h" style="break-after:avoid">Exercise 3.4: Hamiltonian path in a DAG</p>
+<p class="src" style="break-after:avoid">Weekplan: Directed graphs, exercise 3.4</p>
+<p style="break-inside:avoid">A Hamiltonian path visits every vertex exactly once. Decide if a DAG has one.</p>
+<p><strong>Algorithm.</strong> Compute a topological sorting \(v_0,\dots,v_{n-1}\). Answer yes exactly when there is an edge from \(v_i\) to \(v_{i+1}\) for all \(i=0,\dots,n-2\).</p>
+<p><strong>Why it works.</strong> If all these edges exist, they form the path. In the other direction, every edge goes to the right in the sorting, so a path through all \(n\) vertices must take them exactly in the order \(v_0,v_1,\dots,v_{n-1}\), and then it uses all these edges.</p>
+<p><strong>Time.</strong> The sorting takes \(O(n+m)\). Checking the edges scans each list once.</p>
+<p class="answer">O(n + m). (It also shows: a DAG has a Hamiltonian path exactly when its topological sorting is unique.)</p></div>
+
+<div class="example long"><p class="h" style="break-after:avoid">Exercise 4: Course planning</p>
+<p class="src" style="break-after:avoid">Weekplan: Directed graphs, exercise 4</p>
+<p style="break-inside:avoid">There are \(N\) courses and \(M\) dependencies. If course \(i\) depends on course \(j\), then \(j\) must be taken in an earlier semester. Any number of courses fits in a semester. Find the fewest semesters. There are no cyclic dependencies.</p>
+<p><strong>Model.</strong> Vertices are courses. If \(i\) depends on \(j\), add the edge \((j,i)\). The graph is a DAG, and the answer is the number of <em>vertices</em> on a longest path.</p>
+<pre style="break-inside:avoid">sem[v] = 1 for all v
+for each v in topological order
+    for each u that v points to
+        sem[u] = max(sem[u], sem[v] + 1)
+return the largest sem[v]</pre>
+<figure><!--fig {"t": "graph", "at": {"1": [0, 0], "2": [0, 1.1], "3": [1.3, 0.55], "4": [2.6, 0], "5": [2.6, 1.1]}, "e": ["1 3 - on", "2 3", "3 4 - on", "2 5", "3 5"], "dir": true, "sub": {"1": "1", "2": "1", "3": "2", "4": "3", "5": "3"}} --><figcaption>Earliest semester under each course. A longest path has 3 vertices, so 3 semesters.</figcaption></figure>
+<p><strong>Why it works.</strong> \(sem[v]\) is the earliest possible semester for \(v\): one more than the latest of the courses it depends on. In topological order, these are final before \(v\) is used. A chain of \(k\) courses needs \(k\) semesters, so fewer is impossible, and taking each course in semester \(sem[v]\) respects all dependencies.</p>
+<p class="answer">Time O(N + M).</p>
+<p>The same can be done in rounds: each semester, take all courses that have in-degree 0 now, and remove them.</p></div>
+
+<div class="note"><p>Read the direction carefully: the input line "i j" means that i depends on j, so the edge goes from j to i. BFS distance would be wrong here, because it gives the shortest path and not the longest.</p></div>
+<div class="example long"><p class="h" style="break-after:avoid">Exercise 5: Ethnographers</p>
+<p class="src" style="break-after:avoid">Weekplan: Directed graphs, exercise 5</p>
+<p style="break-inside:avoid">There are \(n\) people and a set of facts of two forms: (a) \(P_i\) died before \(P_j\) was born; (b) the lives of \(P_i\) and \(P_j\) overlapped. Give dates of birth and death that fit all facts, or say that none exist.</p>
+<p><strong>Model.</strong> Two vertices per person: \(b_i\) (birth) and \(d_i\) (death). An edge \((x,y)\) means that \(x\) happens before \(y\).</p>
+<ul><li>For every person: \(b_i\to d_i\).</li>
+<li>Fact (a): \(d_i\to b_j\).</li>
+<li>Fact (b): \(b_i\to d_j\) and \(b_j\to d_i\). (Two lives overlap exactly when each person is born before the other dies.)</li></ul>
+<figure><!--fig {"t": "row", "items": [{"t": "graph", "at": {"b1": [0, 0], "d1": [1.1, 0], "b2": [2.2, 0], "d2": [3.3, 0]}, "e": ["b1 d1", "d1 b2 - on", "b2 d2"], "dir": true}, {"t": "graph", "at": {"b1": [0, 0], "d1": [1.8, 0], "b2": [0, 1], "d2": [1.8, 1]}, "e": ["b1 d1", "b2 d2", "b1 d2 - on", "b2 d1 - on"], "dir": true}], "text": ["fact (a): 1 died before 2 was born", "fact (b): 1 and 2 overlapped"], "gap": 60, "middle": true} --></figure>
+<p><strong>Algorithm.</strong> Sort the graph topologically. If it fails, answer that the facts are inconsistent. Otherwise use the place in the ordering as the date of each event.</p>
+<p><strong>Why it works.</strong> In a topological ordering every "before" holds, so all facts hold. If there is a cycle, some event would have to happen before itself, so no dates exist.</p>
+<p><strong>Time.</strong> With \(f\) facts there are \(2n\) vertices and at most \(n+2f\) edges.</p>
+<p class="answer">O(n + f).</p></div>
+
+<!-- index
+automaton as a graph | dg-terms
+back edge | dg-cycles
+bottles, pouring | dg-implicit
+course planning | dg-exercises
+cycle, directed graph | dg-cycles
+DAG (directed acyclic graph) | dg-terms, dg-cycles
+ethnographers | dg-exercises
+Hamiltonian path in a DAG | dg-exercises
+implicit graph | dg-implicit
+in-degree and out-degree | dg-terms
+longest path in a DAG | dg-exercises
+modelling with graphs | dg-implicit
+number of topological sortings | dg-topsort, dg-cycles
+POINTSTO | dg-representation
+reverse graph | dg-representation, dg-scc
+Rubik's cube | dg-implicit
+SCC (strongly connected components) | dg-scc
+snakes and ladders | dg-implicit
+strongly connected components | dg-scc
+topological sorting | dg-topsort
+topological sorting with DFS | dg-topsort
+transitive closure | dg-search
+-->

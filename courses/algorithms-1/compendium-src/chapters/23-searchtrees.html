@@ -1,34 +1,239 @@
 <h1 id="st">Binary and balanced search trees</h1>
-<p>Search trees store an ordered set that changes over time: search, insert, delete, and predecessor and successor queries.</p>
+<p>A search tree keeps a <strong>dynamic ordered set</strong> \(S\): each element \(x\) has a key \(x.key\) and satellite data \(x.data\). The operations are SEARCH(k) (return the element with key \(k\), or null), INSERT(x) and DELETE(x). Because the keys are kept in order, the tree can also answer predecessor, successor and range queries.</p>
+<table><tr><th>Data structure</th><th>SEARCH</th><th>INSERT</th><th>DELETE</th><th>Space</th></tr>
+<tr><td>doubly linked list</td><td>\(O(n)\)</td><td>\(O(1)\)</td><td>\(O(1)\)</td><td>\(O(n)\)</td></tr>
+<tr><td>sorted array</td><td>\(O(\log n)\)</td><td>\(O(n)\)</td><td>\(O(n)\)</td><td>\(O(n)\)</td></tr>
+<tr><td>binary search tree (height \(h\))</td><td>\(O(h)\)</td><td>\(O(h)\)</td><td>\(O(h)\)</td><td>\(O(n)\)</td></tr>
+<tr><td>2-3 tree</td><td>\(O(\log n)\)</td><td>\(O(\log n)\)</td><td>\(O(\log n)\)</td><td>\(O(n)\)</td></tr></table>
+<p>List: search is a linear scan, insert goes to the front. Sorted array: search is binary search, but insert and delete build a new array. DELETE(x) in the list is \(O(1)\) because you are given the element itself.</p>
 
 <h2 id="st-property">Binary search trees</h2>
-<p>For every node \(x\): all keys in the <strong>left subtree</strong> are smaller than \(x\)'s key and all keys in the <strong>right subtree</strong> are larger (with distinct keys).</p>
-<div class="note"><p>Checking only that each left child is smaller and each right child larger is not enough: the condition covers whole subtrees.</p></div>
+<p>A <strong>binary tree</strong> is a rooted tree where each node has a left child, a right child, both or none. A <strong>binary search tree</strong> (BST) stores one element in every node, in <strong>symmetric order</strong>:</p>
+<div class="formula"><p>For every node \(v\): all keys in the left subtree of \(v\) are \(\le v.key\), and all keys in the right subtree are \(\ge v.key\).</p></div>
+<p>Each node stores \(x.key\), \(x.left\), \(x.right\), \(x.parent\) (and \(x.data\)). A missing child or parent is null. Space \(O(n)\).</p>
+<figure><!--fig {"t": "tree", "root": ["15", ["8", ["1", null, "3"], ["14", ["11", null, "13"], null]], "20"], "gap": 34} --><figcaption>The running example tree (keys inserted in the order 15, 8, 20, 14, 1, 3, 11, 13).</figcaption></figure>
+<div class="note"><p>Comparing each node only with its two children is <strong>not</strong> enough: the condition covers the whole subtree. To check a tree, write its inorder sequence (section below): it is a BST exactly when that sequence is sorted.</p></div>
+<div class="formula"><p>Height \(h\) = number of edges on the longest path from the root down to a node.</p>
+\[ \lfloor\log_2 n\rfloor\;\le\; h\;\le\; n-1 \]
+<p>Worst case \(h=\Theta(n)\) (keys inserted in sorted order give a chain). On average, for random insertion order, \(h=\Theta(\log n)\).</p></div>
 
 <h2 id="st-operations">Search, insert, predecessor</h2>
-<p><strong>Search:</strong> start at the root and go left or right by comparing. <strong>Insert:</strong> search, and attach the new key where the search falls off. <strong>Minimum:</strong> keep going left. <strong>Successor</strong> of \(x\): the minimum of the right subtree; if there is none, the nearest ancestor whose left subtree contains \(x\). Predecessor is symmetric.</p>
-<div class="formula">\[ \text{all operations: }O(h),\qquad \lfloor\log_2 n\rfloor\le h\le n-1 \]</div>
-<p>Inserting keys in sorted order gives a chain of height \(n-1\).</p>
+<p><strong>SEARCH(k):</strong> start at the root and compare \(k\) with the key in the node. Equal: return the element. Smaller: go left. Larger: go right. If you fall off the bottom, return null.</p>
+<pre>SEARCH(v, k)
+    if (v == null) return null
+    if (k == v.key) return v
+    if (k &lt; v.key) return SEARCH(v.left, k)
+    return SEARCH(v.right, k)</pre>
+<p><strong>INSERT(x):</strong> search for \(x.key\) and add \(x\) as a new leaf where the search falls off. Call it as root = INSERT(x, root).</p>
+<pre>INSERT(x, v)
+    if (v == null) return x
+    if (x.key ≤ v.key)
+        v.left = INSERT(x, v.left)
+    if (x.key &gt; v.key)
+        v.right = INSERT(x, v.right)
+    return v</pre>
+<figure><!--fig {"t": "row", "items": [{"t": "tree", "root": ["15", ["8", ["1", null, "3"], ["14", ["11", null, "13"], null]], "20"], "gap": 34}, {"t": "tree", "root": ["15*", ["8*", ["1", null, "3"], ["14*", ["11*", "9+", "13"], null]], "20"], "gap": 34}], "gap": 34, "text": ["before", "after INSERT(9): 9 ≤ 15, 9 \u003e 8, 9 ≤ 14, 9 ≤ 11"], "arrow": true} --></figure>
+<p><strong>Why it is correct:</strong> at each node, symmetric order says on which side the key must be, so the other subtree can be ignored. The new leaf is on the correct side of every ancestor. <strong>Time</strong> \(O(h)\): one node per level, constant work in each.</p>
+<div class="example"><p class="h">Insert 6, 14, 3, 8, 12, 9, 34, 1, 7 into an empty tree</p>
+<figure><!--fig {"t": "row", "items": [{"t": "tree", "root": ["6", "3+", "14"], "gap": 34}, {"t": "tree", "root": ["6", "3", ["14", ["8", null, "12+"], null]], "gap": 34}, {"t": "tree", "root": ["6", ["3", "1", null], ["14", ["8", "7+", ["12", "9", null]], "34"]], "gap": 34}], "gap": 30, "text": ["after 6, 14, 3", "after 6, 14, 3, 8, 12", "after all nine keys"], "arrow": true} --></figure>
+<p class="answer">Height 4. Inorder: 1, 3, 6, 7, 8, 9, 12, 14, 34.</p></div>
+<h3 id="st-minmax">Minimum, successor, predecessor</h3>
+<ul><li><strong>Minimum</strong> of a subtree: go left until there is no left child. <strong>Maximum:</strong> go right.</li>
+<li><strong>Successor</strong> of node \(x\) (smallest key \(&gt;x.key\)): if \(x\) has a right child, the minimum of the right subtree. Otherwise go up until you step up from a left child; that parent is the successor.</li>
+<li><strong>Predecessor</strong> (largest key \(&lt;x.key\)): symmetric (maximum of the left subtree, or the first ancestor reached from a right child).</li></ul>
+<p>All \(O(h)\). In the example tree: successor of 8 is 11, successor of 13 is 14, predecessor of 15 is 14.</p>
+<div class="tip"><p><strong>By hand.</strong> To insert a sequence, take the keys one at a time and walk down from the root; write each new key as a leaf. Never move a node that is already there. <strong>Can this be a search path?</strong> Keep an open interval \((lo,hi)\). After visiting key \(y\): if the next step is left, \(hi=y\), if right, \(lo=y\). Every later key must lie inside. Example: 10, 50, 20, 60 is impossible, because after going left from 50 all later keys are below 50.</p></div>
 
-<h2 id="st-traversal">Sorted order</h2>
-<p>An <strong>inorder</strong> traversal visits the keys in increasing order in \(\Theta(n)\) time.</p>
+<h2 id="st-traversal">Inorder, preorder, postorder</h2>
+<p>All three visit the left subtree before the right one. The name says when the node itself is visited.</p>
+<div class="cols"><pre>INORDER(v)
+    if (v == null) return
+    INORDER(v.left)
+    print v.key
+    INORDER(v.right)</pre>
+<table><tr><th>Order</th><th>Rule</th><th>Example tree above</th></tr>
+<tr><td>inorder</td><td>left, node, right</td><td>1, 3, 8, 11, 13, 14, 15, 20</td></tr>
+<tr><td>preorder</td><td>node, left, right</td><td>15, 8, 1, 3, 14, 11, 13, 20</td></tr>
+<tr><td>postorder</td><td>left, right, node</td><td>3, 1, 13, 11, 14, 8, 20, 15</td></tr></table></div>
+<p><strong>Inorder gives the keys in sorted order.</strong> Proof by induction on the subtree: the left subtree is printed sorted (and all its keys are \(\le v.key\)), then \(v\), then the right subtree sorted (all \(\ge v.key\)). Time \(\Theta(n)\): each node is visited once.</p>
+<div class="tip"><p><strong>By hand.</strong> Draw a loop around the tree, starting left of the root and going down the left side first. Each node is passed three times: on its left (write it: preorder), from below (inorder), on its right (postorder). Quick checks: preorder starts with the root, postorder ends with it, inorder of a BST is just the sorted keys. Inserting the keys of a BST in preorder into an empty tree rebuilds the same tree.</p></div>
 
 <h2 id="st-delete">Deletion</h2>
-<ol><li>A leaf: remove it.</li><li>One child: put the child in its place.</li><li>Two children: copy in the successor (or predecessor) and delete that node, which has at most one child.</li></ol>
-<div class="example"><p class="h">Example</p>
-<p>Insert 50, 30, 70, 20, 40, 60, 80, then delete 50. Its successor is 60, the minimum of the right subtree.</p>
-<p class="answer">60 becomes the root; 70 keeps only the right child 80.</p></div>
+<p>DELETE(x) has three cases:</p>
+<ol><li><strong>0 children:</strong> remove \(x\).</li>
+<li><strong>1 child:</strong> <em>splice out</em> \(x\): the child takes its place under the parent of \(x\).</li>
+<li><strong>2 children:</strong> find \(y\) = the node with the smallest key \(&gt;x.key\) (go once right, then left as far as possible). Splice out \(y\) and put \(y\) in the place of \(x\).</li></ol>
+<figure><!--fig {"t": "row", "items": [{"t": "tree", "root": ["x*", "a", ["b", ["y+", null, "c"], "d"]], "gap": 34}, {"t": "tree", "root": ["y+", "a", ["b", "c", "d"]], "gap": 34}], "gap": 40, "text": ["x has two children, y = successor", "y spliced out (c moves up), then y replaces x"], "arrow": true} --></figure>
+<pre>DELETE(x)
+    if (x has two children)
+        y = x.right
+        while (y.left != null) y = y.left
+        SPLICE(y)
+        put y in the place of x   // same parent and children as x had
+    else SPLICE(x)
+
+SPLICE(z)                         // z has at most one child
+    c = the child of z, or null
+    let the pointer from z.parent (or root) to z point to c instead
+    if (c != null) c.parent = z.parent</pre>
+<p><strong>Why it is correct:</strong> \(y\) has no left child (we could not go further left), so splicing it is case 1 or 2. \(y\) is next after \(x\) in sorted order, so it is larger than the whole left subtree of \(x\) and smaller than the rest of the right subtree. <strong>Time</strong> \(O(h)\): one walk down.</p>
+<div class="example"><p class="h">DELETE 20, 1, 8 from the example tree</p>
+<figure><!--fig {"t": "row", "items": [{"t": "tree", "root": ["15", ["8", ["1", null, "3"], ["14", ["11", null, "13"], null]], "20+"], "gap": 34}, {"t": "tree", "root": ["15", ["8", ["1+", null, "3"], ["14", ["11", null, "13"], null]], null], "gap": 34}, {"t": "tree", "root": ["15", ["8*", "3", ["14", ["11+", null, "13"], null]], null], "gap": 34}, {"t": "tree", "root": ["15", ["11+", "3", ["14", "13+", null]], null], "gap": 34}], "gap": 46, "text": ["start (20 is a leaf)", "DELETE(20). Next: 1 (one child)", "DELETE(1). Next: 8, successor 11", "DELETE(8): 11 takes its place"]} --></figure>
+<p class="answer">Final tree: root 15 with left child 11; 11 has children 3 and 14; 14 has left child 13.</p></div>
+<div class="note"><p>With two children, do not just lift one child up. Use the successor. (Using the predecessor also gives a legal BST, but the course rule is the successor.)</p></div>
 
 <h2 id="st-23">2-3 trees</h2>
-<p>A <strong>2-node</strong> has one key and two children; a <strong>3-node</strong> has two keys and three children, with the middle subtree holding keys between them. All leaves are at the same depth, so the height is between about \(\log_3 n\) and \(\log_2 n\).</p>
+<p>A <strong>2-3 tree</strong> is a rooted search tree where</p>
+<ul><li>a <strong>2-node</strong> has 1 key and 2 children, a <strong>3-node</strong> has 2 keys and 3 children (leaves have 1 or 2 keys and no children),</li>
+<li>the keys are in <strong>symmetric order</strong> (inorder gives them sorted), so the middle child of \([a\;b]\) holds the keys between \(a\) and \(b\),</li>
+<li>it is <strong>perfectly balanced</strong>: every path from the root to a leaf has the same length.</li></ul>
+<figure><!--fig {"t": "tree", "root": ["22", ["7 14", "1 5", "8", "19"], ["28", "25", "35 39"]], "gap": 38} --><figcaption>A 2-3 tree. The root and 28 are 2-nodes, [7 14] is a 3-node, all leaves are at depth 2.</figcaption></figure>
+<p><strong>SEARCH(k):</strong> compare \(k\) with the key(s) in the node. If it is there, return the element. Otherwise continue in the child whose interval contains \(k\). Below a leaf, return null. Search 19: \(19&lt;22\) go left; \(19&gt;14\) take the third child; found.</p>
+<div class="formula">\[ \lceil\log_3(n+1)\rceil-1\;\le\; h\;\le\;\lfloor\log_2(n+1)\rfloor-1,\qquad h=\Theta(\log n) \]
+<p>\(n\) = number of keys. Tallest when all nodes are 2-nodes, lowest when all are 3-nodes (proof: exercise 2.2). Every operation does constant work per level: \(O(\log n)\) worst case.</p></div>
 
 <h2 id="st-23insert">Insertion in 2-3 trees</h2>
-<p>Add the key to the leaf where the search ends. A node with three keys is split: the middle key moves up to the parent. If the root splits, the tree grows one level.</p>
-<div class="example"><p class="h">Example: insert 10, 20, 30, 40, 50</p>
-<p>10, 20 share a leaf. 30 overflows it: root [20] with leaves [10] and [30]. 40 joins [30]. 50 overflows [30 40 50]; 40 moves up.</p>
-<p class="answer">Root [20 40] with leaves [10], [30], [50].</p></div>
+<ol><li>Search for \(x\) down to a <strong>leaf</strong>.</li>
+<li>Add \(x\) to the keys of that leaf.</li>
+<li>If the node now has <strong>3 keys</strong>, it is too large: move the <strong>middle key</strong> to the parent and split the other two into two nodes (an internal node takes its 4 children with it, 2 each).</li>
+<li>Repeat step 3 at the parent if necessary. If the root splits, the middle key becomes a new root and the height grows by 1.</li></ol>
+<p>The height only changes at the root, so all leaves stay at the same depth. At most one split per level: \(O(\log n)\).</p>
+<div class="example"><p class="h">INSERT(33): one split</p>
+<figure><!--fig {"t": "row", "items": [{"t": "tree", "root": ["22", ["7 14", "1 5", "8", "19"], ["28", "25", "33 35 39*"]], "gap": 38}, {"t": "tree", "root": ["22", ["7 14", "1 5", "8", "19"], ["28 35+", "25", "33", "39"]], "gap": 38}], "gap": 30, "text": ["INSERT(33): leaf [33 35 39] is too large", "35 moves up, the leaf splits into [33] and [39]"], "arrow": true} --></figure>
+</div>
+<div class="example"><p class="h">INSERT 15, 42, 4 (starting from the first tree of section 2-3 trees)</p>
+<figure><!--fig {"t": "row", "items": [{"t": "tree", "root": ["22", ["7 14", "1 5", "8", "15 19+"], ["28", "25", "35 39"]], "gap": 38}, {"t": "tree", "root": ["22", ["7 14", "1 5", "8", "15 19"], ["28 39+", "25", "35+", "42+"]], "gap": 38}], "gap": 30, "text": ["INSERT(15): room in the leaf [19]", "INSERT(42): [35 39 42] splits, 39 goes up"]} --></figure>
+<figure><!--fig {"t": "row", "items": [{"t": "tree", "root": ["22", ["7 14", "1 4 5*", "8", "15 19"], ["28 39", "25", "35", "42"]], "gap": 38}, {"t": "tree", "root": ["22", ["4 7 14*", "1", "5", "8", "15 19"], ["28 39", "25", "35", "42"]], "gap": 38}], "gap": 30, "text": ["INSERT(4): leaf [1 4 5] splits, 4 goes up", "[4 7 14] is too large as well"], "arrow": true} --></figure>
+<figure><!--fig {"t": "tree", "root": ["7 22+", ["4", "1", "5"], ["14", "8", "15 19"], ["28 39", "25", "35", "42"]], "gap": 38} --><figcaption>7 moves up to the root, which becomes [7 22]. The height is unchanged.</figcaption></figure>
+</div>
+<div class="tip"><p><strong>By hand.</strong> Redraw only what changes. Write an overfull node as [a b c], circle b, move b up, cut the node in two. Check at the end: no node with 3 keys, a node with \(k\) keys has \(k+1\) children (or none), all leaves level.</p></div>
+<h3 id="st-23delete">Deletion in 2-3 trees</h3>
+<ol><li>Search for \(x\). If \(x\) is <strong>not in a leaf</strong>, swap it with the smallest key \(&gt;x\) (leftmost key in the subtree just right of \(x\)). Now \(x\) is in a leaf. Delete it.</li>
+<li>If the node is <strong>too small</strong> (0 keys), take a key from the parent:
+<ul><li>a neighbouring sibling has 2 keys (<strong>borrow</strong>): the parent key between them moves down into the empty node, the sibling's nearest key moves up (its nearest child moves with it);</li>
+<li>otherwise (<strong>merge</strong>): the parent key between them moves down into the sibling and the empty node disappears.</li></ul></li>
+<li>After a merge the parent may be empty: repeat at the parent. An empty root is removed and the height drops by 1.</li></ol>
+<div class="example"><p class="h">DELETE 25, 39, 22, 19 from the same start tree</p>
+<figure><!--fig {"t": "row", "items": [{"t": "tree", "root": ["22", ["7 14", "1 5", "8", "19"], ["35+", "28+", "39"]], "gap": 38}, {"t": "tree", "root": ["14+", ["7", "1 5", "8"], ["22+", "19", "28 35+"]], "gap": 38}], "gap": 30, "text": ["DELETE(25): borrow from [35 39]", "DELETE(39): merge, then borrow"]} --></figure><figure><!--fig {"t": "row", "items": [{"t": "tree", "root": ["14", ["7", "1 5", "8"], ["28+", "19", "35"]], "gap": 38}, {"t": "tree", "root": ["7 14+", "1 5", "8", "28 35"], "gap": 38}], "gap": 40, "text": ["DELETE(22): swap with successor 28", "DELETE(19): two merges, the root disappears"]} --></figure>
+</div>
 
 <h2 id="st-balanced">Balanced search trees</h2>
-<p><strong>2-3-4 trees</strong> allow up to three keys per node, and <strong>red-black trees</strong> encode such nodes in a binary tree using node colours and rotations. All of these have height \(\Theta(\log n)\).</p>
-<div class="formula">\[ \text{search, insert, delete: } O(\log n)\text{ worst case} \]</div>
-<div class="tip"><p>Need only membership? A hash table may do. Need order (successor, range, sorted output)? Use a search tree.</p></div>
+<p>A search tree is <strong>balanced</strong> when its height is \(O(\log n)\) whatever the order of the operations. A plain BST is not; a 2-3 tree is. Other variants (2-3-4 trees with up to 3 keys per node, red-black trees, AVL trees) support the same operations in \(O(\log n)\). This is optimal for comparison-based data structures; better bounds need other techniques.</p>
+<table><tr><th>You need</th><th>Choose</th></tr>
+<tr><td>order (predecessor, successor, range, sorted output) and updates</td><td>balanced search tree, \(O(\log n)\)</td></tr>
+<tr><td>only the largest (or only the smallest) element and updates</td><td>heap, \(O(\log n)\), max in \(O(1)\)</td></tr>
+<tr><td>order but no updates</td><td>sorted array, binary search \(O(\log n)\)</td></tr>
+<tr><td>only insert and delete of given elements</td><td>linked list, \(O(1)\)</td></tr></table>
+<div class="note"><p>True/false traps: "search in a BST takes \(O(\log n)\)" is false (it is \(O(h)=O(n)\) worst case). "A 2-3 tree with \(n\) keys has height \(\Theta(\log n)\)" is true. "Inorder traversal of a balanced tree takes \(O(\log n)\)" is false: \(\Theta(n)\).</p></div>
+
+<h2 id="st-queries">Predecessor, range report, range count</h2>
+<ul><li>PREDECESSOR(k): the element with the largest key \(\le k\).</li>
+<li>RANGEREPORT(\(k_1,k_2\)): all elements with keys in \([k_1,k_2]\).</li>
+<li>RANGECOUNT(\(k_1,k_2\)): how many such elements there are.</li></ul>
+<p>Small example, keys 2, 5, 6, 9: PREDECESSOR(3) = 2, PREDECESSOR(7) = 6, PREDECESSOR(6) = 6, RANGEREPORT(3,8) = {5, 6}, RANGECOUNT(3,8) = 2.</p>
+<div class="example"><p class="h">Exercise 3.1: PREDECESSOR in O(log n)</p><p class="src">Weekplan: Search trees, exercise 3.1</p>
+<p>Search for \(k\). Every time you pass a key \(\le k\), remember it: it is the best candidate so far.</p>
+<pre>PREDECESSOR(v, k)          // v = root
+    best = null
+    while (v != null)
+        let y = the largest key in v with y ≤ k
+        if (y exists) best = y
+        if (y == k) return best
+        v = the child of v whose interval contains k
+    return best</pre>
+<p>In a BST the node has one key: if \(v.key\le k\), set best \(=v\) and go right, else go left. <strong>Correct:</strong> when we go right of \(y\), all keys to the left are smaller than \(y\) and can be dropped; better candidates are only in the child we enter. <strong>Time</strong> \(O(h)=O(\log n)\).</p></div>
+<div class="example"><p class="h">Exercise 3.2: RANGEREPORT in O(log n + occ)</p><p class="src">Weekplan: Search trees, exercise 3.2</p>
+<p>Inorder traversal that skips subtrees which cannot contain keys in the range. Written for a BST; in a 2-3 tree do the same for each child and key from left to right.</p>
+<pre>REPORT(v, k1, k2)
+    if (v == null) return
+    if (k1 &lt; v.key) REPORT(v.left, k1, k2)
+    if (k1 ≤ v.key and v.key ≤ k2) output v
+    if (v.key &lt; k2) REPORT(v.right, k1, k2)</pre>
+<p><strong>Time:</strong> a visited node either lies on the search path to \(k_1\) or \(k_2\) (\(O(\log n)\) nodes) or is inside the range (occ nodes). Total \(O(\log n+\text{occ})\), where occ = size of the output.</p></div>
+<div class="example long"><p class="h">Exercise 3.3: RANGECOUNT in O(log n)</p><p class="src">Weekplan: Search trees, exercise 3.3</p>
+<p><strong>Extra information:</strong> each node \(v\) stores size(v), the number of keys in its subtree (size(null) = 0). RANK(k) = number of keys \(\le k\) follows one search path and adds what it passes on the left.</p>
+<pre>RANK(k)
+    v = root; r = 0
+    while (v != null)
+        if (k &lt; v.key) v = v.left
+        else
+            r = r + size(v.left) + 1
+            v = v.right
+    return r</pre>
+<p>RANGECOUNT(\(k_1,k_2\)) = RANK(\(k_2\)) − (number of keys \(&lt;k_1\)). The second number is the same walk with "if (k ≤ v.key) go left". In a 2-3 tree add, in each node, every key \(\le k\) and the sizes of all children left of the one you enter.</p>
+<figure><!--fig {"t": "tree", "root": ["15*", ["8+", ["1+", null, "3+"], ["14*", ["11+", null, "13*"], null]], "20"], "gap": 38, "sub": {"15": "size 8", "8": "size 6", "1": "size 2", "3": "size 1", "14": "size 3", "11": "size 2", "13": "size 1", "20": "size 1"}} --><figcaption>Subtree sizes. The walk for RANK(12) = 4. Dark: passed, not counted. Warm: counted (8, its left subtree, and 11).</figcaption></figure>
+<p><strong>Keeping size up to date:</strong> INSERT adds 1 to every node on the path, DELETE subtracts 1 on the path to the removed node, and a split, borrow or merge recomputes size = own keys + sizes of the children for the changed nodes. Updates stay \(O(\log n)\).</p>
+<p class="answer">Two walks: \(O(\log n)\), independent of how many keys are in the range.</p></div>
+<div class="tip"><p>The general trick: store a small summary of each subtree (size, sum, minimum) that can be computed from the children. Then updates only repair one path.</p></div>
+
+<h2 id="st-exercises">Exercises: search trees</h2>
+<div class="example"><p class="h">Exercise 1.1: Which trees are binary search trees?</p><p class="src">Weekplan: Search trees, exercise 1.1</p>
+<figure><!--fig {"t": "row", "items": [{"t": "tree", "root": ["16", ["13*", ["2", null, "8"], "11+"], ["20", "18", "21"]], "gap": 34}, {"t": "tree", "root": ["9", ["7", ["2", "1", null], "8"], ["17", ["13", "10", null], "18"]], "gap": 34}, {"t": "tree", "root": ["16*", ["13*", ["2", null, "3"], ["15", "7+", null]], ["14+", ["11+", "10+", null], null]], "gap": 34}], "gap": 8, "text": ["(a) no", "(b) yes", "(c) no"]} --></figure>
+<p>(a) 11 is in the right subtree of 13 but \(11&lt;13\). (b) Inorder 1, 2, 7, 8, 9, 10, 13, 17, 18 is sorted. (c) 14, 11, 10 are in the right subtree of 16 but smaller than 16; 7 is in the right subtree of 13 but smaller than 13.</p>
+<p class="answer">Only (b).</p></div>
+<div class="example"><p class="h">Exercise 1.2: Where are the smallest and largest keys?</p><p class="src">Weekplan: Search trees, exercise 1.2</p>
+<p>Smallest: follow left children from the root until a node has no left child. Largest: follow right children. These nodes need not be leaves.</p></div>
+<div class="example"><p class="h">Exercise 1.3: BSTs of height 2 to 6 on {1, 4, 5, 10, 16, 17, 21}</p><p class="src">Weekplan: Search trees, exercise 1.3</p>
+<figure><!--fig {"t": "row", "items": [{"t": "tree", "root": ["10", ["4", "1", "5"], ["17", "16", "21"]], "gap": 27}, {"t": "tree", "root": ["16", ["5", ["4", "1", null], "10"], ["17", null, "21"]], "gap": 27}, {"t": "tree", "root": ["16", ["10", ["5", ["4", "1", null], null], null], ["17", null, "21"]], "gap": 27}, {"t": "tree", "root": ["17", ["16", ["10", ["5", ["4", "1", null], null], null], null], "21"], "gap": 27}, {"t": "tree", "root": ["21", ["17", ["16", ["10", ["5", ["4", "1", null], null], null], null], null], null], "gap": 27}], "gap": 14, "text": ["height 2", "height 3", "height 4", "height 5", "height 6"]} --></figure>
+<p>Height 2 is the perfect tree (the middle key 10 as root). Height 6 = \(n-1\) is a chain.</p></div>
+<div class="example"><p class="h">Exercise 1.4: Traversals of tree (b)</p><p class="src">Weekplan: Search trees, exercise 1.4</p>
+<p>Preorder: 9, 7, 2, 1, 8, 17, 13, 10, 18<br>Inorder: 1, 2, 7, 8, 9, 10, 13, 17, 18<br>Postorder: 1, 2, 8, 7, 10, 13, 18, 17, 9</p></div>
+<div class="example"><p class="h">Exercise 1.5: Heap property against search tree property</p><p class="src">Weekplan: Search trees, exercise 1.5</p>
+<table><tr><th></th><th>Max-heap</th><th>Binary search tree</th></tr>
+<tr><td>order</td><td>each key \(\ge\) the keys below it</td><td>left subtree \(\le\) node \(\le\) right subtree</td></tr>
+<tr><td>shape</td><td>complete binary tree, stored in an array</td><td>any binary tree, stored with pointers</td></tr>
+<tr><td>height</td><td>always \(\lfloor\log_2 n\rfloor\)</td><td>between \(\lfloor\log_2 n\rfloor\) and \(n-1\)</td></tr>
+<tr><td>maximum</td><td>the root, \(O(1)\)</td><td>rightmost node, \(O(h)\)</td></tr>
+<tr><td>search any key</td><td>\(O(n)\)</td><td>\(O(h)\)</td></tr>
+<tr><td>sorted output</td><td>\(n\) extract-max, \(\Theta(n\log n)\)</td><td>inorder, \(\Theta(n)\)</td></tr>
+<tr><td>build from \(n\) keys</td><td>\(\Theta(n)\)</td><td>\(\Omega(n\log n)\) comparisons</td></tr></table>
+<p>The heap orders only parent against child (nothing between left and right); the BST orders left against right.</p></div>
+<div class="example"><p class="h">Exercise 1.6: Pseudocode for inorder traversal</p><p class="src">Weekplan: Search trees, exercise 1.6</p>
+<p>INORDER(v) in <a data-see="st-traversal"></a>, called with the root. \(\Theta(n)\) time.</p></div>
+<div class="example"><p class="h">Exercise 1.7: The successor of a node with 2 children has no left child</p><p class="src">Weekplan: Search trees, exercise 1.7</p>
+<p>Let \(v\) have two children and let \(y\) be the node with the smallest key \(&gt;v.key\). Since \(v\) has a right subtree with only larger keys, \(y\) is its minimum (a larger key elsewhere, for example an ancestor, is larger than the whole subtree of \(v\)). <strong>Assume</strong> \(y\) has a left child \(z\). Then \(z.key&lt;y.key\). Also \(z\) is in the right subtree of \(v\), so \(z.key&gt;v.key\). So \(v.key&lt;z.key&lt;y.key\): \(y\) was not the smallest key \(&gt;v.key\). Contradiction.</p>
+<p>The predecessor case is symmetric: it is the maximum of the left subtree, and a right child there would have a key between it and \(v.key\).</p></div>
+<div class="example"><p class="h">Exercise 2.1: Insert 4, 10, 1 into a small 2-3 tree</p><p class="src">Weekplan: Search trees, exercise 2.1</p>
+<p>Start: root [5], leaves [2] and [6 9].</p>
+<figure><!--fig {"t": "row", "items": [{"t": "tree", "root": ["5", "2", "6 9"], "gap": 34}, {"t": "tree", "root": ["5", "2 4+", "6 9"], "gap": 34}, {"t": "tree", "root": ["5 9+", "2 4", "6", "10+"], "gap": 34}], "gap": 30, "text": ["start", "INSERT(4)", "INSERT(10): 9 moves up"], "arrow": true} --></figure>
+<p>INSERT(1) causes two splits:</p>
+<figure><!--fig {"t": "row", "items": [{"t": "tree", "root": ["5 9", "1 2 4*", "6", "10"], "gap": 34}, {"t": "tree", "root": ["2 5 9*", "1", "4", "6", "10"], "gap": 34}, {"t": "tree", "root": ["5+", ["2", "1", "4"], ["9", "6", "10"]], "gap": 34}], "gap": 30, "text": ["[1 2 4] splits, 2 up", "[2 5 9] splits, 5 up", "new root, height grew"], "arrow": true} --></figure>
+<p class="answer">Root [5]; children [2] and [9]; leaves [1], [4], [6], [10].</p></div>
+<div class="example"><p class="h">Exercise 2.2: Minimum and maximum height of a 2-3 tree</p><p class="src">Weekplan: Search trees, exercise 2.2</p>
+<p>All leaves are at depth \(h\). <strong>Maximum height:</strong> every node has 1 key and 2 children. Level \(d\) has \(2^d\) nodes, so \(n=1+2+\dots+2^h=2^{h+1}-1\) and \(h=\log_2(n+1)-1\). More keys per node only lowers this.</p>
+<p><strong>Minimum height:</strong> every node has 2 keys and 3 children. Level \(d\) has \(3^d\) nodes, so \(n=2(1+3+\dots+3^h)=3^{h+1}-1\) and \(h=\log_3(n+1)-1\).</p>
+<p class="answer">\(\log_3(n+1)-1\le h\le\log_2(n+1)-1\). Both bounds are \(\Theta(\log n)\) (\(\log_3 n=\log_2 n/\log_2 3\)), so \(h=\Theta(\log n)\).</p></div>
+<div class="example"><p class="h">Exercise 4.1: Inventory of socks with NEW, SELL, UNIQUE</p><p class="src">Weekplan: Search trees, exercise 4.1</p>
+<p>A sock is a pair (size \(s\), color \(c\)). NEW adds one, SELL removes one (or says "unavailable"), UNIQUE returns the number of different pairs in stock.</p>
+<p><strong>Structure:</strong> a 2-3 tree with key \((s,c)\), compared first on \(s\), then on \(c\). Each element has a counter cnt. Keep one variable \(u\) = number of nodes (elements).</p>
+<ul><li>NEW(s,c): search. Found: cnt++. Not found: insert with cnt = 1, \(u\)++.</li>
+<li>SELL(s,c): search. Not found: "unavailable". Otherwise cnt−−; if cnt = 0, delete the element, \(u\)−−.</li>
+<li>UNIQUE: return \(u\).</li></ul>
+<p class="answer">With \(d\) different socks: NEW and SELL \(O(\log d)\), UNIQUE \(O(1)\), space \(O(d)\).</p></div>
+<div class="example"><p class="h">Exercise 4.2: Also MAXFREQUENT</p><p class="src">Weekplan: Search trees, exercise 4.2</p>
+<p>MAXFREQUENT returns a pair with the largest counter. Keep a <strong>second</strong> 2-3 tree \(F\) with the same elements, keyed by \((cnt,s,c)\). Whenever a counter changes, delete the old key from \(F\) and insert the new one (skip the insert when cnt becomes 0). MAXFREQUENT = the maximum of \(F\) (rightmost leaf).</p>
+<p class="answer">NEW, SELL: \(O(\log d)\) (a constant number of tree operations). MAXFREQUENT: \(O(\log d)\), or \(O(1)\) if the maximum is saved after each update. UNIQUE \(O(1)\). Space \(O(d)\).</p>
+<p>A max-heap on cnt also works if each element in the first tree stores its position in the heap.</p></div>
+<!-- index
+binary search tree (BST) | st-property
+symmetric order | st-property
+height of search tree | st-property, st-23
+dynamic ordered set | st
+search (search tree) | st-operations, st-23
+insert (BST) | st-operations
+search path (which sequences are possible) | st-operations
+successor, minimum, maximum | st-operations
+predecessor | st-operations, st-queries
+inorder traversal | st-traversal
+preorder, postorder | st-traversal
+delete (BST), splice | st-delete
+2-3 tree | st-23
+2-3 tree insert, split | st-23insert
+2-3 tree delete, borrow, merge | st-23insert
+balanced search tree | st-balanced
+red-black tree, 2-3-4 tree, AVL | st-balanced
+RANGEREPORT | st-queries
+RANGECOUNT, rank, subtree size | st-queries
+heap vs search tree | st-exercises
+inventory (socks) | st-exercises
+-->
