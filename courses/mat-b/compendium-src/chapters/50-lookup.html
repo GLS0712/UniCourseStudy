@@ -1,0 +1,48 @@
+<h1 id="look">Quick lookup</h1>
+<p>Key formulas, which method to use, and Danish terms.</p>
+
+<h2 id="look-formulas">Differential calculus and linear algebra</h2>
+<table><tr><th>What</th><th>Formula</th></tr>
+<tr><td>Projection onto span\(\{\boldsymbol y\}\)</td><td>\(\frac{\langle\boldsymbol x,\boldsymbol y\rangle}{\langle\boldsymbol y,\boldsymbol y\rangle}\boldsymbol y\)</td></tr>
+<tr><td>Coordinates in an orthonormal basis</td><td>\(c_k=\langle\boldsymbol x,\boldsymbol u_k\rangle\)</td></tr>
+<tr><td>Spectral decomposition</td><td>\(A=Q\Lambda Q^T\), \(A=U\Lambda U^*\)</td></tr>
+<tr><td>Directional derivative</td><td>\(\langle\boldsymbol v,\nabla f\rangle/\|\boldsymbol v\|\)</td></tr>
+<tr><td>Chain rule</td><td>\(J_{\boldsymbol g\circ\boldsymbol f}=J_{\boldsymbol g}(\boldsymbol f)\,J_{\boldsymbol f}\)</td></tr>
+<tr><td>Second-order Taylor</td><td>\(f+\nabla f^T\boldsymbol h+\tfrac12\boldsymbol h^TH_f\boldsymbol h\)</td></tr></table>
+
+<h2 id="look-factors">Integration factors</h2>
+<table><tr><th>Integral</th><th>Factor</th></tr>
+<tr><td>Change of variables</td><td>\(|\det J_{\boldsymbol r}|\)</td></tr>
+<tr><td>Polar, cylindrical</td><td>\(r\), \(\rho\)</td></tr>
+<tr><td>Spherical</td><td>\(r^2\sin\theta\)</td></tr>
+<tr><td>\(\int_Cf\,ds\)</td><td>\(\|\boldsymbol r'(u)\|\)</td></tr>
+<tr><td>\(\int_Ff\,dS\)</td><td>\(\|\boldsymbol r'_u\times\boldsymbol r'_v\|\)</td></tr>
+<tr><td>\(\int_C\boldsymbol V\cdot d\boldsymbol s\)</td><td>dot with \(\boldsymbol r'(u)\)</td></tr>
+<tr><td>\(\int_F\boldsymbol V\cdot d\boldsymbol S\)</td><td>dot with \(\boldsymbol r'_u\times\boldsymbol r'_v\)</td></tr></table>
+
+<h2 id="look-method">Which method?</h2>
+<table><tr><th>Task</th><th>Do</th></tr>
+<tr><td>Orthonormal basis of a span</td><td>Gram–Schmidt</td></tr>
+<tr><td>Orthogonally diagonalise</td><td>eigenvalues, orthonormal eigenvectors, \(Q\)</td></tr>
+<tr><td>Classify a stationary point</td><td>eigenvalues of the Hessian</td></tr>
+<tr><td>Global max and min</td><td>stationary points, boundary, non-differentiable points; compare values</td></tr>
+<tr><td>Disc, ring, sector</td><td>polar coordinates</td></tr>
+<tr><td>Is \(\boldsymbol V\) a gradient field?</td><td>symmetric Jacobian and simply connected domain; disprove with a closed curve</td></tr>
+<tr><td>Line integral of a gradient field</td><td>\(f(\text{end})-f(\text{start})\)</td></tr></table>
+
+<h2 id="look-terms">Terms in English and Danish</h2>
+<table><tr><th>English</th><th>Danish</th></tr>
+<tr><td>inner product</td><td>indre produkt (skalarprodukt)</td></tr>
+<tr><td>orthonormal basis</td><td>ortonormal basis</td></tr>
+<tr><td>spectral theorem</td><td>spektralsætningen</td></tr>
+<tr><td>quadratic form</td><td>kvadratisk form</td></tr>
+<tr><td>level set</td><td>niveaumængde</td></tr>
+<tr><td>partial derivative</td><td>partiel afledet</td></tr>
+<tr><td>directional derivative</td><td>retningsafledet</td></tr>
+<tr><td>stationary point</td><td>stationært punkt</td></tr>
+<tr><td>saddle point</td><td>saddelpunkt</td></tr>
+<tr><td>boundary</td><td>rand</td></tr>
+<tr><td>line integral</td><td>kurveintegral</td></tr>
+<tr><td>surface integral</td><td>fladeintegral</td></tr>
+<tr><td>vector field</td><td>vektorfelt</td></tr>
+<tr><td>anti-derivative</td><td>stamfunktion</td></tr></table>

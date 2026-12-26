@@ -1,1 +1,17 @@
-[]
+[
+  ["gradient", "nabla", "∇f"],
+  ["Hessian", "Hessian matrix", "Hessematrix", "H_f"],
+  ["Jacobian", "Jacobian matrix", "Jacobimatrix"],
+  ["eigenvalue", "egenværdi"],
+  ["eigenvector", "egenvektor"],
+  ["inner product", "indre produkt", "scalar product", "skalarprodukt"],
+  ["orthogonal", "perpendicular", "vinkelret"],
+  ["Taylor polynomial", "Taylorpolynomium", "approximation", "approksimation"],
+  ["stationary point", "critical point", "stationært punkt"],
+  ["saddle point", "saddelpunkt"],
+  ["line integral", "path integral", "curve integral", "kurveintegral"],
+  ["surface integral", "fladeintegral"],
+  ["anti-derivative", "antiderivative", "potential", "stamfunktion"],
+  ["parametrisation", "parametrization", "parameterfremstilling"],
+  ["partial derivative", "partiel afledet"]
+]

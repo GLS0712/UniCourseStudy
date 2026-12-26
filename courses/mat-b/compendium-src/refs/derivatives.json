@@ -1,0 +1,17 @@
+{
+ "derivatives1": "diff-sets",
+ "derivatives2": "diff-sets",
+ "derivatives3": "diff-cont",
+ "derivatives4": "diff-partial",
+ "derivatives5": "diff-partial",
+ "derivatives6": "diff-direction",
+ "derivatives7": "diff-direction",
+ "derivatives8": "diff-direction",
+ "derivatives9": "diff-differentiable",
+ "derivatives10": "diff-differentiable",
+ "derivatives11": "diff-hessian",
+ "derivatives12": "diff-hessian",
+ "derivatives13": "diff-chain",
+ "derivatives14": "diff-jacobian",
+ "derivatives15": "diff-jacobian"
+}

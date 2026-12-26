@@ -1,0 +1,22 @@
+<h1 id="int">The Riemann integral</h1>
+<p>Integration in one variable, then over rectangles and regions in the plane.</p>
+
+<h2 id="int-riemann">Riemann sums</h2>
+<p>Split \([a,b]\) into small intervals, pick a point \(\xi_j\) in each and add \(f(\xi_j)\,\Delta x_j\). If the sums tend to one number as the largest width goes to 0, then \(f\) is Riemann integrable and that number is \(\int_a^b f(x)\,dx\). Continuous functions on \([a,b]\) are integrable. In several variables, boxes replace the intervals.</p>
+<div class="formula">\[ \int_a^b(cf+dg)=c\int_a^bf+d\int_a^bg,\qquad\int_a^bf=\int_a^cf+\int_c^bf,\qquad\Big|\int_a^bf\Big|\le\int_a^b|f| \]</div>
+
+<h2 id="int-ftc">Anti-derivatives</h2>
+<div class="formula">\[ F(x)=\int_{x_0}^xf(y)\,dy\ \Rightarrow\ F'=f\quad(f\text{ continuous}),\qquad\int_a^bf(x)\,dx=F(b)-F(a) \]</div>
+<p>All anti-derivatives of \(f\) on an interval are \(F+C\). A function can be integrable without having an anti-derivative (a step function).</p>
+
+<h2 id="int-techniques">Techniques</h2>
+<div class="formula">\[ \int u\,v'\,dx=uv-\int u'v\,dx,\qquad\int_a^bf(g(x))\,g'(x)\,dx=\int_{g(a)}^{g(b)}f(u)\,du \]</div>
+<div class="cols"><div class="example"><p class="h">By parts</p><p>\(\int_0^1xe^x\,dx=[xe^x]_0^1-\int_0^1e^x\,dx=1\).</p></div>
+<div class="example"><p class="h">Substitution</p><p>\(\int_0^1 2x\,e^{x^2}dx=\int_0^1e^u\,du=e-1\).</p></div></div>
+
+<h2 id="int-double">Plane integrals</h2>
+<div class="formula"><p>Rectangle \(Q=[a_1,b_1]\times[a_2,b_2]\), \(f\) continuous:</p>\[ \int_Qf\,d(x,y)=\int_{a_2}^{b_2}\!\!\int_{a_1}^{b_1}f\,dx\,dy=\int_{a_1}^{b_1}\!\!\int_{a_2}^{b_2}f\,dy\,dx \]</div>
+<div class="formula"><p>Region \(B=\{a\le x\le b,\ \alpha_1(x)\le y\le\alpha_2(x)\}\):</p>\[ \int_Bf\,d(x,y)=\int_a^b\!\int_{\alpha_1(x)}^{\alpha_2(x)}f(x,y)\,dy\,dx \]</div>
+<p>Similarly with \(x\) between \(\beta_1(y)\) and \(\beta_2(y)\). The <strong>area</strong> of \(B\) is \(\int_B1\,d(x,y)\).</p>
+<div class="tip"><p>Draw the region first. The outer limits are always numbers; the inner limits may depend on the outer variable. If the inner integral is hard, swap the order and redo the limits from the drawing.</p></div>
+<div class="example long"><p class="h">Changing the order</p><p>In \(\int_0^1\int_x^1e^{y^2}dy\,dx\) the inner integral has no elementary anti-derivative. The region \(0\le x\le y\le 1\) gives instead \(\int_0^1\int_0^ye^{y^2}dx\,dy=\int_0^1ye^{y^2}dy=\frac{e-1}{2}\).</p></div>

@@ -1,0 +1,48 @@
+<h1 id="ip">Inner product spaces and orthogonality</h1>
+<p>An inner product gives a vector space lengths and right angles. With an orthonormal basis, coordinates and projections become simple inner products.</p>
+
+<h2 id="ip-inner">Inner products</h2>
+<p>An inner product on a vector space \(V\) over \(\mathbb{F}=\mathbb{R}\) or \(\mathbb{C}\) satisfies:</p>
+<ul>
+<li>\(\langle \boldsymbol x,\boldsymbol x\rangle\ge 0\), with equality only for \(\boldsymbol x=\boldsymbol 0\),</li>
+<li>\(\langle \boldsymbol x,\boldsymbol y\rangle=\overline{\langle \boldsymbol y,\boldsymbol x\rangle}\),</li>
+<li>\(\langle c\boldsymbol x+d\boldsymbol y,\boldsymbol z\rangle=c\langle\boldsymbol x,\boldsymbol z\rangle+d\langle\boldsymbol y,\boldsymbol z\rangle\).</li>
+</ul>
+<div class="formula">\[ \mathbb{R}^n:\ \langle\boldsymbol x,\boldsymbol y\rangle=\boldsymbol y^T\boldsymbol x=\sum_k x_ky_k \qquad \mathbb{C}^n:\ \langle\boldsymbol x,\boldsymbol y\rangle=\boldsymbol y^*\boldsymbol x=\sum_k x_k\overline{y_k} \]</div>
+<div class="note"><p>In the complex case the inner product is linear in the <strong>first</strong> entry and conjugate linear in the second: \(\langle\boldsymbol x,c\boldsymbol y\rangle=\overline c\,\langle\boldsymbol x,\boldsymbol y\rangle\). Many physics texts use the opposite convention.</p></div>
+
+<h2 id="ip-norm">Norm and inequalities</h2>
+<div class="formula">\[ \|\boldsymbol x\|=\sqrt{\langle\boldsymbol x,\boldsymbol x\rangle},\qquad |\langle\boldsymbol x,\boldsymbol y\rangle|\le\|\boldsymbol x\|\,\|\boldsymbol y\|,\qquad \|\boldsymbol x+\boldsymbol y\|\le\|\boldsymbol x\|+\|\boldsymbol y\| \]</div>
+<p>These are the Cauchy–Schwarz inequality and the triangle inequality. A norm in general is any function with \(\|\boldsymbol x\|\ge0\), zero only for \(\boldsymbol 0\), \(\|c\boldsymbol x\|=|c|\,\|\boldsymbol x\|\) and the triangle inequality. Examples on \(\mathbb{C}^n\) are the \(p\)-norms: \(\|\boldsymbol x\|_1=\sum|x_k|\), \(\|\boldsymbol x\|_2\) (the usual one) and \(\|\boldsymbol x\|_\infty=\max|x_k|\).</p>
+<p>\(\boldsymbol x\) and \(\boldsymbol y\) are <strong>orthogonal</strong> when \(\langle\boldsymbol x,\boldsymbol y\rangle=0\). Then <strong>Pythagoras</strong> holds: \(\|\boldsymbol x+\boldsymbol y\|^2=\|\boldsymbol x\|^2+\|\boldsymbol y\|^2\). The <strong>orthogonal complement</strong> \(S^\perp\) is the set of vectors orthogonal to everything in \(S\).</p>
+<div class="example"><p class="h">A complex inner product</p><p>\(\boldsymbol x=(1,i)\), \(\boldsymbol y=(i,1)\): \(\langle\boldsymbol x,\boldsymbol y\rangle=1\cdot\overline{i}+i\cdot\overline{1}=-i+i=0\), so they are orthogonal.</p></div>
+
+<h2 id="ip-proj">Projection onto a line</h2>
+<div class="formula">\[ \operatorname{proj}_{Y}(\boldsymbol x)=\frac{\langle\boldsymbol x,\boldsymbol y\rangle}{\langle\boldsymbol y,\boldsymbol y\rangle}\,\boldsymbol y,\qquad Y=\operatorname{span}\{\boldsymbol y\},\ \boldsymbol y\neq\boldsymbol 0 \]</div>
+<p>The difference \(\boldsymbol x-\operatorname{proj}_Y(\boldsymbol x)\) is orthogonal to \(\boldsymbol y\). With a unit vector \(\boldsymbol u\) the formula is \(\langle\boldsymbol x,\boldsymbol u\rangle\boldsymbol u\), and on \(\mathbb{F}^n\) the projection matrix is \(P=\boldsymbol u\boldsymbol u^*\).</p>
+<div class="example"><p class="h">Projection</p><p>\(\boldsymbol x=(3,4)\) onto the line spanned by \((1,1)\): \(\frac{7}{2}(1,1)=(3.5,\,3.5)\).</p></div>
+
+<h2 id="ip-onb">Orthonormal bases</h2>
+<p>A list is <strong>orthonormal</strong> when \(\langle\boldsymbol u_j,\boldsymbol u_k\rangle\) is 1 for \(j=k\) and 0 otherwise. Orthonormal vectors are automatically linearly independent, so \(n\) of them in an \(n\)-dimensional space form an <strong>orthonormal basis</strong>.</p>
+<div class="formula">\[ \boldsymbol x=\sum_{k=1}^n\langle\boldsymbol x,\boldsymbol u_k\rangle\,\boldsymbol u_k,\qquad \|\boldsymbol x\|^2=\sum_{k=1}^n|\langle\boldsymbol x,\boldsymbol u_k\rangle|^2 \]</div>
+<p>No system of equations is needed: each coordinate is one inner product.</p>
+
+<h2 id="ip-gs">The Gram–Schmidt process</h2>
+<p>Turns linearly independent \(\boldsymbol v_1,\dots,\boldsymbol v_\ell\) into orthonormal \(\boldsymbol u_1,\dots,\boldsymbol u_\ell\) with the same span at every step.</p>
+<div class="formula">\[ \boldsymbol u_1=\frac{\boldsymbol v_1}{\|\boldsymbol v_1\|},\qquad \boldsymbol w_k=\boldsymbol v_k-\sum_{j=1}^{k-1}\langle\boldsymbol v_k,\boldsymbol u_j\rangle\boldsymbol u_j,\qquad \boldsymbol u_k=\frac{\boldsymbol w_k}{\|\boldsymbol w_k\|} \]</div>
+<div class="example"><p class="h">Two vectors in \(\mathbb{R}^3\)</p><p>\(\boldsymbol v_1=(1,1,0)\), \(\boldsymbol v_2=(1,0,1)\). First \(\boldsymbol u_1=\frac1{\sqrt2}(1,1,0)\). Then \(\langle\boldsymbol v_2,\boldsymbol u_1\rangle=\frac1{\sqrt2}\), so \(\boldsymbol w_2=(1,0,1)-\tfrac12(1,1,0)=\tfrac12(1,-1,2)\) and \(\boldsymbol u_2=\frac1{\sqrt6}(1,-1,2)\).</p></div>
+
+<h2 id="ip-unitary">Unitary and orthogonal matrices</h2>
+<p>\(U\in M_n(\mathbb{C})\) is <strong>unitary</strong> when \(U^*U=I\), where \(U^*=\overline{U}^T\). A real unitary matrix \(Q\) is <strong>real orthogonal</strong>: \(Q^TQ=I\). The following are equivalent:</p>
+<ul>
+<li>\(U\) is unitary; \(U^{-1}=U^*\); \(U^*\) is unitary.</li>
+<li>The columns (or the rows) form an orthonormal basis of \(\mathbb{C}^n\).</li>
+<li>\(\langle U\boldsymbol x,U\boldsymbol y\rangle=\langle\boldsymbol x,\boldsymbol y\rangle\), so lengths and angles are preserved.</li>
+</ul>
+<div class="note"><p>"Orthogonal matrix" requires ortho<em>normal</em> columns. Orthogonal columns of other lengths are not enough. Also \(|\det U|=1\), but determinant \(\pm1\) does not make a matrix orthogonal.</p></div>
+
+<h2 id="ip-subspace">Projection onto a subspace</h2>
+<p>Take an orthonormal basis \(\boldsymbol u_1,\dots,\boldsymbol u_\ell\) of \(Y\) (use Gram–Schmidt if needed).</p>
+<div class="formula">\[ \operatorname{proj}_Y(\boldsymbol x)=\sum_{k=1}^{\ell}\langle\boldsymbol x,\boldsymbol u_k\rangle\boldsymbol u_k,\qquad P=UU^*,\quad U=[\boldsymbol u_1,\dots,\boldsymbol u_\ell] \]</div>
+<p>\(P\) is Hermitian (\(P^*=P\)) and idempotent (\(P^2=P\)), and its column space is \(Y\).</p>
+<div class="note"><p>Adding the projections onto the basis vectors only works when the basis is orthogonal.</p></div>

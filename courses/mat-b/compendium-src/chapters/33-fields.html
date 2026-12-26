@@ -1,0 +1,25 @@
+<h1 id="vf">Vector fields</h1>
+<p>A vector field \(\boldsymbol V:U\to\mathbb{R}^n\) attaches a vector to every point. We integrate it along curves (work) and through surfaces (flux).</p>
+
+<h2 id="vf-gradient">Gradient fields</h2>
+<p>\(\boldsymbol V\) is a <strong>gradient field</strong> (conservative) if \(\boldsymbol V=\nabla f\) for a \(C^1\) scalar function \(f\), called an anti-derivative. (Physics often calls \(-f\) the potential.)</p>
+<div class="formula">\[ \boldsymbol V=\nabla f \text{ and } C^1\ \Rightarrow\ \frac{\partial V_i}{\partial x_j}=\frac{\partial V_j}{\partial x_i},\ \text{ that is, } J_{\boldsymbol V} \text{ is symmetric} \]</div>
+<p>If the domain is <strong>simply connected</strong> (connected, and every closed curve can be shrunk to a point inside it), the converse holds too. Star-shaped sets, such as \(\mathbb{R}^n\), balls and boxes, are simply connected. The plane with one point removed is not.</p>
+<div class="note"><p>A symmetric Jacobian alone proves nothing on a domain with holes. \(\boldsymbol V=\frac{(-y,x)}{x^2+y^2}\) passes the test but its integral around the unit circle is \(2\pi\).</p></div>
+
+<h2 id="vf-line">Line integrals of vector fields</h2>
+<div class="formula">\[ \int_C\boldsymbol V\cdot d\boldsymbol s=\int_a^b\langle\boldsymbol V(\boldsymbol r(u)),\boldsymbol r'(u)\rangle\,du \]</div>
+<p>No length factor: \(\boldsymbol r'\) is used as it is. Reversing the direction of the curve changes the sign. Over a <strong>closed</strong> curve the integral is called the circulation.</p>
+<div class="example"><p class="h">Circulation</p><p>\(\boldsymbol V=(-y,x)\), \(\boldsymbol r=(\cos u,\sin u)\): \(\langle\boldsymbol V,\boldsymbol r'\rangle=\sin^2u+\cos^2u=1\), so the integral is \(2\pi\). Hence \(\boldsymbol V\) is not a gradient field.</p></div>
+
+<h2 id="vf-potential">Finding an anti-derivative</h2>
+<div class="formula">\[ \int_C\nabla f\cdot d\boldsymbol s=f(\boldsymbol r(b))-f(\boldsymbol r(a)) \]</div>
+<p>On a connected open set these are equivalent: \(\boldsymbol V\) is a gradient field; every closed curve integral is 0. Then the integrals depend only on the end points, and \(f(\boldsymbol x)=\int_C\boldsymbol V\cdot d\boldsymbol s\) along any curve from a fixed \(\boldsymbol x_0\) to \(\boldsymbol x\) is an anti-derivative. In practice use straight lines from the origin:</p>
+<div class="formula">\[ f(\boldsymbol x)=\int_0^1\langle\boldsymbol V(u\boldsymbol x),\boldsymbol x\rangle\,du \]</div>
+<p>(when the domain is star-shaped about the origin and \(\boldsymbol V\) is a gradient field).</p>
+<div class="example long"><p class="h">\(\boldsymbol V=(y^2+2x,\;2xy+3y^2)\)</p><p>\(\partial V_1/\partial y=2y=\partial V_2/\partial x\) on all of \(\mathbb{R}^2\), so it is a gradient field. Integrate \(V_1\) in \(x\): \(f=xy^2+x^2+g(y)\). Then \(f_y=2xy+g'(y)\) must equal \(V_2\), so \(g=y^3\). Result: \(f=x^2+xy^2+y^3+C\).</p></div>
+
+<h2 id="vf-flux">Flux: surface integrals of vector fields</h2>
+<div class="formula">\[ \int_F\boldsymbol V\cdot d\boldsymbol S=\int_\Gamma\big\langle\boldsymbol V(\boldsymbol r(u,v)),\ \boldsymbol r'_u\times\boldsymbol r'_v\big\rangle\,d(u,v) \]</div>
+<p>The normal is <strong>not</strong> normalised. Its direction fixes the sign of the flux: check that it points the way the question asks, otherwise change the sign.</p>
+<div class="example"><p class="h">Flux through a plane square</p><p>\(\boldsymbol V=(0,0,z+x)\) through \(z=1\), \(0\le x,y\le1\), upwards: \(\boldsymbol n=(0,0,1)\), so the flux is \(\int_0^1\int_0^1(1+x)\,dx\,dy=\tfrac32\).</p></div>
