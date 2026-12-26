@@ -1,0 +1,33 @@
+<h1 id="est">Estimation and confidence intervals</h1>
+<p>An estimate (estimat) is a number computed from a sample. A confidence interval (konfidensinterval) says how precise it is.</p>
+
+<h2 id="est-sampling">Sampling distribution and the central limit theorem</h2>
+<p>A new sample gives a new \(\bar x\), so \(\bar X\) is itself a random variable with</p>
+<div class="formula">\[ E(\bar X)=\mu \qquad V(\bar X)=\frac{\sigma^2}{n} \qquad \mathrm{SE}(\bar x)=\frac{s}{\sqrt n} \]</div>
+<p>The <strong>central limit theorem</strong> (den centrale grænseværdisætning): for large \(n\), \(\bar X\) is approximately normal whatever the distribution of the data, as long as the variance is finite. \(\mathrm{SE}\) is the standard error (standardfejl).</p>
+
+<h2 id="est-estimators">Properties of estimators</h2>
+<p>An estimator is <strong>unbiased</strong> (central) if its expected value equals the parameter. Among unbiased estimators we prefer the one with the smallest variance (the most <strong>efficient</strong>). <strong>Maximum likelihood</strong> picks the parameter values that make the observed data most probable.</p>
+
+<h2 id="est-ci-mean">Confidence interval for a mean</h2>
+<div class="formula">\[ \bar x \pm t_{1-\alpha/2}\cdot\frac{s}{\sqrt n},\qquad \text{df}=n-1 \]</div>
+<p>It assumes a random sample from a normal distribution, or \(n\) large. A 95 % interval means: if we repeated the study many times, about 95 % of the intervals made this way would contain \(\mu\). It does <em>not</em> mean that 95 % of the data lie inside.</p>
+<div class="example"><p class="h">Example</p>
+<p>\(n=25\), \(\bar x=52.0\), \(s=5.0\). \(t_{0.975}(24)=2.064\), so the margin is \(2.064\cdot5/\sqrt{25}=2.06\).</p>
+<p class="answer">95 % CI: [49.9 ; 54.1]</p></div>
+
+<h2 id="est-ci-var">Confidence interval for a variance</h2>
+<div class="formula">\[ \left[\frac{(n-1)s^2}{\chi^2_{1-\alpha/2}}\ ;\ \frac{(n-1)s^2}{\chi^2_{\alpha/2}}\right],\qquad \text{df}=n-1 \]</div>
+<p>This one is sensitive to non-normal data. Take square roots to get the interval for \(\sigma\).</p>
+
+<h2 id="est-ci-prop">Confidence interval for a proportion</h2>
+<div class="formula">\[ \hat p=\frac xn \qquad \hat p\pm z_{1-\alpha/2}\sqrt{\frac{\hat p(1-\hat p)}{n}} \]</div>
+<p>The approximation needs roughly \(x\ge15\) and \(n-x\ge15\).</p>
+
+<h2 id="est-simulation">Simulation and bootstrap</h2>
+<p>When no formula exists, simulate. <strong>Parametric</strong> bootstrap: fit a distribution, draw many new samples of size \(n\) from it and compute the statistic each time. <strong>Non-parametric</strong> bootstrap: resample the data <em>with replacement</em>. The 2.5 % and 97.5 % quantiles of the results give a 95 % interval.</p>
+<div class="example"><p class="h">Bootstrap interval for a median</p>
+<pre><code>rng = np.random.default_rng(1)
+sims = rng.choice(x, size=(10000, len(x)), replace=True)
+np.quantile(np.median(sims, axis=1), [0.025, 0.975])</code></pre></div>
+<p><strong>Error propagation</strong> (fejlophobning) works the same way: simulate the inputs, compute the output, and take its standard deviation.</p>

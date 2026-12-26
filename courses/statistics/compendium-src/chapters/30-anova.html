@@ -1,0 +1,27 @@
+<h1 id="anova">Analysis of variance</h1>
+<p>ANOVA (variansanalyse) compares the means of \(k\ge3\) groups in one test, by comparing the variation between groups with the variation within them.</p>
+
+<h2 id="anova-one">One-way ANOVA</h2>
+<p>Model: \(Y_{ij}=\mu+\alpha_i+\varepsilon_{ij}\) with \(\varepsilon_{ij}\sim N(0,\sigma^2)\) independent. \(H_0:\alpha_1=\dots=\alpha_k=0\).</p>
+<div class="formula">\[ SST=SS(Tr)+SSE \qquad F=\frac{SS(Tr)/(k-1)}{SSE/(n-k)} \]</div>
+<table><tr><th>Source</th><th>df</th><th>Sum of squares</th><th>Mean square</th><th>F</th></tr>
+<tr><td>Treatment</td><td>\(k-1\)</td><td>\(SS(Tr)\)</td><td>\(MS(Tr)\)</td><td>\(MS(Tr)/MSE\)</td></tr>
+<tr><td>Residual</td><td>\(n-k\)</td><td>\(SSE\)</td><td>\(MSE\)</td><td></td></tr>
+<tr><td>Total</td><td>\(n-1\)</td><td>\(SST\)</td><td></td><td></td></tr></table>
+<p>\(MSE\) estimates \(\sigma^2\). A small p-value says that <em>at least one</em> mean differs, not which.</p>
+
+<h2 id="anova-post">Comparing pairs afterwards</h2>
+<p>Testing many pairs raises the chance of a false positive. With \(M=k(k-1)/2\) comparisons, the <strong>Bonferroni</strong> method uses level \(\alpha/M\) for each. The pooled standard error is \(\sqrt{MSE\,(1/n_i+1/n_j)}\).</p>
+
+<h2 id="anova-two">Two-way ANOVA</h2>
+<p>A treatment and a <strong>block</strong> (for example subject or batch): \(Y_{ij}=\mu+\alpha_i+\beta_j+\varepsilon_{ij}\). With \(k\) treatments and \(l\) blocks and one observation per cell:</p>
+<div class="formula">\[ SST=SS(Tr)+SS(Bl)+SSE \qquad \text{df}_{SSE}=(k-1)(l-1) \]</div>
+<p>Blocking removes known variation from the residual, which makes the treatment test stronger.</p>
+
+<h2 id="anova-python">Python and assumptions</h2>
+<div class="example long"><p class="h">statsmodels</p>
+<pre><code>import statsmodels.api as sm, statsmodels.formula.api as smf
+fit = smf.ols("y ~ C(treatment) + C(block)", data=df).fit()
+sm.stats.anova_lm(fit)
+st.probplot(fit.resid, plot=plt)</code></pre></div>
+<p>Check that the residuals look normal and that the spread is similar in all groups.</p>

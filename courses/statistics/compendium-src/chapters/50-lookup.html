@@ -1,0 +1,32 @@
+<h1 id="look">Quick lookup</h1>
+<p>Short tables for use while solving exercises.</p>
+
+<h2 id="look-terms">Terms in English and Danish</h2>
+<table><tr><th>English</th><th>Danish</th></tr>
+<tr><td>mean, variance</td><td>middelværdi (gennemsnit), varians</td></tr>
+<tr><td>standard deviation, standard error</td><td>spredning, standardfejl</td></tr>
+<tr><td>quantile, quartile</td><td>fraktil, kvartil</td></tr>
+<tr><td>sample, population</td><td>stikprøve, population</td></tr>
+<tr><td>random variable</td><td>stokastisk variabel</td></tr>
+<tr><td>density, distribution function</td><td>tæthedsfunktion, fordelingsfunktion</td></tr>
+<tr><td>confidence interval</td><td>konfidensinterval</td></tr>
+<tr><td>hypothesis test, p-value</td><td>hypotesetest, p-værdi</td></tr>
+<tr><td>degrees of freedom</td><td>frihedsgrader</td></tr>
+<tr><td>power, sample size</td><td>styrke, stikprøvestørrelse</td></tr>
+<tr><td>analysis of variance</td><td>variansanalyse</td></tr>
+<tr><td>contingency table</td><td>antalstabel (kontingenstabel)</td></tr>
+<tr><td>residual, model control</td><td>residual, modelkontrol</td></tr></table>
+
+<h2 id="look-quantiles">Common quantiles</h2>
+<table><tr><th>p</th><th>0.90</th><th>0.95</th><th>0.975</th><th>0.99</th><th>0.995</th></tr>
+<tr><td>\(z_p\)</td><td>1.282</td><td>1.645</td><td>1.960</td><td>2.326</td><td>2.576</td></tr>
+<tr><td>\(t_p(10)\)</td><td>1.372</td><td>1.812</td><td>2.228</td><td>2.764</td><td>3.169</td></tr>
+<tr><td>\(t_p(30)\)</td><td>1.310</td><td>1.697</td><td>2.042</td><td>2.457</td><td>2.750</td></tr></table>
+
+<h2 id="look-python">Python quantiles and p-values</h2>
+<div class="example"><p class="h">scipy.stats</p>
+<pre><code>st.t.ppf(0.975, df)         # t quantile
+st.chi2.ppf(0.975, df)      # chi-square quantile
+2 * st.t.sf(abs(tobs), df)  # two-sided p-value
+st.chi2.sf(x2obs, df)       # p-value of a chi-square test
+st.f.sf(Fobs, df1, df2)     # p-value of an F test</code></pre></div>

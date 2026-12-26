@@ -1,0 +1,10 @@
+{
+ "regression1": "reg-simple",
+ "regression2": "reg-simple",
+ "regression3": "reg-r2",
+ "regression4": "reg-inference",
+ "regression5": "reg-multiple",
+ "regression6": "reg-matrix",
+ "regression7": "reg-matrix",
+ "regression8": "reg-check"
+}

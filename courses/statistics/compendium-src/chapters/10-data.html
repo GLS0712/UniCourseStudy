@@ -1,0 +1,41 @@
+<h1 id="data">Describing data</h1>
+<p>Before any model or test you look at the data. This chapter covers the summary numbers (deskriptive størrelser) and the plots (eksplorativ analyse) that the learning goals name: mean, variance, spread, median, quantiles, correlation, histogram, box plot and qq-plot.</p>
+
+<h2 id="data-population">Population and sample</h2>
+<p>The <strong>population</strong> (population) is everything we want to say something about. The <strong>sample</strong> (stikprøve) \(x_1,\dots,x_n\) is what we actually measured. A <strong>parameter</strong> such as \(\mu\) or \(\sigma\) belongs to the population and is unknown. A <strong>statistic</strong> (stikprøvestørrelse) such as \(\bar x\) or \(s\) is computed from the sample and estimates the parameter. Conclusions about the population are only sound when the sample is <strong>randomly</strong> drawn and representative.</p>
+
+<h2 id="data-center">Centre and spread</h2>
+<div class="formula">\[ \bar x=\frac1n\sum_{i=1}^n x_i \qquad s^2=\frac{1}{n-1}\sum_{i=1}^n (x_i-\bar x)^2 \qquad s=\sqrt{s^2} \qquad V=\frac{s}{\bar x} \]</div>
+<p>\(s^2\) is the sample variance (varians), \(s\) the standard deviation (spredning) and \(V\) the coefficient of variation (variationskoefficient). We divide by \(n-1\) because one degree of freedom was used to compute \(\bar x\); this makes \(s^2\) unbiased.</p>
+<div class="example"><p class="h">Example</p>
+<p>Data: 4, 7, 7, 10, 12. Then \(\bar x=40/5=8\). The squared deviations are 16, 1, 1, 4, 16, with sum 38, so \(s^2=38/4=9.5\) and \(s=3.08\).</p>
+<p class="answer">mean 8, variance 9.5, standard deviation 3.08</p></div>
+
+<h2 id="data-quantiles">Median and quantiles</h2>
+<p>Sort the data. The <strong>median</strong> is the middle value, or the average of the two middle values. The \(p\) quantile (fraktil) is the value with a share \(p\) of the data below it. A common textbook rule: compute \(np\); if it is a whole number, average observation \(np\) and \(np+1\), otherwise take observation number \(\lceil np\rceil\). The <strong>quartiles</strong> are \(Q_1\) (\(p=0.25\)) and \(Q_3\) (\(p=0.75\)), and the <strong>interquartile range</strong> is \(\mathrm{IQR}=Q_3-Q_1\).</p>
+<p>The median and IQR are <strong>robust</strong>: a single extreme value hardly moves them, while it can move \(\bar x\) and \(s\) a lot. In a right-skewed distribution the mean is usually larger than the median.</p>
+<div class="note"><p>Software has several quantile definitions. <code>numpy.quantile</code> interpolates by default; <code>method="averaged_inverted_cdf"</code> gives the textbook rule above.</p></div>
+
+<h2 id="data-plots">Exploratory plots</h2>
+<h3 id="data-histogram">Histogram</h3>
+<p>Counts (or densities) in intervals. It shows the shape: symmetric or skewed, one or several peaks, outliers. A <strong>density</strong> histogram has total area 1 and can be compared with a probability density.</p>
+<h3 id="data-boxplot">Box plot</h3>
+<p>The box goes from \(Q_1\) to \(Q_3\) with a line at the median. The whiskers reach the most extreme observations within \(1.5\cdot\mathrm{IQR}\) of the box, and points further out are drawn separately as outliers (afvigere). Box plots side by side are good for comparing groups.</p>
+<h3 id="data-qq">qq-normal plot</h3>
+<p>The sorted data are plotted against the quantiles of a normal distribution. If the data are normal, the points lie close to a straight line. A banana-shaped curve means skewness; an S shape means heavier or lighter tails than normal.</p>
+
+<h2 id="data-corr">Covariance and correlation</h2>
+<div class="formula">\[ s_{xy}=\frac{1}{n-1}\sum (x_i-\bar x)(y_i-\bar y) \qquad r=\frac{s_{xy}}{s_x s_y},\quad -1\le r\le 1 \]</div>
+<p>\(r\) measures the strength of a <strong>linear</strong> relation. \(r=0\) does not rule out a curved relation, and a high \(r\) does not show that \(x\) causes \(y\). Always look at the scatter plot.</p>
+
+<h2 id="data-python">Python</h2>
+<div class="example long"><p class="h">Summaries and plots</p>
+<pre><code>import numpy as np, matplotlib.pyplot as plt, scipy.stats as st
+x = np.array([4, 7, 7, 10, 12])
+x.mean(), x.var(ddof=1), x.std(ddof=1), np.median(x)
+np.quantile(x, [0.25, 0.75], method="averaged_inverted_cdf")
+np.corrcoef(x, y)[0, 1]
+plt.hist(x, density=True)
+plt.boxplot(x)
+st.probplot(x, dist="norm", plot=plt)   # qq-normal plot</code></pre></div>
+<div class="note"><p><code>ddof=1</code> is needed: numpy divides by \(n\) by default.</p></div>

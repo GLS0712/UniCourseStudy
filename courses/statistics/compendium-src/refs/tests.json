@@ -1,0 +1,10 @@
+{
+ "tests1": "test-logic",
+ "tests2": "test-logic",
+ "tests3": "test-logic",
+ "tests4": "test-one",
+ "tests5": "test-paired",
+ "tests6": "test-two",
+ "tests7": "test-var",
+ "tests8": "test-check"
+}

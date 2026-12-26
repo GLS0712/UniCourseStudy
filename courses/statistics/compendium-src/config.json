@@ -1,5 +1,10 @@
 {
   "title": "Statistics compendium",
-  "intro": "This compendium collects the theory, formulas and worked examples of Statistics. Each flashcard in UniCourseStudy links to the section here that explains it.",
-  "parts": {}
+  "intro": "This compendium collects baseline theory, formulas, Python commands and worked examples for Statistics. It was written from the course's learning goals before the course started, so notation and emphasis may differ from the lectures. Each flashcard in UniCourseStudy links to the section here that explains it.",
+  "parts": {
+    "10": "Data and probability",
+    "20": "Inference",
+    "30": "Models",
+    "50": "Quick lookup"
+  }
 }

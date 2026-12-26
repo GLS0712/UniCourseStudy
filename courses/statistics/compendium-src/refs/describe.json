@@ -1,0 +1,13 @@
+{
+ "describe1": "data-population",
+ "describe2": "data-center",
+ "describe3": "data-center",
+ "describe4": "data-center",
+ "describe5": "data-quantiles",
+ "describe6": "data-quantiles",
+ "describe7": "data-boxplot",
+ "describe8": "data-qq",
+ "describe9": "data-histogram",
+ "describe10": "data-corr",
+ "describe11": "data-python"
+}

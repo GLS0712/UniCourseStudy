@@ -1,0 +1,35 @@
+<h1 id="test">Hypothesis tests for means and variances</h1>
+<p>A test asks whether the data are compatible with a specific claim. This chapter covers one- and two-sample situations.</p>
+
+<h2 id="test-logic">The logic of a test</h2>
+<p>The <strong>null hypothesis</strong> \(H_0\) is the claim of "no effect", the <strong>alternative</strong> \(H_1\) is its opposite. Compute a test statistic (teststørrelse), then the <strong>p-value</strong>: the probability, <em>if \(H_0\) is true</em>, of a result at least as extreme as the one observed. Reject \(H_0\) when \(p&lt;\alpha\) (usually 0.05).</p>
+<div class="tip"><p>Rough scale: \(p&lt;0.001\) very strong evidence against \(H_0\), \(&lt;0.01\) strong, \(&lt;0.05\) some, \(&lt;0.1\) weak, otherwise little or none.</p></div>
+<div class="note"><p>The p-value is not the probability that \(H_0\) is true. Not rejecting does not prove \(H_0\). A significant result can still be too small to matter: look at the confidence interval.</p></div>
+<p>A two-sided test at level \(\alpha\) rejects \(\mu=\mu_0\) exactly when \(\mu_0\) lies outside the \(1-\alpha\) confidence interval.</p>
+
+<h2 id="test-one">One sample t-test</h2>
+<div class="formula">\[ t_{obs}=\frac{\bar x-\mu_0}{s/\sqrt n} \qquad p=2\,P\big(T&gt;|t_{obs}|\big),\ \ \text{df}=n-1 \]</div>
+<div class="example"><p class="h">Example</p>
+<p>\(n=16\), \(\bar x=10.6\), \(s=1.2\), \(H_0:\mu=10\). \(t_{obs}=0.6/(1.2/4)=2.0\), and with 15 df \(p=0.064\).</p>
+<p class="answer">Not significant at 5 %: only weak evidence that \(\mu\ne10\).</p></div>
+
+<h2 id="test-two">Two independent samples (Welch)</h2>
+<div class="formula">\[ t_{obs}=\frac{\bar x_1-\bar x_2}{\sqrt{s_1^2/n_1+s_2^2/n_2}} \qquad (\bar x_1-\bar x_2)\pm t_{1-\alpha/2}\sqrt{\frac{s_1^2}{n_1}+\frac{s_2^2}{n_2}} \]</div>
+<p>Welch's test does not assume equal variances; its degrees of freedom are computed by software. If the variances are assumed equal, the <strong>pooled</strong> variance is used with \(n_1+n_2-2\) df:</p>
+<div class="formula">\[ s_p^2=\frac{(n_1-1)s_1^2+(n_2-1)s_2^2}{n_1+n_2-2} \]</div>
+
+<h2 id="test-paired">Paired samples</h2>
+<p>When the two measurements belong together (the same person before and after, the same item measured by two methods), compute the differences \(d_i\) and do a <strong>one sample</strong> t-test on them. Pairing removes the variation between subjects, so it is often much more powerful.</p>
+
+<h2 id="test-var">Comparing two variances</h2>
+<div class="formula">\[ F_{obs}=\frac{s_1^2}{s_2^2},\qquad \text{df}=(n_1-1,\ n_2-1) \]</div>
+
+<h2 id="test-check">Checking the assumptions</h2>
+<p><strong>Model control</strong> (modelkontrol): use a histogram and a qq-plot of the data, or of the residuals, within each group. With small \(n\) and clearly skewed data, try a transformation (often \(\ln\)), a bootstrap, or a non-parametric test.</p>
+
+<h2 id="test-python">Python</h2>
+<div class="example long"><p class="h">t-tests</p>
+<pre><code>st.ttest_1samp(x, popmean=10)
+st.ttest_ind(x, y, equal_var=False)    # Welch
+st.ttest_rel(before, after)            # paired
+st.ttest_1samp(x, 10).confidence_interval(0.95)</code></pre></div>

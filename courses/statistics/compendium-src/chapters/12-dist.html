@@ -1,0 +1,37 @@
+<h1 id="dist">Distributions</h1>
+<p>The course names four distributions: binomial, Poisson, exponential and normal. The skill is to recognise which situation you are in, then compute with Python.</p>
+
+<h2 id="dist-binomial">Binomial</h2>
+<p>\(X\) = number of successes in \(n\) independent trials, each with success probability \(p\). Drawing <strong>with</strong> replacement, or from a very large population.</p>
+<div class="formula">\[ P(X=x)=\binom nx p^x(1-p)^{n-x} \qquad E(X)=np \qquad V(X)=np(1-p) \]</div>
+<p>Drawing <strong>without</strong> replacement from a small population gives the <strong>hypergeometric</strong> distribution instead.</p>
+
+<h2 id="dist-poisson">Poisson</h2>
+<p>\(X\) = number of events in a fixed interval of time or space, when events happen independently at a constant rate. \(\lambda\) is the expected number <em>in that interval</em>.</p>
+<div class="formula">\[ P(X=x)=\frac{\lambda^x}{x!}e^{-\lambda} \qquad E(X)=V(X)=\lambda \]</div>
+<p>If the interval changes, scale \(\lambda\): 3 calls per hour means \(\lambda=1\) for 20 minutes.</p>
+
+<h2 id="dist-exponential">Exponential</h2>
+<p>\(X\) = the waiting time between events in a Poisson process with rate \(\lambda\).</p>
+<div class="formula">\[ f(x)=\lambda e^{-\lambda x}\ (x\ge0) \qquad F(x)=1-e^{-\lambda x} \qquad E(X)=\frac1\lambda \qquad V(X)=\frac1{\lambda^2} \]</div>
+<p>It has <strong>no memory</strong>: \(P(X&gt;s+t\mid X&gt;s)=P(X&gt;t)\).</p>
+<div class="note"><p>SciPy uses the mean as <code>scale</code>: <code>st.expon.cdf(x, scale=1/lam)</code>.</p></div>
+
+<h2 id="dist-normal">Normal</h2>
+<p>\(X\sim N(\mu,\sigma^2)\) is the symmetric bell curve. Standardise to \(N(0,1)\):</p>
+<div class="formula">\[ Z=\frac{X-\mu}{\sigma} \]</div>
+<p>About 68 % lies within \(\mu\pm\sigma\), 95 % within \(\mu\pm1.96\sigma\) and 99.7 % within \(\mu\pm3\sigma\). A sum or linear combination of independent normal variables is again normal. If \(\ln X\) is normal, \(X\) is <strong>log-normal</strong>.</p>
+<div class="example"><p class="h">Example</p>
+<p>Weights are \(N(500, 4^2)\) g. \(P(X&lt;492)=P(Z&lt;-2)=0.023\).</p>
+<p class="answer">About 2.3 % weigh under 492 g.</p></div>
+
+<h2 id="dist-python">Python</h2>
+<div class="example long"><p class="h">scipy.stats</p>
+<pre><code>st.binom.pmf(x, n, p)      # P(X = x)
+st.binom.cdf(x, n, p)      # P(X &lt;= x)
+st.poisson.sf(x, lam)      # P(X &gt; x) = 1 - cdf
+st.expon.cdf(x, scale=1/lam)
+st.norm.cdf(x, loc=mu, scale=sigma)    # scale is sigma, not sigma^2
+st.norm.ppf(0.975)         # quantile: 1.96
+st.norm.rvs(loc=mu, scale=sigma, size=1000)  # simulate</code></pre></div>
+<div class="tip"><p>For a discrete variable \(P(X\ge x)=1-P(X\le x-1)\), so use <code>sf(x-1, ...)</code>.</p></div>

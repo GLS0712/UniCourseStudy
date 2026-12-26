@@ -1,0 +1,11 @@
+{
+ "estimation1": "est-sampling",
+ "estimation2": "est-sampling",
+ "estimation3": "est-sampling",
+ "estimation4": "est-ci-mean",
+ "estimation5": "est-ci-mean",
+ "estimation6": "est-ci-var",
+ "estimation7": "est-ci-prop",
+ "estimation8": "est-simulation",
+ "estimation9": "est-estimators"
+}

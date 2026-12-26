@@ -1,0 +1,19 @@
+<h1 id="prob">Probability and random variables</h1>
+<p>Statistics models random variation (tilfældig variation). This chapter is the probability you need for the distributions and the inference that follow.</p>
+
+<h2 id="prob-rules">Rules of probability</h2>
+<div class="formula">\[ P(A^c)=1-P(A) \qquad P(A\cup B)=P(A)+P(B)-P(A\cap B) \]
+\[ P(A\mid B)=\frac{P(A\cap B)}{P(B)} \qquad P(A\mid B)=\frac{P(B\mid A)\,P(A)}{P(B)} \]</div>
+<p>\(A\) and \(B\) are <strong>independent</strong> (uafhængige) when \(P(A\cap B)=P(A)P(B)\). They are <strong>disjoint</strong> when they cannot both happen, so \(P(A\cap B)=0\). Disjoint events with positive probability are never independent.</p>
+<div class="example"><p class="h">Example: Bayes</p>
+<p>1 % of parts are faulty. A test flags 95 % of faulty parts and 2 % of good ones. \(P(\text{flag})=0.95\cdot0.01+0.02\cdot0.99=0.0293\), so \(P(\text{faulty}\mid\text{flag})=0.0095/0.0293=0.32\).</p>
+<p class="answer">Only about one flagged part in three is really faulty, because faults are rare.</p></div>
+
+<h2 id="prob-variables">Random variables</h2>
+<p>A <strong>discrete</strong> variable has a probability function \(f(x)=P(X=x)\). A <strong>continuous</strong> variable has a density \(f(x)\) with \(P(a&lt;X\le b)=\int_a^b f(x)\,dx\). For both, the <strong>distribution function</strong> (fordelingsfunktion) is \(F(x)=P(X\le x)\). The \(p\) quantile is the \(x\) with \(F(x)=p\).</p>
+
+<h2 id="prob-moments">Mean and variance</h2>
+<div class="formula">\[ \mu=E(X)=\sum x f(x)\ \text{ or }\int x f(x)\,dx \qquad \sigma^2=V(X)=E\big[(X-\mu)^2\big] \]
+\[ E(aX+b)=aE(X)+b \qquad V(aX+b)=a^2V(X) \]
+\[ \text{independent: } V(aX+bY)=a^2V(X)+b^2V(Y) \]</div>
+<div class="tip"><p>Variances add, also for a difference: \(V(X-Y)=V(X)+V(Y)\) when \(X\) and \(Y\) are independent. Standard deviations do not add.</p></div>
