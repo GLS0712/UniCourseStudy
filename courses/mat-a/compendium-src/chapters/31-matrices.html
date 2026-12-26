@@ -1,0 +1,20 @@
+<h1 id="mat">Vectors and matrices</h1>
+<p>An \(m\times n\) matrix has \(m\) rows and \(n\) columns, \(\mathbf A\in\mathbb F^{m\times n}\), where the field \(\mathbb F\) is \(\mathbb R\) or \(\mathbb C\). Vectors in \(\mathbb F^n\) are columns.</p>
+
+<h2 id="mat-vectors">Matrix times vector</h2>
+<div class="formula">\[ \mathbf A\mathbf v=v_1\mathbf a_1+v_2\mathbf a_2+\dots+v_n\mathbf a_n \]</div>
+<p>where \(\mathbf a_j\) are the columns of \(\mathbf A\): the product is a linear combination of the columns.</p>
+<div class="example"><p class="h">Example</p><p>\(\begin{bmatrix}1&2\\3&4\end{bmatrix}\begin{bmatrix}1\\1\end{bmatrix}=\begin{bmatrix}3\\7\end{bmatrix}\).</p></div>
+
+<h2 id="mat-product">Matrix product</h2>
+<p>\(\mathbf A\mathbf B\) is defined when \(\mathbf A\) is \(m\times n\) and \(\mathbf B\) is \(n\times k\), and is \(m\times k\). Entry \((i,j)\) is row \(i\) of \(\mathbf A\) times column \(j\) of \(\mathbf B\). It is associative and distributes over addition.</p>
+<div class="note"><p>\(\mathbf A\mathbf B\ne\mathbf B\mathbf A\) in general. A non-zero matrix can square to zero: \(\begin{bmatrix}0&1\\0&0\end{bmatrix}^2=\mathbf 0\).</p></div>
+
+<h2 id="mat-transpose">Transpose and identity</h2>
+<p>\(\mathbf A^T\) swaps rows and columns, and \((\mathbf A\mathbf B)^T=\mathbf B^T\mathbf A^T\). The identity \(\mathbf I_n\) has ones on the diagonal; \(\mathbf I_n\mathbf A=\mathbf A\) and \(\mathbf A\mathbf I_n=\mathbf A\) when the sizes fit.</p>
+
+<h2 id="mat-inverse">Inverse matrices</h2>
+<p>A square \(\mathbf A\) is invertible if there is \(\mathbf A^{-1}\) with \(\mathbf A\mathbf A^{-1}=\mathbf A^{-1}\mathbf A=\mathbf I_n\). Equivalent: \(\rho(\mathbf A)=n\), \(\ker\mathbf A=\{\mathbf 0\}\), \(\det\mathbf A\ne0\).</p>
+<div class="formula">\[ (\mathbf A\mathbf B)^{-1}=\mathbf B^{-1}\mathbf A^{-1},\qquad \begin{bmatrix}a&b\\c&d\end{bmatrix}^{-1}=\frac1{ad-bc}\begin{bmatrix}d&-b\\-c&a\end{bmatrix} \]</div>
+<p>In general, row reduce \([\mathbf A\mid\mathbf I_n]\) to \([\mathbf I_n\mid\mathbf A^{-1}]\).</p>
+<div class="example"><p class="h">Example</p><p>\(\mathbf A=\begin{bmatrix}2&1\\5&3\end{bmatrix}\) has \(ad-bc=1\), so \(\mathbf A^{-1}=\begin{bmatrix}3&-1\\-5&2\end{bmatrix}\).</p></div>

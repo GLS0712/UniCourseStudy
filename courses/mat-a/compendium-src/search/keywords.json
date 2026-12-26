@@ -1,1 +1,92 @@
-{}
+{
+ "log-connectives": [
+  "sandhedstabel truth table and or not udsagn logik"
+ ],
+ "log-implication": [
+  "implikation medfører hvis og kun hvis tautologi"
+ ],
+ "log-laws": [
+  "De Morgan omskrivning ækvivalens"
+ ],
+ "log-proofs": [
+  "bevis kontraposition modstrid contradiction"
+ ],
+ "log-quantifiers": [
+  "for alle der findes kvantorer"
+ ],
+ "set-basics": [
+  "mængde fællesmængde foreningsmængde union intersection"
+ ],
+ "set-functions": [
+  "injektiv surjektiv bijektiv afbildning billede"
+ ],
+ "set-inverse": [
+  "invers funktion"
+ ],
+ "ind-recursion": [
+  "rekursion fakultet Fibonacci Hanoi"
+ ],
+ "ind-sum": [
+  "sumtegn sigma sum"
+ ],
+ "ind-induction": [
+  "induktion induktionsbevis induktionsskridt"
+ ],
+ "cx-modarg": [
+  "modulus argument numerisk værdi hovedargument"
+ ],
+ "cx-exp": [
+  "Euler eksponentialfunktion kompleks"
+ ],
+ "cx-polar": [
+  "polær form polarkoordinater"
+ ],
+ "pol-binomial": [
+  "binom ligning n-te rod roots of unity"
+ ],
+ "pol-division": [
+  "polynomiers division rest faktor"
+ ],
+ "lin-rowops": [
+  "Gauss elimination rækkeoperationer"
+ ],
+ "lin-rref": [
+  "trappeform pivot rang rank"
+ ],
+ "mat-inverse": [
+  "invers matrix"
+ ],
+ "det-definition": [
+  "determinant udvikling kofaktor"
+ ],
+ "vs-span": [
+  "udspænding lineært uafhængige linear combination"
+ ],
+ "vs-basis": [
+  "basis dimension koordinater"
+ ],
+ "vs-kernel": [
+  "nulrum kerne søjlerum nullity"
+ ],
+ "map-definition": [
+  "lineær afbildning transformation"
+ ],
+ "map-matrix": [
+  "afbildningsmatrix"
+ ],
+ "eig-charpoly": [
+  "karakteristisk polynomium"
+ ],
+ "eig-diagonal": [
+  "diagonalisering similaritet"
+ ],
+ "ode-first-order": [
+  "differentialligning første orden panserformlen integrating factor"
+ ],
+ "sys-diagonal": [
+  "differentialligningssystem"
+ ],
+ "sys-second-order": [
+  "anden orden karakterligning oscillation"
+ ]
+}

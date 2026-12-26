@@ -1,0 +1,51 @@
+<h1 id="look">Quick lookup</h1>
+<p>The formulas and recipes to find fast, and the Danish terms.</p>
+
+<h2 id="look-logic">Logic, induction, complex numbers</h2>
+<table><tr><th>Need</th><th>Use</th></tr>
+<tr><td>negate \(P\Rightarrow Q\)</td><td>\(P\land\lnot Q\)</td></tr>
+<tr><td>contrapositive</td><td>\(\lnot Q\Rightarrow\lnot P\)</td></tr>
+<tr><td>induction</td><td>base case, then \(P(n-1)\Rightarrow P(n)\)</td></tr>
+<tr><td>\(\sum_{k=1}^nk\)</td><td>\(n(n+1)/2\)</td></tr>
+<tr><td>divide complex numbers</td><td>multiply by the conjugate of the denominator</td></tr>
+<tr><td>powers and roots</td><td>polar form \(re^{iu}\)</td></tr>
+<tr><td>\(z^n=w\)</td><td>\(\sqrt[n]{|w|}e^{i(\arg w+2\pi p)/n}\)</td></tr></table>
+<h3 id="look-angles">Common angles</h3>
+<table><tr><th>\(u\)</th><th>\(0\)</th><th>\(\pi/6\)</th><th>\(\pi/4\)</th><th>\(\pi/3\)</th><th>\(\pi/2\)</th></tr>
+<tr><td>\(\cos u\)</td><td>1</td><td>\(\sqrt3/2\)</td><td>\(\sqrt2/2\)</td><td>\(1/2\)</td><td>0</td></tr>
+<tr><td>\(\sin u\)</td><td>0</td><td>\(1/2\)</td><td>\(\sqrt2/2\)</td><td>\(\sqrt3/2\)</td><td>1</td></tr></table>
+
+<h2 id="look-linalg">Linear algebra recipes</h2>
+<table><tr><th>Question</th><th>Recipe</th></tr>
+<tr><td>solve \(\mathbf A\mathbf x=\mathbf b\)</td><td>RREF of \([\mathbf A\mid\mathbf b]\)</td></tr>
+<tr><td>independent?</td><td>pivot in every column</td></tr>
+<tr><td>basis of colsp</td><td>original columns at pivot positions</td></tr>
+<tr><td>basis of ker</td><td>one vector per free variable</td></tr>
+<tr><td>invertible?</td><td>\(\det\ne0\)</td></tr>
+<tr><td>matrix of \(L\)</td><td>columns \([L(\mathbf v_j)]_\gamma\)</td></tr>
+<tr><td>eigenvalues</td><td>\(\det(\mathbf A-Z\mathbf I)=0\)</td></tr>
+<tr><td>eigenvectors</td><td>\(\ker(\mathbf A-\lambda\mathbf I)\)</td></tr></table>
+
+<h2 id="look-ode">Differential equations</h2>
+<table><tr><th>Equation</th><th>Solution</th></tr>
+<tr><td>\(f'=af\)</td><td>\(ce^{at}\)</td></tr>
+<tr><td>\(f'=a(t)f+q\)</td><td>\(e^{A}\int e^{-A}q\,dt+ce^{A}\)</td></tr>
+<tr><td>\(\mathbf x'=\mathbf A\mathbf x\)</td><td>\(\sum c_i\mathbf v_ie^{\lambda_it}\)</td></tr>
+<tr><td>second order</td><td>roots of \(Z^2+a_1Z+a_0\)</td></tr></table>
+
+<h2 id="look-terms">Terms in English and Danish</h2>
+<table><tr><th>English</th><th>Danish</th></tr>
+<tr><td>proposition, truth table</td><td>udsagn, sandhedstabel</td></tr>
+<tr><td>proof by induction</td><td>induktionsbevis</td></tr>
+<tr><td>set, function</td><td>mængde, funktion</td></tr>
+<tr><td>complex conjugate</td><td>kompleks konjugeret</td></tr>
+<tr><td>root, multiplicity</td><td>rod, multiplicitet</td></tr>
+<tr><td>system of linear equations</td><td>lineært ligningssystem</td></tr>
+<tr><td>row echelon form</td><td>(reduceret) trappeform</td></tr>
+<tr><td>rank</td><td>rang</td></tr>
+<tr><td>determinant, inverse</td><td>determinant, invers</td></tr>
+<tr><td>span, basis, dimension</td><td>udspænding, basis, dimension</td></tr>
+<tr><td>vector space, subspace</td><td>vektorrum, underrum</td></tr>
+<tr><td>linear map, kernel, image</td><td>lineær afbildning, kerne, billedrum</td></tr>
+<tr><td>eigenvalue, eigenvector</td><td>egenværdi, egenvektor</td></tr>
+<tr><td>differential equation</td><td>differentialligning</td></tr></table>

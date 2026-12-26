@@ -1,5 +1,12 @@
 {
   "title": "Mat A compendium",
-  "intro": "This compendium collects the theory, formulas and worked examples of Mat A. Each flashcard in UniCourseStudy links to the section here that explains it.",
-  "parts": {}
+  "heading": "Mat A (DTU Mathematics 1a) compendium",
+  "intro": "This compendium collects the theory, formulas and worked examples of Mat A. It is a baseline written from typical DTU Mathematics 1a content before the course started, so notation and emphasis may differ. Each flashcard in UniCourseStudy links to the section here that explains it.",
+  "parts": {
+    "10": "Logic, sets and induction",
+    "20": "Complex numbers and polynomials",
+    "30": "Linear algebra",
+    "40": "Differential equations",
+    "50": "Quick lookup"
+  }
 }

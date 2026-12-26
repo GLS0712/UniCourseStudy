@@ -1,0 +1,33 @@
+<h1 id="log">Propositional logic</h1>
+<p>A <strong>proposition</strong> (udsagn) is a statement that is either true (T) or false (F). Logic builds new propositions from old ones and tells when two of them say the same thing. It is the language of all later proofs.</p>
+
+<h2 id="log-connectives">Connectives and truth tables</h2>
+<table><tr><th>\(P\)</th><th>\(Q\)</th><th>\(\lnot P\)</th><th>\(P\land Q\)</th><th>\(P\lor Q\)</th><th>\(P\Rightarrow Q\)</th><th>\(P\Leftrightarrow Q\)</th></tr>
+<tr><td>T</td><td>T</td><td>F</td><td>T</td><td>T</td><td>T</td><td>T</td></tr>
+<tr><td>F</td><td>T</td><td>T</td><td>F</td><td>T</td><td>T</td><td>F</td></tr>
+<tr><td>T</td><td>F</td><td>F</td><td>F</td><td>T</td><td>F</td><td>F</td></tr>
+<tr><td>F</td><td>F</td><td>T</td><td>F</td><td>F</td><td>T</td><td>T</td></tr></table>
+<p>\(\lor\) is <strong>inclusive</strong>: it is also true when both are true. With three variables a truth table has \(2^3=8\) rows.</p>
+<div class="note"><p><strong>Brackets matter.</strong> \((P\land Q)\lor R\) and \(P\land(Q\lor R)\) differ: with \(P\) false and \(R\) true the first is true and the second false.</p></div>
+
+<h2 id="log-implication">Implication and bi-implication</h2>
+<p>\(P\Rightarrow Q\) is false only when \(P\) is true and \(Q\) is false. In particular a false premise makes the implication true. \(P\Leftrightarrow Q\) is true when \(P\) and \(Q\) have the same truth value, and combines \(P\Rightarrow Q\) and \(Q\Rightarrow P\).</p>
+<p>A proposition that is true for all truth values is a <strong>tautology</strong>; one that is always false is a <strong>contradiction</strong>. If \(P\Rightarrow Q\) is a tautology, \(Q\) is a <em>logical consequence</em> of \(P\); if \(P\Leftrightarrow Q\) is, the two are <em>logically equivalent</em>.</p>
+
+<h2 id="log-laws">Rules of rewriting</h2>
+<div class="formula">\[ \lnot(P\land Q)\Leftrightarrow \lnot P\lor\lnot Q,\qquad \lnot(P\lor Q)\Leftrightarrow\lnot P\land\lnot Q \]
+\[ (P\Rightarrow Q)\Leftrightarrow(\lnot P\lor Q)\Leftrightarrow(\lnot Q\Rightarrow\lnot P) \]
+\[ \lnot(P\Rightarrow Q)\Leftrightarrow P\land\lnot Q,\qquad \lnot(\lnot P)\Leftrightarrow P \]</div>
+<p>Also: \(\land\) and \(\lor\) are commutative, associative and distribute over each other; \(P\lor\lnot P\Leftrightarrow\mathrm T\), \(P\land\lnot P\Leftrightarrow\mathrm F\).</p>
+<div class="example"><p class="h">Example: simplify without a truth table</p><p>\(P\lor(Q\land\lnot P)\Leftrightarrow(P\lor Q)\land(P\lor\lnot P)\Leftrightarrow(P\lor Q)\land\mathrm T\Leftrightarrow P\lor Q.\)</p></div>
+
+<h2 id="log-proofs">Methods of proof</h2>
+<table><tr><th>Method</th><th>What you do</th></tr>
+<tr><td>direct</td><td>assume \(P\), derive \(Q\)</td></tr>
+<tr><td>contraposition</td><td>assume \(\lnot Q\), derive \(\lnot P\)</td></tr>
+<tr><td>contradiction</td><td>to show \(P\): assume \(\lnot P\) and derive something false, since \(P\Leftrightarrow(\lnot P\Rightarrow\mathrm F)\)</td></tr>
+<tr><td>two directions</td><td>to show \(P\Leftrightarrow Q\): show \(P\Rightarrow Q\) and \(Q\Rightarrow P\)</td></tr></table>
+<div class="note"><p>The <strong>converse</strong> \(Q\Rightarrow P\) is <em>not</em> equivalent to \(P\Rightarrow Q\). The contrapositive \(\lnot Q\Rightarrow\lnot P\) is.</p></div>
+
+<h2 id="log-quantifiers">For all and there exists</h2>
+<p>"For all \(x\): \(P(x)\)" (often written \(\forall x\)) is negated by "there is an \(x\) with \(\lnot P(x)\)" (\(\exists x\)). So one counterexample disproves a "for all" statement, but examples never prove it.</p>

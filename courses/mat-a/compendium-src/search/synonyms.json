@@ -1,1 +1,15 @@
-[]
+[
+  ["eigenvalue", "egenværdi"],
+  ["eigenvector", "egenvektor"],
+  ["determinant", "det"],
+  ["kernel", "kerne", "nullspace", "nulrum"],
+  ["rank", "rang"],
+  ["basis", "base"],
+  ["matrix", "matrices", "matricer"],
+  ["injective", "injektiv"],
+  ["surjective", "surjektiv"],
+  ["induction", "induktion"],
+  ["polynomial", "polynomium"],
+  ["derivative", "afledede", "differentiation"],
+  ["differential equation", "differentialligning", "ODE"]
+]

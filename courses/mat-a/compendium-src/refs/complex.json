@@ -1,0 +1,19 @@
+{
+ "complex1": "cx-arithmetic",
+ "complex2": "cx-arithmetic",
+ "complex3": "cx-conjugate",
+ "complex4": "cx-conjugate",
+ "complex5": "cx-conjugate",
+ "complex6": "cx-modarg",
+ "complex7": "cx-modarg",
+ "complex8": "cx-modarg",
+ "complex9": "cx-modarg",
+ "complex10": "cx-exp",
+ "complex11": "cx-exp",
+ "complex12": "cx-exp",
+ "complex13": "cx-polar",
+ "complex14": "cx-polar",
+ "complex15": "cx-logarithm",
+ "complex16": "cx-polar",
+ "complex17": "cx-modarg"
+}

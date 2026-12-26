@@ -1,0 +1,22 @@
+<h1 id="map">Linear maps</h1>
+<p>A linear map respects addition and scaling. In finite dimensions every linear map is a matrix once bases are chosen.</p>
+
+<h2 id="map-definition">Definition</h2>
+<div class="formula">\[ L(\mathbf u+\mathbf v)=L(\mathbf u)+L(\mathbf v),\qquad L(c\,\mathbf u)=c\,L(\mathbf u) \]</div>
+<p>It follows that \(L(\mathbf 0)=\mathbf 0\). Every \(\mathbf A\in\mathbb F^{m\times n}\) gives \(L_{\mathbf A}(\mathbf v)=\mathbf A\mathbf v\). Differentiation of polynomials is linear; \(x\mapsto3x+1\) is not.</p>
+
+<h2 id="map-kernel">Kernel and image</h2>
+<p>\(\ker L=\{\mathbf v\mid L(\mathbf v)=\mathbf 0\}\) and \(\mathrm{image}\,L=L(V)\) are subspaces.</p>
+<div class="formula">\[ L\text{ injective}\iff\ker L=\{\mathbf 0\},\qquad \dim\ker L+\dim\mathrm{image}\,L=\dim V \]</div>
+<p>The second is the <strong>rank–nullity theorem</strong> (\(V\) finite-dimensional). So a map \(\mathbb R^2\to\mathbb R^3\) cannot be surjective. For \(D=\) differentiation on polynomials, \(\ker D\) is the constants.</p>
+
+<h2 id="map-matrix">The mapping matrix</h2>
+<p>With \(L:V\to W\), basis \(\beta=(\mathbf v_1,\dots,\mathbf v_n)\) of \(V\) and \(\gamma\) of \(W\):</p>
+<div class="formula">\[ {}_\gamma[L]_\beta=\big[\,[L(\mathbf v_1)]_\gamma\ \dots\ [L(\mathbf v_n)]_\gamma\,\big],\qquad [L(\mathbf v)]_\gamma={}_\gamma[L]_\beta\,[\mathbf v]_\beta \]</div>
+<p>Composition corresponds to the matrix product: \(L_2\circ L_1\) has matrix \(\mathbf M_2\mathbf M_1\).</p>
+<div class="example"><p class="h">Example</p><p>\(L(x,y)=(x+y,\,2x)\) has \(L(1,0)=(1,2)\) and \(L(0,1)=(1,0)\), so in the standard basis the matrix is \(\begin{bmatrix}1&1\\2&0\end{bmatrix}\).</p></div>
+<div class="tip"><p>To find \(\ker L\) or \(\mathrm{image}\,L\) for general spaces: compute the matrix, work with it, and translate the coordinate vectors back.</p></div>
+
+<h2 id="map-solutions">Solution sets of linear equations</h2>
+<div class="formula"><p>solutions \(=\mathbf v_p+\ker L\) (if there is any solution \(\mathbf v_p\))</p></div>
+<p>The same structure holds for linear systems and linear differential equations.</p>

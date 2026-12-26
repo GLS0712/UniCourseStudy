@@ -1,0 +1,19 @@
+{
+ "ode1": "ode-first-order",
+ "ode2": "ode-basics",
+ "ode3": "ode-first-order",
+ "ode4": "ode-ivp",
+ "ode5": "ode-ivp",
+ "ode6": "ode-first-order",
+ "ode7": "sys-diagonal",
+ "ode8": "sys-diagonal",
+ "ode9": "sys-complex",
+ "ode10": "sys-second-order",
+ "ode11": "sys-second-order",
+ "ode12": "sys-second-order",
+ "ode13": "sys-second-order",
+ "ode14": "sys-second-order",
+ "ode15": "sys-second-order",
+ "ode16": "ode-basics",
+ "ode17": "sys-inhomogeneous"
+}

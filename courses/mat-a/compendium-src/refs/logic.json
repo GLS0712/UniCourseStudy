@@ -1,0 +1,16 @@
+{
+ "logic1": "log-connectives",
+ "logic2": "log-connectives",
+ "logic3": "log-implication",
+ "logic4": "log-laws",
+ "logic5": "log-laws",
+ "logic6": "log-laws",
+ "logic7": "log-laws",
+ "logic8": "log-laws",
+ "logic9": "log-implication",
+ "logic10": "log-proofs",
+ "logic11": "log-proofs",
+ "logic12": "log-connectives",
+ "logic13": "log-quantifiers",
+ "logic14": "log-connectives"
+}

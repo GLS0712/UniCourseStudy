@@ -1,0 +1,36 @@
+<h1 id="cx">Complex numbers</h1>
+<p>Complex numbers extend \(\mathbb R\) with a number \(i\) satisfying \(i^2=-1\). They can be written in rectangular or polar form; choose the form that makes the calculation easy.</p>
+
+<h2 id="cx-arithmetic">Rectangular form and arithmetic</h2>
+<p>\(z=a+bi\) with real part \(\mathrm{Re}(z)=a\) and imaginary part \(\mathrm{Im}(z)=b\) (a real number). It is drawn as the point \((a,b)\) in the complex plane.</p>
+<div class="formula">\[ (a+bi)\pm(c+di)=(a\pm c)+(b\pm d)i,\qquad (a+bi)(c+di)=(ac-bd)+(ad+bc)i \]</div>
+<div class="example"><p class="h">Example</p><p>\((1+2i)(3+4i)=3+4i+6i+8i^2=-5+10i\).</p></div>
+
+<h2 id="cx-conjugate">Conjugate and division</h2>
+<div class="formula">\[ \bar z=a-bi,\qquad z\bar z=a^2+b^2=|z|^2,\qquad \frac{w}{z}=\frac{w\,\bar z}{|z|^2} \]</div>
+<p>\(\overline{z+w}=\bar z+\bar w\) and \(\overline{zw}=\bar z\,\bar w\).</p>
+<div class="example"><p class="h">Example</p><p>\(\dfrac1{1+i}=\dfrac{1-i}{2}=\tfrac12-\tfrac12 i\).</p></div>
+
+<h2 id="cx-modarg">Modulus and argument</h2>
+<div class="formula">\[ |z|=\sqrt{a^2+b^2},\qquad \mathrm{Re}(z)=|z|\cos\alpha,\quad \mathrm{Im}(z)=|z|\sin\alpha \]</div>
+<p>An angle \(\alpha\) is an <em>argument</em> of \(z\ne0\); all arguments differ by multiples of \(2\pi\). The <strong>principal argument</strong> \(\mathrm{Arg}(z)\) lies in \(]-\pi,\pi]\).</p>
+<table><tr><th>Where \(z=a+bi\) is</th><th>\(\mathrm{Arg}(z)\)</th></tr>
+<tr><td>\(a>0\)</td><td>\(\arctan(b/a)\)</td></tr>
+<tr><td>\(a<0,\ b\ge0\)</td><td>\(\arctan(b/a)+\pi\)</td></tr>
+<tr><td>\(a<0,\ b<0\)</td><td>\(\arctan(b/a)-\pi\)</td></tr>
+<tr><td>\(a=0\)</td><td>\(\pm\pi/2\), sign of \(b\)</td></tr></table>
+<div class="note"><p>\(\arctan(b/a)\) alone is wrong in the left half-plane. Always sketch the point first. For \(-1+i\): \(\mathrm{Arg}=3\pi/4\), not \(-\pi/4\).</p></div>
+
+<h2 id="cx-exp">Complex exponential and Euler's formula</h2>
+<div class="formula">\[ e^{a+bi}=e^a(\cos b+i\sin b),\qquad e^{it}=\cos t+i\sin t \]</div>
+<p>Then \(e^{z+w}=e^ze^w\), \(|e^{a+bi}|=e^a\), and \(e^{i\pi}=-1\). From Euler: \(\cos t=\frac{e^{it}+e^{-it}}2\), \(\sin t=\frac{e^{it}-e^{-it}}{2i}\).</p>
+
+<h2 id="cx-polar">Polar form</h2>
+<div class="formula">\[ z=|z|\,e^{i\arg z},\qquad z_1z_2=r_1r_2e^{i(u+v)},\qquad \frac{z_1}{z_2}=\frac{r_1}{r_2}e^{i(u-v)},\qquad z^n=r^ne^{inu} \]</div>
+<p>Moduli multiply and arguments add.</p>
+<div class="example"><p class="h">Example: a high power</p><p>\(1+i=\sqrt2\,e^{i\pi/4}\), so \((1+i)^8=2^4e^{2\pi i}=16\). And \(2e^{i\pi/3}=2(\tfrac12+\tfrac{\sqrt3}2 i)=1+\sqrt3\,i\).</p></div>
+
+<h2 id="cx-logarithm">The complex logarithm equation</h2>
+<p>Since \(\exp\) is \(2\pi i\)-periodic it is not injective. For \(w\ne0\):</p>
+<div class="formula">\[ e^z=w\iff z=\ln|w|+i(\mathrm{Arg}\,w+2\pi p),\quad p\in\mathbb Z \]</div>
+<p>There is no solution of \(e^z=0\).</p>

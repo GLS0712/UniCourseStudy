@@ -1,0 +1,17 @@
+<h1 id="ode">First-order differential equations</h1>
+<p>A differential equation (differentialligning) asks for a function. Linear ones have the same solution structure as linear systems: a particular solution plus the homogeneous solutions.</p>
+
+<h2 id="ode-basics">Order and linearity</h2>
+<p>An \(n\)-th order ODE involves \(f\) up to the \(n\)-th derivative. It is <strong>linear</strong> if it can be written \(L(f)=q\) with \(L\) a linear map: \(f\) and its derivatives appear only to the first power. It is <strong>homogeneous</strong> if \(q=0\).</p>
+<p>\(f'=t^2f+\sin t\) is linear; \(f'=f^2+t\) is not.</p>
+<div class="formula"><p>all solutions of \(L(f)=q\): \(\quad f=f_p+f_h,\quad L(f_h)=0\)</p></div>
+
+<h2 id="ode-first-order">The general solution</h2>
+<div class="formula">\[ f'=a(t)f+q(t)\ \Longrightarrow\ f(t)=e^{A(t)}\int e^{-A(t)}q(t)\,dt+c\,e^{A(t)},\qquad A'=a \]</div>
+<p>It comes from multiplying by the integrating factor \(e^{-A}\), so that the left side becomes \((e^{-A}f)'\). For \(q=0\) and constant \(a\): \(f=ce^{at}\).</p>
+<div class="example"><p class="h">Example: constant right side</p><p>\(f'=-2f+6\). A constant particular solution has \(0=-2f+6\), so \(f_p=3\), and \(f=3+ce^{-2t}\).</p></div>
+<div class="tip"><p>Before using the formula, try a particular solution of the same form as \(q\) (constant, polynomial, exponential, or a mix of \(\cos\) and \(\sin\)), then add \(ce^{at}\).</p></div>
+
+<h2 id="ode-ivp">Initial value problems</h2>
+<p>A condition \(f(t_0)=y_0\) fixes \(c\) and gives exactly one solution.</p>
+<div class="example"><p class="h">Examples</p><p>\(f'=2f,\ f(0)=3\): \(f=3e^{2t}\). \(f'=0.5f,\ f(0)=4\): \(f(2)=4e\approx10.87\).</p></div>

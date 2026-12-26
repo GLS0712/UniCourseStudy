@@ -1,0 +1,26 @@
+<h1 id="det">Determinants</h1>
+<p>The determinant is one number attached to a square matrix. It tells whether the matrix is invertible and is used to find eigenvalues.</p>
+
+<h2 id="det-definition">Definition and expansion</h2>
+<p>Let \(\mathbf A(i;j)\) be \(\mathbf A\) with row \(i\) and column \(j\) removed. For \(1\times1\), \(\det[a]=a\). Expansion along any row or column gives the same value:</p>
+<div class="formula">\[ \det\mathbf A=\sum_{i=1}^{n}(-1)^{i+j}a_{ij}\det\mathbf A(i;j)=\sum_{j=1}^{n}(-1)^{i+j}a_{ij}\det\mathbf A(i;j) \]
+\[ \det\begin{bmatrix}a&b\\c&d\end{bmatrix}=ad-bc \]</div>
+<p>The signs \((-1)^{i+j}\) form a checkerboard with \(+\) top left.</p>
+<div class="tip"><p>Expand along the row or column with the most zeros.</p></div>
+<div class="example"><p class="h">Example</p><p>\(\det\begin{bmatrix}3&2\\4&5\end{bmatrix}=15-8=7\).</p></div>
+
+<h2 id="det-rules">Rules</h2>
+<table><tr><th>Operation or property</th><th>Effect</th></tr>
+<tr><td>\(R_i\leftrightarrow R_j\)</td><td>sign changes</td></tr>
+<tr><td>\(R_i\leftarrow cR_i\)</td><td>multiplied by \(c\)</td></tr>
+<tr><td>\(R_i\leftarrow R_i+cR_j\)</td><td>unchanged</td></tr>
+<tr><td>triangular matrix</td><td>product of the diagonal</td></tr>
+<tr><td>\(\det(\mathbf A^T)\)</td><td>\(\det\mathbf A\)</td></tr>
+<tr><td>\(\det(\mathbf A\mathbf B)\)</td><td>\(\det\mathbf A\,\det\mathbf B\)</td></tr>
+<tr><td>\(\det(c\mathbf A)\), \(n\times n\)</td><td>\(c^n\det\mathbf A\)</td></tr>
+<tr><td>\(\det(\mathbf A^{-1})\)</td><td>\(1/\det\mathbf A\)</td></tr></table>
+<div class="example"><p class="h">Examples</p><p>\(\det\begin{bmatrix}1&2&3\\0&4&5\\0&0&6\end{bmatrix}=1\cdot4\cdot6=24\). For \(3\times3\) with \(\det\mathbf A=2\): \(\det(3\mathbf A)=27\cdot2=54\).</p></div>
+<div class="note"><p>\(\det(\mathbf A+\mathbf B)\) has no simple formula.</p></div>
+
+<h2 id="det-invertible">Determinant and solvability</h2>
+<div class="formula"><p>\(\det\mathbf A\ne0\iff\mathbf A\) invertible \(\iff\mathbf A\mathbf x=\mathbf 0\) has only \(\mathbf x=\mathbf 0\iff\) the columns are linearly independent</p></div>
