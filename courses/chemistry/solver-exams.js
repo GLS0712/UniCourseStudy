@@ -3,11 +3,11 @@
 // A calculator is [id, { what to fill in }, { what it must give }]. The values of a formula calculator are in the first unit
 // of each menu, temperatures in K. "must give" is tested by SOLVERS.chemistry.tests() in `npm run check`, within 3 %
 // (or as exact text). Each question also links to its worked example in the compendium, section ex-<exam id>-q<number>.
-// The 2017 and 2016 exams have no marked answers in the course files, so those answers are calculated (checked: false).
+// All answers are the marked ones from the official solutions.
 const CHEM_EXAMS = (() => {
   const K = t => t + 273.15;
   return [
-    { id: 'e2608', title: 'August 2026', checked: true, qs: [
+    { id: 'e2608', title: 'August 2026', qs: [
       [1, 'Average atomic mass of two isotopes, then the sulfate', 'Gallium, Ga₂(SO₄)₃', ['isotopes', { list: '68.93 60.11\n70.92 39.89' }, { M: 69.72, el: 'Ga' }], ['salt-formula', { x: 'Ga3+, SO4 2-' }, { f: 'Ga2(SO4)3' }]],
       [2, 'Unpaired electrons in [Fe(CN)₆]³⁻ and [FeF₆]³⁻', '1 and 5', ['complex', { list: '[Fe(CN)6]3-, [FeF6]3-' }, { u0: 1, u1: 5 }]],
       [3, 'Yield of iron from Al and Fe₂O₃', '75 %', ['stoichiometry', { eq: 'Al + Fe2O3 -> Al2O3 + Fe', tab: { Al: { x: '54.0', u: 'g' }, Fe2O3: { x: '200.0', u: 'g' }, Fe: { x: '83.8', u: 'g' } } }, { 'yield:Fe': 75 }]],
@@ -29,7 +29,7 @@ const CHEM_EXAMS = (() => {
       [19, 'Equilibrium with CO, Cl₂ and COCl₂', '0.07 M COCl₂', ['equilibrium', { eq: 'CO + Cl2 -> COCl2', K: '4.00', tab: { CO: { c0: '0.60/3' }, Cl2: { c0: '0.60/3' } } }, { COCl2: .0688 }]],
       [20, 'ΔG° for 2 NOCl → 2 NO + Cl₂', '+41 kJ', ['reaction-thermo', { eq: '2 NOCl(g) -> 2 NO(g) + Cl2(g)', tab: { 'NOCl(g)': { H: '51.7', S: '261.7' }, 'NO(g)': { H: '90.3', S: '210.8' }, 'Cl2(g)': { H: '0', S: '223.1' } } }, { dG: 41 }]],
     ] },
-    { id: 'e2408', title: 'August 2024', checked: true, qs: [
+    { id: 'e2408', title: 'August 2024', qs: [
       [1, 'Elements with the same number of valence electrons', 'None of the pairs', ['electron-config', { list: 'C, Mg, B, Al, Cr' }]],
       [2, 'Polarizability in group 1', 'Li < Na < K < Rb < Cs', ['trends', { list: 'Cs, Na, K, Rb, Li', by: 'r' }, { order: 'Li<Na<K<Rb<Cs' }]],
       [3, 'Lewis structure of the azide ion', 'N=N=N, linear', ['vsepr', { list: 'N3^-' }, { N3: 'linear' }]],
@@ -51,7 +51,7 @@ const CHEM_EXAMS = (() => {
       [19, 'Complex with only one isomer', '[CoCl₄]²⁻', ['complex', { list: '[CoCl4]2-, [Co(NH3)4Cl2]+, [Pt(NH3)2Cl2], [Co(en)2Cl2]+' }, { iso0: 1, iso1: 2, iso2: 2 }]],
       [20, 'Monomer of a polymer', '1-butene', ['tbl-polymers', { q: 'butene' }]],
     ] },
-    { id: 'e2308', title: 'August 2023', checked: true, qs: [
+    { id: 'e2308', title: 'August 2023', qs: [
       [1, 'Element with a given number of unpaired electrons', 'Phosphorus', ['electron-config', { list: 'P' }, { u0: 3 }]],
       [2, 'A photon of 4.2·10⁻¹⁹ J', 'Visible light, 474 nm', ['photon', { En: 4.2e-19 }, { lam: 473 }]],
       [3, 'Lewis structure of PO₄³⁻', 'Tetrahedral, 32 valence electrons', ['vsepr', { list: 'PO4 3-' }, { PO4: 'tetrahedral' }]],
@@ -73,7 +73,7 @@ const CHEM_EXAMS = (() => {
       [19, 'Unpaired electrons in [Fe(CN)₆]³⁻ and [FeCl₆]⁴⁻', '1 and 4', ['complex', { list: '[Fe(CN)6]3-, [FeCl6]4-' }, { u0: 1, u1: 4 }]],
       [20, 'Name of a tripeptide', 'Ser-Ala-Phe', ['peptide', { seq: 'Ser-Ala-Phe' }, { f: 'C15H21N3O5' }]],
     ] },
-    { id: 'e2208', title: 'August 2022', checked: true, qs: [
+    { id: 'e2208', title: 'August 2022', qs: [
       [1, 'Unpaired electrons', 'Sulfur, 2', ['electron-config', { list: 'S' }, { u0: 2 }]],
       [2, 'Kinetic energy of electrons from potassium, 150 nm', '9.6·10⁻¹⁹ J', ['photoelectric', { lam: 150, Wm: 221 }, { Ek: 9.57e-19 }]],
       [3, 'Order by ionic character', 'CuS < HF < MgO < CaO < KF', ['ionic-character', { list: 'CuS, HF, MgO, CaO, KF' }, { order: 'CuS<HF<MgO<CaO<KF' }]],
@@ -95,7 +95,7 @@ const CHEM_EXAMS = (() => {
       [19, 'Unpaired electrons in [FeCl₆]⁴⁻ and [Co(CN)₆]⁴⁻', '4 and 1', ['complex', { list: '[FeCl6]4-, [Co(CN)6]4-' }, { u0: 4, u1: 1 }]],
       [20, 'Name of a dipeptide', 'Ser-Val', ['peptide', { seq: 'Ser-Val' }, { f: 'C8H16N2O4' }]],
     ] },
-    { id: 'e2008', title: 'August 2020', checked: true, qs: [
+    { id: 'e2008', title: 'August 2020', qs: [
       [1, 's electrons in Cu²⁺, Ag and I⁻', '6, 9 and 10', ['electron-config', { list: 'Cu2+, Ag, I-' }, { s0: 6, s1: 9, s2: 10 }]],
       [2, 'Longest wavelength that ionises argon', '7.9·10⁻⁸ m', ['photon', { Em: 1521 }, { lam: 78.6 }]],
       [3, 'Shortest carbon-carbon bond', 'C₂H₂ (triple bond)', ['data-tables', { t: 'bonds', q: 'C' }]],
@@ -117,7 +117,7 @@ const CHEM_EXAMS = (() => {
       [19, 'False statement about 2 Al³⁺ + 3 Mg', 'That Q = 1 at equilibrium', ['cell-builder', { a: 'Al^3+ + 3e^- -> Al', b: 'Mg^2+ + 2e^- -> Mg' }, { E0: .71, dG: -411 }]],
       [20, 'Unpaired electrons in [CoCl₄]²⁻', '3', ['complex', { list: '[CoCl4]2-' }, { u0: 3 }]],
     ] },
-    { id: 'e2005', title: 'Spring 2020', checked: true, qs: [
+    { id: 'e2005', title: 'Spring 2020', qs: [
       [1, 'Subshell with n = 4, ℓ = 2', '4d', ['quantum-numbers', { n: '4', l: '2' }, { sub: '4d' }]],
       [2, 'Configurations in Ru₂O₃', 'Ru³⁺ [Kr]4d⁵, O²⁻ 1s²2s²2p⁶', ['electron-config', { list: 'Ru3+, O2-' }, { cfg0: '[Kr]4d5', cfg1: '[Ne]' }]],
       [3, 'Longest wavelength that breaks H–I (298.3 kJ/mol)', 'About 400 nm', ['photon', { Em: 298.3 }, { lam: 401 }]],
@@ -139,7 +139,7 @@ const CHEM_EXAMS = (() => {
       [19, 'Potential with 2.00 M Ag⁺ and 0.300 M Ni²⁺', '1.08 V', ['cell-builder', { a: 'Ag^+ + e^- -> Ag', b: 'Ni^2+ + 2e^- -> Ni', conc: 'Ag+ = 2.00, Ni2+ = 0.300' }, { E: 1.09 }]],
       [20, 'Unpaired electrons: Fe(II) high spin, Cr(III) low spin', '4 and 3', ['complex', { list: '[Fe(H2O)6]2+, [Cr(CN)6]3-' }, { u0: 4, u1: 3 }]],
     ] },
-    { id: 'e1905', title: 'Spring 2019', checked: true, qs: [
+    { id: 'e1905', title: 'Spring 2019', qs: [
       [1, 'ΔG° of a Li₂O₂ battery, 3.1 V', '−600 kJ', ['cell-potential', { E0: 3.1, n: 2 }, { dG: -598 }]],
       [2, 'Configurations in NiO', 'Ni²⁺ 3d⁸, O²⁻ 2p⁶', ['electron-config', { list: 'Ni2+, O2-' }, { cfg0: '[Ar]3d8' }]],
       [3, 'Which ions precipitate with Cl⁻', 'Only Hg₂²⁺ and Pb²⁺', ['solubility-rules', { list: 'Hg2^2+, Pb2+, Ba2+, Fe3+', ion: 'Cl-' }, { Hg2Cl2: 'insoluble', PbCl2: 'slightly soluble', BaCl2: 'soluble' }]],
@@ -161,7 +161,7 @@ const CHEM_EXAMS = (() => {
       [19, 'Pb₃O₄ and chloride in acid', '4 H₂O', ['balance', { eq: 'Pb3O4 + Cl- -> PbCl2 + Cl2', mode: 'acid' }, { nums: '1,8,8,3,1,4' }]],
       [20, 'Most p electrons', 'Bromine', ['electron-config', { list: 'Br' }, { p0: 17 }]],
     ] },
-    { id: 'e1705', title: 'Spring 2017', checked: false, qs: [
+    { id: 'e1705', title: 'Spring 2017', qs: [
       [1, 'p electrons in F⁻, Cl⁻ and Br⁻', '6, 12 and 18', ['electron-config', { list: 'F-, Cl-, Br-' }, { p0: 6, p1: 12, p2: 18 }]],
       [2, 'Wrong statement about ΔG', 'Spontaneous does not mean fast'],
       [3, 'SO₂ from 5 g S and 12.5 g O₂', '10 g', ['stoichiometry', { eq: 'S + O2 -> SO2', tab: { S: { x: '5', u: 'g' }, O2: { x: '12.5', u: 'g' } } }, { 'm:SO2': 10 }]],
@@ -181,15 +181,15 @@ const CHEM_EXAMS = (() => {
       [17, 'Nickel in nitric acid', '3, 2, 2, 8, 4', ['balance', { eq: 'Ni + NO3- -> Ni2+ + NO', mode: 'acid' }, { nums: '3,2,8,3,2,4' }]],
       [18, 'Half-reaction Zn → ZnO in base', 'Zn + 2 OH⁻ → ZnO + H₂O + 2 e⁻', ['balance', { eq: 'Zn -> ZnO', mode: 'base', half: '1' }, { nums: '1,2,1,1,2' }]],
       [19, 'Spin of [Co(CO)₆]²⁺', 'Low spin, 1 unpaired', ['complex', { list: '[Co(CO)6]2+' }, { u0: 1, spin0: 'low' }]],
-      [20, 'Shape of UnH₄ from a figure', 'Count the lone pairs: 0 tetrahedral, 1 seesaw, 2 square planar', ['vsepr', { x: '4', e: '1' }, { shape: 'seesaw' }]],
+      [20, 'Shape of UnH₄, drawn with two lone pairs on Un', 'Square planar', ['vsepr', { x: '4', e: '2' }, { shape: 'square planar' }]],
     ] },
-    { id: 'e1612', title: 'December 2016', checked: false, qs: [
+    { id: 'e1612', title: 'December 2016', qs: [
       [1, 's electrons in Na⁺, Tc and Br⁻', '4, 10 and 8', ['electron-config', { list: 'Na+, Tc, Br-' }, { s0: 4, s1: 10, s2: 8 }]],
       [2, 'Incorrect statement about periodic trends', 'That electrons are easier to remove to the right in a period', ['trends', { list: 'Li, B, N, F', by: 'ie' }, { order: 'Li<B<N<F' }]],
       [3, 'NH₃ from 77.3 g N₂ and 14.2 g H₂', '79.7 g', ['stoichiometry', { eq: 'N2 + H2 -> NH3', tab: { N2: { x: '77.3', u: 'g' }, H2: { x: '14.2', u: 'g' } } }, { 'm:NH3': 79.9 }]],
-      [4, 'Reaction where the central atom goes from two lone pairs to one', 'For example H₂O → H₃O⁺', ['vsepr', { list: 'H2O, H3O+, NH2-, NH3' }, { 'lone:H2O': 2, 'lone:H3O': 1, 'lone:NH2': 2, 'lone:NH3': 1 }]],
+      [4, 'Reaction where the central atom goes from two lone pairs to one (figures)', 'E: square planar → square pyramidal', ['vsepr', { x: '4', e: '2' }, { shape: 'square planar' }], ['vsepr', { x: '5', e: '1' }, { shape: 'square pyramidal' }]],
       [5, 'FeO₂ and H₂S in acid', '4, 6, 1, 4', ['balance', { eq: 'FeO2 + H2S -> Fe2+ + SO4^2-', mode: 'acid' }, { nums: '4,1,6,4,1,4' }]],
-      [6, 'Ether isomers of C₄H₈O (withdrawn question)', '7 cyclic ethers', ['unsaturation', { f: 'C4H8O' }, { u: 1 }]],
+      [6, 'Ether isomers of C₄H₈O (question withdrawn)', '7, says the note on the exam; the marked option was 4', ['unsaturation', { f: 'C4H8O' }, { u: 1 }]],
       [7, 'Soluble salts', 'NaF, KNO₃ and FeCl₂', ['solubility-rules', { list: 'NaF, KNO3, FeCl2' }, { NaF: 'soluble', KNO3: 'soluble', FeCl2: 'soluble' }]],
       [8, 'Time from 240 to 15 g, k = 0.23', '12 s', ['first-order', { A0: 240, At: 15, k: .23 }, { t: 12.05 }]],
       [9, 'ΔG from Q and K = 48', 'About −26 kJ/mol', ['gibbs-q', { K: 48, Qr: '(0.2^2*0.1^3)/(0.5^2*0.5^3)' }, { dG: -26 }]],
