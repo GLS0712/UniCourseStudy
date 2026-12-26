@@ -1,53 +1,87 @@
 <h1 id="look">Quick lookup</h1>
-<p>Short tables for use while solving exercises.</p>
+<p>Short tables and recipes to use under time pressure. The page numbers lead to the full explanation.</p>
+
+<h2 id="look-recipes">Recipes on one line</h2>
+<table><tr><th style="width:27%">Task</th><th>What to do</th><th style="width:20%">Full recipe</th></tr>
+<tr><td>Prefix function \(\pi[i]\)</td><td>\(k=\pi[i-1]\). While \(k&gt;0\) and \(P[k+1]\ne P[i]\): \(k=\pi[k]\). If \(P[k+1]=P[i]\): \(k=k+1\). Then \(\pi[i]=k\). Start with \(\pi[1]=0\).</td><td><a href="#str-prefix" data-p></a></td></tr>
+<tr><td>Automaton, state \(q\) and letter \(x\)</td><td>If \(x=P[q+1]\): go to \(q+1\). Else go to the longest prefix of \(P\) that is a suffix of \(P[1..q]x\). The same as from state \(\pi[q]\) on \(x\).</td><td><a href="#str-automaton" data-p></a></td></tr>
+<tr><td>Fenwick tree \(F(i)\)</td><td>Odd \(i\): \(A[i]\). Even \(i\): \(A[i]+F(i-1)+F(i-2)+F(i-4)+\dots\), stop before \(\mathrm{rmb}(i)\). \(F(n)\) is the total when \(n\) is a power of 2.</td><td><a href="#ps-fenwick" data-p></a></td></tr>
+<tr><td>Rotated array, Insert</td><td>Rebuild the block with the new element. The overflow goes in front of the next block: replace its last element and move the bar one cell left. Repeat.</td><td><a href="#ps-twolevel" data-p></a></td></tr>
+<tr><td>Rotated array, Delete</td><td>Rebuild the block and take the first element of the next block. Its cell takes the first element of the block after it, and the bar moves one cell right. Repeat.</td><td><a href="#ps-twolevel" data-p></a></td></tr>
+<tr><td>Maximum flow and minimum cut</td><td>Augment until \(t\) cannot be reached in the residual graph. \(S\) is what \(s\) can still reach. Check: value = capacity from \(S\) to \(T\).</td><td><a href="#flow-mincut" data-p></a></td></tr>
+<tr><td>Edmonds-Karp</td><td>Always a path with the fewest edges in the residual graph (BFS). Use backward edges too.</td><td><a href="#flow-ek" data-p></a></td></tr>
+<tr><td>Scaling</td><td>\(\Delta\) = largest power of 2 at most the largest capacity out of \(s\). Only residual edges with at least \(\Delta\). No path: halve \(\Delta\). Stop after \(\Delta=1\).</td><td><a href="#flow-scaling" data-p></a></td></tr>
+<tr><td>Recursion tree</td><td>Per level: number of nodes, sizes, time per node, sum. Find the factor from one level to the next, \(r\). Level \(j\) costs \(r^j f(n)\).</td><td><a href="#dc-tree" data-p></a></td></tr>
+<tr><td>Alignment table</td><td>First row and column: multiples of \(\delta\). Else the smallest of diagonal + mismatch, up + \(\delta\), left + \(\delta\).</td><td><a href="#dp-align" data-p></a></td></tr>
+<tr><td>Chained hashing</td><td>Compute \(h(k)\), and put a new key at the front of the list.</td><td><a href="#hash-chaining" data-p></a></td></tr></table>
 
 <h2 id="look-times">Running times</h2>
-<table><tr><th>Algorithm or operation</th><th>Time</th></tr>
-<tr><td>counting inversions</td><td>\(O(n\log n)\)</td></tr>
-<tr><td>weighted interval scheduling</td><td>\(O(n\log n)\)</td></tr>
-<tr><td>subset sum, knapsack</td><td>\(O(nW)\), pseudo-polynomial</td></tr>
-<tr><td>sequence alignment</td><td>\(O(mn)\)</td></tr>
-<tr><td>Ford-Fulkerson</td><td>\(O(mC)\)</td></tr>
-<tr><td>capacity scaling</td><td>\(O(m^2\log C)\)</td></tr>
-<tr><td>Edmonds-Karp</td><td>\(O(nm^2)\)</td></tr>
-<tr><td>bipartite matching by flow</td><td>\(O(nm)\)</td></tr>
-<tr><td>randomized selection</td><td>expected \(O(n)\), worst \(O(n^2)\)</td></tr>
-<tr><td>randomized quicksort</td><td>expected \(O(n\log n)\), worst \(O(n^2)\)</td></tr>
-<tr><td>universal hashing, chaining, \(m=\Theta(n)\)</td><td>expected \(O(1)\) per operation</td></tr>
-<tr><td>dynamic table insert</td><td>amortized \(O(1)\)</td></tr>
-<tr><td>Fenwick tree SUM, UPDATE</td><td>\(O(\log n)\)</td></tr>
-<tr><td>two-level rotated array</td><td>access \(O(1)\), update \(O(\sqrt n)\)</td></tr>
-<tr><td>string automaton</td><td>\(O(m|\Sigma|)\) build, \(O(n)\) match</td></tr>
-<tr><td>Knuth-Morris-Pratt</td><td>\(O(n+m)\)</td></tr>
-<tr><td>suffix tree search</td><td>\(O(m+\text{occ})\), constant alphabet</td></tr></table>
+<table><tr><th>Algorithm or operation</th><th>Time</th><th>Space or note</th></tr>
+<tr><td>Mergesort, counting inversions</td><td>\(O(n\log n)\)</td><td>\(O(n)\)</td></tr>
+<tr><td>Weighted interval scheduling</td><td>\(O(n\log n)\)</td><td>\(O(n)\)</td></tr>
+<tr><td>Subset sum, knapsack</td><td>\(O(nW)\)</td><td>\(O(nW)\), pseudo-polynomial</td></tr>
+<tr><td>Sequence alignment, lengths \(m\) and \(n\)</td><td>\(O(mn)\)</td><td>\(O(mn)\); cost only \(O(m+n)\)</td></tr>
+<tr><td>Ford-Fulkerson</td><td>\(O(m\cdot v(f))\)</td><td>integer capacities</td></tr>
+<tr><td>Scaling algorithm</td><td>\(O(m^2\log C)\)</td><td>\(C\): largest capacity out of \(s\)</td></tr>
+<tr><td>Edmonds-Karp</td><td>\(O(m^2n)\)</td><td>independent of the capacities</td></tr>
+<tr><td>Bipartite matching with flow</td><td>\(O(nm)\)</td><td>\(O(n+m)\)</td></tr>
+<tr><td>Randomized selection</td><td>expected \(O(n)\)</td><td>worst case \(O(n^2)\)</td></tr>
+<tr><td>Randomized quicksort</td><td>expected \(O(n\log n)\)</td><td>worst case \(O(n^2)\)</td></tr>
+<tr><td>Chained hashing, linear probing</td><td>expected \(O(1)\) per operation</td><td>\(O(n)\), suitable hash function</td></tr>
+<tr><td>Fenwick tree SUM, UPDATE</td><td>\(O(\log n)\)</td><td>\(O(n)\), build \(O(n)\)</td></tr>
+<tr><td>Two-level rotated array</td><td>Access \(O(1)\), Insert and Delete \(O(\sqrt n)\)</td><td>\(O(n)\)</td></tr>
+<tr><td>Naive string matching</td><td>\(O(nm)\)</td><td>text \(n\), pattern \(m\)</td></tr>
+<tr><td>String matching automaton</td><td>\(O(n+m|\Sigma|)\)</td><td>\(O(m|\Sigma|)\)</td></tr>
+<tr><td>Knuth-Morris-Pratt</td><td>\(O(n+m)\)</td><td>\(O(m)\)</td></tr>
+<tr><td>Build a trie, total length \(n\)</td><td>\(O(n)\)</td><td>\(O(n)\), constant alphabet</td></tr>
+<tr><td>Search in a trie, length \(m\)</td><td>\(O(m)\)</td><td>prefix search \(O(m+\mathrm{occ})\)</td></tr></table>
 
 <h2 id="look-paradigm">Which technique?</h2>
 <table><tr><th>Sign in the problem</th><th>Try</th></tr>
-<tr><td>splits into independent halves</td><td>divide-and-conquer</td></tr>
-<tr><td>sequence of choices, overlapping subproblems, small integer parameters</td><td>dynamic programming</td></tr>
-<tr><td>a local choice can be proved safe</td><td>greedy</td></tr>
-<tr><td>assignment, pairing, disjoint paths, separating two groups</td><td>flow or min cut</td></tr>
-<tr><td>a bad case only for unlucky fixed choices</td><td>randomization</td></tr>
-<tr><td>many queries on changing data</td><td>a data structure</td></tr>
-<tr><td>choose a best subset under conflicts, nothing else works</td><td>suspect NP-hardness</td></tr></table>
+<tr><td>people with lists, limited copies, "at most one of each", "is it possible"</td><td>flow, see <a href="#flow-model" data-p></a></td></tr>
+<tr><td>pairs between two groups, disjoint paths, separate two places</td><td>matching, flow or minimum cut</td></tr>
+<tr><td>choose items with a budget or a target sum</td><td>dynamic programming over (item, amount), see <a href="#dp-knapsack" data-p></a></td></tr>
+<tr><td>a sequence of choices from left to right with a small state</td><td>dynamic programming over (position, state), see <a href="#dp-variants" data-p></a></td></tr>
+<tr><td>take from the two ends of a row</td><td>dynamic programming over intervals \([i,j]\)</td></tr>
+<tr><td>two strings compared letter by letter</td><td>alignment, see <a href="#dp-align" data-p></a></td></tr>
+<tr><td>count or sum in a range while values change</td><td>Fenwick tree, see <a href="#ps-design" data-p></a></td></tr>
+<tr><td>find one pattern in a text, repeated beginnings and ends</td><td>KMP and the prefix function, see <a href="#str-design" data-p></a></td></tr>
+<tr><td>a pattern in a circular string</td><td>KMP on the string written twice, see <a href="#str-circular" data-p></a></td></tr>
+<tr><td>many strings and common prefixes</td><td>trie with counters, see <a href="#trie-counts" data-p></a></td></tr>
+<tr><td>"have we seen this before?"</td><td>hash table, see <a href="#hash-apps" data-p></a></td></tr>
+<tr><td>insert and delete by position</td><td>rotated arrays or a balanced tree, see <a href="#ps-dynarray" data-p></a></td></tr>
+<tr><td>"prove that it is NP-complete"</td><td>reduction from a known problem, see <a href="#np-catalogue" data-p></a></td></tr></table>
 
 <h2 id="look-answer">Writing an algorithm answer</h2>
-<ol><li><strong>Idea</strong> in one or two sentences.</li><li><strong>Algorithm:</strong> precise steps or pseudocode, with input and output.</li><li><strong>Correctness:</strong> induction, invariant, exchange argument or a two-way correspondence.</li><li><strong>Time and space</strong> in terms of the input size, saying whether it is worst case, expected or amortized.</li></ol>
+<ol><li><strong>Idea</strong> in one or two sentences.</li><li><strong>Algorithm:</strong> precise steps or pseudocode, with input and output. You may use the algorithms of the course by name.</li><li><strong>Correctness:</strong> induction for dynamic programming, both directions for flow and reductions, "the counter is always equal to ..." for data structures.</li><li><strong>Time and space</strong> in the letters of the question. Say if it is worst case, expected or amortized.</li></ol>
+<p>Templates: flow <a href="#flow-model" data-p></a>, dynamic programming <a href="#dp-template" data-p></a>, data structures <a href="#ps-design" data-p></a>, NP-completeness <a href="#np-recipe" data-p></a>.</p>
 
-<h2 id="look-sums">Useful sums</h2>
-<div class="formula">\[ \sum_{i=1}^n i=\frac{n(n+1)}2\qquad\sum_{i=0}^k 2^i=2^{k+1}-1\qquad\sum_{i\ge0}x^i=\frac1{1-x}\;(|x|<1) \]
-\[ H_n=\sum_{k=1}^n\frac1k=\Theta(\log n)\qquad a^{\log_b n}=n^{\log_b a} \]</div>
+<h2 id="look-sums">Useful sums and rules</h2>
+<div class="formula">\[ \sum_{i=1}^n i=\frac{n(n+1)}2\qquad\sum_{i=0}^k 2^i=2^{k+1}-1\qquad\sum_{i=0}^{k}r^i=\frac{r^{k+1}-1}{r-1}\;(r\ne1) \]
+\[ \sum_{i\ge0}r^i=\frac1{1-r}\;(0\le r&lt;1) \]
+\[ H_n=\sum_{k=1}^n\frac1k=\Theta(\log n)\qquad a^{\log_b n}=n^{\log_b a}\qquad \log_b n=\frac{\log_2 n}{\log_2 b}\qquad\binom n2=\frac{n(n-1)}2 \]
+\[ E[X+Y]=E[X]+E[Y]\qquad \text{first success with probability }p:\;E=\frac1p\qquad \Pr[\text{none in }k]=(1-p)^k \]</div>
+<table><tr><th>\(k\)</th><td>0</td><td>1</td><td>2</td><td>3</td><td>4</td><td>5</td><td>6</td><td>7</td><td>8</td><td>9</td><td>10</td></tr>
+<tr><th>\(2^k\)</th><td>1</td><td>2</td><td>4</td><td>8</td><td>16</td><td>32</td><td>64</td><td>128</td><td>256</td><td>512</td><td>1024</td></tr></table>
+
+<h2 id="look-traps">Traps that cost points</h2>
+<ul><li>Backward edges forgotten in the residual graph. Edges from \(T\) to \(S\) counted in a cut.</li>
+<li>Scaling: a path with a bottleneck below \(\Delta\) used too early.</li>
+<li>Recursion tree: \((n/4)^3\) is \(n^3/64\). Raise the whole size to the power.</li>
+<li>Prefix function: compare with \(P[k+1]\), and follow \(\pi\) more than once if needed.</li>
+<li>Fenwick trees count from 1. Arrays in the rotated array questions count from 0.</li>
+<li>Insert(<em>i</em>, <em>x</em>) puts <em>x</em> to the left of entry <em>i</em> on the slides and in E23, E24 and E25, but to the right in E20. Read the text.</li>
+<li>Dynamic programming: missing base cases, or no answer to "where is the result in the table?".</li>
+<li>NP-completeness: the reduction in the wrong direction, or only one direction proved.</li>
+<li>Time given in \(n\) and \(m\) of the network and not in the letters of the question.</li></ul>
 
 <h2 id="look-terms">Terms in English and Danish</h2>
-<table><tr><th>English</th><th>Danish</th></tr>
-<tr><td>divide-and-conquer</td><td>del og hersk</td></tr>
-<tr><td>recurrence</td><td>rekursionsligning</td></tr>
-<tr><td>dynamic programming</td><td>dynamisk programmering</td></tr>
-<tr><td>network flow</td><td>netværksstrømning</td></tr>
-<tr><td>augmenting path</td><td>forbedrende sti</td></tr>
-<tr><td>minimum cut</td><td>minimalt snit</td></tr>
-<tr><td>amortized</td><td>amortiseret</td></tr>
-<tr><td>expected running time</td><td>forventet køretid</td></tr>
-<tr><td>partial sums</td><td>partialsummer</td></tr>
-<tr><td>string matching</td><td>strengsøgning</td></tr>
-<tr><td>reduction</td><td>reduktion</td></tr></table>
+<table><tr><th>English</th><th>Danish</th><th>English</th><th>Danish</th></tr>
+<tr><td>divide-and-conquer</td><td>del og hersk</td><td>partial sums</td><td>partialsummer</td></tr>
+<tr><td>recurrence</td><td>rekursionsligning</td><td>string matching</td><td>strengsøgning</td></tr>
+<tr><td>recursion tree</td><td>rekursionstræ</td><td>prefix, suffix</td><td>præfiks, suffiks</td></tr>
+<tr><td>dynamic programming</td><td>dynamisk programmering</td><td>finite automaton</td><td>endelig automat</td></tr>
+<tr><td>network flow</td><td>netværksstrømning</td><td>expected running time</td><td>forventet køretid</td></tr>
+<tr><td>augmenting path</td><td>forbedrende sti</td><td>amortized</td><td>amortiseret</td></tr>
+<tr><td>minimum cut</td><td>minimalt snit</td><td>reduction</td><td>reduktion</td></tr>
+<tr><td>matching</td><td>parring</td><td>hash table</td><td>hashtabel</td></tr></table>

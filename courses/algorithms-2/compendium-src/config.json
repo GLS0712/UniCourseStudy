@@ -1,11 +1,13 @@
 {
   "title": "Algorithms and data structures 2 compendium",
-  "intro": "This compendium collects baseline theory, algorithms, analyses and worked examples for a second course in algorithms and data structures. It was written from the course's learning goals before the course started, so notation and pseudocode may differ from the lectures. It builds on Algorithms and data structures 1, which is only recapped briefly. Each flashcard in UniCourseStudy links to the section here that explains it.",
+  "intro": "Notes for the written exam in 02110 Algorithms and Data Structures 2, made to be printed. They follow the lecture slides and the weekly exercises, and all five exam sets from 2020 to 2025 are solved. The course material has no official answers, so solutions to exercises and exams are own solutions, checked by a program where possible. Parts marked as extra are not on the slides. References such as “section 3.4, p. 27” give the page in these notes, and there is an index at the back.",
   "parts": {
+    "05": "The exam",
     "10": "Algorithm design",
     "20": "Data structures",
     "30": "Strings",
     "40": "Hardness",
+    "41": "Past exams, solved",
     "50": "Quick lookup"
   }
 }

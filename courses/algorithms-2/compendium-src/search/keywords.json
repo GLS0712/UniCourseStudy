@@ -1,56 +1,929 @@
 {
  "dc-master": [
-  "master theorem recurrence T(n)"
+  "master theorem recurrence T(n)",
+  "standard recurrences"
  ],
  "dc-inversions": [
-  "merge and count inversions"
+  "merge and count inversions",
+  "counting inversions",
+  "merge-and-count",
+  "sort-and-count"
  ],
  "dp-knapsack": [
-  "knapsack subset sum pseudo polynomial"
+  "knapsack subset sum pseudo polynomial",
+  "knapsack"
  ],
  "dp-align": [
-  "edit distance Needleman-Wunsch Hirschberg"
+  "edit distance Needleman-Wunsch Hirschberg",
+  "edit distance",
+  "gap penalty",
+  "linear space",
+  "penalty matrix",
+  "sequence alignment",
+  "traceback"
  ],
  "flow-mincut": [
-  "minimum cut max flow theorem"
+  "minimum cut max flow theorem",
+  "max-flow min-cut theorem",
+  "minimum cut"
  ],
  "flow-ek": [
-  "Edmonds Karp BFS shortest augmenting path"
+  "Edmonds Karp BFS shortest augmenting path",
+  "Edmonds-Karp",
+  "shortest augmenting path"
  ],
  "flow-paths": [
-  "Menger edge disjoint"
+  "Menger edge disjoint",
+  "edge-disjoint paths",
+  "Menger's theorem",
+  "network connectivity"
  ],
  "rand-select": [
-  "quickselect median"
+  "quickselect median",
+  "median",
+  "selection"
  ],
  "am-potential": [
-  "potential function phi"
+  "potential function phi",
+  "potential function",
+  "potential method"
  ],
  "am-tables": [
-  "doubling resize dynamic table"
+  "doubling resize dynamic table",
+  "dynamic table"
  ],
  "hash-universal": [
-  "collision probability load factor"
+  "collision probability load factor",
+  "universal hashing"
  ],
  "hash-perfect": [
-  "FKS perfect hashing static dictionary"
+  "FKS perfect hashing static dictionary",
+  "perfect hashing"
  ],
  "ps-fenwick": [
-  "binary indexed tree BIT lsb"
+  "binary indexed tree BIT lsb",
+  "binary indexed tree",
+  "Fenwick tree",
+  "in-place data structure",
+  "LSB",
+  "rmb (rightmost 1-bit)"
  ],
  "ps-twolevel": [
-  "tiered vector sqrt decomposition"
+  "tiered vector sqrt decomposition",
+  "2-level rotated array",
+  "tiered vector",
+  "two-level rotated array"
  ],
  "str-prefix": [
-  "failure function pi border"
+  "failure function pi border",
+  "prefix function",
+  "π"
  ],
  "trie-compact": [
-  "radix tree patricia compact trie"
+  "radix tree patricia compact trie",
+  "compact trie",
+  "compressed trie"
  ],
  "np-classes": [
   "certificate certifier verification"
  ],
  "np-3sat": [
-  "gadget triangle satisfiability"
+  "gadget triangle satisfiability",
+  "3-SAT"
+ ],
+ "np-catalogue": [
+  "3-colouring",
+  "known NP-complete problems",
+  "SAT",
+  "set packing",
+  "subset sum NP-complete"
+ ],
+ "np-easyhard": [
+  "3-colouring",
+  "longest path"
+ ],
+ "ps-access": [
+  "access in rotated array"
+ ],
+ "ps-ops": [
+  "access, report",
+  "select (Fenwick)"
+ ],
+ "am-accounting": [
+  "accounting method",
+  "credits"
+ ],
+ "am-aggregate": [
+  "aggregate method"
+ ],
+ "trie-aho": [
+  "Aho-Corasick",
+  "multiple pattern matching"
+ ],
+ "str-borders": [
+  "all borders",
+  "border",
+  "period of a string",
+  "pretty ends"
+ ],
+ "trie-nodes": [
+  "alphabet size",
+  "hashing in trie nodes"
+ ],
+ "trie-properties": [
+  "alphabet size",
+  "number of nodes in a trie"
+ ],
+ "am": [
+  "amortized analysis"
+ ],
+ "str-kmp-analysis": [
+  "amortized analysis of KMP",
+  "KMP running time"
+ ],
+ "am-idea": [
+  "amortized cost",
+  "worst-case vs amortized"
+ ],
+ "flow-assign": [
+  "assignment with limits",
+  "correctness of a flow model",
+  "scheduling of doctors"
+ ],
+ "flow-augpath": [
+  "augmenting path",
+  "bottleneck"
+ ],
+ "trie-compact-prefix": [
+  "autocomplete",
+  "prefix search"
+ ],
+ "str-automaton-byhand": [
+  "automaton by hand",
+  "draw the automaton"
+ ],
+ "str-automaton-example": [
+  "automaton example"
+ ],
+ "str-automaton-example2": [
+  "automaton example"
+ ],
+ "hash-other-families": [
+  "ax+b mod p",
+  "multiply-shift"
+ ],
+ "flow-residual": [
+  "backward edge",
+  "residual capacity",
+  "residual graph"
+ ],
+ "ps-tree": [
+  "balanced binary tree (partial sums)"
+ ],
+ "ex-e25-q6": [
+  "balloon swap"
+ ],
+ "hash-family": [
+  "base-m representation",
+  "dot product hashing",
+  "universal family"
+ ],
+ "flow-baseball": [
+  "baseball elimination"
+ ],
+ "flow-ek-hand": [
+  "BFS layers (Edmonds-Karp)",
+  "Edmonds-Karp"
+ ],
+ "am-billy": [
+  "Billy the rabbit"
+ ],
+ "am-counter": [
+  "binary counter"
+ ],
+ "am-heap": [
+  "binary heap potential"
+ ],
+ "flow-matching": [
+  "bipartite matching",
+  "Hall's theorem",
+  "matching"
+ ],
+ "trie-blind": [
+  "blind trie"
+ ],
+ "flow-exercises": [
+  "blood donations",
+  "Christmas trees",
+  "zombie breakout"
+ ],
+ "dp-bookshop": [
+  "book shop"
+ ],
+ "str-notation": [
+  "border",
+  "prefix",
+  "suffix"
+ ],
+ "dp-memo": [
+  "bottom-up",
+  "Fibonacci",
+  "memoisation",
+  "memoization"
+ ],
+ "dp-recipe": [
+  "bottom-up",
+  "dynamic programming",
+  "greedy vs dynamic programming",
+  "optimal substructure"
+ ],
+ "rand-boxes": [
+  "boxes of beer"
+ ],
+ "ex-e21-q4": [
+  "bracelet"
+ ],
+ "flow-def": [
+  "capacity constraint",
+  "flow conservation",
+  "maximum flow",
+  "value of a flow"
+ ],
+ "flow-cut": [
+  "capacity of a cut",
+  "cut (s-t cut)",
+  "flow across a cut"
+ ],
+ "ex-e20-q4": [
+  "card game"
+ ],
+ "rand-select-analysis": [
+  "central pivot",
+  "phase analysis"
+ ],
+ "np-certifier": [
+  "certificate",
+  "certifier",
+  "class NP",
+  "SAT"
+ ],
+ "rand-independence": [
+  "chain rule",
+  "conditional probability",
+  "independence"
+ ],
+ "hash-chaining": [
+  "chained hashing",
+  "chaining",
+  "collision",
+  "load factor"
+ ],
+ "np-choose": [
+  "choose known problem",
+  "conflict (no two share)"
+ ],
+ "am-recipe": [
+  "choose potential",
+  "potential function"
+ ],
+ "dp-choose": [
+  "choose the recurrence",
+  "correctness proof DP",
+  "multiple choice recurrence"
+ ],
+ "str-songs": [
+  "Christmas songs"
+ ],
+ "ps-design": [
+  "circular range",
+  "data structure design"
+ ],
+ "str-circular": [
+  "circular string",
+  "cyclic string"
+ ],
+ "np-p": [
+  "class P",
+  "polynomial time",
+  "pseudo-polynomial"
+ ],
+ "np-clique": [
+  "clique"
+ ],
+ "hash-linear": [
+  "cluster",
+  "double hashing",
+  "linear probing",
+  "open addressing",
+  "quadratic probing"
+ ],
+ "dp-overshoot": [
+  "coins",
+  "minimise overshoot"
+ ],
+ "dp-unbounded": [
+  "coins",
+  "unbounded knapsack"
+ ],
+ "ex-e24-q3": [
+  "coins"
+ ],
+ "dp-state": [
+  "colour state",
+  "state machine"
+ ],
+ "dp-colouring": [
+  "colour state"
+ ],
+ "ps-fenwick-recipe": [
+  "compute Fenwick tree by hand"
+ ],
+ "np-diverse": [
+  "conflict (no two share)",
+  "diverse subset",
+  "set packing"
+ ],
+ "rand-mincut": [
+  "contraction algorithm",
+  "Karger",
+  "min cut randomized",
+  "Monte Carlo"
+ ],
+ "np-complete": [
+  "Cook-Levin",
+  "NP-completeness",
+  "NP-hard"
+ ],
+ "flow-template": [
+  "correctness of a flow model",
+  "modelling with flow",
+  "template, flow modelling answer"
+ ],
+ "am-summary": [
+  "cost summary"
+ ],
+ "hash-apps": [
+  "count distinct elements",
+  "multi-set"
+ ],
+ "trie-counts": [
+  "count in nodes",
+  "leaf ranges",
+  "string depth"
+ ],
+ "dc-inversions-example": [
+  "counting inversions"
+ ],
+ "rand-coupon": [
+  "coupon collector",
+  "phase analysis"
+ ],
+ "str-cyclic": [
+  "cyclic string"
+ ],
+ "look-terms": [
+  "Danish terms"
+ ],
+ "np-decision": [
+  "decision problem",
+  "optimisation versus decision"
+ ],
+ "dp-zion": [
+  "defending Zion"
+ ],
+ "ps-delete": [
+  "delete (2-level rotated array)"
+ ],
+ "am-dbs-exercise": [
+  "delete lazy",
+  "duplicates"
+ ],
+ "hash-linear-delete": [
+  "deletion in linear probing",
+  "reinsertion"
+ ],
+ "flow-scaling": [
+  "delta (scaling parameter)",
+  "scaling algorithm"
+ ],
+ "hash-dictionaries": [
+  "dictionary",
+  "direct addressing",
+  "universe"
+ ],
+ "dc-tree-grow": [
+  "different sizes",
+  "unequal split"
+ ],
+ "dc": [
+  "divide and conquer",
+  "recurrence"
+ ],
+ "dp-template": [
+  "DP answer template",
+  "recover solution"
+ ],
+ "trie-compact-byhand": [
+  "draw a compact trie"
+ ],
+ "ps-dynarray": [
+  "dynamic array"
+ ],
+ "am-dbs": [
+  "dynamic binary search",
+  "dynamic ordered set",
+  "predecessor",
+  "successor"
+ ],
+ "dp": [
+  "dynamic programming"
+ ],
+ "trie-labels": [
+  "edge labels as references"
+ ],
+ "ex-e20": [
+  "exam 2020 (E20)"
+ ],
+ "ex-e21": [
+  "exam 2021 (E21)"
+ ],
+ "ex-e23": [
+  "exam 2023 (E23)"
+ ],
+ "ex-e24": [
+  "exam 2024 (E24)"
+ ],
+ "ex-e25": [
+  "exam 2025 (E25)"
+ ],
+ "rand-expectation": [
+  "expectation",
+  "expected value",
+  "linearity of expectation"
+ ],
+ "rand-quicksort-analysis": [
+  "expected comparisons"
+ ],
+ "hash-expected-proof": [
+  "expected list length",
+  "expected number of collisions"
+ ],
+ "rand-geometric": [
+  "expected number of trials",
+  "first success",
+  "geometric variable",
+  "RandomizedPrint"
+ ],
+ "str-kmp": [
+  "failure links",
+  "KMP",
+  "Knuth-Morris-Pratt"
+ ],
+ "ps-fenwick-table": [
+  "Fenwick lookup table"
+ ],
+ "dp-interval": [
+  "find-solution",
+  "p(j)",
+  "weighted interval scheduling"
+ ],
+ "str-automaton-def": [
+  "finite automaton",
+  "transition function"
+ ],
+ "flow-ff": [
+  "Ford-Fulkerson"
+ ],
+ "dp-frechet": [
+  "Fréchet distance"
+ ],
+ "trie-lcs": [
+  "generalised suffix tree",
+  "longest common substring"
+ ],
+ "dc-sum": [
+  "geometric series"
+ ],
+ "rand-sums": [
+  "geometric series",
+  "harmonic number"
+ ],
+ "look-sums": [
+  "geometric series"
+ ],
+ "dp-grid": [
+  "grid paths"
+ ],
+ "rand-cards": [
+  "guessing cards"
+ ],
+ "am-halving": [
+  "halving"
+ ],
+ "np-tsp": [
+  "Hamiltonian cycle",
+  "travelling salesman",
+  "TSP"
+ ],
+ "hash-functions": [
+  "hash function",
+  "random hash function"
+ ],
+ "hash": [
+  "hashing"
+ ],
+ "dc-height": [
+  "height of recursion tree"
+ ],
+ "np-recipe": [
+  "how to prove NP-completeness"
+ ],
+ "np-template": [
+  "how to prove NP-completeness",
+  "proof template"
+ ],
+ "am-powers": [
+  "i^2 cost sequence",
+  "powers of two cost",
+  "worst-case vs amortized"
+ ],
+ "np-is-vc": [
+  "independent set",
+  "vertex cover"
+ ],
+ "rand-indicator": [
+  "indicator variable"
+ ],
+ "dc-sub-merge": [
+  "induction proof recurrence"
+ ],
+ "ps-insert": [
+  "insert (2-level rotated array)"
+ ],
+ "hash-chaining-recipe": [
+  "insert into hash table by hand"
+ ],
+ "ps-insert-right": [
+  "insert to the right of entry i"
+ ],
+ "np-instance": [
+  "instance"
+ ],
+ "dc-q": [
+  "integer multiplication",
+  "Karatsuba",
+  "q subproblems"
+ ],
+ "flow-ff-time": [
+  "integrality of flow"
+ ],
+ "dp-interval-dp": [
+  "interval DP"
+ ],
+ "np-kt81": [
+  "interval scheduling"
+ ],
+ "trie-inverted": [
+  "inverted index"
+ ],
+ "flow-ismax": [
+  "is this flow maximum?"
+ ],
+ "dp-jobs": [
+  "job planning"
+ ],
+ "str-kmp-example": [
+  "KMP trace"
+ ],
+ "dp-knapsack-example": [
+  "knapsack"
+ ],
+ "np-short": [
+  "knapsack NP-complete",
+  "longest path",
+  "subset sum NP-complete"
+ ],
+ "rand-types": [
+  "Las Vegas",
+  "Monte Carlo"
+ ],
+ "hash-lazy": [
+  "lazy deletion",
+  "tombstone"
+ ],
+ "dc-level-formula": [
+  "level j",
+  "time per level"
+ ],
+ "ex-e20-q5": [
+  "light chains"
+ ],
+ "flow-types": [
+  "limit for each type",
+  "scheduling of doctors"
+ ],
+ "dp-onearray": [
+  "linear space",
+  "one-dimensional array"
+ ],
+ "dc-localmin-grid": [
+  "local minimum grid",
+  "probes"
+ ],
+ "dc-localmin-tree": [
+  "local minimum tree",
+  "probes"
+ ],
+ "am-dbs-potential": [
+  "log-structured merge"
+ ],
+ "dp-lps": [
+  "longest palindrome subsequence"
+ ],
+ "trie-frequency": [
+  "longest prefix with frequency f"
+ ],
+ "trie-lrs": [
+  "longest repeated substring"
+ ],
+ "dc-master-theorem": [
+  "master theorem"
+ ],
+ "flow-ff-hand": [
+  "max flow by hand",
+  "maximum flow"
+ ],
+ "rand-christmas": [
+  "maximum updates"
+ ],
+ "dc-inversions-merge": [
+  "merge-and-count"
+ ],
+ "dc-pattern": [
+  "mergesort"
+ ],
+ "dc-tree-merge": [
+  "mergesort"
+ ],
+ "flow-mincut-hand": [
+  "min cut by hand",
+  "minimum cut"
+ ],
+ "flow-model": [
+  "modelling with flow"
+ ],
+ "flow-multi": [
+  "multiple sources and sinks",
+  "super source and super sink"
+ ],
+ "am-stack": [
+  "multipop",
+  "stack multipop"
+ ],
+ "am-exercises": [
+  "multipush"
+ ],
+ "str-naive": [
+  "naive string matching"
+ ],
+ "flow": [
+  "network flow"
+ ],
+ "flow-node-cap": [
+  "node capacity",
+  "vertex capacity"
+ ],
+ "np-mistakes": [
+  "NP mistakes"
+ ],
+ "np": [
+  "NP-completeness"
+ ],
+ "trie-apps": [
+  "number of occurrences"
+ ],
+ "rand-exercises": [
+  "nuts and bolts"
+ ],
+ "ps-rotated": [
+  "offset",
+  "rotated array"
+ ],
+ "dc-one": [
+  "one subproblem"
+ ],
+ "np-pvsnp": [
+  "P versus NP"
+ ],
+ "str-pdollar": [
+  "P$T trick"
+ ],
+ "ps-problem": [
+  "partial sums"
+ ],
+ "str-prefix-byhand": [
+  "pi table"
+ ],
+ "str-prefix-example": [
+  "pi table"
+ ],
+ "np-reductions": [
+  "polynomial-time reduction",
+  "reduction"
+ ],
+ "ex-e21-q6": [
+  "postboxes"
+ ],
+ "am-powers-example": [
+  "powers of two cost"
+ ],
+ "trie-prefix-search": [
+  "prefix search"
+ ],
+ "ps-simple": [
+  "prefix sum"
+ ],
+ "trie-def": [
+  "prefix-free",
+  "trie"
+ ],
+ "flow-times": [
+  "preflow-push",
+  "running times, flow algorithms"
+ ],
+ "ex-e20-q3": [
+  "pretty ends"
+ ],
+ "rand-tools": [
+  "probability"
+ ],
+ "rand-basics": [
+  "probability",
+  "union bound"
+ ],
+ "rand-step": [
+  "probability at step i"
+ ],
+ "dc-separator": [
+  "probes",
+  "separator"
+ ],
+ "rand-product": [
+  "proof of uniform probability",
+  "reservoir sampling",
+  "telescoping product"
+ ],
+ "hash-universal-proof": [
+  "proof universal hashing"
+ ],
+ "dp-subsetsum": [
+  "pseudo-polynomial",
+  "recover solution",
+  "subset sum",
+  "traceback"
+ ],
+ "am-queue": [
+  "queue with two stacks"
+ ],
+ "rand-quicksort": [
+  "quicksort"
+ ],
+ "rand": [
+  "randomized algorithm"
+ ],
+ "dp-reachable": [
+  "reachable sums"
+ ],
+ "am-setunion": [
+  "recolouring",
+  "set union"
+ ],
+ "np-recruit": [
+  "recruiting"
+ ],
+ "dc-tree": [
+  "recurrence tree",
+  "recursion tree"
+ ],
+ "dc-trees-drawn": [
+  "recursion tree"
+ ],
+ "np-direction": [
+  "reduction direction"
+ ],
+ "hash-resize": [
+  "resize hash table",
+  "table doubling (hashing)"
+ ],
+ "np-resource": [
+  "resource reservation"
+ ],
+ "str-design": [
+  "rotation"
+ ],
+ "look-times": [
+  "running times, table"
+ ],
+ "flow-scaling-hand": [
+  "scaling algorithm"
+ ],
+ "dp-align-example": [
+  "sequence alignment"
+ ],
+ "np-set-cover": [
+  "set cover"
+ ],
+ "np-vc-sc": [
+  "set cover"
+ ],
+ "dc-significant": [
+  "significant inversions"
+ ],
+ "hash-simple-uniform": [
+  "simple uniform hashing"
+ ],
+ "flow-words": [
+  "story words to flow edges"
+ ],
+ "trie-dictionary": [
+  "string dictionary"
+ ],
+ "str": [
+  "string matching"
+ ],
+ "str-automaton": [
+  "string-matching automaton"
+ ],
+ "dp-subsetsum-example": [
+  "subset sum"
+ ],
+ "dc-substitution": [
+  "substitution method"
+ ],
+ "trie-suffix": [
+  "suffix tree"
+ ],
+ "trie-suffix-build": [
+  "suffix tree construction"
+ ],
+ "trie-suffix-search": [
+  "suffix tree search"
+ ],
+ "ps-fenwick-ops": [
+  "sum and update"
+ ],
+ "am-table-potential": [
+  "table doubling"
+ ],
+ "rand-mincut-analysis": [
+  "telescoping product"
+ ],
+ "ex-e24-q4": [
+  "telescoping product"
+ ],
+ "ps-design-template": [
+  "template for design question"
+ ],
+ "dc-tree-three": [
+  "three subproblems"
+ ],
+ "dc-tree-sum1": [
+  "three subproblems"
+ ],
+ "exam-time": [
+  "time plan"
+ ],
+ "str-delta-from-pi": [
+  "transition function"
+ ],
+ "look-traps": [
+  "traps"
+ ],
+ "trie-basic": [
+  "trie"
+ ],
+ "trie-construction": [
+  "trie construction"
+ ],
+ "trie-search": [
+  "trie search"
+ ],
+ "flow-types-total": [
+  "type limit in total"
+ ],
+ "dc-tree-unequal": [
+  "unequal split"
+ ],
+ "dc-tree-onethird": [
+  "unequal split"
+ ],
+ "flow-vertex-disjoint": [
+  "vertex-disjoint paths"
+ ],
+ "dp-interval-example": [
+  "weighted interval scheduling"
+ ],
+ "str-gaps": [
+  "wildcard gaps"
  ]
 }

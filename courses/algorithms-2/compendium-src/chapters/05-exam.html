@@ -1,0 +1,36 @@
+<h1 id="exam">The exam and how to use these notes</h1>
+<p>The exam in 02110 is a written exam of 4 hours. The exam papers from 2021 to 2025 say "written aids are permitted". You answer in boxes on the paper, in Danish or English. The sections below show what has been asked, where the theory is, and how to spend the time.</p>
+
+<h2 id="exam-map">What the five exams asked</h2>
+<p>The five exam sets are from December 2020, 2021, 2023, 2024 and 2025. They are written E20, E21, E23, E24 and E25 here. All are solved in full later in these notes.</p>
+<table style="break-inside:auto"><tr><th>Type of question</th><th>Typical weight</th><th>Theory</th><th>Solved exam questions</th></tr>
+<tr style="break-inside:avoid"><td>Maximum flow and minimum cut by hand; run Edmonds-Karp or scaling</td><td>12–15 %, every exam</td><td><a href="#flow" data-p></a></td><td>E20 <a href="#ex-e20-q2" data-p="page"></a>, E21 <a href="#ex-e21-q3" data-p="page"></a>, E23 <a href="#ex-e23-q3" data-p="page"></a>, E24 <a href="#ex-e24-q2" data-p="page"></a> (scaling), E25 <a href="#ex-e25-q2" data-p="page"></a></td></tr>
+<tr style="break-inside:avoid"><td>Model a story problem as flow</td><td>11–19 %, every exam</td><td><a href="#flow-model" data-p></a></td><td>E20 <a href="#ex-e20-q5" data-p="page"></a>, E21 <a href="#ex-e21-q6" data-p="page"></a>, E23 <a href="#ex-e23-q6" data-p="page"></a>, E24 <a href="#ex-e24-q5" data-p="page"></a>, E25 <a href="#ex-e25-q5" data-p="page"></a></td></tr>
+<tr style="break-inside:avoid"><td>Dynamic programming</td><td>16–26 %, every exam</td><td><a href="#dp" data-p></a></td><td>E20 <a href="#ex-e20-q4" data-p="page"></a>, E21 <a href="#ex-e21-q5" data-p="page"></a>, E23 <a href="#ex-e23-q5" data-p="page"></a>, E24 <a href="#ex-e24-q3" data-p="page"></a>, E25 <a href="#ex-e25-q6" data-p="page"></a>; alignment: E24 <a href="#ex-e24-q1-4" data-p="page"></a></td></tr>
+<tr style="break-inside:avoid"><td>Prefix function</td><td>7 %, every exam since 2021</td><td><a href="#str-prefix" data-p></a></td><td>E21 <a href="#ex-e21-q1-2" data-p="page"></a>, E23 <a href="#ex-e23-q1-2" data-p="page"></a>, E24 <a href="#ex-e24-q1-2" data-p="page"></a>, E25 <a href="#ex-e25-q1-1" data-p="page"></a></td></tr>
+<tr style="break-inside:avoid"><td>String matching automaton</td><td>7 %</td><td><a href="#str-automaton" data-p></a></td><td>E21 <a href="#ex-e21-q1-1" data-p="page"></a>, E23 <a href="#ex-e23-q1-1" data-p="page"></a>, E24 <a href="#ex-e24-q1-1" data-p="page"></a></td></tr>
+<tr style="break-inside:avoid"><td>Fenwick tree for 16 numbers</td><td>6–7 %</td><td><a href="#ps-fenwick" data-p></a></td><td>E21 <a href="#ex-e21-q1-4" data-p="page"></a>, E23 <a href="#ex-e23-q1-4" data-p="page"></a>, E25 <a href="#ex-e25-q1-2" data-p="page"></a></td></tr>
+<tr style="break-inside:avoid"><td>Two-level rotated array</td><td>7 %</td><td><a href="#ps-twolevel" data-p></a></td><td>E20 <a href="#ex-e20-q1-3" data-p="page"></a>, E23 <a href="#ex-e23-q1-3" data-p="page"></a>, E24 <a href="#ex-e24-q1-3" data-p="page"></a>, E25 <a href="#ex-e25-q1-3" data-p="page"></a></td></tr>
+<tr style="break-inside:avoid"><td>Recursion tree and time per level</td><td>8 %</td><td><a href="#dc-tree" data-p></a></td><td>E21 <a href="#ex-e21-q2" data-p="page"></a>, E23 <a href="#ex-e23-q2" data-p="page"></a>, E25 <a href="#ex-e25-q3" data-p="page"></a></td></tr>
+<tr style="break-inside:avoid"><td>Design with strings or tries</td><td>11–17 %</td><td><a href="#str-design" data-p></a>, <a href="#trie-counts" data-p></a></td><td>E20 <a href="#ex-e20-q3" data-p="page"></a>, E21 <a href="#ex-e21-q4" data-p="page"></a>, E25 <a href="#ex-e25-q4" data-p="page"></a></td></tr>
+<tr style="break-inside:avoid"><td>Design a data structure (Fenwick)</td><td>11–12 %</td><td><a href="#ps-design" data-p></a></td><td>E21 <a href="#ex-e21-q4" data-p="page"></a>, E23 <a href="#ex-e23-q4" data-p="page"></a></td></tr>
+<tr style="break-inside:avoid"><td>Probability and randomized algorithms</td><td>9–20 %</td><td><a href="#rand" data-p></a></td><td>E20 <a href="#ex-e20-q1-1" data-p="page"></a>, E24 <a href="#ex-e24-q4" data-p="page"></a></td></tr>
+<tr style="break-inside:avoid"><td>NP-completeness proof</td><td>8 %</td><td><a href="#np-recipe" data-p></a></td><td>E23 <a href="#ex-e23-q6" data-p="page"></a></td></tr>
+<tr style="break-inside:avoid"><td>Chained hashing</td><td>7 %</td><td><a href="#hash-chaining" data-p></a></td><td>E25 <a href="#ex-e25-q1-4" data-p="page"></a></td></tr>
+<tr style="break-inside:avoid"><td>Amortized cost</td><td>6 %</td><td><a href="#am" data-p></a></td><td>E20 <a href="#ex-e20-q1-4" data-p="page"></a></td></tr></table>
+
+<h2 id="exam-time">A time plan</h2>
+<p>4 hours are 240 minutes for 100 %, so 1 % is worth about 2.4 minutes. Keep 20 minutes for reading and checking, and count with 2.2 minutes per %.</p>
+<table><tr><th>Weight of the question</th><td>3 %</td><td>5 %</td><td>7 %</td><td>10 %</td><td>14 %</td><td>17 %</td><td>20 %</td></tr>
+<tr><th>Minutes</th><td>7</td><td>11</td><td>15</td><td>22</td><td>31</td><td>37</td><td>44</td></tr></table>
+<ol><li>Read the whole set first and mark the type of each question in the table above.</li>
+<li>Start with question 1. The short tasks follow fixed recipes and are almost always the same types.</li>
+<li>Then take the flow by hand, the recursion tree and the flow model. They follow templates too.</li>
+<li>Take dynamic programming and the other design questions last. Write the parts you can: the definition of the subproblem, the recurrence, time and space each give points.</li></ol>
+
+<h2 id="exam-find">How to find things on paper</h2>
+<ul><li><strong>Contents</strong> at the front: all chapters and sections with page numbers.</li>
+<li><strong>Quick lookup</strong> <a href="#look" data-p></a>: running times, recipes on one line each, sums and terms.</li>
+<li><strong>Index</strong> <a href="#index" data-p></a>: words from A to Z with page numbers.</li>
+<li>References in the text give the section and the page, like the ones in the table above.</li></ul>
+<div class="tip"><p>Before the exam, put a paper tab on the chapters about flow, dynamic programming, strings and partial sums, and on the index.</p></div>
