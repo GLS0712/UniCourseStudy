@@ -10,6 +10,7 @@
     "build-code": "node scripts/build-code.mjs",
     "build-sheet": "python scripts/build-sheet.py",
     "build-pyguide": "python scripts/build-pyguide.py",
+    "build-fsguide": "node scripts/build-fsguide.mjs",
     "start": "npx --yes http-server -c-1 -o"
   }
 }

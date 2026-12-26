@@ -370,18 +370,19 @@ function checkPick(w, list) {
 // each entry by its title.
 function checkPyGuide(at, f, course) {
   const G = vm.runInContext('PYGUIDES', ctx)[f.guide];
-  if (!G) { errors.push(`${at}: Python guide "${f.guide}" is not set by any of its scripts`); return; }
-  const dir = join(root, f.scripts.find(s => s.endsWith('pyguide.js')).replace(/\.js$/, ''));
-  const onDisk = readdirSync(dir).filter(n => n.endsWith('.py'));
+  if (!G) { errors.push(`${at}: code guide "${f.guide}" is not set by any of its scripts`); return; }
+  const fsharp = G.language === 'fsharp', folder = fsharp ? 'fsharp' : 'pyguide';
+  const dir = join(root, f.scripts.find(s => s.endsWith(`/${folder}.js`)).replace(/\.js$/, ''));
+  const onDisk = readdirSync(dir).filter(n => n.endsWith(fsharp ? '.fsx' : '.py'));
   for (const n of new Set([...onDisk, ...Object.keys(G.files)])) {
     const sha = onDisk.includes(n) && createHash('sha256').update(readFileSync(join(dir, n), 'utf8').replace(/\r\n/g, '\n')).digest('hex');
-    if (sha !== G.files[n]) errors.push(`${at}: pyguide/${n} changed since the last build. Run npm run build-pyguide.`);
+    if (sha !== G.files[n]) errors.push(`${at}: ${folder}/${n} changed since the last build. Run npm run ${fsharp ? `build-fsguide -- ${course.id}` : 'build-pyguide'}.`);
   }
   const all = G.groups.flatMap(g => g.items), ids = all.map(e => e.id);
   const C = ctx.COMPENDIA[f.compendium], L = ctx.CODELIBS[f.library];
   const find = vm.runInContext('PyGuideSearch', ctx).index(all);
   for (const e of all) {
-    const w = `Python guide entry ${e.id || e.title}`;
+    const w = `code guide entry ${e.id || e.title}`;
     if (!/^[\w-]+$/.test(e.id || '') || ids.indexOf(e.id) !== ids.lastIndexOf(e.id)) errors.push(`${w}: needs an id of its own`);
     if (!e.for) errors.push(`${w}: needs "for"`);
     for (const s of (e.see || '').split(' ').filter(Boolean)) {

@@ -1,8 +1,12 @@
-// Python guide: look up a NumPy or SymPy function, or a recipe, with an example and what it prints.
+// Code guide: look up a function or a recipe, with an example and what it prints. Physics uses it for NumPy and SymPy,
+// and Functional programming for F#.
 // Settings in the course's course.js:
 //   guide       Which entry of PYGUIDES to use. The data file sets PYGUIDES['<id>'] = {files, groups}, and is made from
 //               the .py files in the folder of the same name by `npm run build-pyguide` (the format is explained in
 //               scripts/build-pyguide.py). The outputs are saved in it, so nothing here needs Python or internet.
+//               With language: 'fsharp' the examples are F#, made from .fsx files by `npm run build-fsguide -- <course>`
+//               (scripts/build-fsguide.mjs). They also have `sig`, the types of the functions, and can be downloaded.
+//   placeholder Optional: the example text in the search field.
 //   compendium  Optional: the COMPENDIA entry for `cmp:` links.
 //   library     Optional: the CODELIBS entry for `code:` links.
 // The address #<course>/<tab>/<entry id> opens an entry.
@@ -33,6 +37,8 @@ const PyGuideSearch = (() => {
     }));
     return query => {
       let q = [...new Set(words(query))];
+      // Only signs, such as |> or ::, are looked up as they are written.
+      if (!q.length && query.trim()) return entries.filter(e => `${e.title} ${e.fn} ${e.code}`.includes(query.trim()));
       if (q.some(w => !SKIP.has(w))) q = q.filter(w => !SKIP.has(w));
       const score = new Map();
       for (const w of q) {
@@ -52,7 +58,8 @@ FEATURES.pyguide = {
 
   mount(el, { course, config, store, esc }) {
     const G = PYGUIDES[config.guide];
-    if (!G) throw new Error(`No Python guide called "${config.guide}" was loaded. Check "guide" and "scripts" in the course's course.js.`);
+    if (!G) throw new Error(`No code guide called "${config.guide}" was loaded. Check "guide" and "scripts" in the course's course.js.`);
+    const fsharp = G.language === 'fsharp', colour = fsharp ? fsColour : pyColour;
     const CMP = config.compendium && COMPENDIA[config.compendium], LIB = config.library && CODELIBS[config.library];
     const tab = config.id || config.type, home = `#${course.id}/${tab}`;
     const entries = G.groups.flatMap((g, i) => g.items.map(e => ({ ...e, group: i })));
@@ -65,7 +72,7 @@ FEATURES.pyguide = {
     el.innerHTML = `<div class="pg">
 <aside>
   <label for="pg-q">Search the guide</label>
-  <input type="search" id="pg-q" placeholder="slope, np.std, usikkerhed" autocomplete="off" spellcheck="false">
+  <input type="search" id="pg-q" placeholder="${esc(config.placeholder || 'slope, np.std, usikkerhed')}" autocomplete="off" spellcheck="false">
   <nav aria-label="Contents"></nav>
 </aside>
 <section class="pg-out" aria-live="polite"></section>
@@ -79,10 +86,11 @@ FEATURES.pyguide = {
         const head = g.part !== part ? `<h3>${esc(part = g.part)}</h3>` : '';
         const title = g.title.replace(/^(NumPy|SymPy|SciPy): /, '').replace(/^./, c => c.toUpperCase());
         return `${head}<button data-group="${i}" aria-current="${i === on}">${esc(title)}</button>`;
-      }).join('') + `<button class="pg-all" data-group="all" aria-current="${on === 'all'}">Show everything on one page</button>`;
+      }).join('') + `<button class="pg-all" data-group="all" aria-current="${on === 'all'}">Show everything on one page</button>`
+        + (fsharp ? '<button class="pg-all" data-download="1">Download everything as one .fsx file</button>' : '');
     }
 
-    const code = src => `<pre tabindex="0">${pyColour(src, esc)}</pre>`;
+    const code = src => `<pre tabindex="0">${colour(src, esc)}</pre>`;
     const links = e => [
       ...(e.see || '').split(' ').filter(Boolean).map(s => {
         const [kind, a, b] = s.split(':');
@@ -98,7 +106,7 @@ ${e.fn ? `<p class="pg-fn"><code>${esc(e.fn)}</code></p>` : ''}
 <p>${esc(e.for)}</p>
 ${e.bad ? `<div class="pg-ex"><div><h4>Gives the error</h4>${code(e.bad)}</div><div><h4>Message</h4><pre class="pg-err" tabindex="0">${esc(e.msg)}</pre></div></div>` : ''}
 <div class="pg-ex"><div><h4>${e.bad ? 'Works' : 'Example'}<button data-copy="${e.id}">Copy</button></h4>${code(e.code)}</div>
-<div><h4>Output</h4>${e.out ? `<pre class="pg-res" tabindex="0">${esc(e.out)}</pre>` : ''}${(e.img || []).map(d => `<img src="data:image/png;base64,${d}" alt="The plot this example draws">`).join('')}</div></div>
+<div>${e.sig ? `<h4>Types</h4><pre class="pg-res" tabindex="0">${esc(e.sig)}</pre>` : ''}<h4>Output</h4>${e.out ? `<pre class="pg-res" tabindex="0">${esc(e.out)}</pre>` : ''}${(e.img || []).map(d => `<img src="data:image/png;base64,${d}" alt="The plot this example draws">`).join('')}</div></div>
 ${e.note.length ? `<ul class="pg-notes">${e.note.map(n => `<li>${esc(n)}</li>`).join('')}</ul>` : ''}
 <p class="pg-links">${links(e)}</p>
 </article>`;
@@ -110,7 +118,7 @@ ${e.note.length ? `<ul class="pg-notes">${e.note.map(n => `<li>${esc(n)}</li>`).
         const hits = find(q), shown = hits.slice(0, 12);
         out.innerHTML = hits.length
           ? `<h2>${hits.length === 1 ? '1 match' : `${hits.length} matches`}</h2>${hits.length > 1 ? `<p class="pg-links">${shown.map(e => `<a href="${home}/${e.id}" data-jump="${e.id}">${esc(e.title)}</a>`).join('')}</p>` : ''}${shown.map(entry).join('')}`
-          : `<h2>Nothing found</h2><p>Try one word for what you want to do, such as “slope”, “area” or “solve”, or pick a topic in the contents.</p>`;
+          : `<h2>Nothing found</h2><p>Try one word for what you want to do, such as ${fsharp ? '“reverse”, “tree” or “tail”' : '“slope”, “area” or “solve”'}, or pick a topic in the contents.</p>`;
       } else {
         const gs = group === 'all' ? G.groups : [G.groups[group]];
         out.innerHTML = gs.map(g => `<h2>${esc(g.title)}</h2>${g.items.map(entry).join('')}`).join('');
@@ -152,6 +160,7 @@ ${e.note.length ? `<ul class="pg-notes">${e.note.map(n => `<li>${esc(n)}</li>`).
         render();
         out.scrollIntoView();
       } else if (d.copy) copy(byId[d.copy].code, b);
+      else if (d.download) download('fsharp-examples.fsx', new Blob([fsSheet(G)], { type: 'text/plain' }));
       else if (d.jump) { ev.preventDefault(); show(d.jump); }
       else if (d.id) {
         if (ev.ctrlKey || ev.metaKey || ev.shiftKey) return;
@@ -179,9 +188,23 @@ ${e.note.length ? `<ul class="pg-notes">${e.note.map(n => `<li>${esc(n)}</li>`).
   },
 };
 
-// Colours for comments, text, keywords and numbers.
-function pyColour(src, esc) {
-  const rule = /(#.*)|([fr]?'(?:\\.|[^'\\\n])*'|[fr]?"(?:\\.|[^"\\\n])*")|\b(import|from|as|def|return|for|in|if|else|lambda|print|True|False|None|and|or|not)\b|(?<![\w.])(\d+\.?\d*(?:e[+-]?\d+)?)/g;
+// All F# examples as one script that runs: each is a module of its own, with its answers as comments.
+function fsSheet(G) {
+  const indent = s => s.replace(/^(?=.)/gm, '  '), comment = s => s.replace(/^/gm, '// ').replace(/ +$/gm, '');
+  return G.groups.map(g => `${'/'.repeat(80)}\n// ${g.part}: ${g.title}\n\n` + g.items.map(e => {
+    const name = e.id.replace(/(?:^|-)(\w)/g, (_, c) => c.toUpperCase());
+    // Code in several files can't be inside a module, so it's a comment.
+    const code = /^\/\/ file: /m.test(e.code) ? `  let files = "see the comment"\n${indent(comment(e.code))}` : indent(e.code);
+    return `// ${e.title}\n${comment(e.for)}\nmodule ${name} =\n${code}\n\n${indent(comment(e.out))}\n`;
+  }).join('\n')).join('\n');
+}
+
+const pyColour = (src, esc) => codeColour(src, esc, /(#.*)|([fr]?'(?:\\.|[^'\\\n])*'|[fr]?"(?:\\.|[^"\\\n])*")|\b(import|from|as|def|return|for|in|if|else|lambda|print|True|False|None|and|or|not)\b|(?<![\w.])(\d+\.?\d*(?:e[+-]?\d+)?)/g);
+// In F#, 'a is a type and 'a' is a character.
+const fsColour = (src, esc) => codeColour(src, esc, /(\/\/.*)|("(?:\\.|[^"\\\n])*"|'(?:\\.|[^'\\\n])')|\b(let|rec|in|and|fun|function|match|with|when|if|then|elif|else|type|of|module|open|val|static|member|override|private|exception|raise|failwith|try|seq|yield!?|true|false|not)(?![\w'])|(?<![\w.'])(\d+(?:\.(?!\.)\d*)?(?:e[+-]?\d+)?[LI]?)(?![\w'])/g);
+
+// Colours for comments, text, keywords and numbers: the four groups of the rule.
+function codeColour(src, esc, rule) {
   let html = '', at = 0;
   for (const m of src.matchAll(rule)) {
     const cls = m[1] ? 'com' : m[2] ? 'str' : m[3] ? 'kw' : 'num';
