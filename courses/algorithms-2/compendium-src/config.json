@@ -1,5 +1,11 @@
 {
   "title": "Algorithms and data structures 2 compendium",
-  "intro": "This compendium collects the theory, formulas and worked examples of Algorithms and data structures 2. Each flashcard in UniCourseStudy links to the section here that explains it.",
-  "parts": {}
+  "intro": "This compendium collects baseline theory, algorithms, analyses and worked examples for a second course in algorithms and data structures. It was written from the course's learning goals before the course started, so notation and pseudocode may differ from the lectures. It builds on Algorithms and data structures 1, which is only recapped briefly. Each flashcard in UniCourseStudy links to the section here that explains it.",
+  "parts": {
+    "10": "Algorithm design",
+    "20": "Data structures",
+    "30": "Strings",
+    "40": "Hardness",
+    "50": "Quick lookup"
+  }
 }

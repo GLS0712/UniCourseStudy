@@ -1,1 +1,12 @@
-[]
+[
+ ["recurrence", "recursion equation", "rekursionsligning"],
+ ["dynamic programming", "dp", "memoisation", "memoization"],
+ ["augmenting path", "residual path"],
+ ["fenwick tree", "binary indexed tree"],
+ ["two-level rotated array", "tiered vector"],
+ ["kmp", "knuth-morris-pratt"],
+ ["prefix function", "failure function"],
+ ["compressed trie", "compact trie", "radix tree"],
+ ["amortized", "amortised"],
+ ["randomized", "randomised"]
+]

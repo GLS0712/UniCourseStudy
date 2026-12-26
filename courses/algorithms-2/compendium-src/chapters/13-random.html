@@ -1,0 +1,26 @@
+<h1 id="rand">Randomized algorithms</h1>
+<p>A randomized algorithm makes random choices, so no fixed input is always bad. This chapter collects the probability tools and analyses randomized selection and quicksort.</p>
+
+<h2 id="rand-types">Two kinds of randomized algorithms</h2>
+<p>A <strong>Las Vegas</strong> algorithm always gives a correct answer; its running time is random. A <strong>Monte Carlo</strong> algorithm has a bounded running time but may give a wrong answer with small probability. Expected running time is an average over the algorithm's own coin flips, for the worst input. It is not an average over inputs.</p>
+
+<h2 id="rand-tools">Probability tools</h2>
+<div class="formula">\[ E[X+Y]=E[X]+E[Y]\quad\text{(also when dependent)} \]
+\[ E[\text{trials until first success}]=\frac1p\qquad \Pr\Big[\bigcup_i A_i\Big]\le\sum_i\Pr[A_i] \]</div>
+<p>An <strong>indicator variable</strong> \(X_A\) is 1 if the event \(A\) happens and 0 otherwise, so \(E[X_A]=\Pr[A]\). To count something, write it as a sum of indicators and use linearity.</p>
+<p>Repeating a Monte Carlo algorithm with one-sided error probability at most \(1/2\) \(k\) independent times lowers it to at most \(2^{-k}\).</p>
+
+<h2 id="rand-select">Randomized selection</h2>
+<p>Find the \(k\)th smallest of \(n\) distinct elements. Pick a pivot uniformly at random, partition into smaller and larger elements in \(O(n)\), and recurse only into the side that contains rank \(k\).</p>
+<div class="formula">\[ \text{expected }O(n),\qquad\text{worst case }\Theta(n^2) \]</div>
+<p><strong>Analysis:</strong> say the algorithm is in phase \(j\) while the set has size at most \(n(3/4)^j\) but more than \(n(3/4)^{j+1}\). A pivot in the middle half (probability \(1/2\)) removes at least a quarter and ends the phase, so a phase has at most 2 expected iterations, each costing at most \(cn(3/4)^j\).</p>
+<div class="formula">\[ E[\text{time}]\le\sum_{j\ge0}2cn\left(\tfrac34\right)^j=8cn=O(n) \]</div>
+
+<h2 id="rand-quicksort">Randomized quicksort</h2>
+<p>Pick a random pivot, partition, and sort both sides recursively. The expected number of comparisons is \(O(n\log n)\); the worst case is \(\Theta(n^2)\), when the pivot is always the smallest or largest element.</p>
+<p><strong>Analysis:</strong> let \(z_1<z_2<\dots<z_n\) be the elements in sorted order. Elements are compared only with pivots, so \(z_i\) and \(z_j\) are compared at most once. They are compared exactly when the first pivot chosen from \(\{z_i,\dots,z_j\}\) is \(z_i\) or \(z_j\).</p>
+<div class="formula">\[ \Pr[z_i,z_j\text{ compared}]=\frac{2}{j-i+1} \]
+\[ E[\text{comparisons}]=\sum_{i<j}\frac{2}{j-i+1}\le 2n\sum_{k=2}^{n}\frac1k\le 2n\ln n=O(n\log n) \]</div>
+<div class="example"><p class="h">Example</p>
+<p>Elements of rank 3 and rank 7 are compared with probability \(2/(7-3+1)=2/5\). Neighbours in sorted order are always compared (\(2/2=1\)).</p></div>
+<div class="note"><p>Choosing the first element as pivot is not randomized: it is \(\Theta(n^2)\) on already sorted input.</p></div>

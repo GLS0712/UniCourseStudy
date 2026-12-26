@@ -1,0 +1,39 @@
+<h1 id="am">Amortized analysis</h1>
+<p>Some operations are cheap most of the time and expensive now and then. Amortized analysis bounds the total cost of any sequence of operations, without probability. This chapter gives the three methods and their standard examples.</p>
+
+<h2 id="am-idea">What amortized cost means</h2>
+<p>An operation has amortized cost \(\hat c\) if <em>every</em> sequence of \(n\) operations, starting from the empty structure, costs at most \(n\hat c\) in total (with a different \(\hat c\) per operation type, the sum of them). A single operation may still be slow.</p>
+<div class="note"><p>Amortized is not expected or average case: there is no randomness and no assumption about the input.</p></div>
+
+<h2 id="am-aggregate">Aggregate method</h2>
+<p>Bound the total cost \(T(n)\) of \(n\) operations directly; the amortized cost is \(T(n)/n\).</p>
+<div class="example"><p class="h">Example: stack with MULTIPOP(k)</p>
+<p>MULTIPOP(\(k\)) pops up to \(k\) elements. One call can cost \(\Theta(n)\), but each element is popped at most once for each time it is pushed. So \(n\) operations cost \(O(n)\) in total.</p>
+<p class="answer">Amortized \(O(1)\) per operation.</p></div>
+
+<h2 id="am-accounting">Accounting method</h2>
+<p>Charge each operation an amortized cost in coins. What is not spent is saved as credit on parts of the data structure and pays for later expensive work. The analysis is valid if the credit is never negative, because then total actual cost ≤ total amortized cost.</p>
+<div class="example"><p class="h">Example: stack</p>
+<p>PUSH is charged 2: one pays for the push, one is left on the element. POP and MULTIPOP are charged 0; each popped element pays with its own coin.</p></div>
+
+<h2 id="am-potential">Potential method</h2>
+<p>Define a potential \(\Phi(D)\) on the state of the structure. With \(c_i\) the actual cost of operation \(i\) and \(D_i\) the state after it:</p>
+<div class="formula">\[ \hat c_i=c_i+\Phi(D_i)-\Phi(D_{i-1}) \]
+\[ \sum_{i=1}^n\hat c_i=\sum_{i=1}^n c_i+\Phi(D_n)-\Phi(D_0) \]</div>
+<p>If \(\Phi(D_0)=0\) and \(\Phi(D_i)\ge0\) always, the amortized total is an upper bound on the actual total. A good potential grows a little during cheap operations and drops a lot during an expensive one. For the stack, \(\Phi\) is the number of elements.</p>
+
+<h2 id="am-counter">Binary counter</h2>
+<p>Incrementing a counter flips the trailing 1s to 0 and the next 0 to 1; the cost is the number of flips. Bit \(i\) flips every \(2^i\)th increment, so \(n\) increments from zero cost</p>
+<div class="formula">\[ \sum_{i\ge0}\left\lfloor\frac{n}{2^i}\right\rfloor<2n \]</div>
+<p>so the amortized cost is \(O(1)\), although one increment can flip \(\Theta(\log n)\) bits. With the potential \(\Phi=\) number of 1-bits, an increment that clears \(t\) ones costs at most \(t+1\) and changes \(\Phi\) by at most \(1-t\): amortized cost at most 2.</p>
+
+<h2 id="am-tables">Dynamic tables</h2>
+<p>An array that doubles when it is full. An insert into a full table of size \(k\) first copies \(k\) elements. Over \(n\) inserts the copies cost less than \(1+2+4+\dots<2n\), so the total is less than \(3n\).</p>
+<div class="example long" id="am-table-potential"><p class="h">Example: potential function for doubling</p>
+<p>Let \(\Phi=2\cdot\text{num}-\text{size}\), where num is the number of elements. The table is at least half full, so \(\Phi\ge0\) (and \(\Phi=0\) for the empty table of size 0).</p>
+<p><strong>No expansion:</strong> cost 1, \(\Phi\) grows by 2, amortized 3.</p>
+<p><strong>Expansion from size k</strong> (num = k before): cost \(k+1\). \(\Phi\) goes from \(2k-k=k\) to \(2(k+1)-2k=2\). Amortized \((k+1)+(2-k)=3\).</p>
+<p class="answer">Every insert has amortized cost 3 = O(1) (the very first insert has cost 2).</p></div>
+<p><strong>Deletions:</strong> halve the table when it is only a <em>quarter</em> full. Halving at half full would let alternating insert and delete resize every time, \(\Theta(n)\) per operation. With the quarter rule, both operations are amortized \(O(1)\).</p>
+<div class="note"><p>Growing by a <em>constant</em> number of slots instead of a constant factor makes the total copying \(\Theta(n^2)\).</p></div>
+<div class="tip"><p>Recap: union-find with path compression and union by rank is another amortized bound, \(O(\alpha(n))\) per operation.</p></div>

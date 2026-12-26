@@ -1,0 +1,10 @@
+{
+ "hashing1": "hash-chaining",
+ "hashing2": "hash-universal",
+ "hashing3": "hash-universal",
+ "hashing4": "hash-chaining",
+ "hashing5": "hash-family",
+ "hashing6": "hash-family",
+ "hashing7": "hash-perfect",
+ "hashing8": "hash-perfect"
+}

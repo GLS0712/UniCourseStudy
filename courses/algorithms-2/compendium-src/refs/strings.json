@@ -1,0 +1,12 @@
+{
+ "strings1": "str-naive",
+ "strings2": "str-automaton",
+ "strings3": "str-automaton",
+ "strings4": "str-automaton",
+ "strings5": "str-prefix",
+ "strings6": "str-prefix",
+ "strings7": "str-prefix",
+ "strings8": "str-kmp",
+ "strings9": "str-kmp",
+ "strings10": "str-kmp"
+}

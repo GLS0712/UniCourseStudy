@@ -1,0 +1,28 @@
+<h1 id="trie">Tries and suffix trees</h1>
+<p>When many searches are made in the same data, preprocess the data instead of the pattern. A trie stores a set of strings; a suffix tree stores all suffixes of a text, so any pattern can be found in time depending on its own length.</p>
+
+<h2 id="trie-basic">Tries</h2>
+<p>A trie is a rooted tree where every edge has a character, the children of a node have different characters, and each stored string is the path from the root to a node. Append an end symbol \$ to every string so that no string is a prefix of another; then each string ends in its own leaf.</p>
+<p>Searching for a string of length \(m\) takes \(O(m)\) for a constant-size alphabet, independent of how many strings are stored. All strings with a given <em>prefix</em> are the leaves below the node the prefix leads to. The number of nodes is at most the total length \(N\) of the strings plus one.</p>
+<p>For a large alphabet of size \(\sigma\), the child pointers give a trade-off: an array gives \(O(1)\) per step but \(O(N\sigma)\) space; a sorted list or search tree gives \(O(\log\sigma)\) per step and \(O(N)\) space; hashing gives expected \(O(1)\) and \(O(N)\) space.</p>
+
+<h2 id="trie-compact">Compressed tries</h2>
+<p>Merge every chain of nodes with a single child into one edge labelled with a substring. Every internal node except possibly the root then has at least two children, so with \(s\) strings there are \(s\) leaves and fewer than \(s\) internal nodes (for \(s\ge2\)): \(O(s)\) nodes. An edge label is stored as two indices into the stored strings, so the whole tree takes \(O(s)\) space besides the strings.</p>
+
+<h2 id="trie-suffix">Suffix trees</h2>
+<p>The suffix tree of a text \(S\) of length \(n\) is the compressed trie of all suffixes of \(S\)\$. It has \(n+1\) leaves and \(O(n)\) space. Each leaf stores where its suffix starts.</p>
+<div class="formula">\[ P\text{ occurs in }S\iff P\text{ is a prefix of some suffix of }S \]</div>
+<p><strong>Search:</strong> follow \(P\) from the root; if this fails, there is no occurrence. Otherwise the leaves below the end point are exactly the occurrences: \(O(m+\text{occ})\) for a constant alphabet. Inserting the suffixes one by one builds the tree in \(O(n^2)\); linear-time algorithms exist.</p>
+<div class="example long" id="trie-banana"><p class="h">Example: S = banana (positions from 0)</p>
+<table><tr><th>Edge from root</th><th>Then</th><th>Leaves (start positions)</th></tr>
+<tr><td>$</td><td></td><td>6</td></tr>
+<tr><td>a</td><td>$ → 5; na → ($ → 3; na$ → 1)</td><td>5, 3, 1</td></tr>
+<tr><td>banana$</td><td></td><td>0</td></tr>
+<tr><td>na</td><td>$ → 4; na$ → 2</td><td>4, 2</td></tr></table>
+<p>There are 7 leaves and 4 internal nodes (the root, "a", "ana" and "na"). Searching for "an" ends on the edge to the node "ana", with leaves 3 and 1 below.</p></div>
+
+<h2 id="trie-apps">Applications</h2>
+<ul><li><strong>Count occurrences:</strong> store the number of leaves in every node, then \(O(m)\).</li>
+<li><strong>Longest repeated substring:</strong> the internal node with the greatest <em>string depth</em> (number of characters from the root). In banana it is "ana"; the occurrences may overlap.</li>
+<li><strong>Longest common substring</strong> of \(S_1\) and \(S_2\): build one tree of the suffixes of both (a generalised suffix tree) and take the deepest node with leaves from both strings.</li></ul>
+<div class="tip"><p>Suffix tree or KMP? For one pattern, KMP with \(O(n+m)\) is simple and enough. For many patterns in one fixed text, build the suffix tree once.</p></div>

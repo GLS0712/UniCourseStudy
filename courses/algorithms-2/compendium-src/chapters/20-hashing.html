@@ -1,0 +1,29 @@
+<h1 id="hash">Hashing</h1>
+<p>A dictionary stores a set of keys and supports lookup, insert and delete. Hashing gives expected constant time when the hash function is chosen at random from a good family. This chapter covers chaining, universal hashing and collision-free tables for fixed sets.</p>
+
+<h2 id="hash-chaining">Chaining</h2>
+<p>A table of \(m\) slots, where slot \(i\) holds a list of the keys with \(h(x)=i\). Keys come from a universe \(U\) much larger than \(m\). Insert at the front of a list takes \(O(1)\) (if the key is known to be new); lookup and delete take time proportional to the list length. The <strong>load factor</strong> is \(\alpha=n/m\).</p>
+<div class="note"><p>For any <em>fixed</em> hash function there are many keys with the same value (\(|U|/m\) by the pigeonhole principle), so an adversary can force \(\Theta(n)\) per lookup. The guarantee must come from choosing \(h\) at random.</p></div>
+
+<h2 id="hash-universal">Universal hashing</h2>
+<div class="formula"><p>A family \(H\) of functions \(U\to\{0,\dots,m-1\}\) is <strong>universal</strong> if for all \(x\ne y\)</p>
+\[ \Pr_{h\in H}[h(x)=h(y)]\le\frac1m \]</div>
+<p>For a key \(x\) and a stored set \(S\) of \(n\) keys, linearity of expectation gives the expected number of other keys in the slot of \(x\):</p>
+<div class="formula">\[ E\Big[\sum_{y\in S,\,y\ne x}[h(y)=h(x)]\Big]\le\frac nm \]</div>
+<p>So each operation takes expected \(O(1+n/m)\), which is \(O(1)\) when \(m=\Theta(n)\). This holds for every set of keys; the expectation is over the choice of \(h\).</p>
+
+<h2 id="hash-family">A universal family</h2>
+<p>Let \(m=p\) be a prime. Write a key as a vector \(x=(x_1,\dots,x_r)\) of digits in base \(p\), pick \(a=(a_1,\dots,a_r)\) uniformly from \(\{0,\dots,p-1\}^r\), and define</p>
+<div class="formula">\[ h_a(x)=\Big(\sum_{i=1}^r a_ix_i\Big)\bmod p \]</div>
+<p>If \(x\ne y\) they differ in some digit \(j\). Fix all other \(a_i\); then exactly one value of \(a_j\) makes them collide (because \(x_j-y_j\) has an inverse mod \(p\)), so the collision probability is \(1/p\). Storing \(h\) takes only the \(r\) numbers \(a_i\).</p>
+<div class="example"><p class="h">Example: p = 5, a = (2, 4), x = (3, 1)</p>
+<p>\(h_a(x)=(2\cdot3+4\cdot1)\bmod5=10\bmod5=0\).</p></div>
+<p>Another common universal family, for integer keys below a prime \(p\), is \(h(x)=((ax+b)\bmod p)\bmod m\) with random \(a\ne0\) and \(b\).</p>
+
+<h2 id="hash-resize">Keeping the load factor</h2>
+<p>When \(n\) exceeds \(m\), double the table, pick a new hash function and re-insert everything. As for dynamic tables, this adds only amortized \(O(1)\), so insert takes amortized expected \(O(1)\).</p>
+
+<h2 id="hash-perfect">Collision-free tables for a fixed set</h2>
+<p>With \(m=n^2\) slots and a universal \(h\), the expected number of colliding pairs is at most \(\binom n2/n^2<1/2\), so with probability more than \(1/2\) there are <strong>no collisions</strong>. Try random functions until one works (expected fewer than 2 tries).</p>
+<p><strong>Two-level (perfect) hashing</strong> avoids the quadratic space: hash into \(n\) slots, then give a slot with \(n_i\) keys its own table of size \(n_i^2\). The expected total size is \(O(n)\), and lookup is \(O(1)\) in the <em>worst case</em>.</p>
+<div class="tip"><p>Hashing answers "is x in the set?" fast, but not "what is the next larger key?". For order queries use a balanced search tree.</p></div>

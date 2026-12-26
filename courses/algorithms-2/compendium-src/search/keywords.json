@@ -1,1 +1,56 @@
-{}
+{
+ "dc-master": [
+  "master theorem recurrence T(n)"
+ ],
+ "dc-inversions": [
+  "merge and count inversions"
+ ],
+ "dp-knapsack": [
+  "knapsack subset sum pseudo polynomial"
+ ],
+ "dp-align": [
+  "edit distance Needleman-Wunsch Hirschberg"
+ ],
+ "flow-mincut": [
+  "minimum cut max flow theorem"
+ ],
+ "flow-ek": [
+  "Edmonds Karp BFS shortest augmenting path"
+ ],
+ "flow-paths": [
+  "Menger edge disjoint"
+ ],
+ "rand-select": [
+  "quickselect median"
+ ],
+ "am-potential": [
+  "potential function phi"
+ ],
+ "am-tables": [
+  "doubling resize dynamic table"
+ ],
+ "hash-universal": [
+  "collision probability load factor"
+ ],
+ "hash-perfect": [
+  "FKS perfect hashing static dictionary"
+ ],
+ "ps-fenwick": [
+  "binary indexed tree BIT lsb"
+ ],
+ "ps-twolevel": [
+  "tiered vector sqrt decomposition"
+ ],
+ "str-prefix": [
+  "failure function pi border"
+ ],
+ "trie-compact": [
+  "radix tree patricia compact trie"
+ ],
+ "np-classes": [
+  "certificate certifier verification"
+ ],
+ "np-3sat": [
+  "gadget triangle satisfiability"
+ ]
+}

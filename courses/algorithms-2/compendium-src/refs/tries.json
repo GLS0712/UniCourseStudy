@@ -1,0 +1,10 @@
+{
+ "tries1": "trie-basic",
+ "tries2": "trie-basic",
+ "tries3": "trie-compact",
+ "tries4": "trie-compact",
+ "tries5": "trie-suffix",
+ "tries6": "trie-suffix",
+ "tries7": "trie-apps",
+ "tries8": "trie-apps"
+}

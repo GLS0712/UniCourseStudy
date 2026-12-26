@@ -1,0 +1,47 @@
+<h1 id="str">String matching</h1>
+<p>Find all places where a pattern \(P[1..m]\) occurs in a text \(T[1..n]\). The naive method compares at every shift; a finite automaton and Knuth-Morris-Pratt never go back in the text.</p>
+
+<h2 id="str-naive">The naive algorithm</h2>
+<p>For each shift \(s=0,\dots,n-m\), compare \(P\) with \(T[s+1..s+m]\). The worst case is \(\Theta((n-m+1)m)\), for example \(P=\) aaab in a text of only a's.</p>
+<p>Notation: \(P_q=P[1..q]\) is the prefix of length \(q\). A <em>border</em> of a string is a proper prefix that is also a suffix.</p>
+
+<h2 id="str-automaton">String-matching automaton</h2>
+<p>States \(0..m\). State \(q\) means: the longest prefix of \(P\) that is a suffix of the text read so far has length \(q\). State \(m\) reports a match.</p>
+<div class="formula">\[ \delta(q,a)=\text{length of the longest prefix of }P\text{ that is a suffix of }P_qa \]</div>
+<p>Matching takes \(\Theta(n)\), one step per character. The table has \((m+1)|\Sigma|\) entries and can be built in \(O(m|\Sigma|)\) using the prefix function.</p>
+<div class="example long" id="str-automaton-example"><p class="h">Example: P = aab over {a, b}</p>
+<table><tr><th>state q</th><th>0</th><th>1</th><th>2</th><th>3</th></tr>
+<tr><td>on a</td><td>1</td><td>2</td><td>2</td><td>1</td></tr>
+<tr><td>on b</td><td>0</td><td>0</td><td>3</td><td>0</td></tr></table>
+<p>On \(T=\) aaabab the states are 0, 1, 2, 2, 3, 1, 0.</p>
+<p class="answer">State 3 is reached after 4 characters: one occurrence, at positions 2–4.</p></div>
+
+<h2 id="str-prefix">The prefix function</h2>
+<div class="formula">\[ \pi[q]=\text{length of the longest proper prefix of }P_q\text{ that is also a suffix of }P_q \]</div>
+<pre>π[1] = 0
+k = 0
+for q = 2 to m:
+    while k &gt; 0 and P[k+1] ≠ P[q]:
+        k = π[k]
+    if P[k+1] = P[q]:
+        k = k + 1
+    π[q] = k</pre>
+<div class="example" id="str-prefix-example"><p class="h">Example: P = aabaaab</p>
+<table><tr><th>q</th><th>1</th><th>2</th><th>3</th><th>4</th><th>5</th><th>6</th><th>7</th></tr>
+<tr><td>P[q]</td><td>a</td><td>a</td><td>b</td><td>a</td><td>a</td><td>a</td><td>b</td></tr>
+<tr><td>π[q]</td><td>0</td><td>1</td><td>0</td><td>1</td><td>2</td><td>2</td><td>3</td></tr></table></div>
+
+<h2 id="str-kmp">Knuth-Morris-Pratt</h2>
+<pre>q = 0                      // matched characters
+for i = 1 to n:
+    while q &gt; 0 and P[q+1] ≠ T[i]:
+        q = π[q]
+    if P[q+1] = T[i]:
+        q = q + 1
+    if q = m:
+        report match at shift i − m
+        q = π[q]</pre>
+<p>After a mismatch with \(q\) characters matched, the next possible alignment keeps the longest border of \(P_q\) matched, so the text pointer never moves back.</p>
+<div class="formula">\[ \text{preprocessing }\Theta(m),\quad\text{matching }\Theta(n),\quad\text{extra space }\Theta(m) \]</div>
+<p><strong>Amortized argument:</strong> \(q\) increases by at most 1 per text character, so at most \(n\) times in all. Each iteration of the while loop decreases \(q\), and \(q\ge0\), so the loop runs at most \(n\) times in total.</p>
+<div class="tip"><p>The automaton uses more space and preprocessing but does exactly one table lookup per character. KMP is preferable for large alphabets.</p></div>
