@@ -1,13 +1,12 @@
 // part: Exams solved
 
 // %% [group] December 2026
-// see: cmp:look-templates
 
 // %% Task 1: payload, recursively
 // id: exam-dec26-1
 // for: One helper for a list of luggage, with the weight of an unknown piece as an argument. No library functions.
 // words: payload pax luggage option airline weight passenger exam eksamen
-// see: err-option-use list-sum
+// see: err-option-use list-sum cmp:ex-e2612-q1
 type PAX = List<Option<int>> * List<Option<int>>
 
 let rec luggage unknown items =
@@ -29,7 +28,7 @@ payload [([None], [Some 15]); ([Some 3; Some 4], [None; None])]
 // id: exam-dec26-2
 // for: The same without recursion.
 // words: payloadHOL fold sumBy option higher order exam eksamen
-// see: fold-pairs choose-hol
+// see: fold-pairs choose-hol cmp:ex-e2612-q2
 type PAX = List<Option<int>> * List<Option<int>>
 
 let luggage unknown items =
@@ -45,7 +44,7 @@ payloadHOL [([None], [Some 15]); ([Some 3; Some 4], [None; None])]
 // id: exam-dec26-3
 // for: summand x n = x^n / n!, and the sum of the first k + 1 summands.
 // words: exponential summand expN factorial power series exam eksamen
-// see: num-fact seq-series
+// see: num-fact seq-series cmp:ex-e2612-q3
 let rec power x n = if n = 0 then 1.0 else x * power x (n - 1)
 let rec fact n = if n = 0 then 1.0 else float n * fact (n - 1)     // float: int would overflow
 
@@ -62,7 +61,7 @@ expN 1.0 10
 // id: exam-dec26-4
 // for: Try k = 0, 1, 2, ... until the difference is below 0.01.
 // words: exptest smallest k test difference exam eksamen
-// see: num-smallest
+// see: num-smallest cmp:ex-e2612-q4
 let exptest f =
   let rec tryFrom k =
     if abs (System.Math.E - f 1.0 k) < 0.01 then k
@@ -78,7 +77,7 @@ exptest expN
 // id: exam-dec26-5
 // for: Carry the last summand and the sum so far.
 // words: exp efficient tail recursive accumulator multiplications linear quadratic exam eksamen
-// see: eff-several eff-orders
+// see: eff-several eff-orders cmp:ex-e2612-q5
 let exp x k =
   let rec go n a sum =           // a = summand n, sum = summand 0 + ... + summand n
     if n = k then sum
@@ -99,7 +98,7 @@ exp 2.0 30
 // id: exam-dec26-8
 // for: New constructors, their meaning, and how to differentiate them.
 // words: fexpr exp log comp composition compute differentiation chain rule exam eksamen
-// see: expr-diff
+// see: expr-diff cmp:ex-e2612-q6 cmp:ex-e2612-q7 cmp:ex-e2612-q8
 // note: Writing D of Exp fe directly as Mul(Exp fe, D fe) is the chain rule used once.
 type Fexpr =
   | Const of float
@@ -145,7 +144,7 @@ compute 1.0 (D (Comp(Exp X, Mul(X, X)))) = compute 1.0 (D (Exp (Mul(X, X))))
 // id: exam-dec26-9
 // for: Uses compute and D from the tasks before.
 // words: newton iteration root infinite sequence exam eksamen
-// see: seq-heron tpl-seq
+// see: seq-heron tpl-seq cmp:ex-e2612-q9
 type Fexpr =                          // from tasks 6 to 8 (only what the test needs)
   | Const of float
   | X
@@ -184,7 +183,7 @@ Seq.toList (Seq.take 4 (newton (Sub(Mul(X, X), Const 2.0)) 1.0))
 // id: exam-dec26-10
 // for: The helper walks down the tree. At a leaf it starts again from the root.
 // words: huffman decode bits bool list tree exam eksamen
-// see: tree-huffman tree-leaf
+// see: tree-huffman tree-leaf cmp:ex-e2612-q10
 type Huff =
   | Lf of string
   | Nd of Huff * Huff
@@ -211,7 +210,7 @@ decode testhuff code
 // id: exam-dec26-11
 // for: Go through the tree with the path so far, and add an entry at each leaf.
 // words: huffman encode tree2map map path collect exam eksamen
-// see: map-update lib-collect
+// see: map-update lib-collect cmp:ex-e2612-q11
 type Huff =
   | Lf of string
   | Nd of Huff * Huff
@@ -236,7 +235,7 @@ encode (tree2map testhuff) ["e"; "s"; "q"]
 // id: exam-dec26-12
 // for: A derivation, and an instance with the type int.
 // words: type derivation tree fold ft principal most general exam eksamen
-// see: typ-template tree-fold
+// see: typ-template tree-fold cmp:ex-e2612-q12 cmp:ex-e2612-q13
 type Tree<'a> =
   | Lf
   | Nd of Tree<'a> * 'a * Tree<'a>
@@ -265,13 +264,12 @@ let ef = fun l a r -> l + a + r
 ft et ee ef
 
 // %% [group] May 2026
-// see: cmp:look-templates
 
 // %% Tasks 1, 2 and 3: find the best day
 // id: exam-may26-3
 // for: Flatten a list of lists, sort it, and find the element that occurs most often.
 // words: avail flatten best0 best doodle schedule calendar most common sorted exam eksamen
-// see: list-flatten list-runlength lib-countby eff-several
+// see: list-flatten list-runlength lib-countby eff-several cmp:ex-e2605-q1 cmp:ex-e2605-q2 cmp:ex-e2605-q3
 type avail = string list list                           // task 1
 
 let rec flatten (av: avail) =                           // task 2
@@ -306,7 +304,7 @@ best2 example
 // id: exam-may26-4
 // for: A type for pairs of numbers, with addition and multiplication.
 // words: complex numbers real imaginary Re Im komplekse tal exam eksamen
-// see: fun-operator model-fraction
+// see: fun-operator model-fraction cmp:ex-e2605-q4 cmp:ex-e2605-q5
 type complex = double * double
 
 let Re ((a, _): complex) = a
@@ -325,6 +323,7 @@ add (toComplex 2.0) (0.0, 1.0)
 // for: Convert between standard and polar form, and multiply in polar form (task 6 of the exam).
 // words: polar complex atan sqrt cos sin polær exam eksamen
 // note: The formula in the exam uses atan (b / a). It gives the wrong angle when a is negative, and nan for (0, 0). The library function atan2 b a handles both.
+// see: cmp:ex-e2605-q6
 type complex = double * double
 type polar = P of double * double               // r and phi
 
@@ -342,7 +341,7 @@ mulPolar (P(2.0, System.Math.PI)) (P(3.0, System.Math.PI))
 // id: exam-may26-6
 // for: One constructor for each form. The operators only convert when the forms differ (part 3 of the exam).
 // words: module complex signature sealed static member polar standard exam eksamen
-// see: mod-tworep mod-operators
+// see: mod-tworep mod-operators cmp:ex-e2605-q8
 // note: The exam's signature writes Real for the number type. Here it is an abbreviation for double.
 // file: Complex.fsi
 module Complex
@@ -406,7 +405,7 @@ let c3 = Complex.PolarComplex (2.0, System.Math.PI)
 // id: exam-may26-types
 // for: A derivation, and an instance with the type (int -> int) list (part 4 of the exam).
 // words: type derivation filter accumulator principal instance int -> int list exam eksamen
-// see: typ-template typ-instance
+// see: typ-template typ-instance cmp:ex-e2605-q9 cmp:ex-e2605-q10
 let rec f a b c =
   match a with
   | []    -> c                                // (1)
@@ -436,7 +435,7 @@ List.map (fun g -> g 10) result
 // id: exam-may26-7
 // for: The inorder list must be sorted. The second version is tail-recursive.
 // words: binary search tree check inorder sorted tail recursive exam eksamen
-// see: tree-isbst eff-treelist list-sorted
+// see: tree-isbst eff-treelist list-sorted cmp:ex-e2605-q7
 type Tree<'a> =
   | Leaf
   | Node of (Tree<'a> * 'a * Tree<'a>)
@@ -476,13 +475,12 @@ inorder t2
 (isSearchTreeTR t1, isSearchTreeTR t2)
 
 // %% [group] December 2025
-// see: cmp:look-templates
 
 // %% Tasks 1 and 2: train price and revenue
 // id: exam-dec25-1
 // for: Find the start, add up to the end, and use two different error messages.
 // words: train route price reservation revenue revenueF first class exam eksamen tog
-// see: model-route fold-idea
+// see: model-route fold-idea cmp:ex-e2512-q1 cmp:ex-e2512-q2
 type Route = (string * int) list
 type Reservation = int * string * string
 
@@ -521,7 +519,7 @@ price (2, "Nivå", "Hellerup") exroute
 // id: exam-dec25-3
 // for: Collect the trips of each seat in a map.
 // words: seat map tryFind add reservation seatplan exam eksamen
-// see: map-group map-update
+// see: map-group map-update cmp:ex-e2512-q3
 // note: The route is an argument because the task asks for it. It is not used.
 type Route = (string * int) list
 type Reservation = int * string * string
@@ -547,7 +545,7 @@ reslist2seatmap reslist []
 // id: exam-dec25-5
 // for: gcd, lcm, addition, multiplication, reciprocal and shortening.
 // words: gcd lcm fraction addition reciprocal shorten brøk exam eksamen
-// see: num-gcd model-fraction
+// see: num-gcd model-fraction cmp:ex-e2512-q4 cmp:ex-e2512-q5
 let rec gcd a b = if b = 0 then a else gcd b (a % b)
 let lcm a b = a * b / gcd a b
 
@@ -573,7 +571,7 @@ reciprocal (0, 4)
 // id: exam-dec25-6
 // for: Signature, implementation, and the answer about unique representation.
 // words: module fraction sign sealed toFrac toPair toDouble recip unique representation exam eksamen
-// see: mod-rational mod-operators
+// see: mod-rational mod-operators cmp:ex-e2512-q6
 // file: Fraction.fsi
 module Fraction
 [<Sealed>]
@@ -629,7 +627,7 @@ Fraction.toFrac (1, 0)
 // id: exam-dec25-7
 // for: Store the height in each node, so it is not calculated from the whole tree.
 // words: height annotated insertT list2tree search tree comparison constraint exam eksamen
-// see: tree-insert tree-size
+// see: tree-insert tree-size cmp:ex-e2512-q7 cmp:ex-e2512-q8
 type Tree<'a> =
   | Leaf
   | Node of (Tree<'a> * 'a * int * Tree<'a>)       // the int is the height
@@ -663,7 +661,7 @@ t1
 // id: exam-dec25-9
 // for: Check the balance of each node that the insertion changes.
 // words: balance insertTB avl error unacceptable height exam eksamen
-// see: tree-balance
+// see: tree-balance cmp:ex-e2512-q9
 type Tree<'a> =
   | Leaf
   | Node of (Tree<'a> * 'a * int * Tree<'a>)
@@ -693,7 +691,7 @@ insertTB t1 3
 // id: exam-dec25-types
 // for: A derivation, an instance with the type (int -> int) list, and the function g (part 4 of the exam).
 // words: type derivation conditional map tail recursive reverse accumulator instance exam eksamen
-// see: typ-template typ-instance eff-map
+// see: typ-template typ-instance eff-map cmp:ex-e2512-q12 cmp:ex-e2512-q13 cmp:ex-e2512-q14
 let rec f a b c =
   match c with
   | []    -> []                               // (1)
@@ -735,7 +733,7 @@ List.map (fun h -> h 5) result
 // id: exam-dec25-10
 // for: An infinite sequence, and the first element that is precise enough. Written with double, which the task allows.
 // words: heron square root sequence sqrtp precision double exam eksamen
-// see: seq-heron
+// see: seq-heron cmp:ex-e2512-q10 cmp:ex-e2512-q11
 let heron a x0 =
   let next x = (x + a / x) / 2.0
   let rec from x =
@@ -753,7 +751,7 @@ sqrtp 2.0 0.000001
 // id: exam-dec25-11
 // for: Exact fractions instead of double. Uses the module from task 6.
 // words: heron fraction exact sequence sqrtp module recip exam eksamen
-// see: seq-until exam-dec25-6
+// see: seq-until exam-dec25-6 cmp:ex-e2512-q10
 // note: The numbers grow quickly. With int, x5 does not fit any more, so do not ask for a very small p.
 let rec gcd a b = if b = 0 then a else gcd b (a % b)
 type Fraction =                         // a short version of task 6, for positive numbers

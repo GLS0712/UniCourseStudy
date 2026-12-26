@@ -69,7 +69,7 @@ FEATURES.pyguide = {
     const deep = decodeURIComponent(location.hash).split('/')[2];
     let group = byId[deep]?.group ?? (saved.group === 'all' || G.groups[saved.group] ? saved.group : 0);
 
-    el.innerHTML = `<div class="pg">
+    el.innerHTML = `<div class="pg${fsharp ? ' pg-fs' : ''}">
 <aside>
   <label for="pg-q">Search the guide</label>
   <input type="search" id="pg-q" placeholder="${esc(config.placeholder || 'slope, np.std, usikkerhed')}" autocomplete="off" spellcheck="false">
@@ -90,6 +90,7 @@ FEATURES.pyguide = {
         + (fsharp ? '<button class="pg-all" data-download="1">Download everything as one .fsx file</button>' : '');
     }
 
+    const prose = s => esc(s).replace(/`([^`]+)`/g, '<code>$1</code>');
     const code = src => `<pre tabindex="0">${colour(src, esc)}</pre>`;
     const links = e => [
       ...(e.see || '').split(' ').filter(Boolean).map(s => {
@@ -103,11 +104,11 @@ FEATURES.pyguide = {
     const entry = e => `<article id="pg-${e.id}" tabindex="-1">
 <h3>${esc(e.title)}</h3>
 ${e.fn ? `<p class="pg-fn"><code>${esc(e.fn)}</code></p>` : ''}
-<p>${esc(e.for)}</p>
+<p>${prose(e.for)}</p>
 ${e.bad ? `<div class="pg-ex"><div><h4>Gives the error</h4>${code(e.bad)}</div><div><h4>Message</h4><pre class="pg-err" tabindex="0">${esc(e.msg)}</pre></div></div>` : ''}
 <div class="pg-ex"><div><h4>${e.bad ? 'Works' : 'Example'}<button data-copy="${e.id}">Copy</button></h4>${code(e.code)}</div>
 <div>${e.sig ? `<h4>Types</h4><pre class="pg-res" tabindex="0">${esc(e.sig)}</pre>` : ''}<h4>Output</h4>${e.out ? `<pre class="pg-res" tabindex="0">${esc(e.out)}</pre>` : ''}${(e.img || []).map(d => `<img src="data:image/png;base64,${d}" alt="The plot this example draws">`).join('')}</div></div>
-${e.note.length ? `<ul class="pg-notes">${e.note.map(n => `<li>${esc(n)}</li>`).join('')}</ul>` : ''}
+${e.note.length ? `<ul class="pg-notes">${e.note.map(n => `<li>${prose(n)}</li>`).join('')}</ul>` : ''}
 <p class="pg-links">${links(e)}</p>
 </article>`;
 

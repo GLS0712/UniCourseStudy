@@ -4,16 +4,16 @@ PYGUIDES["functional-programming"] = {
  "files": {
   "01-start.fsx": "d8f4f1f4e6a10126de967afa533f0a134754331d628ebf8b39907216ac4b4812",
   "02-basics.fsx": "0086d5481c3a82bf85fb49ba4a5debfea9f18884a32f91ffe5c0f6594fec1f8f",
-  "03-lists.fsx": "4ceb1259ccf37ce6ef8cb86eac29e365d28cedcc508d4df050b0d13b1a865a08",
+  "03-lists.fsx": "460e0f498e471b26bfe9bd49cea697f2bcca72736f0d4578c644e7e4c16dcf1f",
   "04-types.fsx": "5740b181d8344b57a9c984aa4fe228e862aa9a74fcc8e50670438d0f1f638730",
   "05-setmap.fsx": "f353b00b5efc99abddb77b3a0ed2f1f5a9eea8773961fe59d9c18c1ed906a11f",
-  "06-trees.fsx": "664355a4f38502759316e78660366bdfcc6ae590594bcc6ec0e2f6abb1876e16",
+  "06-trees.fsx": "31cf9159c46b08e0717b168af7272662f83a608dc168d927d517514bb8d31db8",
   "07-efficiency.fsx": "5e513594f8fec0d3e7b04c42499ad2fb7ce58f8a5ba89e567ae2d9fe86ce4310",
   "08-sequences.fsx": "e9f2a169b175ab479e9ab477958969d37ff05f8c5e1689e4b31fca7b376d26cc",
   "09-modules.fsx": "dc3c1eaeb42d4d2a6c5708e5ceb9df0d6db406b9ab7a0bd3b0003f68f3b43288",
   "10-reasoning.fsx": "615049618e459e685f3673feb1351248ad1ae978bc2842ffcb2e4ab0280f488b",
   "11-errors.fsx": "07499f85857c046271d86df5f790dfcb3a8f0ff1ef0cdfca519fb65621611ca7",
-  "12-exams.fsx": "bf91f1467b2d1fcc8994cad482649224b333b1752cb407336b17277b4a7c7299"
+  "12-exams.fsx": "030c55b243fe626261613739c0fc86315214addabb6c7fcf8595c495c0207c93"
  },
  "groups": [
   {
@@ -1066,7 +1066,7 @@ PYGUIDES["functional-programming"] = {
    ]
   },
   {
-   "title": "fold and foldBack",
+   "title": "Folding: fold and foldBack",
    "part": "Lists",
    "items": [
     {
@@ -1706,7 +1706,7 @@ PYGUIDES["functional-programming"] = {
      "words": "expression evaluate interpreter environment sem udtryk beregn variabel state",
      "note": [],
      "link": [],
-     "see": "cmp:tre-expr",
+     "see": "cmp:int-let cmp:tre-expr",
      "code": "type Exp =\n  | C of int\n  | V of string\n  | Add of Exp * Exp\n  | Sub of Exp * Exp\n  | Mul of Exp * Exp\n  | Minus of Exp\n  | Let of string * Exp * Exp           // let x = e1 in e2\n\nlet rec eval env e =\n  match e with\n  | C n          -> n\n  | V x ->\n      match Map.tryFind x env with\n      | Some n -> n\n      | None   -> failwith (\"Unknown variable \" + x)\n  | Add(e1, e2)  -> eval env e1 + eval env e2\n  | Sub(e1, e2)  -> eval env e1 - eval env e2\n  | Mul(e1, e2)  -> eval env e1 * eval env e2\n  | Minus e1     -> - (eval env e1)\n  | Let(x, e1, e2) ->\n      let v = eval env e1\n      eval (Map.add x v env) e2\n\nlet e1 = Mul(V \"a\", Add(Minus(C 3), Let(\"x\", C 5, Add(V \"x\", V \"a\"))))",
      "sig": "eval : Map<string,int> -> Exp -> int",
      "out": "> eval (Map.ofList [(\"a\", -7)]) e1\nit: int = 35\n\n> eval Map.empty (V \"b\")\nSystem.Exception: Unknown variable b"
@@ -1745,7 +1745,7 @@ PYGUIDES["functional-programming"] = {
      "words": "simplify reduce optimize constant propagation reducer forenkle red",
      "note": [],
      "link": [],
-     "see": "cmp:tre-expr",
+     "see": "cmp:int-reduce cmp:tre-expr",
      "code": "type Exp =\n  | C of int\n  | V of string\n  | Add of Exp * Exp\n  | Mul of Exp * Exp\n  | Minus of Exp\n\nlet rec simplify e =\n  match e with\n  | C _ | V _ -> e\n  | Add(e1, e2) ->\n      match (simplify e1, simplify e2) with\n      | (C i, C j) -> C (i + j)\n      | (C 0, s)   -> s\n      | (s, C 0)   -> s\n      | (s1, s2)   -> Add(s1, s2)\n  | Mul(e1, e2) ->\n      match (simplify e1, simplify e2) with\n      | (C i, C j)          -> C (i * j)\n      | (C 0, _) | (_, C 0) -> C 0\n      | (C 1, s)            -> s\n      | (s, C 1)            -> s\n      | (s1, s2)            -> Mul(s1, s2)\n  | Minus e1 ->\n      match simplify e1 with\n      | C i     -> C (-i)\n      | Minus s -> s\n      | s       -> Minus s",
      "sig": "simplify : Exp -> Exp",
      "out": "> simplify (Add(Mul(C 1, V \"x\"), Mul(C 0, V \"y\")))\nit: Exp = V \"x\"\n\n> simplify (Minus(Minus(Add(C 2, C 3))))\nit: Exp = C 5"
@@ -1771,7 +1771,7 @@ PYGUIDES["functional-programming"] = {
      "words": "compile compiler stack machine instruction postfix oversæt stak push exec",
      "note": [],
      "link": [],
-     "see": "cmp:tre-expr",
+     "see": "cmp:int-compile cmp:tre-expr",
      "code": "type Exp =\n  | C of int\n  | V of string\n  | Add of Exp * Exp\n  | Sub of Exp * Exp\n  | Minus of Exp\n  | Abs of Exp\n\ntype Instruction = ADD | SUB | SIGN | ABS | PUSH of int\n\n// the top of the stack is the head of the list\nlet execOne instr stack =\n  match (instr, stack) with\n  | (ADD, a::b::rest) -> (b + a)::rest\n  | (SUB, a::b::rest) -> (b - a)::rest\n  | (SIGN, a::rest)   -> (-a)::rest\n  | (ABS, a::rest)    -> (abs a)::rest\n  | (PUSH r, _)       -> r::stack\n  | _                 -> failwith \"Too few values on the stack\"\n\nlet exec instrs =\n  match List.fold (fun stack i -> execOne i stack) [] instrs with\n  | top::_ -> top\n  | []     -> failwith \"Empty stack\"\n\nlet rec compile env e =\n  match e with\n  | C n         -> [PUSH n]\n  | V x         -> [PUSH (Map.find x env)]\n  | Add(e1, e2) -> compile env e1 @ compile env e2 @ [ADD]\n  | Sub(e1, e2) -> compile env e1 @ compile env e2 @ [SUB]\n  | Minus e1    -> compile env e1 @ [SIGN]\n  | Abs e1      -> compile env e1 @ [ABS]\n\nlet env = Map.ofList [(\"x\", 3); (\"y\", -3)]\nlet example = Add(Abs(Minus(C 7)), Sub(V \"x\", Minus(Add(C 2, V \"y\"))))",
      "sig": "execOne : Instruction -> int list -> int list\nexec : Instruction list -> int\ncompile : Map<string,int> -> Exp -> Instruction list",
      "out": "> compile env example\nit: Instruction list =\n  [PUSH 7; SIGN; ABS; PUSH 3; PUSH 2; PUSH -3; ADD; SIGN; SUB; ADD]\n\n> exec (compile env example)\nit: int = 9"
@@ -1784,7 +1784,7 @@ PYGUIDES["functional-programming"] = {
      "words": "while language statement interpreter assign sequence program loop state sprog sætning",
      "note": [],
      "link": [],
-     "see": "cmp:tre-expr",
+     "see": "cmp:int-while cmp:tre-expr",
      "code": "type AExp =\n  | N of int\n  | V of string\n  | Add of AExp * AExp\n  | Sub of AExp * AExp\n  | Mul of AExp * AExp\n\ntype BExp =\n  | TT\n  | FF\n  | Eq of AExp * AExp\n  | Lt of AExp * AExp\n  | Neg of BExp\n  | Con of BExp * BExp\n\ntype Stm =\n  | Skip\n  | Assign of string * AExp\n  | Seq of Stm list\n  | ITE of BExp * Stm * Stm\n  | While of BExp * Stm\n\nlet rec A a s =\n  match a with\n  | N n         -> n\n  | V x         -> Map.find x s\n  | Add(a1, a2) -> A a1 s + A a2 s\n  | Sub(a1, a2) -> A a1 s - A a2 s\n  | Mul(a1, a2) -> A a1 s * A a2 s\n\nlet rec B b s =\n  match b with\n  | TT          -> true\n  | FF          -> false\n  | Eq(a1, a2)  -> A a1 s = A a2 s\n  | Lt(a1, a2)  -> A a1 s < A a2 s\n  | Neg b1      -> not (B b1 s)\n  | Con(b1, b2) -> B b1 s && B b2 s\n\nlet rec I stm s =\n  match stm with\n  | Skip           -> s\n  | Assign(x, a)   -> Map.add x (A a s) s\n  | Seq stms       -> List.fold (fun st c -> I c st) s stms\n  | ITE(b, c1, c2) -> if B b s then I c1 s else I c2 s\n  | While(b, c)    -> if B b s then I stm (I c s) else s\n\n// y := 1; while not (x = 0) do (y := y * x; x := x - 1)\nlet fac = Seq [Assign(\"y\", N 1);\n               While(Neg(Eq(V \"x\", N 0)),\n                     Seq [Assign(\"y\", Mul(V \"y\", V \"x\"));\n                          Assign(\"x\", Sub(V \"x\", N 1))])]",
      "sig": "A : AExp -> Map<string,int> -> int\nB : BExp -> Map<string,int> -> bool\nI : Stm -> Map<string,int> -> Map<string,int>",
      "out": "> I fac (Map.ofList [(\"x\", 4)])\nit: Map<string,int> = map [(\"x\", 0); (\"y\", 24)]"
@@ -2672,7 +2672,7 @@ PYGUIDES["functional-programming"] = {
      "bad": "let heads = List.map List.head",
      "sig": "heads : 'a list list -> 'a list",
      "out": "> heads [[1; 2]; [3]]\nit: int list = [1; 3]\n\n> heads [[\"a\"]]\nit: string list = [\"a\"]",
-     "msg": "error FS0030: Value restriction: The value 'heads' has an inferred generic function type\n    val heads: ('_a list list -> '_a list)\nHowever, values cannot have generic type variables like '_a in \"let f: '_a\". You should define 'heads' as a function instead by doing one of the following:\n- Add an explicit parameter that is applied instead of using a partial application \"let f param\"\n- Add a unit parameter like \"let f()\"\n- Write explicit type parameters like \"let f<'a>\"\nor if you do not intend for it to be generic, either:\n- Add an explicit type annotation like \"let f : obj -> obj\"\n- Apply arguments of non-generic types to the function value in later code for type inference like \"do f()\".\nThis error is because a let binding without parameters defines a value, not a function. Values cannot be generic because reading a value is assumed to result in the same everywhere but generic type parameters may invalidate this assumption by enabling type-dependent results."
+     "msg": "error FS0030: Value restriction: The value 'heads' has an inferred generic function type\n    val heads: ('_a list list -> '_a list)"
     },
     {
      "title": "Missing type before .Length",
@@ -2804,7 +2804,7 @@ PYGUIDES["functional-programming"] = {
      "words": "payload pax luggage option airline weight passenger exam eksamen",
      "note": [],
      "link": [],
-     "see": "err-option-use list-sum cmp:look-templates",
+     "see": "err-option-use list-sum cmp:ex-e2612-q1",
      "code": "type PAX = List<Option<int>> * List<Option<int>>\n\nlet rec luggage unknown items =\n  match items with\n  | []             -> 0\n  | None::rest     -> unknown + luggage unknown rest\n  | Some n::rest   -> n + luggage unknown rest\n\nlet rec payload (paxs: List<PAX>) =\n  match paxs with\n  | []                    -> 0\n  | (carry, checkin)::rest ->\n      85 + luggage 5 carry + luggage 23 checkin + payload rest",
      "sig": "luggage : int -> int option list -> int\npayload : List<PAX> -> int",
      "out": "> payload [([None], [Some 15])]\nit: int = 105\n\n> payload [([None], [Some 15]); ([Some 3; Some 4], [None; None])]\nit: int = 243"
@@ -2817,7 +2817,7 @@ PYGUIDES["functional-programming"] = {
      "words": "payloadHOL fold sumBy option higher order exam eksamen",
      "note": [],
      "link": [],
-     "see": "fold-pairs choose-hol cmp:look-templates",
+     "see": "fold-pairs choose-hol cmp:ex-e2612-q2",
      "code": "type PAX = List<Option<int>> * List<Option<int>>\n\nlet luggage unknown items =\n  List.fold (fun sum item -> sum + Option.defaultValue unknown item) 0 items\n\nlet payloadHOL (paxs: List<PAX>) =\n  List.fold (fun sum (carry, checkin) ->\n               sum + 85 + luggage 5 carry + luggage 23 checkin) 0 paxs",
      "sig": "luggage : int -> int option list -> int\npayloadHOL : List<PAX> -> int",
      "out": "> payloadHOL [([None], [Some 15]); ([Some 3; Some 4], [None; None])]\nit: int = 243"
@@ -2830,7 +2830,7 @@ PYGUIDES["functional-programming"] = {
      "words": "exponential summand expN factorial power series exam eksamen",
      "note": [],
      "link": [],
-     "see": "num-fact seq-series cmp:look-templates",
+     "see": "num-fact seq-series cmp:ex-e2612-q3",
      "code": "let rec power x n = if n = 0 then 1.0 else x * power x (n - 1)\nlet rec fact n = if n = 0 then 1.0 else float n * fact (n - 1)     // float: int would overflow\n\nlet summand x n = power x n / fact n\n\nlet rec expN x k =\n  if k = 0 then summand x 0\n  else summand x k + expN x (k - 1)",
      "sig": "power : float -> int -> float\nfact : int -> float\nsummand : float -> int -> float\nexpN : float -> int -> float",
      "out": "> summand 2.0 3\nit: float = 1.333333333\n\n> expN 1.0 10\nit: float = 2.718281801"
@@ -2843,7 +2843,7 @@ PYGUIDES["functional-programming"] = {
      "words": "exptest smallest k test difference exam eksamen",
      "note": [],
      "link": [],
-     "see": "num-smallest cmp:look-templates",
+     "see": "num-smallest cmp:ex-e2612-q4",
      "code": "let exptest f =\n  let rec tryFrom k =\n    if abs (System.Math.E - f 1.0 k) < 0.01 then k\n    else tryFrom (k + 1)\n  tryFrom 0\n\n// expN from task 3, here in a short version to test with\nlet expN x k = List.sum (List.scan (fun a n -> a * x / float n) 1.0 [1 .. k])",
      "sig": "exptest : (float -> int -> float) -> int\nexpN : float -> int -> float",
      "out": "> exptest expN\nit: int = 4"
@@ -2856,7 +2856,7 @@ PYGUIDES["functional-programming"] = {
      "words": "exp efficient tail recursive accumulator multiplications linear quadratic exam eksamen",
      "note": [],
      "link": [],
-     "see": "eff-several eff-orders cmp:look-templates",
+     "see": "eff-several eff-orders cmp:ex-e2612-q5",
      "code": "let exp x k =\n  let rec go n a sum =           // a = summand n, sum = summand 0 + ... + summand n\n    if n = k then sum\n    else\n      let next = a * x / float (n + 1)\n      go (n + 1) next (sum + next)\n  go 0 1.0 1.0\n\n// Efficiency, counted in multiplications for k summands:\n// expN: summand n uses n multiplications for x^n and n for n!, so the total is\n//       2 * (0 + 1 + ... + k) = k(k+1). Quadratic.\n// exp:  one multiplication (and one division) for each summand. Linear.",
      "sig": "exp : float -> int -> float",
      "out": "> exp 1.0 10\nit: float = 2.718281801\n\n> exp 2.0 30\nit: float = 7.389056099"
@@ -2871,7 +2871,7 @@ PYGUIDES["functional-programming"] = {
       "Writing D of Exp fe directly as Mul(Exp fe, D fe) is the chain rule used once."
      ],
      "link": [],
-     "see": "expr-diff cmp:look-templates",
+     "see": "expr-diff cmp:ex-e2612-q6 cmp:ex-e2612-q7 cmp:ex-e2612-q8",
      "code": "type Fexpr =\n  | Const of float\n  | X\n  | Add of Fexpr * Fexpr\n  | Sub of Fexpr * Fexpr\n  | Mul of Fexpr * Fexpr\n  | Div of Fexpr * Fexpr\n  | Exp of Fexpr                      // new\n  | Log of Fexpr                      // new\n  | Comp of Fexpr * Fexpr             // new\n\nlet rec compute x fe =\n  match fe with\n  | Const r       -> r\n  | X             -> x\n  | Add(fe1, fe2) -> compute x fe1 + compute x fe2\n  | Sub(fe1, fe2) -> compute x fe1 - compute x fe2\n  | Mul(fe1, fe2) -> compute x fe1 * compute x fe2\n  | Div(fe1, fe2) -> compute x fe1 / compute x fe2\n  | Exp fe1       -> System.Math.Exp (compute x fe1)\n  | Log fe1       -> log (compute x fe1)\n  | Comp(f, g)    -> compute (compute x g) f          // f (g x)\n\nlet rec D fe =\n  match fe with\n  | Const _       -> Const 0.0\n  | X             -> Const 1.0\n  | Add(fe1, fe2) -> Add(D fe1, D fe2)\n  | Sub(fe1, fe2) -> Sub(D fe1, D fe2)\n  | Mul(fe1, fe2) -> Add(Mul(D fe1, fe2), Mul(fe1, D fe2))\n  | Div(fe1, fe2) -> Div(Sub(Mul(D fe1, fe2), Mul(fe1, D fe2)), Mul(fe2, fe2))\n  | Exp fe1       -> Mul(D fe1, Exp fe1)\n  | Log fe1       -> Div(D fe1, fe1)\n  | Comp(f, g)    -> Mul(D g, Comp(D f, g))           // g' * (f' o g)",
      "sig": "compute : float -> Fexpr -> float\nD : Fexpr -> Fexpr",
      "out": "> compute 3.0 (Comp(Mul(X, X), Add(X, Const 1.0)))\nit: float = 16.0\n\n> D (Exp (Mul(X, X)))\nit: Fexpr =\n  Mul (Add (Mul (Const 1.0, X), Mul (X, Const 1.0)), Exp (Mul (X, X)))\n\n> compute 2.0 (D (Log X))\nit: float = 0.5\n\n> compute 1.0 (D (Comp(Exp X, Mul(X, X)))) = compute 1.0 (D (Exp (Mul(X, X))))\nit: bool = true"
@@ -2884,7 +2884,7 @@ PYGUIDES["functional-programming"] = {
      "words": "newton iteration root infinite sequence exam eksamen",
      "note": [],
      "link": [],
-     "see": "seq-heron tpl-seq cmp:look-templates",
+     "see": "seq-heron tpl-seq cmp:ex-e2612-q9",
      "code": "type Fexpr =                          // from tasks 6 to 8 (only what the test needs)\n  | Const of float\n  | X\n  | Sub of Fexpr * Fexpr\n  | Mul of Fexpr * Fexpr\n  | Add of Fexpr * Fexpr\nlet rec compute x fe =\n  match fe with\n  | Const r  -> r\n  | X        -> x\n  | Sub(f, g) -> compute x f - compute x g\n  | Mul(f, g) -> compute x f * compute x g\n  | Add(f, g) -> compute x f + compute x g\nlet rec D fe =\n  match fe with\n  | Const _  -> Const 0.0\n  | X        -> Const 1.0\n  | Sub(f, g) -> Sub(D f, D g)\n  | Mul(f, g) -> Add(Mul(D f, g), Mul(f, D g))\n  | Add(f, g) -> Add(D f, D g)\n\n// the answer\nlet newton f x0 =\n  let df = D f                        // differentiate once\n  let rec from x =\n    seq { yield x\n          yield! from (x - compute x f / compute x df) }\n  from x0\n\nlet test = Seq.item 5 (newton (Sub(Mul(X, X), Const 2.0)) 1.0)",
      "sig": "compute : float -> Fexpr -> float\nD : Fexpr -> Fexpr\nnewton : Fexpr -> float -> float seq",
      "out": "> test\nit: float = 1.414213562\n\n> Seq.toList (Seq.take 4 (newton (Sub(Mul(X, X), Const 2.0)) 1.0))\nit: float list = [1.0; 1.5; 1.416666667; 1.414215686]"
@@ -2897,7 +2897,7 @@ PYGUIDES["functional-programming"] = {
      "words": "huffman decode bits bool list tree exam eksamen",
      "note": [],
      "link": [],
-     "see": "tree-huffman tree-leaf cmp:look-templates",
+     "see": "tree-huffman tree-leaf cmp:ex-e2612-q10",
      "code": "type Huff =\n  | Lf of string\n  | Nd of Huff * Huff\n\nlet decode tree bits =\n  let rec go sub bits =\n    match (sub, bits) with\n    | (Lf s, [])            -> s                       // finished\n    | (Lf s, _)             -> s + go tree bits        // a character; back to the root\n    | (Nd(l, _), false::bs) -> go l bs\n    | (Nd(_, r), true::bs)  -> go r bs\n    | (Nd _, [])            -> failwith \"The code ends in the middle of a character\"\n  if List.isEmpty bits then \"\" else go tree bits\n\nlet testhuff =\n  Nd(Nd(Lf \"r\", Nd(Lf \"u\", Lf \"i\")),\n     Nd(Nd(Nd(Lf \" \", Lf \"s\"), Lf \"q\"), Lf \"e\"))\nlet code = [true; true; true; false; false; true; true; false; true; false; true; false;\n            false; true; true; false; false; true; true]",
      "sig": "decode : Huff -> bool list -> string",
      "out": "> decode testhuff code\nit: string = \"esquire\""
@@ -2910,7 +2910,7 @@ PYGUIDES["functional-programming"] = {
      "words": "huffman encode tree2map map path collect exam eksamen",
      "note": [],
      "link": [],
-     "see": "map-update lib-collect cmp:look-templates",
+     "see": "map-update lib-collect cmp:ex-e2612-q11",
      "code": "type Huff =\n  | Lf of string\n  | Nd of Huff * Huff\n\nlet tree2map tree =\n  let rec go t path m =               // path is in reverse order\n    match t with\n    | Lf s     -> Map.add s (List.rev path) m\n    | Nd(l, r) -> go r (true::path) (go l (false::path) m)\n  go tree [] Map.empty\n\nlet encode m chars = List.collect (fun s -> Map.find s m) chars\n\nlet testhuff =\n  Nd(Nd(Lf \"r\", Nd(Lf \"u\", Lf \"i\")),\n     Nd(Nd(Nd(Lf \" \", Lf \"s\"), Lf \"q\"), Lf \"e\"))",
      "sig": "tree2map : Huff -> Map<string,bool list>\nencode : Map<'a,'b list> -> 'a list -> 'b list when 'a: comparison",
      "out": "> tree2map testhuff\nit: Map<string,bool list> =\n  map\n    [(\" \", [true; false; false; false]); (\"e\", [true; true]);\n     (\"i\", [false; true; true]); (\"q\", [true; false; true]);\n     (\"r\", [false; false]); (\"s\", [true; false; false; true]);\n     (\"u\", [false; true; false])]\n\n> encode (tree2map testhuff) [\"e\"; \"s\"; \"q\"]\nit: bool list = [true; true; true; false; false; true; true; false; true]"
@@ -2923,7 +2923,7 @@ PYGUIDES["functional-programming"] = {
      "words": "type derivation tree fold ft principal most general exam eksamen",
      "note": [],
      "link": [],
-     "see": "typ-template tree-fold cmp:look-templates",
+     "see": "typ-template tree-fold cmp:ex-e2612-q12 cmp:ex-e2612-q13",
      "code": "type Tree<'a> =\n  | Lf\n  | Nd of Tree<'a> * 'a * Tree<'a>\n\nlet rec ft t e f =\n  match t with\n  | Lf          -> e                            // (1)\n  | Nd(l, a, r) -> f (ft l e f) a (ft r e f)    // (2)\n\n// Task 12. Let t : t1, e : t2, f : t3 and the result : t4, so ft : t1 -> t2 -> t3 -> t4.\n// - t is matched with Lf and Nd(l, a, r), so t1 = Tree<'a> with 'a new,\n//   and then l : Tree<'a>, a : 'a and r : Tree<'a>.\n// - In (1) the result is e, so t4 = t2. Call this type 'b.\n// - The calls ft l e f and ft r e f have arguments of the right types,\n//   Tree<'a>, 'b and t3, and their results have the type 'b.\n// - In (2) f is applied to three arguments of the types 'b, 'a and 'b, and the\n//   result of f is the result of ft, of type 'b. So t3 = 'b -> 'a -> 'b -> 'b.\n// - There are no more constraints, so 'a and 'b can be any types:\n//   ft : Tree<'a> -> 'b -> ('b -> 'a -> 'b -> 'b) -> 'b\n\n// Task 13. 'b must be int, and 'a can be chosen freely.\nlet et = Nd(Lf, 5, Lf)\nlet ee = 0\nlet ef = fun l a r -> l + a + r",
      "sig": "ft : Tree<'a> -> 'b -> ('b -> 'a -> 'b -> 'b) -> 'b\nef : int -> int -> int -> int",
      "out": "> ft et ee ef\nit: int = 5"
@@ -2942,7 +2942,7 @@ PYGUIDES["functional-programming"] = {
      "words": "avail flatten best0 best doodle schedule calendar most common sorted exam eksamen",
      "note": [],
      "link": [],
-     "see": "list-flatten list-runlength lib-countby eff-several cmp:look-templates",
+     "see": "list-flatten list-runlength lib-countby eff-several cmp:ex-e2605-q1 cmp:ex-e2605-q2 cmp:ex-e2605-q3",
      "code": "type avail = string list list                           // task 1\n\nlet rec flatten (av: avail) =                           // task 2\n  match av with\n  | []         -> []\n  | days::rest -> days @ flatten rest\n\nlet best0 days =                                        // task 3\n  // cur occurred n times in a row; best occurred m times\n  let rec go (best, m) (cur, n) days =\n    let better = if n > m then (cur, n) else (best, m)\n    match days with\n    | []                  -> fst better\n    | d::rest when d = cur -> go (best, m) (cur, n + 1) rest\n    | d::rest             -> go better (d, 1) rest\n  match days with\n  | []      -> failwith \"No days\"\n  | d::rest -> go (d, 0) (d, 1) rest\n\nlet best (av: avail) = best0 (List.sort (flatten av))\n\n// with the library only\nlet best2 (av: avail) = fst (List.maxBy snd (List.countBy id (List.concat av)))\n\nlet example = [[\"mo\"; \"tu\"]; [\"tu\"; \"we\"; \"th\"]; [\"mo\"; \"th\"]; [\"tu\"; \"th\"]]",
      "sig": "flatten : avail -> string list\nbest0 : 'a list -> 'a when 'a: equality\nbest : avail -> string\nbest2 : avail -> string",
      "out": "> flatten example\nit: string list = [\"mo\"; \"tu\"; \"tu\"; \"we\"; \"th\"; \"mo\"; \"th\"; \"tu\"; \"th\"]\n\n> best example\nit: string = \"th\"\n\n> best2 example\nit: string = \"tu\""
@@ -2955,7 +2955,7 @@ PYGUIDES["functional-programming"] = {
      "words": "complex numbers real imaginary Re Im komplekse tal exam eksamen",
      "note": [],
      "link": [],
-     "see": "fun-operator model-fraction cmp:look-templates",
+     "see": "fun-operator model-fraction cmp:ex-e2605-q4 cmp:ex-e2605-q5",
      "code": "type complex = double * double\n\nlet Re ((a, _): complex) = a\nlet Im ((_, b): complex) = b\nlet toComplex x : complex = (x, 0.0)\n\nlet add ((a1, b1): complex) ((a2, b2): complex) : complex = (a1 + a2, b1 + b2)\nlet mul ((a1, b1): complex) ((a2, b2): complex) : complex =\n  (a1 * a2 - b1 * b2, a1 * b2 + a2 * b1)",
      "sig": "Re : double * double -> double\nIm : double * double -> double\ntoComplex : double -> complex\nadd : double * double -> double * double -> complex\nmul : double * double -> double * double -> complex",
      "out": "> mul (2.0, 1.0) (3.0, 1.0)\nit: complex = (5.0, 5.0)\n\n> add (toComplex 2.0) (0.0, 1.0)\nit: complex = (2.0, 1.0)"
@@ -2970,7 +2970,7 @@ PYGUIDES["functional-programming"] = {
       "The formula in the exam uses atan (b / a). It gives the wrong angle when a is negative, and nan for (0, 0). The library function atan2 b a handles both."
      ],
      "link": [],
-     "see": "cmp:look-templates",
+     "see": "cmp:ex-e2605-q6",
      "code": "type complex = double * double\ntype polar = P of double * double               // r and phi\n\nlet fromPolar (P(r, phi)) : complex = (r * cos phi, r * sin phi)\nlet toPolar ((a, b): complex) = P (sqrt (a * a + b * b), atan (b / a))\nlet toPolar2 ((a, b): complex) = P (sqrt (a * a + b * b), atan2 b a)\nlet mulPolar (P(r1, p1)) (P(r2, p2)) = P (r1 * r2, p1 + p2)",
      "sig": "fromPolar : polar -> complex\ntoPolar : double * double -> polar\ntoPolar2 : double * double -> polar\nmulPolar : polar -> polar -> polar",
      "out": "> fromPolar (P(2.0, System.Math.PI))\nit: complex = (-2.0, 2.449293598e-16)\n\n> toPolar (1.0, 1.0)\nit: polar = P (1.414213562, 0.7853981634)\n\n> toPolar2 (-1.0, 0.0)\nit: polar = P (1.0, 3.141592654)\n\n> mulPolar (P(2.0, System.Math.PI)) (P(3.0, System.Math.PI))\nit: polar = P (6.0, 6.283185307)"
@@ -2985,7 +2985,7 @@ PYGUIDES["functional-programming"] = {
       "The exam's signature writes Real for the number type. Here it is an abbreviation for double."
      ],
      "link": [],
-     "see": "mod-tworep mod-operators cmp:look-templates",
+     "see": "mod-tworep mod-operators cmp:ex-e2605-q8",
      "code": "// file: Complex.fsi\nmodule Complex\ntype Real = double\n[<Sealed>]\ntype Complex =\n  static member (+) : Complex * Complex -> Complex\n  static member (*) : Complex * Complex -> Complex\n  static member StdComplex : Real * Real -> Complex\n  static member PolarComplex : Real * Real -> Complex\n  static member Re : Complex -> Real\n  static member Im : Complex -> Real\n// file: Complex.fs\nmodule Complex\ntype Real = double\n\nlet private std2polar (a: Real, b: Real) = (sqrt (a * a + b * b), atan2 b a)\nlet private polar2std (r: Real, phi: Real) = (r * cos phi, r * sin phi)\n\ntype Complex =\n  | Std of Real * Real\n  | Polar of Real * Real\n\n  static member private toStd c =\n    match c with\n    | Std(a, b)     -> (a, b)\n    | Polar(r, phi) -> polar2std (r, phi)\n\n  static member private toPolar c =\n    match c with\n    | Std(a, b)     -> std2polar (a, b)\n    | Polar(r, phi) -> (r, phi)\n\n  static member (+) (c1: Complex, c2: Complex) =\n    let (a1, b1) = Complex.toStd c1\n    let (a2, b2) = Complex.toStd c2\n    Std (a1 + a2, b1 + b2)\n\n  static member (*) (c1: Complex, c2: Complex) =\n    match (c1, c2) with\n    | (Std(a1, b1), Std(a2, b2)) -> Std (a1 * a2 - b1 * b2, a1 * b2 + a2 * b1)\n    | _ ->\n        let (r1, p1) = Complex.toPolar c1\n        let (r2, p2) = Complex.toPolar c2\n        Polar (r1 * r2, p1 + p2)\n\n  static member StdComplex (a: Real, b: Real) = Std (a, b)\n  static member PolarComplex (r: Real, phi: Real) = Polar (r, phi)\n  static member Re (c: Complex) = fst (Complex.toStd c)\n  static member Im (c: Complex) = snd (Complex.toStd c)\n// file: Program.fsx\nopen Complex\nlet c1 = Complex.StdComplex (2.0, 1.0)\nlet c2 = Complex.StdComplex (3.0, 1.0)\nlet c3 = Complex.PolarComplex (2.0, System.Math.PI)",
      "sig": "",
      "out": "> (Complex.Re (c1 * c2), Complex.Im (c1 * c2))\nit: Real * Real = (5.0, 5.0)\n\n> (Complex.Re (c1 + c3), Complex.Re (c1 * c3))\nit: Real * Real = (0.0, -4.0)"
@@ -2998,7 +2998,7 @@ PYGUIDES["functional-programming"] = {
      "words": "type derivation filter accumulator principal instance int -> int list exam eksamen",
      "note": [],
      "link": [],
-     "see": "typ-template typ-instance cmp:look-templates",
+     "see": "typ-template typ-instance cmp:ex-e2605-q9 cmp:ex-e2605-q10",
      "code": "let rec f a b c =\n  match a with\n  | []    -> c                                // (1)\n  | x::xs -> if b x then f xs b (x::c)        // (2)\n             else f xs b c                    // (3)\n\n// Let a : t1, b : t2, c : t3 and the result : t4, so f : t1 -> t2 -> t3 -> t4.\n// - a is matched with [] and x::xs, so t1 = 'a list with 'a new, x : 'a and xs : 'a list.\n// - In (1) the result is c, so t4 = t3.\n// - b x is the condition of an if, so b x : bool, and t2 = 'a -> bool.\n// - In (2) x::c must be a list with x : 'a in it, so c : 'a list and t3 = 'a list.\n//   x::c has the same type as c, so it is allowed as the third argument of f.\n// - The recursive calls in (2) and (3) have arguments of the types 'a list,\n//   'a -> bool and 'a list, and results of type t4 = 'a list, the same as in (1).\n// - There are no more constraints, so 'a can be any type:\n//   f : 'a list -> ('a -> bool) -> 'a list -> 'a list\n\n// f ea eb ec : (int -> int) list requires 'a = int -> int.\nlet ea = [(fun x -> x + 1); (fun x -> 2 * x)]\nlet eb = fun g -> g 0 = 0\nlet ec = []\nlet result = f ea eb ec",
      "sig": "f : 'a list -> ('a -> bool) -> 'a list -> 'a list\nea : (int -> int) list\neb : (int -> int) -> bool\nresult : (int -> int) list",
      "out": "> List.map (fun g -> g 10) result\nit: int list = [20]"
@@ -3011,7 +3011,7 @@ PYGUIDES["functional-programming"] = {
      "words": "binary search tree check inorder sorted tail recursive exam eksamen",
      "note": [],
      "link": [],
-     "see": "tree-isbst eff-treelist list-sorted cmp:look-templates",
+     "see": "tree-isbst eff-treelist list-sorted cmp:ex-e2605-q7",
      "code": "type Tree<'a> =\n  | Leaf\n  | Node of (Tree<'a> * 'a * Tree<'a>)\n\nlet rec inorder t =\n  match t with\n  | Leaf          -> []\n  | Node(l, a, r) -> inorder l @ (a :: inorder r)\n\nlet rec sorted xs =                             // < and not <=: no duplicates\n  match xs with\n  | x::y::rest -> x < y && sorted (y::rest)\n  | _          -> true\n\nlet isSearchTree t = sorted (inorder t)\n\n// Tail-recursive: yes. The helper has a list of the trees that are still to visit, and\n// an accumulator. Each call is a tail call. sorted is already tail-recursive.\nlet inorderTR t =\n  let rec go ts acc =\n    match ts with\n    | []                          -> List.rev acc\n    | Leaf::rest                  -> go rest acc\n    | Node(Leaf, a, r)::rest      -> go (r::rest) (a::acc)\n    | Node(l, a, r)::rest         -> go (l :: Node(Leaf, a, r) :: rest) acc\n  go [t] []\n\nlet isSearchTreeTR t = sorted (inorderTR t)\n\nlet node x = Node(Leaf, x, Leaf)\nlet right = Node(node 5, 14, node 57)\nlet t1 = Node(Node(Leaf, 1, node 2), 4, right)\nlet t2 = Node(Node(node 3, 1, node 2), 4, right)",
      "sig": "inorder : Tree<'a> -> 'a list\nsorted : 'a list -> bool when 'a: comparison\nisSearchTree : Tree<'a> -> bool when 'a: comparison\ninorderTR : Tree<'a> -> 'a list\nisSearchTreeTR : Tree<'a> -> bool when 'a: comparison\nnode : 'a -> Tree<'a>",
      "out": "> inorder t2\nit: int list = [3; 1; 2; 4; 5; 14; 57]\n\n> (isSearchTree t1, isSearchTree t2)\nit: bool * bool = (true, false)\n\n> (isSearchTreeTR t1, isSearchTreeTR t2)\nit: bool * bool = (true, false)"
@@ -3030,7 +3030,7 @@ PYGUIDES["functional-programming"] = {
      "words": "train route price reservation revenue revenueF first class exam eksamen tog",
      "note": [],
      "link": [],
-     "see": "model-route fold-idea cmp:look-templates",
+     "see": "model-route fold-idea cmp:ex-e2512-q1 cmp:ex-e2512-q2",
      "code": "type Route = (string * int) list\ntype Reservation = int * string * string\n\nlet price ((seat, from, dest): Reservation) (route: Route) =\n  let rec toEnd rest =\n    match rest with\n    | []                      -> failwith \"Invalid end\"\n    | (s, _)::_ when s = dest -> 0\n    | (_, p)::tail            -> p + toEnd tail\n  let rec toStart rest =\n    match rest with\n    | []                         -> failwith \"Invalid start\"\n    | (s, p)::tail when s = from -> p + toEnd tail\n    | _::tail                    -> toStart tail\n  let full = toStart route\n  if seat < 100 then 2 * full else full\n\nlet rec revenue (rs: Reservation list) (route: Route) =\n  match rs with\n  | []      -> 0\n  | r::rest -> price r route + revenue rest route\n\nlet revenueF (rs: Reservation list) (route: Route) =\n  List.fold (fun sum r -> sum + price r route) 0 rs\n\nlet exroute : Route = [(\"København H\", 3); (\"Nørreport\", 2); (\"Østerport\", 5);\n                       (\"Hellerup\", 25); (\"Nivå\", 16); (\"Helsingør\", 0)]\nlet reslist = [(2, \"København H\", \"Hellerup\"); (2, \"Hellerup\", \"Helsingør\");\n               (100, \"København H\", \"Helsingør\"); (104, \"Nørreport\", \"Nivå\")]",
      "sig": "price : int * string * string -> Route -> int\nrevenue : Reservation list -> Route -> int\nrevenueF : Reservation list -> Route -> int",
      "out": "> price (2, \"Hellerup\", \"Helsingør\") exroute\nit: int = 82\n\n> price (2, \"Nivå\", \"Hellerup\") exroute\nSystem.Exception: Invalid end\n\n> (revenue reslist exroute, revenueF reslist exroute)\nit: int * int = (185, 185)"
@@ -3045,7 +3045,7 @@ PYGUIDES["functional-programming"] = {
       "The route is an argument because the task asks for it. It is not used."
      ],
      "link": [],
-     "see": "map-group map-update cmp:look-templates",
+     "see": "map-group map-update cmp:ex-e2512-q3",
      "code": "type Route = (string * int) list\ntype Reservation = int * string * string\ntype SeatPlan = (string * string) list\ntype SeatMap = Map<int, SeatPlan>\n\nlet reslist2seatmap (rs: Reservation list) (route: Route) : SeatMap =\n  let rec go rs m =\n    match rs with\n    | [] -> m\n    | (seat, from, dest)::rest ->\n        match Map.tryFind seat m with\n        | None      -> go rest (Map.add seat [(from, dest)] m)\n        | Some plan -> go rest (Map.add seat ((from, dest)::plan) m)\n  go rs Map.empty\n\nlet reslist = [(2, \"København H\", \"Hellerup\"); (2, \"Hellerup\", \"Helsingør\");\n               (100, \"København H\", \"Helsingør\"); (104, \"Nørreport\", \"Nivå\")]",
      "sig": "reslist2seatmap : Reservation list -> Route -> SeatMap",
      "out": "> reslist2seatmap reslist []\nit: SeatMap =\n  map\n    [(2, [(\"Hellerup\", \"Helsing├©r\"); (\"K├©benhavn H\", \"Hellerup\")]);\n     (100, [(\"K├©benhavn H\", \"Helsing├©r\")]); (104, [(\"N├©rreport\", \"Niv├Ñ\")])]"
@@ -3058,7 +3058,7 @@ PYGUIDES["functional-programming"] = {
      "words": "gcd lcm fraction addition reciprocal shorten brøk exam eksamen",
      "note": [],
      "link": [],
-     "see": "num-gcd model-fraction cmp:look-templates",
+     "see": "num-gcd model-fraction cmp:ex-e2512-q4 cmp:ex-e2512-q5",
      "code": "let rec gcd a b = if b = 0 then a else gcd b (a % b)\nlet lcm a b = a * b / gcd a b\n\nlet mul (a1, b1) (a2, b2) = (a1 * a2, b1 * b2)\n\nlet add (a1, b1) (a2, b2) =\n  let l = lcm b1 b2\n  (a1 * (l / b1) + a2 * (l / b2), l)\n\nlet reciprocal (a, b) =\n  if a = 0 then failwith \"Zero has no reciprocal\" else (b, a)\n\nlet shorten (a, b) =\n  let g = gcd a b\n  (a / g, b / g)",
      "sig": "gcd : int -> int -> int\nlcm : int -> int -> int\nmul : int * int -> int * int -> int * int\nadd : int * int -> int * int -> int * int\nreciprocal : int * 'a -> 'a * int\nshorten : int * int -> int * int",
      "out": "> (gcd 4 10, lcm 4 10)\nit: int * int = (2, 20)\n\n> add (1, 6) (1, 4)\nit: int * int = (5, 12)\n\n> shorten (mul (2, 3) (3, 4))\nit: int * int = (1, 2)\n\n> reciprocal (0, 4)\nSystem.Exception: Zero has no reciprocal"
@@ -3071,7 +3071,7 @@ PYGUIDES["functional-programming"] = {
      "words": "module fraction sign sealed toFrac toPair toDouble recip unique representation exam eksamen",
      "note": [],
      "link": [],
-     "see": "mod-rational mod-operators cmp:look-templates",
+     "see": "mod-rational mod-operators cmp:ex-e2512-q6",
      "code": "// file: Fraction.fsi\nmodule Fraction\n[<Sealed>]\ntype Fraction =\n  static member (+) : Fraction * Fraction -> Fraction\n  static member (*) : Fraction * Fraction -> Fraction\n  static member recip : Fraction -> Fraction\n  static member toFrac : int * int -> Fraction\n  static member toPair : Fraction -> int * int\n  static member toDouble : Fraction -> double\n// file: Fraction.fs\nmodule Fraction\nlet rec private gcd a b = if b = 0 then a else gcd b (a % b)\nlet private shorten (a, b) =\n  let g = gcd a b\n  (a / g, b / g)\n\n// from a pair with any signs to the internal form\nlet private norm (a, b) =\n  let s = if (a < 0) <> (b < 0) && a <> 0 then -1 else 1\n  (s, shorten (abs a, abs b))\n\ntype Fraction =\n  | F of (int * (int * int))\n  static member toFrac (a, b) =\n    if b = 0 then failwith \"The denominator is 0\" else F (norm (a, b))\n  static member (+) (F(s1, (a1, b1)), F(s2, (a2, b2))) =\n    let l = b1 * b2 / gcd b1 b2\n    F (norm (s1 * a1 * (l / b1) + s2 * a2 * (l / b2), l))\n  static member (*) (F(s1, (a1, b1)), F(s2, (a2, b2))) =\n    F (norm (s1 * s2 * a1 * a2, b1 * b2))\n  static member recip (F(s, (a, b))) =\n    if a = 0 then failwith \"Zero has no reciprocal\" else F (s, (b, a))\n  static member toPair (F(s, (a, b))) = (s * a, b)\n  static member toDouble (F(s, (a, b))) = double (s * a) / double b\n\n// Is the representation unique? Yes. Every Fraction is made by norm, or by recip from one\n// that was. So a and b are shortened, b > 0, and the sign is only in s. Zero is always\n// F (1, (0, 1)): gcd 0 b = b gives (0, 1), and norm uses the sign 1 when a = 0. Two\n// shortened fractions with the same value have the same a and b, so they are equal. A user\n// of the module cannot make other values, because the signature hides F.\n// file: Program.fsx\nopen Fraction\nlet x = Fraction.toFrac (1, 3) + Fraction.toFrac (2, 5) * Fraction.toFrac (-1, 1)",
      "sig": "",
      "out": "> Fraction.toPair x\nit: int * int = (-1, 15)\n\n> Fraction.toDouble x\nit: double = -0.06666666667\n\n> Fraction.toPair (Fraction.toFrac (2, -3))\nit: int * int = (-2, 3)\n\n> Fraction.toFrac (0, -5) = Fraction.toFrac (0, 1)\nit: bool = true\n\n> Fraction.toFrac (1, 0)\nSystem.Exception: The denominator is 0"
@@ -3084,7 +3084,7 @@ PYGUIDES["functional-programming"] = {
      "words": "height annotated insertT list2tree search tree comparison constraint exam eksamen",
      "note": [],
      "link": [],
-     "see": "tree-insert tree-size cmp:look-templates",
+     "see": "tree-insert tree-size cmp:ex-e2512-q7 cmp:ex-e2512-q8",
      "code": "type Tree<'a> =\n  | Leaf\n  | Node of (Tree<'a> * 'a * int * Tree<'a>)       // the int is the height\n\nlet height t =                                     // constant time\n  match t with\n  | Leaf             -> 0\n  | Node(_, _, h, _) -> h\n\nlet node l a r = Node(l, a, 1 + max (height l) (height r), r)\n\nlet rec insertT t x =\n  match t with\n  | Leaf                       -> node Leaf x Leaf\n  | Node(l, a, _, r) when x < a -> node (insertT l x) a r\n  | Node(l, a, _, r) when x > a -> node l a (insertT r x)\n  | _                          -> t                // already there\n\nlet list2tree xs = List.fold insertT Leaf xs\n\n// Why 'a : comparison? insertT uses < and > on the elements to choose a side, so the\n// elements must have a type with an ordering. Functions, for example, do not have one.\n\nlet t1 = list2tree [4; 1; 14; 57; 2; 4; 5]\nlet t2 = insertT t1 3",
      "sig": "height : Tree<'a> -> int\nnode : Tree<'a> -> 'a -> Tree<'a> -> Tree<'a>\ninsertT : Tree<'a> -> 'a -> Tree<'a> when 'a: comparison\nlist2tree : 'a list -> Tree<'a> when 'a: comparison",
      "out": "> (height t1, height t2)\nit: int * int = (3, 4)\n\n> t1\nit: Tree<int> =\n  Node\n    (Node (Leaf, 1, 2, Node (Leaf, 2, 1, Leaf)), 4, 3,\n     Node (Node (Leaf, 5, 1, Leaf), 14, 2, Node (Leaf, 57, 1, Leaf)))"
@@ -3097,7 +3097,7 @@ PYGUIDES["functional-programming"] = {
      "words": "balance insertTB avl error unacceptable height exam eksamen",
      "note": [],
      "link": [],
-     "see": "tree-balance cmp:look-templates",
+     "see": "tree-balance cmp:ex-e2512-q9",
      "code": "type Tree<'a> =\n  | Leaf\n  | Node of (Tree<'a> * 'a * int * Tree<'a>)\nlet height t =\n  match t with\n  | Leaf             -> 0\n  | Node(_, _, h, _) -> h\n\n// like node in task 7, but with a check\nlet nodeB l a r =\n  if abs (height r - height l) > 1 then failwith \"The tree is out of balance\"\n  else Node(l, a, 1 + max (height l) (height r), r)\n\nlet rec insertTB t x =\n  match t with\n  | Leaf                        -> nodeB Leaf x Leaf\n  | Node(l, a, _, r) when x < a -> nodeB (insertTB l x) a r\n  | Node(l, a, _, r) when x > a -> nodeB l a (insertTB r x)\n  | _                           -> t\n\nlet t1 = List.fold insertTB Leaf [4; 1; 14; 57; 2; 4; 5]",
      "sig": "height : Tree<'a> -> int\nnodeB : Tree<'a> -> 'a -> Tree<'a> -> Tree<'a>\ninsertTB : Tree<'a> -> 'a -> Tree<'a> when 'a: comparison",
      "out": "> height (insertTB t1 6)\nit: int = 4\n\n> insertTB t1 3\nSystem.Exception: The tree is out of balance"
@@ -3110,7 +3110,7 @@ PYGUIDES["functional-programming"] = {
      "words": "type derivation conditional map tail recursive reverse accumulator instance exam eksamen",
      "note": [],
      "link": [],
-     "see": "typ-template typ-instance eff-map cmp:look-templates",
+     "see": "typ-template typ-instance eff-map cmp:ex-e2512-q12 cmp:ex-e2512-q13 cmp:ex-e2512-q14",
      "code": "let rec f a b c =\n  match c with\n  | []    -> []                               // (1)\n  | x::xs -> if a x then b x :: f a b xs      // (2)\n             else x :: f a b xs               // (3)\n\n// Let a : t1, b : t2, c : t3 and the result : t4, so f : t1 -> t2 -> t3 -> t4.\n// - c is matched with [] and x::xs, so t3 = 'a list with 'a new, x : 'a and xs : 'a list.\n// - In (1) the result is [], so t4 = 'b list with 'b new.\n// - a x is the condition of an if, so t1 = 'a -> bool.\n// - In (3) x is put in front of a list of type t4 = 'b list, so x : 'b, and 'b = 'a.\n// - In (2) b x is put in front of a list of type 'a list, so b x : 'a and t2 = 'a -> 'a.\n// - The recursive calls have the arguments a, b and xs : 'a list, as required.\n// - There are no more constraints, so 'a can be any type:\n//   f : ('a -> bool) -> ('a -> 'a) -> 'a list -> 'a list\n\n// f ea eb ec : (int -> int) list requires 'a = int -> int.\nlet ea = fun g -> g 0 = 1\nlet eb = fun g -> (fun x -> g x + 1)\nlet ec = [fun x -> x + 1]\nlet result = f ea eb ec\n\n// Tail-recursive: build the list in reverse order, then reverse it with rev.\nlet g a b c =\n  let rec rev acc xs =\n    match xs with\n    | []      -> acc\n    | x::tail -> rev (x::acc) tail\n  let rec go acc c =\n    match c with\n    | []    -> rev [] acc\n    | x::xs -> go ((if a x then b x else x)::acc) xs\n  go [] c",
      "sig": "f : ('a -> bool) -> ('a -> 'a) -> 'a list -> 'a list\nea : (int -> int) -> bool\neb : ('a -> int) -> 'a -> int\nec : (int -> int) list\nresult : (int -> int) list\ng : ('a -> bool) -> ('a -> 'a) -> 'a list -> 'a list",
      "out": "> g (fun x -> x > 2) (fun x -> x * 10) [1; 2; 3; 4]\nit: int list = [1; 2; 30; 40]\n\n> List.map (fun h -> h 5) result\nit: int list = [7]"
@@ -3123,7 +3123,7 @@ PYGUIDES["functional-programming"] = {
      "words": "heron square root sequence sqrtp precision double exam eksamen",
      "note": [],
      "link": [],
-     "see": "seq-heron cmp:look-templates",
+     "see": "seq-heron cmp:ex-e2512-q10 cmp:ex-e2512-q11",
      "code": "let heron a x0 =\n  let next x = (x + a / x) / 2.0\n  let rec from x =\n    seq { yield x\n          yield! from (next x) }\n  from (next x0)                        // the sequence starts with x1\n\nlet sqrtp a p =\n  Seq.head (Seq.skipWhile (fun x -> abs (a - x * x) >= p) (heron a a))",
      "sig": "heron : float -> float -> float seq\nsqrtp : float -> float -> float",
      "out": "> Seq.toList (Seq.take 3 (heron 2.0 2.0))\nit: float list = [1.5; 1.416666667; 1.414215686]\n\n> sqrtp 2.0 0.000001\nit: float = 1.414213562"
@@ -3138,7 +3138,7 @@ PYGUIDES["functional-programming"] = {
       "The numbers grow quickly. With int, x5 does not fit any more, so do not ask for a very small p."
      ],
      "link": [],
-     "see": "seq-until exam-dec25-6 cmp:look-templates",
+     "see": "seq-until exam-dec25-6 cmp:ex-e2512-q10",
      "code": "let rec gcd a b = if b = 0 then a else gcd b (a % b)\ntype Fraction =                         // a short version of task 6, for positive numbers\n  | F of int * int\n  static member toFrac (a, b) = let g = gcd a b in F (a / g, b / g)\n  static member (+) (F(a, b), F(c, d)) =\n    let l = b / gcd b d * d\n    Fraction.toFrac (a * (l / b) + c * (l / d), l)\n  static member (*) (F(a, b), F(c, d)) = Fraction.toFrac (a * c, b * d)\n  static member recip (F(a, b)) = F (b, a)\n  static member toDouble (F(a, b)) = double a / double b\n\n// the answer\nlet heron (a: Fraction) (x0: Fraction) =\n  let half = Fraction.toFrac (1, 2)\n  let next x = half * (x + a * Fraction.recip x)\n  let rec from x =\n    seq { yield x\n          yield! from (next x) }\n  from (next x0)\n\nlet sqrtp (a: Fraction) (p: double) =\n  let close x = abs (Fraction.toDouble a - Fraction.toDouble x * Fraction.toDouble x) < p\n  Seq.find close (heron a a)\n\nlet two = Fraction.toFrac (2, 1)",
      "sig": "gcd : int -> int -> int\nheron : Fraction -> Fraction -> Fraction seq\nsqrtp : Fraction -> double -> Fraction",
      "out": "> Seq.toList (Seq.take 3 (heron two two))\nit: Fraction list = [F (3, 2); F (17, 12); F (577, 408)]\n\n> sqrtp two 0.0001\nit: Fraction = F (577, 408)"

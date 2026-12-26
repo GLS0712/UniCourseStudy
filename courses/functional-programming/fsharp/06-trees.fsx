@@ -380,6 +380,7 @@ build "aaaabbc"
 // id: expr-eval
 // for: An expression with variables, and a map that gives each variable a value.
 // words: expression evaluate interpreter environment sem udtryk beregn variabel state
+// see: cmp:int-let
 type Exp =
   | C of int
   | V of string
@@ -475,6 +476,7 @@ subst "x" (Add(V "z", C 1)) (Mul(C 2, V "x"))
 // id: expr-simplify
 // for: Simplify the parts first, then look at the result. This finds all the reductions in one pass.
 // words: simplify reduce optimize constant propagation reducer forenkle red
+// see: cmp:int-reduce
 type Exp =
   | C of int
   | V of string
@@ -552,6 +554,7 @@ compute 0.0 (D (Sin (Mul(Const 2.0, X))))
 // id: expr-compile
 // for: Translate to postfix instructions, and run them on a stack.
 // words: compile compiler stack machine instruction postfix oversæt stak push exec
+// see: cmp:int-compile
 type Exp =
   | C of int
   | V of string
@@ -596,6 +599,7 @@ exec (compile env example)
 // id: expr-while
 // for: Statements change a state, which is a map from variables to numbers.
 // words: while language statement interpreter assign sequence program loop state sprog sætning
+// see: cmp:int-while
 type AExp =
   | N of int
   | V of string

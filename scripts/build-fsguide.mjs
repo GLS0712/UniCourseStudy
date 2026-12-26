@@ -92,6 +92,7 @@ function fsi(inputs, files = []) {
 // An exception without its stack trace; a compiler message without the path and the repeated source line.
 const tidy = s => s
   .replace(/\n   at [\s\S]*?(?=\nStopped due to error|$)/g, '').replace(/\n?Stopped due to error\s*/g, '')
+  .replace(/\nHowever, values cannot have generic[\s\S]*/, '')   // the rest of the longest message
   .replace(/^stdin\(\d+,\d+\): /gm, '').trim();
 const message = s => (tidy(s).match(/(?:error|warning) FS\d+:[\s\S]*?(?=\n\n|$)/g) || []).slice(0, 2).join('\n\n');
 

@@ -44,6 +44,11 @@
 .pg .kw{color:light-dark(#7a22c9,#d4a5ff)}
 .pg .num{color:light-dark(#a80066,#ff9bd2)}
 
+/* F#: signs such as -> and :: are shown as they are typed */
+.pg-fs :is(pre,code){font-variant-ligatures:none}
+.pg-fs .pg-res{white-space:pre-wrap;overflow-wrap:anywhere}
+.pg-fs :is(p,li)>code{font-size:.92em}
+
 @media(max-width:1100px){.pg-ex{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:860px){.pg{grid-template-columns:minmax(0,1fr)}.pg aside{position:static;max-height:340px}.pg-out{padding:16px 14px 22px}}
 @media print{.pg aside{display:none}.pg{display:block}.pg-out{border:0;padding:0}.pg article{break-inside:avoid}}
