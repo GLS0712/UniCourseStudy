@@ -1,0 +1,14 @@
+{
+ "matrices1": "mat-product",
+ "matrices2": "mat-product",
+ "matrices3": "mat-vectors",
+ "matrices4": "mat-vectors",
+ "matrices5": "mat-transpose",
+ "matrices6": "mat-inverse",
+ "matrices7": "mat-inverse",
+ "matrices8": "mat-inverse",
+ "matrices9": "mat-inverse",
+ "matrices10": "mat-inverse",
+ "matrices11": "mat-transpose",
+ "matrices12": "mat-product"
+}

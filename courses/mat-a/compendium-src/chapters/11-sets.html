@@ -1,0 +1,23 @@
+<h1 id="set">Sets and functions</h1>
+<p>A <strong>set</strong> (mængde) is a collection of elements; a <strong>function</strong> assigns to each element of one set exactly one element of another. Both are used everywhere in the rest of the course.</p>
+
+<h2 id="set-basics">Sets and operations</h2>
+<p>The number sets are \(\mathbb N=\{1,2,3,\dots\}\subseteq\mathbb Z\subseteq\mathbb Q\subseteq\mathbb R\subseteq\mathbb C\). We write \(\mathbb Z_{\ge b}=\{n\in\mathbb Z\mid n\ge b\}\).</p>
+<div class="formula">\[ A\cup B=\{x\mid x\in A\lor x\in B\},\qquad A\cap B=\{x\mid x\in A\land x\in B\},\qquad A\setminus B=\{x\mid x\in A\land x\notin B\} \]</div>
+<p>\(A\subseteq B\) means every element of \(A\) is in \(B\). Two sets are equal exactly when \(A\subseteq B\) and \(B\subseteq A\). The empty set is \(\emptyset\).</p>
+<div class="example"><p class="h">Example</p><p>\(A=\{1,2,3,4\}\), \(B=\{3,4,5\}\): \(A\cup B=\{1,2,3,4,5\}\), \(A\cap B=\{3,4\}\), \(A\setminus B=\{1,2\}\).</p></div>
+
+<h2 id="set-functions">Functions</h2>
+<p>\(f:A\to B\) has <strong>domain</strong> \(A\) and <strong>codomain</strong> \(B\). The <strong>image</strong> is \(f(A)=\{f(a)\mid a\in A\}\). The composition is \((g\circ f)(a)=g(f(a))\): first \(f\), then \(g\).</p>
+<div class="formula">
+<p>injective: \(f(a_1)=f(a_2)\Rightarrow a_1=a_2\)</p>
+<p>surjective: \(f(A)=B\)</p>
+<p>bijective: both, so each \(b\in B\) is hit exactly once</p></div>
+
+<h2 id="set-inverse">Inverse functions</h2>
+<p>\(f\) has an inverse \(f^{-1}:B\to A\) exactly when it is bijective. Then \(f^{-1}\circ f=\mathrm{id}_A\) and \(f\circ f^{-1}=\mathrm{id}_B\).</p>
+<div class="example"><p class="h">Example: \(x^2\)</p><p>\(f:\mathbb R\to\mathbb R\), \(f(x)=x^2\) is neither injective (\(f(-1)=f(1)\)) nor surjective (no \(x\) gives \(-1\)). As \(f:\mathbb R_{\ge0}\to\mathbb R_{\ge0}\) it is bijective with inverse \(\sqrt{\ }\).</p></div>
+
+<h2 id="set-elementary">Elementary functions</h2>
+<p>\(\exp:\mathbb R\to\mathbb R_{>0}\) is bijective with inverse \(\ln\). \(\sin\) and \(\cos\) are not injective on \(\mathbb R\), so their inverses \(\arcsin,\arccos\) are defined after restricting the domain; likewise \(\arctan:\mathbb R\to\,]-\frac\pi2,\frac\pi2[\).</p>
+<div class="tip"><p>To decide injectivity of a real function: a strictly increasing or decreasing function is injective.</p></div>

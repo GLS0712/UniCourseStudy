@@ -1,0 +1,16 @@
+{
+ "eigen1": "eig-definition",
+ "eigen2": "eig-charpoly",
+ "eigen3": "eig-spaces",
+ "eigen4": "eig-charpoly",
+ "eigen5": "eig-spaces",
+ "eigen6": "eig-charpoly",
+ "eigen7": "eig-spaces",
+ "eigen8": "eig-spaces",
+ "eigen9": "eig-diagonal",
+ "eigen10": "eig-diagonal",
+ "eigen11": "eig-diagonal",
+ "eigen12": "eig-diagonal",
+ "eigen13": "eig-charpoly",
+ "eigen14": "eig-diagonal"
+}

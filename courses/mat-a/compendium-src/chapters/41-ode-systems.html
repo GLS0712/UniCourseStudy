@@ -1,0 +1,27 @@
+<h1 id="sys">Systems and second-order equations</h1>
+<p>A system \(\mathbf x'=\mathbf A\mathbf x\) with constant coefficients is solved with the eigenvalues of \(\mathbf A\). A second- or higher-order linear equation can be rewritten as such a system.</p>
+
+<h2 id="sys-diagonal">Diagonalisable systems</h2>
+<div class="formula">\[ \mathbf x'=\mathbf A\mathbf x\ \Longrightarrow\ \mathbf x(t)=c_1\mathbf v_1e^{\lambda_1t}+\dots+c_n\mathbf v_ne^{\lambda_nt} \]</div>
+<p>when \(\mathbf v_1,\dots,\mathbf v_n\) is a basis of eigenvectors with eigenvalues \(\lambda_i\). Initial values \(\mathbf x(t_0)\) give a linear system for the constants.</p>
+<div class="example long"><p class="h">Example</p><p>\(\mathbf A=\begin{bmatrix}2&1\\1&2\end{bmatrix}\), eigenpairs \((3,(1,1))\) and \((1,(1,-1))\): \(\mathbf x=c_1(1,1)e^{3t}+c_2(1,-1)e^{t}\). With \(\mathbf x(0)=(2,0)\): \(c_1=c_2=1\).</p></div>
+
+<h2 id="sys-complex">Complex eigenvalues</h2>
+<p>For a real \(\mathbf A\), non-real eigenvalues come as \(\lambda=a\pm bi\). For one of them with eigenvector \(\mathbf v\), the two real solutions are</p>
+<div class="formula">\[ \mathrm{Re}(\mathbf v e^{\lambda t}),\qquad \mathrm{Im}(\mathbf v e^{\lambda t}),\qquad e^{\lambda t}=e^{at}(\cos bt+i\sin bt) \]</div>
+
+<h2 id="sys-second-order">Second-order equations</h2>
+<p>\(f''+a_1f'+a_0f=0\) is the system \(\begin{bmatrix}f\\f'\end{bmatrix}'=\begin{bmatrix}0&1\\-a_0&-a_1\end{bmatrix}\begin{bmatrix}f\\f'\end{bmatrix}\). Its characteristic polynomial is \(Z^2+a_1Z+a_0\), with \(D=a_1^2-4a_0\).</p>
+<table><tr><th>Roots</th><th>General real solution</th></tr>
+<tr><td>\(D>0\): \(\lambda_1\ne\lambda_2\)</td><td>\(c_1e^{\lambda_1t}+c_2e^{\lambda_2t}\)</td></tr>
+<tr><td>\(D=0\): double \(\lambda\)</td><td>\(c_1e^{\lambda t}+c_2te^{\lambda t}\)</td></tr>
+<tr><td>\(D<0\): \(a\pm bi\)</td><td>\(e^{at}(c_1\cos bt+c_2\sin bt)\)</td></tr></table>
+<div class="example long"><p class="h">Examples</p><p>\(f''+5f'+6f=0\): roots \(-2,-3\), \(f=c_1e^{-2t}+c_2e^{-3t}\).</p>
+<p>\(f''+4f=0\): roots \(\pm2i\), \(f=c_1\cos2t+c_2\sin2t\).</p>
+<p>\(f''+2f'+5f=0\): roots \(-1\pm2i\), \(f=e^{-t}(c_1\cos2t+c_2\sin2t)\).</p></div>
+<div class="note"><p>For a double root the system is not diagonalisable, which is why the extra factor \(t\) appears.</p></div>
+
+<h2 id="sys-inhomogeneous">Inhomogeneous equations and higher order</h2>
+<p>For \(f''+a_1f'+a_0f=q\), add one particular solution to the general homogeneous solution. Guess a form like \(q\): polynomial for polynomial, \(ke^{\mu t}\) for an exponential, \(a\cos\omega t+b\sin\omega t\) for a sine or cosine. If the guess solves the homogeneous equation, multiply by \(t\).</p>
+<div class="example"><p class="h">Example</p><p>\(f''+f=3t\): try \(f=at+b\). Then \(at+b=3t\), so \(f_p=3t\) and \(f=3t+c_1\cos t+c_2\sin t\).</p></div>
+<p>An \(n\)-th order equation works the same way with the polynomial \(Z^n+a_{n-1}Z^{n-1}+\dots+a_0\) and the vector \((f,f',\dots,f^{(n-1)})\). A root of multiplicity \(m\) contributes \(e^{\lambda t},te^{\lambda t},\dots,t^{m-1}e^{\lambda t}\).</p>

@@ -1,0 +1,23 @@
+<h1 id="eig">Eigenvalues and diagonalisation</h1>
+<p>An eigenvector is only scaled by the map. With a basis of eigenvectors the matrix becomes diagonal, and powers and differential equations become easy.</p>
+
+<h2 id="eig-definition">Eigenvalues and eigenvectors</h2>
+<div class="formula">\[ \mathbf A\mathbf v=\lambda\mathbf v,\qquad\mathbf v\ne\mathbf 0 \]</div>
+<p>\(\lambda\) is an eigenvalue (egenværdi), \(\mathbf v\) an eigenvector (egenvektor). The vector is never zero, but \(\lambda=0\) is allowed. The same definition applies to a linear map \(L:V\to V\).</p>
+
+<h2 id="eig-charpoly">The characteristic polynomial</h2>
+<div class="formula">\[ p_{\mathbf A}(Z)=\det(\mathbf A-Z\,\mathbf I_n),\qquad \lambda\text{ eigenvalue}\iff p_{\mathbf A}(\lambda)=0 \]</div>
+<p>It has degree \(n\) and leading coefficient \((-1)^n\). Counted with multiplicity, the eigenvalues have product \(\det\mathbf A\) and sum equal to the trace (the sum of the diagonal). A triangular matrix has its eigenvalues on the diagonal.</p>
+<div class="example"><p class="h">Examples</p><p>\(\mathbf A=\begin{bmatrix}2&1\\1&2\end{bmatrix}\): \((2-Z)^2-1=0\), so \(\lambda=1,3\). \(\begin{bmatrix}0&-1\\1&0\end{bmatrix}\): \(Z^2+1=0\), so \(\lambda=\pm i\).</p></div>
+
+<h2 id="eig-spaces">Eigenspaces and multiplicities</h2>
+<div class="formula">\[ E_\lambda=\ker(\mathbf A-\lambda\mathbf I_n),\qquad \mathrm{gm}(\lambda)=\dim E_\lambda,\qquad 1\le\mathrm{gm}(\lambda)\le\mathrm{am}(\lambda) \]</div>
+<p>\(\mathrm{am}(\lambda)\) is the multiplicity of \(\lambda\) as a root of \(p_{\mathbf A}\).</p>
+<div class="example"><p class="h">Example</p><p>For \(\begin{bmatrix}2&1\\1&2\end{bmatrix}\): \(E_3=\mathrm{Span}((1,1))\), \(E_1=\mathrm{Span}((1,-1))\).</p></div>
+
+<h2 id="eig-diagonal">Diagonalisation</h2>
+<p>\(\mathbf A\) can be diagonalised exactly when there is a basis of eigenvectors, that is, when \(p_{\mathbf A}\) splits into linear factors over \(\mathbb F\) and \(\mathrm{gm}(\lambda)=\mathrm{am}(\lambda)\) for every eigenvalue. \(n\) different eigenvalues are enough.</p>
+<div class="formula">\[ \mathbf Q^{-1}\mathbf A\mathbf Q=\mathbf\Lambda=\mathrm{diag}(\lambda_1,\dots,\lambda_n),\qquad \mathbf A^k=\mathbf Q\mathbf\Lambda^k\mathbf Q^{-1} \]</div>
+<p>The columns of \(\mathbf Q\) are eigenvectors, in the same order as the eigenvalues.</p>
+<div class="example long"><p class="h">Example</p><p>\(\mathbf Q=\begin{bmatrix}1&1\\1&-1\end{bmatrix}\), \(\mathbf\Lambda=\mathrm{diag}(3,1)\) gives \(\mathbf Q^{-1}\begin{bmatrix}2&1\\1&2\end{bmatrix}\mathbf Q=\mathbf\Lambda\).</p></div>
+<div class="note"><p>\(\begin{bmatrix}1&1\\0&1\end{bmatrix}\) cannot be diagonalised: \(\mathrm{am}(1)=2\) but \(\mathrm{gm}(1)=1\). Diagonalisable and invertible are unrelated properties.</p></div>

@@ -1,0 +1,14 @@
+{
+ "systems1": "lin-rowops",
+ "systems2": "lin-structure",
+ "systems3": "lin-structure",
+ "systems4": "lin-rref",
+ "systems5": "lin-rref",
+ "systems6": "lin-solve",
+ "systems7": "lin-solve",
+ "systems8": "lin-structure",
+ "systems9": "lin-solve",
+ "systems10": "lin-solve",
+ "systems11": "lin-solve",
+ "systems12": "lin-rref"
+}

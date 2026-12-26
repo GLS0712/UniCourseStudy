@@ -1,0 +1,29 @@
+<h1 id="pol">Polynomials</h1>
+<p>A polynomial is \(p(Z)=a_nZ^n+\dots+a_1Z+a_0\). Its roots are what we need later as eigenvalues and in differential equations.</p>
+
+<h2 id="pol-basics">Degree and roots</h2>
+<p>If \(a_n\ne0\), the <strong>degree</strong> is \(n\) and \(a_n\) the leading coefficient. \(\mathbb C[Z]\) denotes the polynomials with complex coefficients. \(\lambda\) is a <strong>root</strong> (rod) if \(p(\lambda)=0\).</p>
+
+<h2 id="pol-quadratic">Degree two</h2>
+<div class="formula">\[ aZ^2+bZ+c=0\iff Z=\frac{-b\pm\sqrt D}{2a},\qquad D=b^2-4ac \]</div>
+<p>For \(D<0\), \(\sqrt D=i\sqrt{|D|}\), so the two roots are complex conjugates.</p>
+<div class="example"><p class="h">Examples</p><p>\(Z^2-5Z+6\): \(D=1\), roots \(2\) and \(3\). \(Z^2-2Z+5\): \(D=-16\), roots \(1\pm2i\).</p></div>
+
+<h2 id="pol-real">Real coefficients</h2>
+<p>If \(p\) has real coefficients and \(\lambda\) is a root, then \(\bar\lambda\) is also a root. So non-real roots come in pairs, and a real polynomial of odd degree has at least one real root.</p>
+
+<h2 id="pol-binomial">Binomial equations and n-th roots</h2>
+<div class="formula">\[ z=\sqrt[n]{|w|}\;e^{i\left(\frac{\arg w}{n}+p\frac{2\pi}{n}\right)},\qquad p=0,1,\dots,n-1 \]</div>
+<p>Exactly \(n\) different solutions for \(w\ne0\), the corners of a regular \(n\)-gon around 0.</p>
+<div class="example"><p class="h">Examples</p><p>\(z^4=16\): \(|z|=2\), angles \(p\pi/2\), so \(\pm2,\pm2i\). \(z^2=-9\): \(z=\pm3i\).</p></div>
+
+<h2 id="pol-division">Division of polynomials</h2>
+<p>For \(p\) and \(d\ne0\) there are unique \(q,r\) with \(p=q\,d+r\), where \(r=0\) or \(\deg r<\deg d\). With \(d=Z-\lambda\) the remainder is the number \(p(\lambda)\). Hence</p>
+<div class="formula">\[ \lambda\text{ is a root}\iff Z-\lambda\text{ is a factor of }p(Z) \]</div>
+<div class="example"><p class="h">Example</p><p>\(Z=1\) is a root of \(Z^3-1\), and \(Z^3-1=(Z-1)(Z^2+Z+1)\).</p></div>
+
+<h2 id="pol-roots">Factorisation and multiplicity</h2>
+<p>The <strong>fundamental theorem of algebra</strong>: every polynomial of degree \(\ge1\) has a root in \(\mathbb C\). Repeating division gives</p>
+<div class="formula">\[ p(Z)=a_n(Z-\lambda_1)(Z-\lambda_2)\cdots(Z-\lambda_n) \]</div>
+<p>The <strong>multiplicity</strong> of \(\lambda\) is the largest \(m\) with \((Z-\lambda)^m\) a factor. Counted with multiplicity there are exactly \(n\) roots. E.g. \(2Z^2-8=2(Z-2)(Z+2)\).</p>
+<div class="tip"><p>For a high-degree polynomial try small integers as roots, divide out the factor, and repeat on the quotient.</p></div>

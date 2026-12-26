@@ -1,0 +1,12 @@
+{
+ "induction1": "ind-induction",
+ "induction2": "ind-induction",
+ "induction3": "ind-sum",
+ "induction4": "ind-sum",
+ "induction5": "ind-recursion",
+ "induction6": "ind-induction",
+ "induction7": "ind-recursion",
+ "induction8": "ind-recursion",
+ "induction9": "ind-base",
+ "induction10": "ind-induction"
+}

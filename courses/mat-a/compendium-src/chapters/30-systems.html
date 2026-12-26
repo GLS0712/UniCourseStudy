@@ -1,0 +1,25 @@
+<h1 id="lin">Systems of linear equations</h1>
+<p>Almost every linear algebra question in the course ends in a linear system (ligningssystem). Gaussian elimination solves them all in the same way.</p>
+
+<h2 id="lin-structure">Structure of the solutions</h2>
+<p>With \(m\) equations in \(n\) unknowns, \(\mathbf A\mathbf x=\mathbf b\). The system is <strong>homogeneous</strong> if \(\mathbf b=\mathbf 0\); it then has at least the zero solution, and sums and multiples of solutions are solutions.</p>
+<div class="formula">\[ \text{all solutions of }\mathbf A\mathbf x=\mathbf b:\qquad \mathbf x=\mathbf v_p+\mathbf v_h,\qquad \mathbf A\mathbf v_h=\mathbf 0 \]</div>
+<p>Over \(\mathbb R\) or \(\mathbb C\) there are none, exactly one, or infinitely many solutions.</p>
+
+<h2 id="lin-rowops">Row operations</h2>
+<p>Write the augmented matrix \([\mathbf A\mid\mathbf b]\). These do not change the solutions:</p>
+<div class="formula"><p>\(R_i\leftrightarrow R_j\) (swap),\(\quad R_i\leftarrow c\,R_i\) with \(c\ne0\),\(\quad R_i\leftarrow R_i+c\,R_j\) with \(i\ne j\)</p></div>
+<div class="note"><p>Multiplying a row by 0 is <em>not</em> allowed: it throws an equation away.</p></div>
+
+<h2 id="lin-rref">Reduced row echelon form</h2>
+<p>The <strong>pivot</strong> of a row is its left-most non-zero entry. A matrix is in reduced row echelon form when: zero rows are at the bottom; each pivot is to the right of the one above; each pivot is 1; and a pivot column has zeros elsewhere. Without the last two conditions it is only in row echelon form. The RREF of a matrix is unique.</p>
+<p>The <strong>rank</strong> \(\rho(\mathbf A)\) is the number of pivots in the RREF.</p>
+
+<h2 id="lin-solve">Reading off the solutions</h2>
+<div class="formula"><p>solvable \(\iff\rho(\mathbf A)=\rho([\mathbf A\mid\mathbf b])\); then there are \(n-\rho(\mathbf A)\) free parameters</p></div>
+<p>A row \([0\ \dots\ 0\mid1]\) means \(0=1\): no solutions. Each column without a pivot gives a free variable.</p>
+<div class="example long"><p class="h">Example</p>
+<p>\(x_1+2x_2+x_3=4,\quad 2x_1+4x_2+3x_3=9\).</p>
+<p>\[\left[\begin{array}{ccc|c}1&2&1&4\\2&4&3&9\end{array}\right]\to\left[\begin{array}{ccc|c}1&2&1&4\\0&0&1&1\end{array}\right]\to\left[\begin{array}{ccc|c}1&2&0&3\\0&0&1&1\end{array}\right]\]</p>
+<p>\(x_2=t\) is free: \((x_1,x_2,x_3)=(3,0,1)+t(-2,1,0)\). A particular solution plus the homogeneous solutions.</p></div>
+<div class="tip"><p>Fewer equations than unknowns in a homogeneous system means \(\rho<n\), so there is always a non-zero solution.</p></div>
