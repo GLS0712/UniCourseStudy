@@ -10,6 +10,8 @@
 // thing you picked that it doesn't use, for a match that is close but not the same quantity (a height for a distance),
 // and a little for extra steps and for not being a general formula. When a single value is missing and another
 // calculator gives it from what you have, the two are shown together ("First find ...").
+const LOOKUPS = {};
+
 const FormulaLookup = (() => {
   const SCORE = { missing: 24, zero: 4, unused: 12, unusedMass: 7, fewUsed: 10, near: 16, nearFind: 26, step: 2, def: 1, special: 4, twoSteps: 14, noFind: 45 };
   // What someone types in the search box when the question has a list of measurements (English and Danish)
@@ -230,7 +232,7 @@ const FormulaLookup = (() => {
     <h2 id="lk-h1">What does the question give, and what does it ask for?</h2>
     <p class="lk-how">Click a quantity once for each value you are given (twice for two masses). Press <b class="lk-key">${FIND}Find</b> on the one you need.</p>
     ${arrays ? `<p class="lk-arr"><span><b>A whole list of values?</b> np.array, a table or an Excel column, to find an exponent, a slope, a constant or a value for every row.</span><button type="button" class="btn" data-arr>Open Data arrays</button></p>` : ''}
-    <div class="lk-filter"><label for="lk-q">Search quantities</label><input id="lk-q" type="search" autocomplete="off" placeholder="mass, start velocity, masse, hastighed ..."></div>
+    <div class="lk-filter"><label for="lk-q">Search quantities</label><input id="lk-q" type="search" autocomplete="off" placeholder="${esc(LK.searchExample || 'mass, start velocity, masse, hastighed ...')}"></div>
     ${LK.groups.map(g => `<fieldset class="lk-group"><legend>${esc(g.title)}</legend><div class="lk-tiles">${g.items.map(([id, sym, name]) => `
       <div class="lk-tile" data-k="${id}"><button type="button" class="lk-add" title="I have this"><b>${esc(sym)}</b><span>${esc(name)}</span><em class="lk-n" hidden></em></button><button type="button" class="lk-less" aria-label="One fewer: ${esc(name)}" hidden>−</button><button type="button" class="lk-find" aria-pressed="false" aria-label="Find ${esc(name)}" title="I need to find this">${FIND}<span>Find</span></button></div>`).join('')}</div></fieldset>`).join('')}
     <p class="lk-none" hidden>No quantity matches that. Try another word, or clear the search.</p>
@@ -294,8 +296,8 @@ const FormulaLookup = (() => {
 <div><span class="lk-lab">Find</span>${[...find].map(k => chip(k, 1, 'find')).join('') || '<i>not picked, so anything that fits is shown</i>'}</div><button type="button" class="btn btn-sm lk-clear">Clear all</button>` : '';
       $('.lk-sum').hidden = !any;
       $('.lk-bar h2').textContent = !any ? 'Formulas appear here' : results.length ? `${results.length} formula${results.length > 1 ? 's' : ''}, most likely first` : 'No formula connects these';
-      $('.lk-list').innerHTML = !any ? `<li class="lk-empty">For example: start velocity, end velocity and distance given, acceleration to find. The best match goes on top, and clicking it opens that calculator in the Solver.</li>`
-        : !results.length ? `<li class="lk-empty">${mod ? 'Nothing in this topic. Try All topics, or remove' : 'Remove'} one of the quantities, or use the general one (Force instead of Tension, Velocity instead of End velocity).</li>`
+      $('.lk-list').innerHTML = !any ? `<li class="lk-empty">For example: ${esc(LK.example || 'start velocity, end velocity and distance given, acceleration to find')}. The best match goes on top, and clicking it opens that calculator in the Solver.</li>`
+        : !results.length ? `<li class="lk-empty">${mod ? 'Nothing in this topic. Try All topics, or remove' : 'Remove'} one of the quantities, or use a more general one${LK.general === undefined ? ' (Force instead of Tension, Velocity instead of End velocity)' : esc(LK.general)}.</li>`
         : (arrays && Object.values(have).some(n => n > 3) ? '<li class="lk-empty">Many values of the same quantity? <button type="button" class="btn btn-sm" data-arr>Put them in Data arrays</button></li>' : '') + results.slice(0, limit).map((r, i) => `<li class="lk-item"><div class="lk-head"><span class="lk-rank">${i + 1}</span><h3>${a(r.it, String(i), 'lk-title', esc(r.it.title))}</h3>${badge(r, list.length)}</div>
 <div class="lk-body">${r.parts.map((p, j) => `${r.parts.length > 1 ? `<p class="lk-for">For ${esc(kindName(p.find).toLowerCase())}</p>` : ''}${partHtml(r, p, `${i}.${j}`)}`).join('')}
 <p class="lk-foot"><span>${esc(topics[r.it.mod] || '')}</span>${r.same.length ? `<span>Same formula in ${r.same.slice(0, 5).map((s, j) => a(s.it, `${i}.same.${j}`, 'lk-link', esc(s.it.title))).join(', ')}</span>` : ''}</p></div></li>`).join('');
