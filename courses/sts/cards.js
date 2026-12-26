@@ -25,6 +25,7 @@ DECKS['sts'] = {
     ["B","What does “cradle to gate” cover?",["From raw materials until the product leaves the factory","From raw materials to disposal","Only the use phase","Only transport"],"Cradle to grave includes use and end of life."],
     ["B","More efficient heating leads people to heat more rooms. This is",["a rebound effect","a functional unit","closure","a precautionary measure"],"Part of the expected saving is used up by more consumption."],
     ["B","What is burden shifting?",["Moving an impact to another stage, place or impact category","Sharing costs between firms","Recycling a product","Delaying a decision"],"A life cycle view is meant to reveal it."],
+    ["B","Which option ranks highest in the waste hierarchy?",["Prevention","Recycling","Energy recovery","Disposal"],"Waste that never arises needs no treatment."],
   ]],
   technology: ["Technology and society", [
     ["B","What does technological determinism claim?",["Technology develops by its own logic and drives social change","Social groups decide what technology means","Humans and things are equal actors","Technology has no effect on society"],"SCOT was formulated partly as a reaction to it."],
@@ -56,6 +57,7 @@ DECKS['sts'] = {
     ["B","Which approach judges an action by its outcomes?",["Consequentialism","Deontology","Virtue ethics","Actor-network theory"],"Utilitarianism is the best known form."],
     ["B","“Never deceive the users, even if it would give a better result” reflects",["deontology","consequentialism","technological determinism","weak sustainability"],"Duties hold regardless of the outcome."],
     ["B","What does the precautionary principle say?",["Lack of full certainty is no reason to delay action against serious or irreversible harm","Never use a new technology","Act only when harm is proven","Leave all risk to the users"],"It matters when the stakes are high and knowledge is incomplete."],
+    ["B","What is the problem of many hands?",["Responsibility is hard to place when many contribute to an outcome","There are too few engineers","Manual work is unsafe","Stakeholders cannot be listed"],"It is typical of large engineering projects."],
   ]],
   responsibility: ["Responsible innovation and democracy", [
     ["B","Which are the four dimensions of responsible innovation (Stilgoe et al.)?",["Anticipation, reflexivity, inclusion, responsiveness","Environment, society, economy, governance","Goal, inventory, impact, interpretation","Safety, health, welfare, profit"],"In Danish: forventning, refleksivitet, inklusion, lydhørhed."],

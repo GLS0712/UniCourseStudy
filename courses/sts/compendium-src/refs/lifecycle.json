@@ -3,5 +3,6 @@
  "lifecycle2": "lca-unit",
  "lifecycle3": "lca-stages",
  "lifecycle4": "lca-systems",
- "lifecycle5": "lca-systems"
+ "lifecycle5": "lca-systems",
+ "lifecycle6": "lca-strategies"
 }
