@@ -4,8 +4,8 @@ The .xlsx stays the real thing (the tab has a button that opens it in Excel). Th
 the values Excel last calculated, colours, borders, column widths and merged cells into a .js file, so the
 tab can show the same sheets in the page and recalculate them as you type.
 
-Usage: python scripts/build-sheet.py [workbook.xlsx output.js id]
-With no arguments it builds the 10060 Physics exam calculator. Needs openpyxl (pip install openpyxl).
+Usage: python scripts/build-sheet.py workbook.xlsx output.js id
+Needs openpyxl (pip install openpyxl).
 """
 import hashlib
 import json
@@ -16,7 +16,6 @@ from openpyxl import load_workbook
 from openpyxl.utils import get_column_letter
 
 ROOT = Path(__file__).resolve().parent.parent
-DEFAULT = ('courses/10060-physics/10060_Fysik_Eksamensberegner.xlsx', 'courses/10060-physics/exam-calculator.js', '10060')
 
 
 def colour(c):
@@ -104,7 +103,7 @@ def main(src, out, key):
 
 
 if __name__ == '__main__':
-    args = sys.argv[1:] or DEFAULT
+    args = sys.argv[1:]
     if len(args) != 3:
-        sys.exit('Usage: python scripts/build-sheet.py [workbook.xlsx output.js id]')
+        sys.exit('Usage: python scripts/build-sheet.py workbook.xlsx output.js id')
     main(*args)
