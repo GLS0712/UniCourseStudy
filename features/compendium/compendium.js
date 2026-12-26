@@ -1,11 +1,11 @@
 // Compendium: a course's PDF compendium, with its contents beside it.
-// Settings in courses/courses.js:
+// Settings in the course's course.js:
 //   compendium  Which entry of COMPENDIA to use (the data file sets COMPENDIA['<id>'] = {file, title, sections, cards}).
 //   arrays      Optional: { at: address of the Solver's Data arrays calculator, sections: [section ids about fits] }. The
 //               search then offers it for a question with np.array in it, and below those sections.
 //   library     Optional: which entry of CODELIBS to link to. Sections that have Python code then get a code button
 //               in the contents, which shows that code in a pop-up.
-// If the data file also has search data (COMPENDIA['<id>'].search, from the course's compendium-src/search_index.mjs),
+// If the data file also has search data (COMPENDIA['<id>'].search, from scripts/compendium/search-index.mjs),
 // a search bar above the PDF suggests sections as you type (features/compendium/search.js ranks them).
 // Other tools open it at a section with FEATURES.compendium.open(data, sectionId, label), which shows the PDF
 // in a pop-up over the page, so you can read and then carry on where you were.
@@ -55,7 +55,8 @@ FEATURES.compendium = {
   },
   mount(el, { course, config, esc }) {
     const data = COMPENDIA[config.compendium];
-    if (!data) throw new Error(`No compendium called "${config.compendium}" was loaded. Check "compendium" and "scripts" in courses/courses.js.`);
+    if (!data) throw new Error(`No compendium called "${config.compendium}" was loaded. Check "compendium" and "scripts" in the course's course.js.`);
+    if (!data.file) { el.innerHTML = `<p class="status">No compendium for ${esc(course.name)} yet.</p>`; return; }
     const secs = Object.entries(data.sections);
     const LIB = config.library && typeof CODELIBS != 'undefined' ? CODELIBS[config.library] : null;
     const code = id => LIB && LIB.links[id] ? LIB.links[id] : [];

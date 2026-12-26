@@ -1,4 +1,4 @@
-// The app shell: the course menu, the tabs for a course's study tools, and loading the right tool.
+// The app shell: the menu of categories and their courses, the tabs for a course's study tools, and loading the right tool.
 // Each tool lives in features/<name>/ and registers itself in FEATURES (see features/README.md).
 const FEATURES = {};
 const DECKS = {};
@@ -36,11 +36,15 @@ const COMPENDIA = {};
     const h = parseHash();
     let last = {};
     try { last = JSON.parse(localStorage.getItem(LAST)) || {}; } catch {}
-    const course = COURSES.find(x => x.id === h.c) || COURSES.find(x => x.id === last.c) || COURSES[0];
+    return { h, last, course: COURSES.find(x => x.id === h.c) || COURSES.find(x => x.id === last.c) || COURSES[0] };
+  }
+
+  // Which of the course's tools to show. The course's own course.js must be loaded first.
+  function pickTool({ h, last, course }) {
     const feats = course.features;
     const want = h.c === course.id ? h.f : last.c === course.id ? last.f : undefined;
     const fi = Math.max(0, feats.findIndex((f, i) => featureId(f, i) === want));
-    return { course, fi };
+    return fi;
   }
 
   const featureId = (f, i) => f.id || f.type + (i ? i + 1 : '');
@@ -48,9 +52,11 @@ const COMPENDIA = {};
 
   function renderMenu(course) {
     $('course-name').textContent = course.name;
-    $('course-code').textContent = course.code;
-    $('courses').innerHTML = COURSES.map(c =>
-      `<li><a href="#${esc(c.id)}" aria-current="${c.id === course.id}"><span>${esc(c.code)}</span>${esc(c.name)}</a></li>`).join('');
+    $('course-code').textContent = [course.category.name, course.code].filter(Boolean).join(' · ');
+    // One category is open at a time (they share a name); it starts as the current course's.
+    $('categories').innerHTML = CATEGORIES.map(cat =>
+      `<details name="category"${cat === course.category ? ' open' : ''}><summary>${esc(cat.name)}</summary><ul>${COURSES.filter(c => c.category === cat).map(c =>
+        `<li><a href="#${esc(c.id)}" aria-current="${c.id === course.id}">${c.code ? `<span>${esc(c.code)}</span>` : ''}${esc(c.name)}</a></li>`).join('')}</ul></details>`).join('');
     document.title = course.name + ' · UniCourseStudy';
     const [light, dark] = course.color || [];
     const root = document.documentElement.style;
@@ -65,19 +71,25 @@ const COMPENDIA = {};
   }
 
   async function show() {
-    const { course, fi } = pick();
-    const cfg = course.features[fi];
-    const id = featureId(cfg, fi);
-    try { localStorage.setItem(LAST, JSON.stringify({ c: course.id, f: id })); } catch {}
-    renderMenu(course);
-    renderTabs(course, fi);
+    const at = pick(), { course } = at, me = ++run, view = $('view');
     if (cleanup) { try { cleanup(); } catch {} cleanup = null; }
-    const view = $('view'), me = ++run;
     view.innerHTML = '<p class="status">Loading…</p>';
     try {
-      if (!cfg) throw new Error('This course has no study tools yet. Add one in courses/courses.js.');
+      // Only the opened course's files are loaded, starting with its course.js.
+      if (!course.features) {
+        const src = course.path + 'course.js';
+        const ok = await load(src).then(() => true, () => false);
+        if (me !== run) return;
+        if (!ok) { renderMenu(course); renderTabs({ features: [] }); throw new Error(`${course.name} isn't set up yet.`); }
+        if (!course.features) throw new Error(`${src} doesn't set the features of "${course.id}".`);
+      }
+      const fi = pickTool(at), cfg = course.features[fi], id = cfg && featureId(cfg, fi);
+      try { localStorage.setItem(LAST, JSON.stringify({ c: course.id, f: id })); } catch {}
+      renderMenu(course);
+      renderTabs(course, fi);
+      if (!cfg) throw new Error(`This course has no study tools yet. Add one in ${course.path}course.js.`);
       const feature = FEATURES[cfg.type];
-      if (!feature) throw new Error(`There is no study tool called "${cfg.type}". Check courses/courses.js.`);
+      if (!feature) throw new Error(`There is no study tool called "${cfg.type}". Check ${course.path}course.js.`);
       for (const src of cfg.scripts || []) await load(src);
       if (me !== run) return;
       view.innerHTML = '';
@@ -111,7 +123,7 @@ const COMPENDIA = {};
   applyView();
 
   // Close the course menu after choosing, and when choosing the course you're already on.
-  $('courses').addEventListener('click', e => { if (e.target.closest('a')) $('course-menu').hidePopover?.(); });
+  $('categories').addEventListener('click', e => { if (e.target.closest('a')) $('course-menu').hidePopover?.(); });
   addEventListener('hashchange', show);
   addEventListener('DOMContentLoaded', show);
 })();

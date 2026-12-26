@@ -24,7 +24,7 @@
 //     find       quantities it can be asked for (ids from the Formula lookup), a hint for the ranking
 //     cmp        compendium sections      dia  Diagram Studio sketchpads      ex  solved exam questions (section ex-<id>)
 // Formulas: _x or _{xy} is a subscript, ^2 or ^{-1} a superscript.
-// `npm run check` checks the links, and that the example questions in scripts/guide-cases.json find their type.
+// `npm run check` checks the links, and that the example questions in guide-cases.json find their type.
 const GUIDES = {};
 GUIDES['10060'] = {
   types: [],

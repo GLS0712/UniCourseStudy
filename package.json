@@ -5,6 +5,8 @@
   "description": "Study tools for my university courses",
   "scripts": {
     "check": "node scripts/check.mjs",
+    "new-course": "node scripts/new-course.mjs",
+    "compendium": "node scripts/compendium/build.mjs",
     "build-code": "node scripts/build-code.mjs",
     "build-sheet": "python scripts/build-sheet.py",
     "build-pyguide": "python scripts/build-pyguide.py",

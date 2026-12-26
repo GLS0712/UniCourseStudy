@@ -1,6 +1,6 @@
 // Diagram Studio: sketchpads where you draw the situation from an exam question and the answer is read off the
 // drawing (directions of E and B, forces, torques, trajectories, graphs, ...).
-// Settings in courses/courses.js:
+// Settings in the course's course.js:
 //   diagrams  Which entry of DIAGRAMS to use. The data file sets DIAGRAMS['<id>'] = {panes, html, setup}:
 //             panes is a list of [id, name] (one button each), html holds an element with each id, and
 //             setup(root, kit) starts the sketchpads and returns {draw, actions}: draw maps a pane id to the
@@ -13,7 +13,7 @@ FEATURES.diagrams = {
   label: 'Diagram Studio',
   mount(el, { config, store, esc }) {
     const D = DIAGRAMS[config.diagrams];
-    if (!D) throw new Error(`No diagram studio called "${config.diagrams}" was loaded. Check "diagrams" and "scripts" in courses/courses.js.`);
+    if (!D) throw new Error(`No diagram studio called "${config.diagrams}" was loaded. Check "diagrams" and "scripts" in the course's course.js.`);
     const saved = store.load() || {};
     const ids = D.panes.map(p => p[0]);
     const deep = decodeURIComponent(location.hash.slice(1)).split('/')[2];

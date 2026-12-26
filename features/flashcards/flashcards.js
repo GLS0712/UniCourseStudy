@@ -1,5 +1,5 @@
 // Flashcards: multiple-choice cards grouped by topic, with progress, a missed pile and stars.
-// Settings in courses/courses.js:
+// Settings in the course's course.js:
 //   deck     Which entry of DECKS to use (the deck file sets DECKS['<deck>'] = {...}).
 //   images   Folder for card figures: a card with {i: 'e24'} shows <images>e24.png.
 //   compendium  Optional: which entry of COMPENDIA to link to. Each card then shows buttons that open the
@@ -18,7 +18,8 @@ FEATURES.flashcards = {
   label: 'Flashcards',
   mount(el, { course, config, store, esc }) {
     const DECK = DECKS[config.deck];
-    if (!DECK) throw new Error(`No flashcard deck called "${config.deck}" was loaded. Check "deck" and "scripts" in courses/courses.js.`);
+    if (!DECK) throw new Error(`No flashcard deck called "${config.deck}" was loaded. Check "deck" and "scripts" in the course's course.js.`);
+    if (!Object.values(DECK).some(t => t[1].length)) { el.innerHTML = `<p class="status">No flashcards in ${esc(course.name)} yet.</p>`; return; }
     const imgBase = config.images || '';
     const sems = Object.keys(SEMESTERS).filter(k => Object.values(DECK).some(t => t[2] == k));
 

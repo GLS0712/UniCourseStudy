@@ -1,5 +1,5 @@
 // Code library: browse a course's Python files, and run them in the browser.
-// Settings in courses/courses.js:
+// Settings in the course's course.js:
 //   library  Which entry of CODELIBS to use (the data file sets CODELIBS['<id>'] = {files: [{name, source}]}).
 //            The data file is made from the .py files by `npm run build-code`.
 //   pyodide  Optional: the address Python is loaded from (default: the Pyodide CDN below).
@@ -19,7 +19,7 @@ FEATURES.code = {
 
   mount(el, { config, store, esc }) {
     const lib = CODELIBS[config.library];
-    if (!lib) throw new Error(`No code library called "${config.library}" was loaded. Check "library" and "scripts" in courses/courses.js.`);
+    if (!lib) throw new Error(`No code library called "${config.library}" was loaded. Check "library" and "scripts" in the course's course.js.`);
     const files = lib.files.map(f => ({ ...f, ...outline(f.source) }));
     const saved = store.load() || {};
     const CMP = config.compendium && typeof COMPENDIA != 'undefined' ? COMPENDIA[config.compendium] : null;

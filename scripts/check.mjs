@@ -1,9 +1,10 @@
-// Checks courses/courses.js and every flashcard deck for mistakes: run `npm run check`.
+// Checks the course list and every course's data for mistakes: npm run check, or npm run check -- <course id> for one course.
 import { readFileSync, existsSync, readdirSync } from 'node:fs';
 import { createHash } from 'node:crypto';
 import { fileURLToPath } from 'node:url';
 import { dirname, join } from 'node:path';
 import vm from 'node:vm';
+import { readCourses, findCourse } from './courses.mjs';
 
 const root = join(dirname(fileURLToPath(import.meta.url)), '..');
 // document: a stand-in, for data files that read a setting from the page when a value is asked for.
@@ -22,17 +23,19 @@ run('features/compendium/search.js'); // CMP_SEARCH, for checking the compendium
 
 const errors = [];
 const known = ['flashcards', 'compendium', 'code', 'solver', 'sheet', 'diagrams', 'guide', 'pyguide'];
-run('courses/courses.js');
-const COURSES = vm.runInContext('COURSES', ctx);
+const every = readCourses(ctx);
+const COURSES = process.argv[2] ? [findCourse(process.argv[2], every)] : every;
+const waiting = COURSES.filter(c => !c.ready).map(c => c.id);
 const loaded = new Set();   // a script is loaded once, as in the page
 const seen = new Set();
 let cards = 0, decks = 0;
 
 for (const c of COURSES) {
   const at = `course ${c.id ?? '?'}`;
-  if (!c.id || !c.name || !c.code) errors.push(`${at}: needs id, code and name`);
+  if (!c.id || !c.name) errors.push(`${at}: needs id and name`);
   if (seen.has(c.id)) errors.push(`${at}: id is used twice`);
   seen.add(c.id);
+  if (!c.ready) continue;   // no course.js yet; listed at the end
   if (!Array.isArray(c.features)) { errors.push(`${at}: needs a features list`); continue; }
   for (const f of c.features) {
     if (!known.includes(f.type)) errors.push(`${at}: unknown study tool "${f.type}"`);
@@ -46,7 +49,7 @@ for (const c of COURSES) {
     if (f.type === 'solver') checkSolver(at, f);
     if (f.type === 'sheet') checkSheet(at, f);
     if (f.type === 'diagrams') checkDiagrams(at, f);
-    if (f.type === 'guide') checkGuide(at, f);
+    if (f.type === 'guide') checkGuide(at, f, c);
     if (f.type === 'pyguide') checkPyGuide(at, f, c);
   }
 }
@@ -84,12 +87,13 @@ function checkDeck(at, f) {
 function checkCompendium(at, f) {
   const C = ctx.COMPENDIA[f.compendium];
   if (!C) { errors.push(`${at}: compendium "${f.compendium}" is not set by any of its scripts`); return; }
+  if (C.file === null) return;   // not built yet
   if (!existsSync(join(root, C.file))) errors.push(`${at}: ${C.file} not found`);
   // The copy of the PDF the app's own viewer reads (compendium-pdf.js next to it) is the same PDF.
   else {
     const copy = join(root, C.file.replace(/\.pdf$/i, '-pdf.js'));
     const sha = existsSync(copy) && (readFileSync(copy, 'utf8').match(/sha256 of the PDF: (\w+)/) || [])[1];
-    if (sha !== createHash('sha256').update(readFileSync(join(root, C.file))).digest('hex')) errors.push(`${at}: ${C.file.replace(/\.pdf$/i, '-pdf.js')} is missing or not the current PDF; run "npm run pdf-data" in compendium-src`);
+    if (sha !== createHash('sha256').update(readFileSync(join(root, C.file))).digest('hex')) errors.push(`${at}: ${C.file.replace(/\.pdf$/i, '-pdf.js')} is missing or not the current PDF; run "npm run compendium -- ${f.compendium} pdf-data"`);
   }
   const DECK = f.deck && ctx.DECKS[f.deck];
   for (const [id, s] of Object.entries(C.cards)) {
@@ -99,7 +103,7 @@ function checkCompendium(at, f) {
   if (DECK) for (const t in DECK) DECK[t][1].forEach((_, i) => { if (!C.cards[t + (i + 1)]) errors.push(`${f.compendium}: card ${t}${i + 1} has no compendium section`); });
   // The search data (compendium-search.js): every section has its text, and searching a section's title finds it.
   if (f.type === 'compendium' && C.search) {
-    for (const id in C.sections) if (!C.search.docs[id]) errors.push(`${f.compendium}: section "${id}" has no search data; run "npm run search" in compendium-src`);
+    for (const id in C.sections) if (!C.search.docs[id]) errors.push(`${f.compendium}: section "${id}" has no search data; run "npm run compendium -- ${f.compendium} search"`);
     const ix = vm.runInContext('CMP_SEARCH', ctx).create(C), ids = Object.keys(C.sections);
     const lost = ids.filter(id => !ix.find(ix.title(id), 5).some(h => h.id === id));
     // A few titles are shared ("Summary"), so allow some; many lost means the search broke.
@@ -387,7 +391,7 @@ function checkPyGuide(at, f, course) {
 }
 
 // Question guide: every type has a group and theory, its links and patterns work, and the example questions find their type.
-function checkGuide(at, f) {
+function checkGuide(at, f, c) {
   const G = vm.runInContext('typeof GUIDES != "undefined" ? GUIDES : {}', ctx)[f.guide];
   if (!G) { errors.push(`${at}: question guide "${f.guide}" is not set by any of its scripts`); return; }
   const S = ctx.SOLVERS[f.solver], cards = vm.runInContext('FORMULAS', ctx)[f.formulas]?.cards || [];
@@ -412,7 +416,7 @@ function checkGuide(at, f) {
     for (const id of t.dia || []) if (!panes.some(p => p[0] === id)) errors.push(`${w}: there is no sketchpad "${id}"`);
   }
   const Q = vm.runInContext('QuestionGuide', ctx);
-  for (const [text, id] of JSON.parse(readFileSync(join(root, 'scripts/guide-cases.json'), 'utf8')).cases) {
+  for (const [text, id] of JSON.parse(readFileSync(join(root, c.path, 'guide-cases.json'), 'utf8')).cases) {
     const first = Q.rank(G, text).slice(0, 3).map(x => x.type.id);
     if (!first.includes(id)) errors.push(`question guide: "${text}" should find ${id}, but finds ${first.join(', ') || 'nothing'}`);
   }
@@ -505,4 +509,5 @@ if (errors.length) {
   console.error(`\n${errors.length} problem(s) found.`);
   process.exit(1);
 }
-console.log(`OK: ${COURSES.length} course(s), ${decks} flashcard deck(s), ${cards} cards.`);
+if (waiting.length) console.log(`Not set up yet: ${waiting.join(', ')} (npm run new-course -- <id>)`);
+console.log(`OK: ${COURSES.length - waiting.length} course(s), ${decks} flashcard deck(s), ${cards} cards.`);

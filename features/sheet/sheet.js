@@ -1,6 +1,6 @@
 // Spreadsheet: a course's Excel workbook, shown in the page and recalculated as you type, with a button that
 // opens the real .xlsx in Excel.
-// Settings in courses/courses.js:
+// Settings in the course's course.js:
 //   sheet  Which entry of SHEETS to use. The data file is made from the .xlsx by scripts/build-sheet.py
 //          (npm run build-sheet), and sets SHEETS['<id>'] = {file, sha256, styles, sheets}.
 // Cells with a yellow fill and a number (or nothing) in them are inputs you can type in; every cell with a
@@ -181,7 +181,7 @@ FEATURES.sheet = {
   // --- The tab ------------------------------------------------------------------------------------------
   mount(el, { config, store, esc }) {
     const book = typeof SHEETS != 'undefined' && SHEETS[config.sheet];
-    if (!book) throw new Error(`No spreadsheet called "${config.sheet}" was loaded. Check "sheet" and "scripts" in courses/courses.js.`);
+    if (!book) throw new Error(`No spreadsheet called "${config.sheet}" was loaded. Check "sheet" and "scripts" in the course's course.js.`);
     const S = this, saved = store.load() || {};
     saved.inputs ||= {};
     const fileName = book.file.split('/').pop();

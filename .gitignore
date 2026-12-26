@@ -1,3 +1,4 @@
 node_modules/
+courses/*/compendium-src/out/
 .DS_Store
 Thumbs.db

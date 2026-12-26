@@ -3,8 +3,8 @@
 // method and every question type, sorted by situation. All of it runs in the page; nothing needs the internet.
 //
 // A data file sets GUIDES['<id>'] (fields: see the top of courses/10060-physics/guide.js), named by "guide" in
-// courses/courses.js. QuestionGuide.read(G, text) finds the values, the meaning of the words and what is asked for;
-// QuestionGuide.rank(G, text) sorts the question types. `npm run check` uses both on scripts/guide-cases.json.
+// the course's course.js. QuestionGuide.read(G, text) finds the values, the meaning of the words and what is asked for;
+// QuestionGuide.rank(G, text) sorts the question types. `npm run check` uses both on the course's guide-cases.json.
 const QuestionGuide = (() => {
   const SCORE = { asked: 1.5, title: 2, least: 2 };
   const re = s => cache[s] ||= new RegExp(s, 'iu'), cache = {};
@@ -73,7 +73,7 @@ const QuestionGuide = (() => {
 
   return { read, rank, clean };
 })();
-const GUIDES_ERROR = id => `No question guide called "${id}" was loaded. Check "guide" and "scripts" in courses/courses.js.`;
+const GUIDES_ERROR = id => `No question guide called "${id}" was loaded. Check "guide" and "scripts" in the course's course.js.`;
 
 FEATURES.guide = {
   label: 'Question guide',

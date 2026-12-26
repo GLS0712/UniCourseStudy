@@ -1,5 +1,5 @@
 // Python guide: look up a NumPy or SymPy function, or a recipe, with an example and what it prints.
-// Settings in courses/courses.js:
+// Settings in the course's course.js:
 //   guide       Which entry of PYGUIDES to use. The data file sets PYGUIDES['<id>'] = {files, groups}, and is made from
 //               the .py files in the folder of the same name by `npm run build-pyguide` (the format is explained in
 //               scripts/build-pyguide.py). The outputs are saved in it, so nothing here needs Python or internet.
@@ -52,7 +52,7 @@ FEATURES.pyguide = {
 
   mount(el, { course, config, store, esc }) {
     const G = PYGUIDES[config.guide];
-    if (!G) throw new Error(`No Python guide called "${config.guide}" was loaded. Check "guide" and "scripts" in courses/courses.js.`);
+    if (!G) throw new Error(`No Python guide called "${config.guide}" was loaded. Check "guide" and "scripts" in the course's course.js.`);
     const CMP = config.compendium && COMPENDIA[config.compendium], LIB = config.library && CODELIBS[config.library];
     const tab = config.id || config.type, home = `#${course.id}/${tab}`;
     const entries = G.groups.flatMap((g, i) => g.items.map(e => ({ ...e, group: i })));

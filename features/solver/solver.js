@@ -1,7 +1,7 @@
 // Solver: calculators that pick the formula from the values you fill in and leave blank, with units on the
 // inputs, plus constants, a unit converter and a Danish-English glossary. A switch at the top shows the
 // course's Python code instead (the Code tool), so you can still read, change and run it during the exam.
-// Settings in courses/courses.js:
+// Settings in the course's course.js:
 //   solver      Which entry of SOLVERS to use. The data file sets SOLVERS['<id>'] = {html, init, redraw, code}:
 //               html is the page, init(hooks) starts it and returns a function that stops it, redraw() redraws the
 //               plots, and code maps each topic to its Python files.
@@ -31,7 +31,7 @@ FEATURES.solver = {
   label: 'Solver',
   mount(el, { course, config, store, esc }) {
     const S = SOLVERS[config.solver];
-    if (!S) throw new Error(`No solver called "${config.solver}" was loaded. Check "solver" and "scripts" in courses/courses.js.`);
+    if (!S) throw new Error(`No solver called "${config.solver}" was loaded. Check "solver" and "scripts" in the course's course.js.`);
     const LIB = config.library && typeof CODELIBS != 'undefined' ? CODELIBS[config.library] : null;
     const saved = store.load() || {};
     const save = () => store.save(saved);

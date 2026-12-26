@@ -1,0 +1,12 @@
+{
+  "name": "compendium-build",
+  "private": true,
+  "description": "What the shared compendium build (build.mjs) needs. Run it from the app's folder: npm run compendium -- <course id>",
+  "type": "module",
+  "devDependencies": {
+    "@fontsource/inter": "^5.3.2",
+    "@fontsource/jetbrains-mono": "^5.3.1",
+    "katex": "^0.19.1",
+    "puppeteer-core": "^26.3.0"
+  }
+}

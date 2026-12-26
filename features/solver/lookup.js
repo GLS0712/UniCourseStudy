@@ -1,6 +1,6 @@
 // Formula lookup: click the quantities a question gives and the one it asks for, and get the Solver's calculators
 // that connect them, most likely first. It is a view of the Solver tool (features/solver/solver.js); its data file sets
-// LOOKUPS['<id>'] (see the top of courses/10060-physics/lookup.js), named by "lookup" in courses/courses.js.
+// LOOKUPS['<id>'] (see the top of courses/10060-physics/lookup.js), named by "lookup" in the course's course.js.
 //
 // How a calculator is found. A formula card is a list of equations, and the Solver works out a blank from an equation
 // where everything else is known. So for every variable of every card, routes() lists the sets of other variables that

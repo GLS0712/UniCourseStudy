@@ -40,17 +40,24 @@ h1{font-size:clamp(28px,4.4vw,40px);line-height:1.05;margin:0;font-weight:700;le
 #switch{anchor-name:--switch}
 @supports not (anchor-name:--a){#course-menu{inset:80px 16px auto auto}}
 #course-menu h2{font-size:13px;text-transform:uppercase;letter-spacing:.06em;color:var(--soft);margin:6px 10px 4px;font-weight:600}
-#courses{list-style:none;margin:0;padding:0}
-#courses a{display:block;padding:9px 10px;border-radius:6px;color:inherit;text-decoration:none}
-#courses a span{display:block;font-size:13px;color:var(--soft);font-variant-numeric:tabular-nums}
-#courses a:hover{background:var(--code)}
-#courses a[aria-current=true]{background:var(--reg);font-weight:600}
+#course-menu{max-height:calc(100vh / var(--zoom) - 110px);overflow-y:auto}
+#categories summary{display:flex;align-items:center;gap:10px;min-height:44px;padding:0 10px;border-radius:6px;font-weight:600;cursor:pointer;list-style:none}
+#categories summary::-webkit-details-marker{display:none}
+#categories summary::before{content:"";width:7px;height:7px;border:solid currentColor;border-width:0 2px 2px 0;transform:rotate(-45deg);transition:transform .15s}
+#categories details[open]>summary::before{transform:rotate(45deg)}
+#categories summary:hover{background:var(--code)}
+#categories summary:focus-visible{outline:3px solid #e8590c;outline-offset:-3px}
+#categories ul{list-style:none;margin:0 0 6px 13px;padding:0 0 0 8px;border-left:2px solid color-mix(in srgb,var(--line) 30%,transparent)}
+#categories a{display:block;padding:9px 10px;border-radius:6px;color:inherit;text-decoration:none}
+#categories a span{display:block;font-size:13px;color:var(--soft);font-variant-numeric:tabular-nums}
+#categories a:hover{background:var(--code)}
+#categories a[aria-current=true]{background:var(--reg);font-weight:600}
 #tabs{display:flex;gap:4px;flex-wrap:wrap;border-bottom:2px solid var(--line);margin-bottom:20px}
 #tabs a{padding:10px 16px;min-height:44px;color:inherit;text-decoration:none;font-weight:600;border-radius:8px 8px 0 0;margin-bottom:-2px;border:2px solid transparent}
 #tabs a[aria-current=page]{background:var(--card);border-color:var(--line);border-bottom-color:var(--card)}
 #tabs a:hover:not([aria-current=page]){text-decoration:underline}
 .status{font-size:18px;padding:40px 0}
-@media(max-width:560px){.wrap{padding-top:14px}.top{margin-bottom:14px}#width span{display:none}}
+@media(max-width:560px){#course-menu{left:12px;right:12px;min-width:0}.wrap{padding-top:14px}.top{margin-bottom:14px}#width span{display:none}}
 
 /* Sticky side panels of the other tools: keep them inside the window at any zoom. */
 @media(min-width:861px){.wrap .code aside,.wrap .sv .sidebar{max-height:calc(100vh / var(--zoom) - 24px)}}

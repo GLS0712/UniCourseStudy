@@ -1,5 +1,5 @@
 // Compendium search: ranks a compendium's sections for whatever the student types, in the browser, offline.
-// CMP_SEARCH.create(data) builds the index from data.sections (titles) and data.search (from compendium-src/search_index.mjs:
+// CMP_SEARCH.create(data) builds the index from data.sections (titles) and data.search (from scripts/compendium/search-index.mjs:
 // each section's text and extra keywords, and synonym groups). index.find(query, n) returns the n best sections:
 // [{ id, score, terms }], where terms are the words that matched (for highlighting).
 //
