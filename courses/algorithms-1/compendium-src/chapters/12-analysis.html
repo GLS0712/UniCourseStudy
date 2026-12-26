@@ -1,0 +1,43 @@
+<h1 id="an">Asymptotic analysis</h1>
+<p>Asymptotic notation describes how running time grows with the input size, ignoring constant factors and small inputs. This lets us compare algorithms independently of the computer.</p>
+
+<h2 id="an-cases">Model and cases</h2>
+<p>Count elementary operations (arithmetic, comparison, reading or writing one memory word), each taking constant time. The <strong>worst case</strong> is the largest count over all inputs of size \(n\); the <strong>best case</strong> the smallest; the <strong>average case</strong> the expected count under an assumed distribution. Worst case is the default.</p>
+<p><strong>Space</strong> is the number of memory words used.</p>
+
+<h2 id="an-notation">O, Ω and Θ</h2>
+<div class="formula">\[ f=O(g):\ \exists c,n_0&gt;0\ \forall n\ge n_0:\ f(n)\le c\,g(n) \]
+\[ f=\Omega(g):\ \exists c,n_0&gt;0\ \forall n\ge n_0:\ f(n)\ge c\,g(n) \]
+\[ f=\Theta(g):\ f=O(g)\text{ and }f=\Omega(g) \]</div>
+<p>\(O\) is an upper bound, \(\Omega\) a lower bound and \(\Theta\) a tight bound. In a sum only the fastest-growing term matters, and constant factors are dropped.</p>
+<div class="example"><p class="h">Example: \(3n^2+10n\) is \(\Theta(n^2)\)</p>
+<p>Lower: \(3n^2+10n\ge 3n^2\) for all \(n\ge1\). Upper: for \(n\ge10\), \(10n\le n^2\), so \(3n^2+10n\le 4n^2\).</p>
+<p class="answer">\(c=3\) below, and \(c=4,\ n_0=10\) above.</p></div>
+<div class="note"><p>\(O\) does not mean "worst case". Both the worst-case and the best-case running time are functions, and each can be bounded with \(O\), \(\Omega\) or \(\Theta\).</p></div>
+
+<h2 id="an-growth">Growth order</h2>
+<div class="formula">\[ 1\ll\log n\ll\sqrt n\ll n\ll n\log n\ll n^2\ll n^3\ll 2^n\ll n! \]</div>
+<p>Useful facts: the base of a logarithm only changes a constant factor; \(\log(n^k)=k\log n\); \(\log(n!)=\Theta(n\log n)\); \(2^{\log_2 n}=n\).</p>
+
+<h2 id="an-loops">Analysing loops</h2>
+<table><tr><th>Pattern</th><th>Time</th></tr>
+<tr><td><code>for i = 1..n</code> with constant body</td><td>\(\Theta(n)\)</td></tr>
+<tr><td>two nested loops up to \(n\), or inner <code>j = i..n</code></td><td>\(\Theta(n^2)\)</td></tr>
+<tr><td><code>i = 1; while i &lt; n: i = 2i</code></td><td>\(\Theta(\log n)\)</td></tr>
+<tr><td>outer \(n\) rounds, inner doubling loop</td><td>\(\Theta(n\log n)\)</td></tr>
+<tr><td>\(i=1,2,4,\dots,n\), inner loop \(i\) rounds</td><td>\(\Theta(n)\)</td></tr></table>
+<div class="formula">\[ \sum_{i=1}^{n}i=\frac{n(n+1)}{2} \qquad \sum_{i=0}^{k}2^i=2^{k+1}-1 \]</div>
+
+<h2 id="an-recurrences">Recurrences</h2>
+<p>Draw the recursion tree and add up the cost level by level.</p>
+<table><tr><th>Recurrence</th><th>Solution</th><th>Example</th></tr>
+<tr><td>\(T(n)=T(n/2)+\Theta(1)\)</td><td>\(\Theta(\log n)\)</td><td>binary search</td></tr>
+<tr><td>\(T(n)=T(n/2)+\Theta(n)\)</td><td>\(\Theta(n)\)</td><td>halving with a scan</td></tr>
+<tr><td>\(T(n)=2T(n/2)+\Theta(1)\)</td><td>\(\Theta(n)\)</td><td>tree traversal</td></tr>
+<tr><td>\(T(n)=2T(n/2)+\Theta(n)\)</td><td>\(\Theta(n\log n)\)</td><td>merge sort</td></tr>
+<tr><td>\(T(n)=T(n-1)+\Theta(n)\)</td><td>\(\Theta(n^2)\)</td><td>recursive insertion sort, worst case</td></tr></table>
+
+<h2 id="an-experiments">Empirical analysis</h2>
+<p>Time the program on inputs of size \(n,2n,4n,\dots\). If \(T(n)\approx a n^b\), then</p>
+<div class="formula">\[ \frac{T(2n)}{T(n)}\approx 2^b \qquad b\approx\log_2\frac{T(2n)}{T(n)} \]</div>
+<div class="example"><p class="h">Example</p><p>Times 0.5 s, 2.0 s, 8.1 s for \(n=1000, 2000, 4000\) give ratios of about 4.</p><p class="answer">\(b\approx2\): the program behaves quadratically.</p></div>

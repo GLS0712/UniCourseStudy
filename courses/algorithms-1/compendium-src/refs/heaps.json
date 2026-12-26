@@ -1,0 +1,11 @@
+{
+ "heaps1": "hp-pq",
+ "heaps2": "hp-structure",
+ "heaps3": "hp-structure",
+ "heaps4": "hp-structure",
+ "heaps5": "hp-operations",
+ "heaps6": "hp-operations",
+ "heaps7": "hp-build",
+ "heaps8": "hp-build",
+ "heaps9": "hp-heapsort"
+}

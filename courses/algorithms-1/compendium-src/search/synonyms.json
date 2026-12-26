@@ -1,1 +1,15 @@
-[]
+[
+ ["running time", "time complexity", "køretid", "complexity"],
+ ["vertex", "node", "knude"],
+ ["edge", "arc", "kant"],
+ ["mst", "minimum spanning tree"],
+ ["bfs", "breadth-first search"],
+ ["dfs", "depth-first search"],
+ ["topological sort", "topological order", "topsort"],
+ ["heap", "priority queue", "hob"],
+ ["bst", "binary search tree", "søgetræ"],
+ ["union-find", "disjoint sets"],
+ ["prefix sums", "partial sums"],
+ ["stack", "stak"],
+ ["queue", "kø"]
+]

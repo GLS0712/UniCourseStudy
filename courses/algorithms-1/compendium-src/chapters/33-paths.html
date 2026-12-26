@@ -1,0 +1,36 @@
+<h1 id="sp">Shortest paths</h1>
+<p>In a weighted directed graph the length of a path is the sum of its edge weights. We want the shortest paths from one source \(s\) to all vertices.</p>
+
+<h2 id="sp-relax">Relaxation</h2>
+<p>Keep \(d[v]\), the length of the best path found so far (\(d[s]=0\), others \(\infty\)), and a parent pointer.</p>
+<div class="formula">\[ \text{relax}(u,v):\quad\text{if } d[u]+w(u,v)&lt;d[v]\text{ then } d[v]=d[u]+w(u,v),\ \pi[v]=u \]</div>
+<p>The parent pointers form a <strong>shortest-path tree</strong>.</p>
+
+<h2 id="sp-dijkstra">Dijkstra's algorithm</h2>
+<p>Requires <strong>non-negative</strong> weights. Repeatedly take the unprocessed vertex with the smallest \(d\) from a priority queue and relax its outgoing edges. When taken, its distance is final.</p>
+<table><tr><th>Priority queue</th><th>Time</th></tr>
+<tr><td>unsorted array</td><td>\(O(n^2)\)</td></tr>
+<tr><td>binary heap</td><td>\(O((n+m)\log n)\), which is \(O(m\log n)\) if all vertices are reachable</td></tr></table>
+
+<h2 id="sp-example">Worked example</h2>
+<div class="example long"><p class="h">s→a 4, s→b 1, b→a 2, a→c 1, b→c 5, c→d 3, a→d 6</p>
+<table><tr><th>Taken</th><th>a</th><th>b</th><th>c</th><th>d</th></tr>
+<tr><td>s (0)</td><td>4</td><td>1</td><td>∞</td><td>∞</td></tr>
+<tr><td>b (1)</td><td>3</td><td>1</td><td>6</td><td>∞</td></tr>
+<tr><td>a (3)</td><td>3</td><td>1</td><td>4</td><td>9</td></tr>
+<tr><td>c (4)</td><td>3</td><td>1</td><td>4</td><td>7</td></tr></table>
+<p class="answer">The distance to d is 7, along s, b, a, c, d.</p></div>
+
+<h2 id="sp-negative">Negative weights</h2>
+<p>Take s→a 2, s→b 3, b→a −2. Dijkstra settles a with distance 2 before looking at b, but the path through b has length 1.</p>
+<div class="note"><p>Adding a constant to all weights to make them non-negative changes the answer: paths with more edges are penalised more.</p></div>
+
+<h2 id="sp-dag">Shortest paths in DAGs</h2>
+<p>Process the vertices in topological order and relax each one's outgoing edges. This takes \(\Theta(n+m)\) and allows negative weights. Longest paths in a DAG follow by negating the weights.</p>
+
+<h2 id="sp-modelling">Choosing the algorithm</h2>
+<table><tr><th>Situation</th><th>Algorithm</th></tr>
+<tr><td>unweighted, or all weights equal</td><td>BFS</td></tr>
+<tr><td>DAG, any weights</td><td>topological order</td></tr>
+<tr><td>non-negative weights</td><td>Dijkstra</td></tr></table>
+<div class="tip"><p>For a single target, Dijkstra can stop as soon as the target is taken from the queue.</p></div>

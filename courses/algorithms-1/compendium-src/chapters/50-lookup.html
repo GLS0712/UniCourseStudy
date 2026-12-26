@@ -1,0 +1,50 @@
+<h1 id="look">Quick lookup</h1>
+<p>Short tables for use while solving exercises.</p>
+
+<h2 id="look-structures">Data structures</h2>
+<table><tr><th>Structure</th><th>Operations and time</th></tr>
+<tr><td>stack, queue</td><td>insert, remove \(O(1)\)</td></tr>
+<tr><td>dynamic array</td><td>access \(O(1)\), append \(O(1)\) amortized</td></tr>
+<tr><td>linked list</td><td>insert at front \(O(1)\), search \(O(n)\)</td></tr>
+<tr><td>binary heap</td><td>max \(O(1)\), insert and extract \(O(\log n)\), build \(O(n)\)</td></tr>
+<tr><td>weighted union-find</td><td>find, union \(O(\log n)\)</td></tr>
+<tr><td>binary search tree</td><td>all \(O(h)\)</td></tr>
+<tr><td>balanced search tree</td><td>all \(O(\log n)\)</td></tr>
+<tr><td>prefix sums</td><td>sum \(O(1)\), update \(O(n)\)</td></tr>
+<tr><td>segment tree</td><td>query, update \(O(\log n)\)</td></tr>
+<tr><td>hash table (chaining)</td><td>\(O(1)\) expected</td></tr></table>
+
+<h2 id="look-algorithms">Algorithms</h2>
+<table><tr><th>Algorithm</th><th>Time</th></tr>
+<tr><td>binary search, 1D peak</td><td>\(O(\log n)\)</td></tr>
+<tr><td>2D peak</td><td>\(O(n\log n)\) on \(n\times n\)</td></tr>
+<tr><td>insertion sort</td><td>\(O(n^2)\), \(O(n)\) if sorted</td></tr>
+<tr><td>merge sort, heapsort</td><td>\(O(n\log n)\)</td></tr>
+<tr><td>BFS, DFS, components, topological sort</td><td>\(O(n+m)\)</td></tr>
+<tr><td>Prim (heap), Kruskal</td><td>\(O(m\log n)\)</td></tr>
+<tr><td>Dijkstra (heap)</td><td>\(O(m\log n)\)</td></tr>
+<tr><td>shortest paths in DAG</td><td>\(O(n+m)\)</td></tr></table>
+
+<h2 id="look-patterns">Which tool?</h2>
+<table><tr><th>The problem asks for</th><th>Think of</th></tr>
+<tr><td>fewest steps</td><td>BFS</td></tr>
+<tr><td>cheapest route</td><td>Dijkstra</td></tr>
+<tr><td>cheapest way to connect everything</td><td>MST</td></tr>
+<tr><td>an order respecting dependencies</td><td>topological sort</td></tr>
+<tr><td>groups while links are added</td><td>union-find</td></tr>
+<tr><td>repeatedly the smallest or largest</td><td>priority queue</td></tr>
+<tr><td>range sums or minima with updates</td><td>segment tree</td></tr>
+<tr><td>order queries on a changing set</td><td>balanced search tree</td></tr></table>
+
+<h2 id="look-terms">Terms in English and Danish</h2>
+<table><tr><th>English</th><th>Danish</th></tr>
+<tr><td>running time</td><td>køretid</td></tr>
+<tr><td>stack</td><td>stak</td></tr>
+<tr><td>queue</td><td>kø</td></tr>
+<tr><td>linked list</td><td>hægtet liste</td></tr>
+<tr><td>heap</td><td>hob</td></tr>
+<tr><td>search tree</td><td>søgetræ</td></tr>
+<tr><td>sorting</td><td>sortering</td></tr>
+<tr><td>vertex, edge</td><td>knude, kant</td></tr>
+<tr><td>minimum spanning tree</td><td>mindste udspændende træ</td></tr>
+<tr><td>shortest path</td><td>korteste vej</td></tr></table>

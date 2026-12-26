@@ -1,0 +1,26 @@
+<h1 id="mst">Minimum spanning trees</h1>
+<p>A spanning tree connects all vertices of a connected graph with \(n-1\) edges. A <strong>minimum</strong> spanning tree (MST) has the smallest total weight.</p>
+
+<h2 id="mst-definition">Definition</h2>
+<p>If all edge weights are distinct, the MST is unique. Adding the same constant to every weight does not change which trees are minimum, since all spanning trees have \(n-1\) edges.</p>
+
+<h2 id="mst-cut">Cut and cycle properties</h2>
+<p>A <strong>cut</strong> splits the vertices into two non-empty groups. With distinct weights:</p>
+<div class="formula">\[ \text{lightest edge crossing a cut}\in\text{MST}\qquad\text{heaviest edge on a cycle}\notin\text{MST} \]</div>
+<p>Both follow from an exchange argument: swapping one edge for another keeps a spanning tree and lowers the weight.</p>
+
+<h2 id="mst-prim">Prim's algorithm</h2>
+<p>Grow one tree from a start vertex, always adding the lightest edge that leaves it. Keep the vertices outside in a min-priority queue keyed by their cheapest edge into the tree.</p>
+<div class="formula">\[ \text{binary heap: }O(m\log n)\qquad\text{array: }O(n^2) \]</div>
+
+<h2 id="mst-kruskal">Kruskal's algorithm</h2>
+<p>Go through the edges from lightest to heaviest and keep an edge if it joins two different trees, tested with union-find.</p>
+<div class="formula">\[ \text{sorting }O(m\log m)=O(m\log n),\ \text{ plus near-linear union-find work} \]</div>
+
+<h2 id="mst-example">Worked example</h2>
+<div class="example long"><p class="h">AB 4, AC 2, BC 1, BD 5, CD 8, CE 10, DE 2, DF 6, EF 3</p>
+<p><strong>Kruskal:</strong> take BC 1, AC 2, DE 2, EF 3; reject AB 4 (cycle); take BD 5. All six vertices are connected.</p>
+<p><strong>Prim from A:</strong> AC, CB, BD, DE, EF.</p>
+<p class="answer">The same tree, of weight 13.</p></div>
+<div class="note"><p>Prim compares edge weights; Dijkstra compares distances from the start. Their trees can differ.</p></div>
+<div class="tip"><p>For a <em>maximum</em> spanning tree, negate the weights or sort in decreasing order.</p></div>

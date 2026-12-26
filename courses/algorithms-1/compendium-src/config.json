@@ -1,5 +1,10 @@
 {
   "title": "Algorithms and data structures 1 compendium",
-  "intro": "This compendium collects the theory, formulas and worked examples of Algorithms and data structures 1. Each flashcard in UniCourseStudy links to the section here that explains it.",
-  "parts": {}
+  "intro": "This compendium collects baseline theory, algorithms, complexities and worked examples on algorithms and data structures. It was written from the course's learning goals and public week plan (DTU 02105) before the course started, so notation may differ from the lectures. Each flashcard in UniCourseStudy links to the section here that explains it.",
+  "parts": {
+    "10": "Foundations",
+    "20": "Data structures",
+    "30": "Graph algorithms",
+    "50": "Quick lookup"
+  }
 }

@@ -1,1 +1,86 @@
-{}
+{
+ "int-peaks": [
+  "peak local maximum top"
+ ],
+ "int-peaks-fast": [
+  "peak binary recursion divide and conquer"
+ ],
+ "int-peaks-2d": [
+  "matrix grid peak"
+ ],
+ "sort-binary": [
+  "binary search binær søgning"
+ ],
+ "sort-insertion": [
+  "inversions sorting"
+ ],
+ "sort-merge": [
+  "divide and conquer merging"
+ ],
+ "sort-compare": [
+  "stable in place"
+ ],
+ "an-notation": [
+  "big o omega theta complexity"
+ ],
+ "an-recurrences": [
+  "recursion tree master"
+ ],
+ "an-experiments": [
+  "doubling experiment measure"
+ ],
+ "lst-stackqueue": [
+  "LIFO FIFO push pop enqueue circular array"
+ ],
+ "lst-dynamic": [
+  "amortized resizing array doubling"
+ ],
+ "lst-traversal": [
+  "preorder inorder postorder"
+ ],
+ "hp-build": [
+  "heapify"
+ ],
+ "hp-operations": [
+  "bubble up sift down heapify"
+ ],
+ "uf-weighted": [
+  "union by size rank"
+ ],
+ "gr-bfs": [
+  "breadth first search unweighted shortest path"
+ ],
+ "gr-dfs": [
+  "depth first search"
+ ],
+ "gr-bipartite": [
+  "two colouring odd cycle"
+ ],
+ "dg-topsort": [
+  "topological sort Kahn dependencies"
+ ],
+ "mst-prim": [
+  "Prim MST"
+ ],
+ "mst-kruskal": [
+  "Kruskal MST"
+ ],
+ "sp-dijkstra": [
+  "Dijkstra weighted"
+ ],
+ "sp-dag": [
+  "longest path critical path"
+ ],
+ "st-23insert": [
+  "split node"
+ ],
+ "rg-segment": [
+  "segment tree range query update RMQ"
+ ],
+ "rg-static": [
+  "sparse table RMQ"
+ ],
+ "hs-probing": [
+  "open addressing clustering"
+ ]
+}

@@ -1,0 +1,33 @@
+<h1 id="uf">Union-find</h1>
+<p>Union-find maintains a collection of disjoint sets that can be merged. It answers "are these two connected?" while connections are being added.</p>
+
+<h2 id="uf-operations">Operations</h2>
+<p><code>INIT(n)</code> makes \(n\) one-element sets, <code>FIND(i)</code> returns a representative of the set containing \(i\), and <code>UNION(i, j)</code> merges the sets of \(i\) and \(j\).</p>
+
+<h2 id="uf-connectivity">Dynamic connectivity</h2>
+<p>For each new edge \((u,v)\) call <code>UNION(u, v)</code>. Then \(u\) and \(v\) are in the same connected component exactly when <code>FIND(u) == FIND(v)</code>. Edge deletions are not supported.</p>
+
+<h2 id="uf-quickfind">Quick-find</h2>
+<p>Store <code>id[i]</code>, the label of the set. <code>FIND</code> is \(\Theta(1)\); <code>UNION</code> scans the array and relabels one set, \(\Theta(n)\).</p>
+
+<h2 id="uf-quickunion">Quick-union</h2>
+<p>Each set is a tree with parent pointers <code>p[i]</code>; a root points to itself and is the representative. <code>FIND</code> follows parents to the root and <code>UNION</code> links one root to the other. Both cost the depth of the tree, which can be \(\Theta(n)\).</p>
+
+<h2 id="uf-weighted">Weighted quick-union</h2>
+<p>Keep the size of each tree and attach the root of the <strong>smaller</strong> tree under the root of the larger. A node's depth grows only when its tree at least doubles, so</p>
+<div class="formula">\[ \text{depth}\le\log_2 n\;\Rightarrow\;\text{FIND and UNION take }O(\log n) \]</div>
+<div class="example"><p class="h">Example: elements 0 to 5 (on a tie, the second root goes under the first)</p>
+<table><tr><th>Operation</th><th>parent[0..5]</th></tr>
+<tr><td>start</td><td>0 1 2 3 4 5</td></tr>
+<tr><td>union(0,1)</td><td>0 0 2 3 4 5</td></tr>
+<tr><td>union(2,3)</td><td>0 0 2 2 4 5</td></tr>
+<tr><td>union(1,3)</td><td>0 0 0 2 4 5</td></tr>
+<tr><td>union(4,5)</td><td>0 0 0 2 4 4</td></tr>
+<tr><td>union(0,4)</td><td>0 0 0 2 0 4</td></tr></table></div>
+
+<h2 id="uf-compression">Path compression</h2>
+<p>During <code>FIND</code>, point every node on the path directly to the root. In the example, <code>find(5)</code> walks 5 → 4 → 0 and sets <code>parent[5] = 0</code>. Combined with weighting, \(m\) operations on \(n\) elements cost</p>
+<div class="formula">\[ O(n+m\,\alpha(m,n)) \]</div>
+<p>where \(\alpha\) is the inverse Ackermann function, at most about 4 in practice.</p>
+<div class="note"><p>Always link <em>roots</em>. Setting <code>p[i] = j</code> for arbitrary elements \(i, j\) breaks the sets apart.</p></div>
+<div class="tip"><p>The height bound \(\log_2 n\) is for union by size without compression; a single operation can still take \(\Theta(\log n)\) with both.</p></div>

@@ -1,0 +1,11 @@
+{
+ "sorting1": "sort-binary",
+ "sorting2": "sort-binary",
+ "sorting3": "sort-insertion",
+ "sorting4": "sort-insertion",
+ "sorting5": "sort-insertion",
+ "sorting6": "sort-merge",
+ "sorting7": "sort-merge",
+ "sorting8": "sort-compare",
+ "sorting9": "sort-compare"
+}

@@ -1,0 +1,13 @@
+{
+ "graphs1": "gr-terms",
+ "graphs2": "gr-representation",
+ "graphs3": "gr-representation",
+ "graphs4": "gr-bfs",
+ "graphs5": "gr-bfs",
+ "graphs6": "gr-bfs",
+ "graphs7": "gr-dfs",
+ "graphs8": "gr-dfs",
+ "graphs9": "gr-components",
+ "graphs10": "gr-bipartite",
+ "graphs11": "gr-terms"
+}
