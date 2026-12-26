@@ -1,0 +1,17 @@
+{
+ "spectral1": "spec-diag",
+ "spectral2": "spec-real",
+ "spectral3": "spec-real",
+ "spectral4": "spec-real",
+ "spectral5": "spec-real",
+ "spectral6": "spec-real",
+ "spectral7": "spec-complex",
+ "spectral8": "spec-complex",
+ "spectral9": "spec-definite",
+ "spectral10": "spec-definite",
+ "spectral11": "spec-definite",
+ "spectral12": "spec-definite",
+ "spectral13": "spec-quad",
+ "spectral14": "spec-quad",
+ "spectral15": "spec-quad"
+}

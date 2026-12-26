@@ -1,0 +1,16 @@
+{
+ "extrema1": "ext-exist",
+ "extrema2": "ext-exist",
+ "extrema3": "ext-stationary",
+ "extrema4": "ext-stationary",
+ "extrema5": "ext-stationary",
+ "extrema6": "ext-hessian-test",
+ "extrema7": "ext-hessian-test",
+ "extrema8": "ext-hessian-test",
+ "extrema9": "ext-hessian-test",
+ "extrema10": "ext-hessian-test",
+ "extrema11": "ext-global",
+ "extrema12": "ext-global",
+ "extrema13": "ext-global",
+ "extrema14": "ext-quad"
+}

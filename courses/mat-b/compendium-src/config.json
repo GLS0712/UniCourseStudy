@@ -1,5 +1,11 @@
 {
-  "title": "Mat B compendium",
-  "intro": "This compendium collects the theory, formulas and worked examples of Mat B. Each flashcard in UniCourseStudy links to the section here that explains it.",
-  "parts": {}
+  "title": "Mathematics 1b compendium",
+  "heading": "Mathematics 1b (Mat B) compendium",
+  "intro": "This compendium collects the theory, formulas and worked examples of DTU Mathematics 1b, Functions of several variables. It is a baseline written from typical DTU Mathematics 1b content before the course started, so notation and emphasis may differ. Each flashcard in UniCourseStudy links to the section here that explains it.",
+  "parts": {
+    "10": "Functions and linear algebra",
+    "20": "Differential calculus",
+    "30": "Integration and vector fields",
+    "50": "Quick lookup"
+  }
 }

@@ -1,0 +1,48 @@
+<h1 id="diff">Continuity and differentiability</h1>
+<p>Partial derivatives, the gradient, the Hessian and the Jacobian matrix, and what it means for a function of several variables to be differentiable.</p>
+
+<h2 id="diff-sets">Open, closed and bounded sets</h2>
+<p>The open ball is \(B(\boldsymbol x_0,r)=\{\boldsymbol x:\|\boldsymbol x-\boldsymbol x_0\| \lt r\}\).</p>
+<ul>
+<li>\(U\) is <strong>open</strong> if every point of \(U\) has a ball inside \(U\). It is <strong>closed</strong> if its complement is open.</li>
+<li>The <strong>boundary</strong> \(\partial M\) is the set of points whose every ball meets both \(M\) and its complement.</li>
+<li>The <strong>interior</strong> is \(M^\circ=M\setminus\partial M\), the <strong>closure</strong> is \(\overline M=M\cup\partial M\).</li>
+<li>\(M\) is <strong>bounded</strong> if \(\|\boldsymbol x\|\le r\) for all \(\boldsymbol x\in M\) and some \(r\).</li>
+</ul>
+<div class="note"><p>Open and closed are not opposites. \([0,1[\) is neither; \(\emptyset\) and \(\mathbb{R}^n\) are both.</p></div>
+
+<h2 id="diff-cont">Continuity</h2>
+<p>\(\boldsymbol f\) is continuous at \(\boldsymbol x_0\) if \(\|\boldsymbol f(\boldsymbol x)-\boldsymbol f(\boldsymbol x_0)\|\to0\) whenever \(\|\boldsymbol x-\boldsymbol x_0\|\to0\). A vector function is continuous exactly when all its coordinate functions are. Sums, products, compositions and quotients (non-zero denominator) of continuous functions are continuous.</p>
+<div class="example"><p class="h">Showing discontinuity</p><p>\(f(x,y)=\dfrac{xy}{x^2+y^2}\) with \(f(0,0)=0\). Along \(y=0\) the values are 0, along \(y=x\) they are \(\tfrac12\). The limit depends on the direction of approach, so \(f\) is not continuous at the origin, although both partial derivatives there exist and equal 0.</p></div>
+
+<h2 id="diff-partial">Partial derivatives and the gradient</h2>
+<p>\(\partial f/\partial x_j\) is the ordinary derivative in \(x_j\) with all other variables held fixed.</p>
+<div class="formula">\[ \nabla f(\boldsymbol x)=\left(\frac{\partial f}{\partial x_1}(\boldsymbol x),\dots,\frac{\partial f}{\partial x_n}(\boldsymbol x)\right)\quad(\text{a column vector}) \]</div>
+<div class="formula">\[ q(\boldsymbol x)=\boldsymbol x^TA\boldsymbol x+\boldsymbol b^T\boldsymbol x+c \ \Rightarrow\ \nabla q(\boldsymbol x)=(A+A^T)\boldsymbol x+\boldsymbol b \quad(=2A\boldsymbol x+\boldsymbol b \text{ if } A=A^T) \]</div>
+
+<h2 id="diff-direction">Directional derivatives</h2>
+<p>For \(\boldsymbol v\neq\boldsymbol 0\) put \(\boldsymbol u=\boldsymbol v/\|\boldsymbol v\|\). The directional derivative \(\nabla_{\boldsymbol v}f\) is the rate of change per unit length in that direction.</p>
+<div class="formula">\[ \nabla_{\boldsymbol v}f(\boldsymbol x)=\langle\boldsymbol u,\nabla f(\boldsymbol x)\rangle=\frac{\langle\boldsymbol v,\nabla f(\boldsymbol x)\rangle}{\|\boldsymbol v\|} \]</div>
+<p>By Cauchy–Schwarz it is largest along \(\nabla f\) (steepest ascent, value \(\|\nabla f\|\)) and smallest along \(-\nabla f\) (steepest descent). The gradient is orthogonal to the level sets.</p>
+<div class="example"><p class="h">Directional derivative</p><p>\(f=x^2y\) at \((1,2)\) along \(\boldsymbol v=(3,4)\): \(\nabla f=(2xy,x^2)=(4,1)\), so \(\nabla_{\boldsymbol v}f=(3\cdot4+4\cdot1)/5=3.2\).</p></div>
+
+<h2 id="diff-differentiable">Differentiability</h2>
+<div class="formula">\[ f(\boldsymbol x_0+\boldsymbol h)=f(\boldsymbol x_0)+\boldsymbol c^T\boldsymbol h+\varepsilon(\boldsymbol h)\,\|\boldsymbol h\|,\qquad \varepsilon(\boldsymbol h)\to0 \text{ as } \boldsymbol h\to\boldsymbol 0 \]</div>
+<p>If this holds for some vector \(\boldsymbol c\), then \(f\) is differentiable at \(\boldsymbol x_0\) and \(\boldsymbol c=\nabla f(\boldsymbol x_0)\).</p>
+<table><tr><th>Implication</th><th>Converse?</th></tr>
+<tr><td>continuous partial derivatives (\(C^1\)) \(\Rightarrow\) differentiable</td><td>no</td></tr>
+<tr><td>differentiable \(\Rightarrow\) continuous</td><td>no (\(|x|\))</td></tr>
+<tr><td>differentiable \(\Rightarrow\) partial derivatives exist</td><td>no</td></tr></table>
+
+<h2 id="diff-hessian">Second derivatives and the Hessian</h2>
+<div class="formula">\[ H_f(\boldsymbol x)=\left[\frac{\partial^2f}{\partial x_i\,\partial x_j}(\boldsymbol x)\right]_{i,j=1}^n,\qquad 2\text{D}:\ H_f=\begin{pmatrix}f_{xx}&f_{xy}\\f_{yx}&f_{yy}\end{pmatrix} \]</div>
+<p>If the second partial derivatives are continuous (\(C^2\)), the order of differentiation does not matter, so \(H_f\) is symmetric and the spectral theorem applies. For the quadratic form above \(H_q=A+A^T\).</p>
+
+<h2 id="diff-chain">The chain rule</h2>
+<div class="formula">\[ h(t)=g(\boldsymbol f(t))\ \Rightarrow\ h'(t)=\langle\boldsymbol f'(t),\nabla g(\boldsymbol f(t))\rangle=\sum_{k=1}^n\frac{\partial g}{\partial x_k}(\boldsymbol f(t))\,f_k'(t) \]</div>
+<div class="example"><p class="h">Along a circle</p><p>\(g(x,y)=x^2y\), \(\boldsymbol f(t)=(\cos t,\sin t)\): \(h'(t)=2xy(-\sin t)+x^2\cos t=-2\cos t\sin^2t+\cos^3t\).</p></div>
+
+<h2 id="diff-jacobian">The Jacobian matrix</h2>
+<p>For \(\boldsymbol f:\mathbb{R}^n\to\mathbb{R}^k\) the Jacobian matrix \(J_{\boldsymbol f}\) is \(k\times n\): row \(i\) holds the gradient of \(f_i\) (transposed). The differential at \(\boldsymbol x_0\) is the linear map \(\boldsymbol h\mapsto J_{\boldsymbol f}(\boldsymbol x_0)\boldsymbol h\). For an affine map \(A\boldsymbol x+\boldsymbol b\) the Jacobian is the constant matrix \(A\).</p>
+<div class="formula">\[ J_{\boldsymbol g\circ\boldsymbol f}(\boldsymbol x_0)=J_{\boldsymbol g}(\boldsymbol f(\boldsymbol x_0))\,J_{\boldsymbol f}(\boldsymbol x_0)\qquad(\ell\times n)=(\ell\times k)(k\times n) \]</div>
+<div class="note"><p>The order of the factors matters, and \(J_{\boldsymbol g}\) is evaluated at \(\boldsymbol f(\boldsymbol x_0)\), not at \(\boldsymbol x_0\).</p></div>

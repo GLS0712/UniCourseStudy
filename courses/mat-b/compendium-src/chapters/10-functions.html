@@ -1,0 +1,29 @@
+<h1 id="fun">Functions of several variables</h1>
+<p>Mathematics 1b is about functions that take a vector as input. This chapter fixes the notation: scalar and vector functions, how to picture them, and the quadratic forms that come back in Taylor approximation and optimisation.</p>
+
+<h2 id="fun-types">Scalar and vector functions</h2>
+<p>A point in \(\mathbb{R}^n\) is written \(\boldsymbol x=(x_1,\dots,x_n)\) and is by default a <strong>column vector</strong>.</p>
+<ul>
+<li>A <strong>scalar function</strong> \(f:\operatorname{dom}(f)\to\mathbb{R}\) returns a number.</li>
+<li>A <strong>vector function</strong> \(\boldsymbol f:\operatorname{dom}(\boldsymbol f)\to\mathbb{R}^k\) returns a vector with coordinate functions \(f_1,\dots,f_k\).</li>
+</ul>
+<div class="tip"><p>Finding the largest domain: list every restriction (argument of \(\ln\) positive, radicand non-negative, denominator non-zero) and combine them. Intervals are written \([a,b]\) for closed and \(]a,b[\) for open.</p></div>
+<div class="example"><p class="h">Domain of \(f(x,y)=\ln(x^2-2x+y^2)\)</p><p>We need \(x^2-2x+y^2 \gt 0\). Completing the square gives \((x-1)^2+y^2 \gt 1\): everything strictly outside the circle with centre \((1,0)\) and radius 1.</p></div>
+
+<h2 id="fun-visual">Graphs and level sets</h2>
+<p>The <strong>graph</strong> of \(f\) is the set of pairs \((\boldsymbol x,\boldsymbol f(\boldsymbol x))\) in \(\mathbb{R}^{n+k}\). It can only be drawn when \(n+k\le 3\).</p>
+<p>The <strong>level set</strong> for the value \(\boldsymbol c\) is the set of inputs with \(\boldsymbol f(\boldsymbol x)=\boldsymbol c\). It lives in the input space \(\mathbb{R}^n\), not on the graph.</p>
+<div class="example"><p class="h">Level sets of \(f(x,y)=x^2+y^2+3\)</p><p>Empty for \(c \lt 3\), the single point \((0,0)\) for \(c=3\), and a circle of radius \(\sqrt{c-3}\) for \(c \gt 3\).</p></div>
+
+<h2 id="fun-quad">Quadratic forms</h2>
+<div class="formula">\[ q(\boldsymbol x)=\boldsymbol x^T A\boldsymbol x+\boldsymbol x^T\boldsymbol b+c,\qquad A\in M_{n\times n}(\mathbb{R}),\ A\neq 0 \]</div>
+<p>A quadratic form is a polynomial of degree at most two in \(n\) variables. (The name is often used for the term \(\boldsymbol x^TA\boldsymbol x\) alone.) Only the symmetric part of \(A\) matters in \(\boldsymbol x^TA\boldsymbol x\), so \(A\) can always be replaced by \(\tfrac12(A+A^T)\).</p>
+<div class="example"><p class="h">Reading off the matrix</p><p>For \(q(x,y)=3x^2+4xy-y^2+2x\): the squared terms go on the diagonal and each cross term is split in two,</p>\[ A=\begin{pmatrix}3&2\\2&-1\end{pmatrix},\quad \boldsymbol b=\begin{pmatrix}2\\0\end{pmatrix},\quad c=0. \]</div>
+
+<h2 id="fun-networks">Affine maps and neural networks</h2>
+<p>An <strong>affine map</strong> is \(\boldsymbol x\mapsto A\boldsymbol x+\boldsymbol b\), with \(A\in M_{k\times n}(\mathbb{R})\) and \(\boldsymbol b\in\mathbb{R}^k\). It is linear only when \(\boldsymbol b=\boldsymbol 0\).</p>
+<p>A feed-forward <strong>neural network</strong> composes layers \(\boldsymbol f_\ell(\boldsymbol z)=\sigma_\ell(A_\ell\boldsymbol z+\boldsymbol b_\ell)\): an affine map followed by an <strong>activation function</strong>.</p>
+<div class="formula">\[ \operatorname{ReLU}(x)=\max(x,0),\qquad \operatorname{softmax}(\boldsymbol x)_i=\frac{e^{x_i}}{\sum_{j=1}^n e^{x_j}} \]
+<p>Number of parameters: \(\displaystyle N=\sum_{\ell=1}^L (n_\ell n_{\ell-1}+n_\ell)\).</p></div>
+<p>ReLU is applied entry by entry. Softmax depends on all entries at once; its outputs are positive and sum to 1.</p>
+<div class="example"><p class="h">Counting parameters</p><p>Layer sizes \(3,4,2\): \((4\cdot3+4)+(2\cdot4+2)=16+10=26\).</p></div>

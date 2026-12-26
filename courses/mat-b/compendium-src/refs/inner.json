@@ -1,0 +1,20 @@
+{
+ "inner1": "ip-inner",
+ "inner2": "ip-inner",
+ "inner3": "ip-inner",
+ "inner4": "ip-norm",
+ "inner5": "ip-norm",
+ "inner6": "ip-norm",
+ "inner7": "ip-norm",
+ "inner8": "ip-proj",
+ "inner9": "ip-proj",
+ "inner10": "ip-onb",
+ "inner11": "ip-onb",
+ "inner12": "ip-gs",
+ "inner13": "ip-gs",
+ "inner14": "ip-unitary",
+ "inner15": "ip-unitary",
+ "inner16": "ip-unitary",
+ "inner17": "ip-subspace",
+ "inner18": "ip-subspace"
+}

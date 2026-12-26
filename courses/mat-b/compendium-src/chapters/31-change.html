@@ -1,0 +1,23 @@
+<h1 id="chg">Change of variables</h1>
+<p>A new set of coordinates can turn a difficult region into a box. The price is a factor that measures how areas or volumes are stretched: the Jacobian determinant.</p>
+
+<h2 id="chg-jacobian">The theorem</h2>
+<div class="formula">\[ \int_{\boldsymbol r(\Gamma)}f(\boldsymbol x)\,d\boldsymbol x=\int_\Gamma f(\boldsymbol r(\boldsymbol u))\,\big|\det J_{\boldsymbol r}(\boldsymbol u)\big|\,d\boldsymbol u \]</div>
+<p>Requirements: \(\boldsymbol r\) is \(C^1\), injective on the interior \(\Gamma^\circ\), and \(\det J_{\boldsymbol r}\neq0\) there. Failure on the boundary does not matter.</p>
+<div class="example"><p class="h">Area of an ellipse</p><p>\(\boldsymbol r(u,v)=(au\cos v,\,bu\sin v)\), \(u\in[0,1]\), \(v\in[0,2\pi[\). The determinant is \(abu\), so the area is \(\int_0^{2\pi}\!\int_0^1abu\,du\,dv=\pi ab\).</p></div>
+<div class="tip"><p>For a linear map \(\boldsymbol r(\boldsymbol u)=A\boldsymbol u\) all volumes are multiplied by \(|\det A|\).</p></div>
+
+<h2 id="chg-polar">Polar coordinates</h2>
+<div class="formula">\[ x=r\cos\theta,\ y=r\sin\theta,\qquad\int_Bf\,d(x,y)=\int_\alpha^\beta\!\int_{\varphi_1(\theta)}^{\varphi_2(\theta)}f(r\cos\theta,r\sin\theta)\,r\,dr\,d\theta \]</div>
+<div class="example"><p class="h">Disc of radius 2</p><p>\(\int(x^2+y^2)=\int_0^{2\pi}\!\int_0^2r^2\cdot r\,dr\,d\theta=2\pi\cdot4=8\pi\).</p></div>
+
+<h2 id="chg-triple">Space: cylindrical and spherical coordinates</h2>
+<p>Integrals over boxes in \(\mathbb{R}^n\) are iterated integrals in any order (continuous \(f\)). The volume of \(B\) is \(\int_B1\).</p>
+<table><tr><th>Coordinates</th><th>Parametrisation</th><th>\(|\det J|\)</th></tr>
+<tr><td>Cylindrical \((\rho,\varphi,z)\)</td><td>\((\rho\cos\varphi,\ \rho\sin\varphi,\ z)\)</td><td>\(\rho\)</td></tr>
+<tr><td>Spherical \((r,\theta,\varphi)\)</td><td>\((r\sin\theta\cos\varphi,\ r\sin\theta\sin\varphi,\ r\cos\theta)\)</td><td>\(r^2\sin\theta\)</td></tr></table>
+<p>Here \(\theta\in[0,\pi]\) is measured from the positive \(z\)-axis and \(\varphi\in[0,2\pi[\) goes around it.</p>
+<div class="example"><p class="h">Volume of a ball</p><p>\(\int_0^{2\pi}\!\int_0^\pi\!\int_0^Rr^2\sin\theta\,dr\,d\theta\,d\varphi=2\pi\cdot2\cdot\frac{R^3}{3}=\frac{4\pi R^3}{3}\).</p></div>
+
+<h2 id="chg-vector">Integrals of vector functions</h2>
+<p>A vector function is integrated coordinate by coordinate, giving a vector. With density \(\rho\), the mass of \(B\) is \(M=\int_B\rho\) and the centre of mass is \(\frac1M\int_B\boldsymbol x\,\rho(\boldsymbol x)\,d\boldsymbol x\).</p>

@@ -1,0 +1,35 @@
+<h1 id="par">Parametrisations, line and surface integrals</h1>
+<p>Curves and surfaces are described by a parametrisation. One correction factor turns an integral over the parameters into a length, area or mass.</p>
+
+<h2 id="par-curves">Parametric curves</h2>
+<p>A curve is \(\boldsymbol r(I)\) for \(\boldsymbol r:I\to\mathbb{R}^n\). The tangent vector is \(\boldsymbol r'(u)\).</p>
+<table><tr><th>Curve</th><th>Parametrisation</th></tr>
+<tr><td>Segment from \(\boldsymbol p\) to \(\boldsymbol q\)</td><td>\(\boldsymbol p+u(\boldsymbol q-\boldsymbol p)\), \(u\in[0,1]\)</td></tr>
+<tr><td>Circle, centre \((a,b)\), radius \(R\)</td><td>\((a+R\cos u,\ b+R\sin u)\), \(u\in[0,2\pi]\)</td></tr>
+<tr><td>Ellipse</td><td>\((a\cos u,\ b\sin u)\), \(u\in[0,2\pi]\)</td></tr>
+<tr><td>Graph \(y=h(x)\)</td><td>\((u,h(u))\)</td></tr>
+<tr><td>Helix</td><td>\((R\cos u,\ R\sin u,\ cu)\)</td></tr></table>
+
+<h2 id="par-surfaces">Parametric surfaces</h2>
+<p>A surface is \(\boldsymbol r(\Gamma)\) with \(\Gamma\subset\mathbb{R}^2\). The tangent vectors \(\boldsymbol r'_u\) and \(\boldsymbol r'_v\) span the tangent plane, and \(\boldsymbol n=\boldsymbol r'_u\times\boldsymbol r'_v\) is a normal vector.</p>
+<table><tr><th>Surface</th><th>Parametrisation</th></tr>
+<tr><td>Graph \(z=h(x,y)\)</td><td>\((u,v,h(u,v))\)</td></tr>
+<tr><td>Cylinder of radius \(R\)</td><td>\((R\cos u,\ R\sin u,\ v)\)</td></tr>
+<tr><td>Sphere of radius \(R\)</td><td>\(R(\sin u\cos v,\ \sin u\sin v,\ \cos u)\), \(u\in[0,\pi]\)</td></tr>
+<tr><td>Disc in the plane \(z=c\)</td><td>\((u\cos v,\ u\sin v,\ c)\)</td></tr></table>
+
+<h2 id="par-jacobian">Regularity and the Jacobian</h2>
+<div class="formula">\[ \text{Jacobian}=\sqrt{\det\big(J_{\boldsymbol r}^TJ_{\boldsymbol r}\big)}=\begin{cases}\|\boldsymbol r'(u)\|&amp;\text{curve}\\\|\boldsymbol r'_u\times\boldsymbol r'_v\|&amp;\text{surface in }\mathbb{R}^3\\|\det J_{\boldsymbol r}|&amp;\text{same dimension}\end{cases} \]</div>
+<p>The parametrisation is <strong>regular</strong> when \(\det(J^TJ)\neq0\) in the interior, that is, the tangent vectors are linearly independent.</p>
+<div class="formula">\[ \boldsymbol x\times\boldsymbol y=\begin{pmatrix}x_2y_3-x_3y_2\\x_3y_1-x_1y_3\\x_1y_2-x_2y_1\end{pmatrix},\qquad\|\boldsymbol x\times\boldsymbol y\|^2=\|\boldsymbol x\|^2\|\boldsymbol y\|^2-\langle\boldsymbol x,\boldsymbol y\rangle^2 \]</div>
+
+<h2 id="par-line">Line integrals of scalar functions</h2>
+<div class="formula">\[ \int_Cf\,ds=\int_a^bf(\boldsymbol r(u))\,\|\boldsymbol r'(u)\|\,du,\qquad\text{length}=\int_C1\,ds \]</div>
+<p>The parametrisation must be injective on \(]a,b[\) and regular. The value does not depend on which one is chosen, nor on the direction.</p>
+<div class="example"><p class="h">Length of a helix</p><p>\(\boldsymbol r=(\cos u,\sin u,u)\), \(u\in[0,2\pi]\): \(\|\boldsymbol r'\|=\sqrt2\), so the length is \(2\sqrt2\,\pi\).</p></div>
+
+<h2 id="par-surface">Surface integrals of scalar functions</h2>
+<div class="formula">\[ \int_Ff\,dS=\int_\Gamma f(\boldsymbol r(u,v))\,\|\boldsymbol r'_u\times\boldsymbol r'_v\|\,d(u,v),\qquad\text{area}=\int_F1\,dS \]
+<p>Graph surface \(z=h(x,y)\): \(\boldsymbol n=(-h_x,-h_y,1)\) and \(\|\boldsymbol n\|=\sqrt{1+h_x^2+h_y^2}\).</p></div>
+<div class="example"><p class="h">Area of a sphere</p><p>With the parametrisation above, \(\|\boldsymbol r'_u\times\boldsymbol r'_v\|=R^2\sin u\), so the area is \(\int_0^{2\pi}\!\int_0^\pi R^2\sin u\,du\,dv=4\pi R^2\).</p></div>
+<div class="tip"><p>Mass is the integral of the density over the curve, surface or solid; an average value is \(\int f\) divided by the length, area or volume.</p></div>

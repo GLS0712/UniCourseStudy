@@ -1,0 +1,28 @@
+<h1 id="ext">Local and global extrema</h1>
+<p>Stationary points are found from the gradient and classified with the Hessian. Global extrema also require the boundary.</p>
+
+<h2 id="ext-exist">When do extrema exist?</h2>
+<div class="formula"><p>A continuous function on a <strong>closed and bounded</strong> set \(B\subset\mathbb{R}^n\) has a minimum \(m\) and a maximum \(M\). If \(B\) is also connected, the image is exactly \([m,M]\).</p></div>
+<p><strong>Connected</strong> means that any two points can be joined by a continuous curve inside the set.</p>
+
+<h2 id="ext-stationary">Candidates and stationary points</h2>
+<p>A minimum or maximum can only be attained</p>
+<ul><li>at a boundary point belonging to the domain,</li><li>at an interior point where \(f\) is not differentiable, or</li><li>at a <strong>stationary point</strong>, an interior point with \(\nabla f=\boldsymbol 0\).</li></ul>
+<p>A stationary point that is neither a local minimum nor a local maximum is a <strong>saddle point</strong>.</p>
+<div class="note"><p>\(\nabla f=\boldsymbol 0\) is necessary for an interior extremum of a differentiable function, not sufficient: think of \(x^3\), or \(x^2-y^2\).</p></div>
+
+<h2 id="ext-hessian-test">The second derivative test</h2>
+<p>Let \(f\) be \(C^2\) and \(\boldsymbol x_0\) stationary.</p>
+<div class="formula"><table><tr><th>Eigenvalues of \(H_f(\boldsymbol x_0)\)</th><th>\(\boldsymbol x_0\) is</th></tr>
+<tr><td>all positive</td><td>strict local minimum</td></tr>
+<tr><td>all negative</td><td>strict local maximum</td></tr>
+<tr><td>both positive and negative</td><td>saddle point</td></tr>
+<tr><td>some zero, the rest of one sign</td><td>no conclusion</td></tr></table></div>
+<div class="example"><p class="h">\(f=x^3+y^3-3xy\)</p><p>\(\nabla f=(3x^2-3y,\;3y^2-3x)=\boldsymbol 0\) gives \((0,0)\) and \((1,1)\). The Hessian is \(\begin{pmatrix}6x&-3\\-3&6y\end{pmatrix}\). At \((0,0)\) the eigenvalues are \(\pm3\): saddle. At \((1,1)\) they are 3 and 9: local minimum.</p></div>
+
+<h2 id="ext-global">Finding global extrema</h2>
+<ol><li>Check that \(f\) is continuous and the set closed and bounded.</li><li>Find the stationary points in the interior, and points where \(f\) is not differentiable.</li><li>Investigate the boundary, usually by parametrising each piece and solving a one-variable problem; include corners.</li><li>Compare the function values. No Hessian test is needed.</li></ol>
+<div class="example long"><p class="h">\(f=x^2+y^2-x\) on the unit disc</p><p>Interior: \(\nabla f=(2x-1,2y)=\boldsymbol 0\) gives \((\tfrac12,0)\) with \(f=-\tfrac14\). Boundary: with \(x=\cos t\), \(y=\sin t\) we get \(f=1-\cos t\), ranging over \([0,2]\). So the minimum is \(-\tfrac14\), the maximum 2 at \((-1,0)\), and the image is \([-\tfrac14,2]\).</p></div>
+
+<h2 id="ext-quad">Quadratic forms</h2>
+<p>For symmetric invertible \(A\), \(q=\boldsymbol x^TA\boldsymbol x+\boldsymbol b^T\boldsymbol x+c\) has exactly one stationary point, \(\boldsymbol x_0=-\tfrac12A^{-1}\boldsymbol b\). The signs of the eigenvalues of \(A\) decide its type, and for a definite \(A\) the local extremum is global.</p>
