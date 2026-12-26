@@ -172,7 +172,7 @@ ${others.length ? `<div class="qg-alt"><span>${hit ? 'Not quite it? It could als
 <ol class="qg-steps">${t.steps.map((s, i) => {
         const on = needs(t, i), got = given(s), can = s.skip || s.opt || got;
         return `<li class="${on ? '' : 'off'}"><span class="n">${on ? ++k : '–'}</span><div>
-<h4>${s.eq ? 'Find ' : 'Decide on '}${esc(s.get)}</h4>
+<h4>${s.eq ? 'Find ' : 'Decide on '}${math(s.get)}</h4>
 ${s.eq ? `<p class="eq">${lines(s.eq)}</p>` : ''}<p>${math(s.how)}</p>
 ${can ? `<label><input type="checkbox" data-step="${i}"${on ? ' checked' : ''}> I need this step<small>${got ? `The question gives ${esc(got.text)}. Tick it if that is another quantity.` : wanted(s) ? `The question asks for the ${esc(wanted(s).name)}.` : s.opt ? `Only when ${math(s.skip || 'the question asks for it')}` : `Not when ${math(s.skip)}`}</small></label>` : ''}
 ${s.s ? `<p class="qg-links">${s.s.split(' ').map(id => `<a href="${home}/solver/${id}">Solver: ${title(calcName(id))}</a>`).join('')}</p>` : ''}</div></li>`;
