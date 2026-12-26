@@ -19,6 +19,23 @@
 <h2 id="eff-stack">Stack and heap</h2>
 <p>Each call that still has work to do after the recursive call keeps a <strong>stack frame</strong>. <code>1 + length xs</code> needs one frame per element, so a very long list causes a stack overflow. Values such as lists, trees and closures live on the <strong>heap</strong> and are reclaimed by the garbage collector.</p>
 
+<p>Primitive values such as <code>int</code> and <code>bool</code> sit directly in the stack frame. Composite values are on the heap, and the frame only refers to them. Since data is immutable, parts are shared instead of copied: <code>3 :: xs</code> makes one new cell, while <code>xs @ ys</code> makes a new copy of every cell of <code>xs</code> (but none of <code>ys</code>). The stack is much smaller than the heap: a few hundred thousand nested calls can overflow it, while the heap can hold many millions of list cells.</p>
+
+<h2 id="eff-tailpos">Is this call a tail call?</h2>
+<p>A function is <strong>tail recursive</strong> when <em>every</em> recursive call is a tail call. Check where each call stands:</p>
+<table><tr><th>Expression</th><th>Parts in tail position</th><th>Not in tail position</th></tr>
+<tr><td><code>if c then e1 else e2</code></td><td><code>e1</code>, <code>e2</code></td><td><code>c</code></td></tr>
+<tr><td><code>match e with p1 -> e1 | p2 -> e2</code></td><td><code>e1</code>, <code>e2</code></td><td><code>e</code>, <code>when</code> guards</td></tr>
+<tr><td><code>let x = e1 in e2</code></td><td><code>e2</code></td><td><code>e1</code></td></tr>
+<tr><td><code>fun x -> e</code></td><td><code>e</code> (of the new function)</td><td></td></tr>
+<tr><td><code>f e</code>, <code>e1 + e2</code>, <code>x :: e</code></td><td></td><td>arguments and operands</td></tr></table>
+<div class="example"><p class="h">Which calls of f are tail calls?</p>
+<p><code>f (3 + 4)</code> yes.<br>
+<code>if x > 0 then f (g 9) else g 1</code>: <code>f</code> yes, <code>g 9</code> no.<br>
+<code>let y = f x in y + 1</code>: no.<br>
+<code>f (f x)</code>: only the outer call.<br>
+<code>a || f x</code>: yes, <code>||</code> only evaluates <code>f x</code> last.</p></div>
+
 <h2 id="eff-accumulator">Tail recursion with accumulators</h2>
 <p>A call is in <strong>tail position</strong> when its result is the result of the whole function body, with nothing left to do. A tail-recursive function runs as a loop, with one frame. Carry the partial result in an extra argument, the <strong>accumulator</strong>.</p>
 <pre><code>let fact n =
@@ -50,6 +67,46 @@ let fib n =
 
 let f10 = fib 10                      // 55</code></pre></div>
 
+<h2 id="eff-recipe">Recipe for an accumulator</h2>
+<ol><li>Make a local helper with one extra argument <code>acc</code>.</li>
+<li>Base case: return <code>acc</code> (or <code>List.rev acc</code> for a list).</li>
+<li>Step: do the work <em>before</em> the call and put it into <code>acc</code>.</li>
+<li>Start with the neutral element: <code>0</code> for sum, <code>1</code> for product, <code>[]</code> for lists.</li></ol>
+<pre><code>let map f xs =
+    let rec loop acc = function
+        | []        -> List.rev acc
+        | x :: rest -> loop (f x :: acc) rest
+    loop [] xs
+
+let filter p xs =
+    let rec loop acc = function
+        | []        -> List.rev acc
+        | x :: rest -> loop (if p x then x :: acc else acc) rest
+    loop [] xs</code></pre>
+<p>State what the helper computes, for example <code>revA xs ys = rev xs @ ys</code> or <code>factA (n, acc) = n! * acc</code>. That statement is also what you prove by induction.</p>
+<div class="example long"><p class="h">Example: fast and tail-recursive power</p>
+<p>Using \(x^n=(x^2)^{n/2}\) for even \(n\) gives a version where every call can be a tail call. It needs only \(O(\log n)\) calls.</p>
+<pre><code>let power (x, n) =
+    let rec loop (x, n, acc) =            // loop (x, n, acc) = x^n * acc
+        match n with
+        | 0                -> acc
+        | n when n % 2 = 0 -> loop (x * x, n / 2, acc)
+        | n                -> loop (x, n - 1, acc * x)
+    loop (x, n, 1.0)
+
+let p = power (5.0, 6)                    // 15625.0</code></pre></div>
+
+<h2 id="eff-resource">Simpler and cheaper programs</h2>
+<table><tr><th>Instead of</th><th>Write</th></tr>
+<tr><td><code>if b then true else false</code></td><td><code>b</code></td></tr>
+<tr><td><code>if not (a = true) then true else c</code></td><td><code>not a || c</code></td></tr>
+<tr><td><code>if b then c else false</code></td><td><code>b &amp;&amp; c</code></td></tr></table>
+<p><code>filter</code> followed by <code>map</code> followed by <code>sum</code> builds two temporary lists. One traversal with <code>fold</code> builds none:</p>
+<pre><code>let sumFor a xs =
+    List.fold (fun s (a', t) -> if a = a' then s + t else s) 0 xs
+
+let four = sumFor "a" ["a", 1; "b", 2; "a", 3]     // 4</code></pre>
+
 <h2 id="eff-continuation">Continuations</h2>
 <p>A <strong>continuation</strong> is a function that says what to do with the result. Instead of returning and then working, the work is added to the continuation, so every call becomes a tail call. The pending work is stored in closures on the heap, not on the stack.</p>
 <div class="formula"><p>direct: <code>f : 'a -> 'b</code><br>continuation-passing: <code>fC : 'a -> ('b -> 'c) -> 'c</code>, with <code>fC x k = k (f x)</code></p></div>
@@ -71,3 +128,57 @@ let leaves t =
     go t id
 
 let three = leaves (N (N (L, L), L))    // 3</code></pre></div>
+
+<h2 id="eff-cps-recipe">Writing a function with a continuation</h2>
+<ol><li>Add an argument <code>k</code>. Never return a value directly: give it to <code>k</code>.</li>
+<li>Base case: <code>k</code> applied to the base value.</li>
+<li>Step: call on a smaller part, with a new function that receives its result <code>r</code>, combines it and passes it on to <code>k</code>.</li>
+<li>With two recursive calls, put the second call <em>inside</em> the continuation of the first.</li>
+<li>Start with <code>id</code>.</li></ol>
+<pre><code>let rec sumC xs k =
+    match xs with
+    | []        -> k 0
+    | x :: rest -> sumC rest (fun v -> k (x + v))
+
+let rec mapC f xs k =
+    match xs with
+    | []        -> k []
+    | x :: rest -> mapC f rest (fun r -> k (f x :: r))
+
+let six = sumC [1; 2; 3] id             // 6
+let inc = mapC ((+) 1) [1; 2; 3] id     // [2; 3; 4]</code></pre>
+<div class="example long"><p class="h">Example: evaluation of sumC [1;2;3] id</p>
+<pre class="noexec"><code>sumC [1;2;3] id
+sumC [2;3]   k1        where k1 v = id (1 + v)
+sumC [3]     k2        where k2 w = k1 (2 + w)
+sumC []      k3        where k3 u = k2 (3 + u)
+k3 0  ->  k2 3  ->  k1 5  ->  id 6  ->  6</code></pre>
+<p>The chain of closures grows on the heap; the stack does not grow.</p></div>
+<div class="example long"><p class="h">Example: depth of a tree</p>
+<p>An accumulator does not work here, since <code>max</code> needs both results.</p>
+<pre><code>type BinTree&lt;'a> =
+    | Leaf
+    | Node of BinTree&lt;'a> * 'a * BinTree&lt;'a>
+
+let rec depthC t k =
+    match t with
+    | Leaf           -> k 0
+    | Node (l, _, r) ->
+        depthC l (fun dl -> depthC r (fun dr -> k (1 + max dl dr)))
+
+let tree = Node (Node (Leaf, 1, Leaf), 2, Node (Node (Leaf, 3, Leaf), 4, Leaf))
+let d = depthC tree id                  // 3</code></pre></div>
+<div class="note"><p><code>depthC</code> can handle deeper trees, but the plain version is faster. For lists, an accumulator is both simpler and cheaper than a continuation.</p></div>
+
+<h2 id="eff-worklist">A list of pending trees</h2>
+<p>Another way to make tree recursion tail recursive: keep the subtrees that are still to be visited in a list (a work list), together with an accumulator. The list is on the heap.</p>
+<pre><code>let sumTree t =
+    let rec loop work acc =
+        match work with
+        | []                      -> acc
+        | Leaf :: rest            -> loop rest acc
+        | Node (l, x, r) :: rest  -> loop (l :: r :: rest) (acc + x)
+    loop [t] 0
+
+let ten = sumTree tree                  // 10</code></pre>
+<div class="tip"><p>Exam tasks of the form "find a tail-recursive version of f" often fit this pattern: define <code>fHelp : Tree list -> 'result -> 'result</code> with <code>f t = fHelp [t] []</code>. The order in which you push the subtrees decides the order of the result.</p></div>

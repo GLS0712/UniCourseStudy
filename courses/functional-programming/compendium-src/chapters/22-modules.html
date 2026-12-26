@@ -31,8 +31,98 @@ let rec get q =
     | [] -> get { Front = List.rev q.Rear; Rear = [] }</code></pre>
 <p>Compile the signature before the implementation. In a script, <code>#load "Queue.fsi" "Queue.fs"</code> and then <code>open Queue</code>.</p>
 
+<div class="tip"><p>The exam does not ask you to set up projects or use the command line, but you must understand how signatures and implementations fit together and be able to write both.</p></div>
+
 <h2 id="mod-abstract">Abstract types</h2>
 <p>In the signature above, <code>type Queue&lt;'a></code> has no definition, so users cannot see or build the record. They can only use the listed operations, and the implementation is free to keep its own <strong>invariant</strong> and to change representation.</p>
 <div class="tip"><p>Two representations of the same queue, such as different splits between front and rear, are not structurally equal. An abstract type that needs its own notion of equality or order must define it (with the attributes <code>CustomEquality</code> and <code>CustomComparison</code>).</p></div>
 <div class="example"><p class="h">Why the two-list queue is efficient</p>
 <p>Each element is consed onto the rear once, reversed once and removed once. A single <code>get</code> may take \(O(n)\), but \(n\) operations take \(O(n)\) in total: <em>amortised</em> constant time.</p></div>
+
+<h2 id="mod-invariant">Protecting a representation invariant</h2>
+<p>Represent a polynomial \(a_0+a_1x+\dots+a_nx^n\) by the coefficient list <code>[a0; ...; an]</code>. Then <code>[]</code>, <code>[0]</code> and <code>[0; 0]</code> all mean zero, but they are not equal. The <strong>invariant</strong> "the last coefficient is never 0" gives one representation per polynomial. Hiding the type ensures that users cannot break it.</p>
+<p><code>Poly.fsi</code>:</p>
+<pre class="noexec"><code>module Poly
+[&lt;Sealed>]
+type Poly =
+    static member ( + ) : Poly * Poly -> Poly
+    static member ( * ) : Poly * Poly -> Poly
+val ofList : int list -> Poly
+val toList : Poly -> int list</code></pre>
+<p><code>Poly.fs</code>:</p>
+<pre class="noexec"><code>module Poly
+
+let rec trim = function               // removes zeros at the end
+    | [] -> []
+    | a :: rest ->
+        match a, trim rest with
+        | 0, [] -> []
+        | _, r  -> a :: r
+
+let rec addL p q =
+    match p, q with
+    | [], r | r, [] -> r
+    | a :: p', b :: q' -> (a + b) :: addL p' q'
+
+let rec mulL p q =
+    match p with
+    | []      -> []
+    | a :: p' -> addL (List.map (( * ) a) q) (0 :: mulL p' q)
+
+type Poly =
+    | P of int list
+    static member (+) (P p, P q) = P (trim (addL p q))
+    static member (*) (P p, P q) = P (trim (mulL p q))
+
+let ofList xs = P (trim xs)
+let toList (P xs) = xs</code></pre>
+<p><code>trim</code>, <code>addL</code> and <code>mulL</code> are not in the signature, so they are private. Every value users can get has gone through <code>trim</code>, so <code>ofList [0] = ofList []</code> is <code>true</code>.</p>
+
+<h2 id="mod-augmentation">Type augmentation and operators</h2>
+<p>A <strong>type augmentation</strong> adds members to a tagged type or record type, for example overloaded operators or a <code>ToString</code>. An operator <code>static member (+) (a, b)</code> has type <code>t1 * t2 -> t3</code>. The same operator can be declared several times with different argument types, and it still works on numbers.</p>
+<div class="formula"><p>In the signature: <code>[&lt;Sealed>]</code> before the type, then<br>
+<code>static member ( + ) : T * T -> T</code><br>
+In the implementation:<br>
+<code>static member (+) (x, y) = ...</code> under the type definition<br>
+<code>override v.ToString() = ...</code></p></div>
+<p><code>Vector.fsi</code>:</p>
+<pre class="noexec"><code>module Vector
+[&lt;Sealed>]
+type Vector =
+    static member ( + ) : Vector * Vector -> Vector
+    static member ( - ) : Vector * Vector -> Vector
+    static member ( * ) : float * Vector -> Vector     // scaling
+    static member ( * ) : Vector * Vector -> float     // dot product
+val make  : float * float -> Vector
+val coord : Vector -> float * float
+val norm  : Vector -> float</code></pre>
+<p><code>Vector.fs</code>:</p>
+<pre class="noexec"><code>module Vector
+type Vector =
+    | V of float * float
+    override v.ToString() =
+        match v with V (x, y) -> sprintf "(%g, %g)" x y
+    static member (+) (V (x1, y1), V (x2, y2)) = V (x1 + x2, y1 + y2)
+    static member (-) (V (x1, y1), V (x2, y2)) = V (x1 - x2, y1 - y2)
+    static member (*) (a, V (x, y)) = V (a * x, a * y)
+    static member (*) (V (x1, y1), V (x2, y2)) = x1 * x2 + y1 * y2
+let make (x, y) = V (x, y)
+let coord (V (x, y)) = (x, y)
+let norm (V (x, y)) = sqrt (x * x + y * y)</code></pre>
+<p>Use (the operators work without <code>open</code>):</p>
+<pre class="noexec"><code>#load "Vector.fsi" "Vector.fs"
+let a = Vector.make (1.0, -2.0)
+let b = Vector.make (3.0, 4.0)
+let c = 2.0 * a + b
+let xy = Vector.coord c      // (5.0, 0.0)
+let s = string c             // "(5, 0)"
+let d = a * b                // -5.0</code></pre>
+<div class="note"><p>A hidden type in a signature must be implemented as a tagged type or a record, not as an abbreviation such as <code>type Vector = float * float</code>. Use <code>[&lt;Sealed>]</code> whenever the signature has members.</p></div>
+<p>Augmentation also works without a signature:</p>
+<pre><code>type Money =
+    | Money of int
+    static member (+) (Money a, Money b) = Money (a + b)
+    override m.ToString() =
+        match m with Money a -> sprintf "%d kr" a
+
+let total = string (Money 2 + Money 3)     // "5 kr"</code></pre>

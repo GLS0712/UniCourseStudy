@@ -53,3 +53,100 @@ let rev xs = List.fold (fun acc x -> x :: acc) [] xs
 let same xs = List.foldBack (fun x acc -> x :: acc) xs []
 let mp f xs = List.foldBack (fun x acc -> f x :: acc) xs []</code></pre>
 <div class="note"><p>The order of the arguments differs. The function given to <code>fold</code> takes the accumulator first (<code>acc x</code>); the one given to <code>foldBack</code> takes the element first (<code>x acc</code>).</p></div>
+
+<h2 id="hof-firstclass">Functions as first-class values</h2>
+<p>A function can be an argument, a result or a list element like any other value. Function types group to the right and application groups to the left:</p>
+<div class="formula"><p><code>t1 -> t2 -> t3</code> = <code>t1 -> (t2 -> t3)</code><br><code>f a b</code> = <code>(f a) b</code><br><code>fun x y z -> e</code> = <code>fun x -> (fun y -> (fun z -> e))</code><br><code>let f p1 ... pn = e</code> means <code>let f = fun p1 -> ... fun pn -> e</code></p></div>
+<p>Note that <code>(t1 -> t2) -> t3</code> is different: there the <em>argument</em> is a function.</p>
+<pre><code>let h = fun x y -> x + x * y      // int -> int -> int
+let h2 = h 2                      // int -> int
+let eight = h2 3                  // 8</code></pre>
+<p>Partial application lets a formula be written once and specialised:</p>
+<pre><code>let weight ro s = ro * s ** 3.0          // float -> float -> float
+let waterWeight = weight 1000.0          // float -> float
+let methanolWeight = weight 786.5
+let w1 = waterWeight 2.0                 // 8000.0
+let w2 = methanolWeight 2.0              // 6292.0</code></pre>
+<p>The same works for a recursive curried function:</p>
+<pre><code>let rec powerC x n =                     // float -> int -> float
+    match n with
+    | 0 -> 1.0
+    | _ -> x * powerC x (n - 1)
+
+let pow2 = powerC 2.0                    // int -> float
+let p3 = pow2 3                          // 8.0
+let cube x = powerC x 3                  // float -> float</code></pre>
+
+<h2 id="hof-curry">curry and uncurry</h2>
+<p><strong>Currying</strong> turns a function on a pair into a function that takes one argument at a time; <strong>uncurrying</strong> is the opposite.</p>
+<pre><code>let curry f x y = f (x, y)        // ('a * 'b -> 'c) -> 'a -> 'b -> 'c
+let uncurry f (x, y) = f x y      // ('a -> 'b -> 'c) -> 'a * 'b -> 'c
+
+let five = curry fst 5 "a"        // 5
+let six = uncurry (+) (2, 4)      // 6</code></pre>
+
+<h2 id="hof-composition">The composition operators and their types</h2>
+<p><code>&lt;&lt;</code> is mathematical composition: (f ∘ g)(x) = f(g(x)). It is an ordinary function, <code>let (&lt;&lt;) f g x = f (g x)</code>.</p>
+<div class="formula"><p><code>(&lt;&lt;) : ('a -> 'b) -> ('c -> 'a) -> 'c -> 'b</code><br><code>(&gt;&gt;) : ('a -> 'b) -> ('b -> 'c) -> 'a -> 'c</code><br><code>(|&gt;) : 'a -> ('a -> 'b) -> 'b</code></p></div>
+<pre><code>let addThree y = y + 3
+let square x = x * x
+let k = addThree &lt;&lt; square       // int -> int
+let nineteen = k 4               // 4*4 + 3 = 19</code></pre>
+
+<h2 id="hof-closure-eval">Closures and function application</h2>
+<p>The value of <code>fun x -> e</code> is the closure <code>([x], e, env)</code>, where <code>env</code> holds the bindings of the free names of <code>e</code> at the point of declaration. To evaluate <code>f a</code>: evaluate <code>a</code> to <code>v</code>, then evaluate <code>e</code> in <code>env</code> extended with <code>x ↦ v</code>.</p>
+<div class="example"><p class="h">Example: what is the result?</p>
+<pre><code>let n = 10
+let addN x = x + n               // closure ([x], x + n, [n ↦ 10])
+let apply f =
+    let n = 100
+    f n
+let res = apply addN             // 100 + 10 = 110</code></pre></div>
+<p>Anonymous functions may match on their argument. <code>function</code> is short for <code>fun x -> match x with</code>:</p>
+<pre><code>let ds =
+    List.map
+        (function
+         | 2              -> 28
+         | 4 | 6 | 9 | 11 -> 30
+         | _              -> 31)
+        [1; 2; 4]                // [31; 28; 30]</code></pre>
+
+<h2 id="hof-infer">Type inference with higher-order functions</h2>
+<ul><li>If <code>f</code> is applied to <code>e : a</code>, then <code>f : a -> b</code> for a new unknown <code>b</code>.</li>
+<li>The number of arguments before <code>=</code> (plus one for <code>function</code>) is the number of arrows.</li>
+<li>Unknowns that nothing restricts become type variables. <code>=</code> adds <code>equality</code>; <code>&lt;</code> adds <code>comparison</code>.</li></ul>
+<div class="example long"><p class="h">Example: move to the back</p>
+<pre><code>let rec p q = function
+    | []      -> []
+    | x :: xs ->
+        let ys = p q xs
+        if q x then x :: ys else ys @ [x]</code></pre>
+<p>Two arguments: <code>p : t1 -> t2 -> t3</code>. The patterns are lists, so <code>t2 = a list</code> and <code>x : a</code>. <code>q x</code> is a condition, so <code>t1 = a -> bool</code>. The result <code>x :: ys</code> gives <code>t3 = a list</code>.</p>
+<p class="answer">p : ('a -> bool) -> 'a list -> 'a list</p>
+<p>It returns the elements satisfying <code>q</code> in their original order, followed by the others in reverse order.</p></div>
+<pre><code>let t = p (fun x -> x % 2 = 0) [1; 2; 3; 4; 5]    // [2; 4; 5; 3; 1]</code></pre>
+
+<h2 id="hof-describe">"Give the type and describe the result"</h2>
+<p>For this kind of exercise, find the type from the patterns and operators, then evaluate on a general list <code>[x0; x1; ...; x(n-1)]</code> and state the pattern you see.</p>
+<div class="example long"><p class="h">Three functions</p>
+<pre><code>let rec f = function
+    | (x, [])      -> []
+    | (x, y :: ys) -> (x + y) :: f (x - 1, ys)
+
+let rec g = function
+    | []          -> []
+    | (x, y) :: s -> (x, y) :: (y, x) :: g s
+
+let rec h = function
+    | []      -> []
+    | x :: xs -> x :: (h xs) @ [x]
+
+let r1 = f (10, [1; 2; 3])          // [11; 11; 11]
+let r2 = g [(1, 2); (3, 4)]         // [(1, 2); (2, 1); (3, 4); (4, 3)]
+let r3 = h [1; 2; 3]                // [1; 2; 3; 3; 2; 1]</code></pre>
+<table><tr><th>Type</th><th>Result for a general argument</th></tr>
+<tr><td><code>f : int * int list -> int list</code></td><td>element i of the list is replaced by <code>y(i) + x - i</code></td></tr>
+<tr><td><code>g : ('a * 'a) list -> ('a * 'a) list</code></td><td>every pair is followed by its swapped pair</td></tr>
+<tr><td><code>h : 'a list -> 'a list</code></td><td>the list followed by its reverse</td></tr></table>
+<p>In <code>g</code> both components get the same type, because <code>(x, y)</code> and <code>(y, x)</code> are in the same list.</p></div>
+<div class="tip"><p>Check a derived type against every clause, including the empty-list clause. An unused name such as <code>x</code> in <code>(x, [])</code> does not restrict the type by itself, but the other clauses can.</p></div>

@@ -1,9 +1,10 @@
 {
   "title": "Functional programming compendium",
-  "intro": "This compendium collects baseline theory and worked examples on functional programming in F#. It was written from the learning goals of DTU course 02157 before the course started, so notation and order may differ from the lectures. Each flashcard in UniCourseStudy links to the section here that explains it.",
+  "intro": "Theory and worked examples for DTU course 02157 Functional Programming (F#), following the lectures, with our own solutions to the exams of December 2025, May 2026 and December 2026. Each flashcard in UniCourseStudy links to the section here that explains it.",
   "parts": {
     "10": "The core language",
     "20": "Efficiency, structure and reasoning",
+    "40": "Past exams",
     "50": "Quick lookup"
   }
 }

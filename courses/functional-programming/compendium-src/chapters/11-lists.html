@@ -77,3 +77,141 @@ let rec insert x = function
     | y :: ys               -> y :: insert x ys</code></pre>
 <p><code>insert</code> keeps a sorted list sorted. Folding it over a list gives insertion sort.</p></div>
 <div class="tip"><p>Method: write the type, then the case for <code>[]</code>, then ask: if the function already works on the tail <code>xs</code>, how do I get the answer for <code>x :: xs</code>?</p></div>
+
+<h2 id="lst-constructors">Constructors, types and comparison of lists</h2>
+<p><code>[]</code> and <code>::</code> (pronounced <em>cons</em>) are the list <strong>constructors</strong>. In expressions they build lists; in patterns they take lists apart. For <code>[x1; ...; xn]</code> the <strong>head</strong> is <code>x1</code> and the <strong>tail</strong> is <code>[x2; ...; xn]</code>. <code>List.head</code> and <code>List.tail</code> give them, but a pattern is usually better.</p>
+<pre><code>let a = [(1, true); (3, true)]        // (int * bool) list
+let b = [[]; [1]; [1; 2]]             // int list list
+let c = [sin; cos]                    // (float -> float) list
+let d = [[1; 2]; [3; 4; 5]] = [[1 .. 2]; [3 .. 5]]   // true</code></pre>
+<p>All elements have the same type. <code>-></code> groups to the right and <code>list</code> binds tightest, so <code>float -> float list</code> is a function, while <code>(float -> float) list</code> is a list of functions. Lists are ordered lexicographically, and <code>[]</code> is smallest.</p>
+
+<h2 id="lst-evaluation">Evaluating list functions</h2>
+<div class="example"><p class="h">Example: suml [1; 2]</p>
+<pre><code>let rec suml xs =
+    match xs with
+    | []      -> 0
+    | x :: tail -> x + suml tail</code></pre>
+<p><code>suml [1; 2]</code><br>⇝ <code>1 + suml [2]</code> (<code>x ↦ 1, tail ↦ [2]</code>)<br>⇝ <code>1 + (2 + suml [])</code> (<code>x ↦ 2, tail ↦ []</code>)<br>⇝ <code>1 + (2 + 0)</code><br>⇝ <code>3</code></p></div>
+
+<h2 id="lst-standard">More list functions</h2>
+<div class="example long"><p class="h">remove, contains and multiplicity (need equality)</p>
+<pre><code>// delete every occurrence of y
+let rec remove y = function
+    | []                    -> []
+    | x :: tail when x = y  -> remove y tail
+    | x :: tail             -> x :: remove y tail
+
+let rec contains x = function
+    | []      -> false
+    | y :: ys -> x = y || contains x ys     // stops at the first hit
+
+// number of times x occurs
+let rec multiplicity x = function
+    | []      -> 0
+    | y :: ys -> (if x = y then 1 else 0) + multiplicity x ys
+
+let r = remove 2 [1; 2; 0; 2; 7]            // [1; 0; 7]
+let q = remove [2] [[2; 1]; [2]; [0; 1]]    // [[2; 1]; [0; 1]]</code></pre>
+<p class="answer">remove : 'a -> 'a list -> 'a list when 'a : equality</p></div>
+<div class="example long"><p class="h">isPrefix: recursion on two lists</p>
+<pre><code>let rec isPrefix xs ys =
+    match (xs, ys) with
+    | ([], _)            -> true     // [] is a prefix of any list
+    | (_, [])            -> false    // a non-empty list is not a prefix of []
+    | (x :: xt, y :: yt) -> x = y &amp;&amp; isPrefix xt yt
+
+let p1 = isPrefix [1; 2; 3] [1; 2; 3; 8; 9]   // true
+let p2 = isPrefix [1; 2; 3] [1; 2]            // false</code></pre></div>
+<h3 id="lst-result-pattern">Pattern on the result of a recursive call</h3>
+<p>When the function returns a tuple, take it apart with <code>let</code> and build the new tuple.</p>
+<pre><code>let rec sumProd = function
+    | []      -> (0, 1)
+    | x :: rest ->
+        let (rSum, rProd) = sumProd rest
+        (x + rSum, x * rProd)
+
+let rec unzip = function
+    | []             -> ([], [])
+    | (x, y) :: rest ->
+        let (xs, ys) = unzip rest
+        (x :: xs, y :: ys)
+
+let sp = sumProd [2; 5]                    // (7, 10)
+let uz = unzip [(1, "a"); (2, "b")]        // ([1; 2], ["a"; "b"])</code></pre>
+
+<h2 id="lst-sorting">Functional decomposition: sorting</h2>
+<p>Split a problem into small, well understood helper functions and combine them. Insertion sort needs one helper, merge sort needs two.</p>
+<div class="example long"><p class="h">Insertion sort and merge sort</p>
+<pre><code>let rec insert x ys =
+    match ys with
+    | []                   -> [x]
+    | y :: _ when x &lt;= y   -> x :: ys
+    | y :: ytail           -> y :: insert x ytail
+
+let rec sort = function
+    | []         -> []
+    | x :: xtail -> insert x (sort xtail)
+
+// first n elements and the rest, for 0 &lt;= n &lt;= length of the list
+let rec split n xs =
+    match (n, xs) with
+    | (0, _)         -> ([], xs)
+    | (_, x :: rest) ->
+        let (front, back) = split (n - 1) rest
+        (x :: front, back)
+    | (_, [])        -> failwith "split: list too short"
+
+// merge two sorted lists
+let rec merge = function
+    | ([], ys) -> ys
+    | (xs, []) -> xs
+    | (x :: xs, y :: ys) when x &lt;= y -> x :: merge (xs, y :: ys)
+    | (x :: xs, y :: ys)             -> y :: merge (x :: xs, ys)
+
+let rec mergeSort xs =
+    match xs with
+    | [] | [_] -> xs                       // two base cases are needed
+    | _ ->
+        let (a, b) = split (List.length xs / 2) xs
+        merge (mergeSort a, mergeSort b)
+
+let s1 = sort [3; 1; 2]                    // [1; 2; 3]
+let s2 = mergeSort [5; 2; 4; 1; 3]         // [1; 2; 3; 4; 5]</code></pre>
+<p>Insertion sort takes time proportional to n² in the worst case; merge sort takes n log n.</p></div>
+<div class="note"><p>Without the case <code>[_]</code>, <code>mergeSort [x]</code> splits into <code>[]</code> and <code>[x]</code> and calls itself on <code>[x]</code> forever.</p></div>
+<h3 id="lst-polynomials">Example: polynomials as lists</h3>
+<p>The list <code>[a0; a1; ...; an]</code> stands for a0 + a1·x + ... + an·xⁿ. Multiplication follows from (a0 + x·P(x))·Q(x) = a0·Q(x) + x·(P(x)·Q(x)).</p>
+<pre><code>type Poly = int list
+
+let rec mulC c (p: Poly) : Poly =      // constant times polynomial
+    match p with
+    | []      -> []
+    | a :: at -> c * a :: mulC c at
+
+let mulX (p: Poly) : Poly = 0 :: p     // times x
+
+let rec add (p: Poly) (q: Poly) : Poly =
+    match (p, q) with
+    | ([], _)            -> q
+    | (_, [])            -> p
+    | (a :: at, b :: bt) -> (a + b) :: add at bt
+
+let rec mul (p: Poly) (q: Poly) : Poly =
+    match p with
+    | []      -> []
+    | a :: at -> add (mulC a q) (mulX (mul at q))
+
+let m = mul [2; 3; 0; 1] [1; 2; 3]     // [2; 7; 12; 10; 2; 3]</code></pre>
+
+<h2 id="lst-infer">Type inference for a list function</h2>
+<pre><code>let rec append xs ys =
+    match xs with
+    | []         -> ys                        // C1
+    | x :: xtail -> x :: append xtail ys      // C2</code></pre>
+<ol><li>Give unknowns: <code>xs : t1</code>, <code>ys : t2</code>, <code>x : t3</code>, <code>xtail : t4</code>, and <code>append : t1 -> t2 -> t5</code>.</li>
+<li>C1 returns <code>ys</code>, so <code>t5 = t2</code>.</li>
+<li>C2 returns <code>x :: ...</code>. Since <code>(::) : 'a -> 'a list -> 'a list</code> and <code>x : t3</code>, we get <code>t5 = t3 list</code> and <code>append xtail ys : t3 list</code>.</li>
+<li><code>xtail</code> is the first argument of <code>append</code>, so <code>t4 = t1</code>. The pattern <code>x :: xtail</code> gives <code>t1 = t3 list</code>. The pattern <code>[]</code> fits this type.</li></ol>
+<div class="formula"><p><code>append : 'a list -> 'a list -> 'a list</code></p></div>
+<p>The inferred type is the <strong>most general</strong> (principal) type: every other type of the function is an instance of it. The infix form of <code>append</code> is <code>@</code>.</p>
