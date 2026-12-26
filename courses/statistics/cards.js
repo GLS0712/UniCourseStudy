@@ -35,6 +35,7 @@ DECKS['statistics'] = {
     ["B","About how much of a normal distribution lies within μ ± 1.96σ?",["95 %","68 %","90 %","99.7 %"],"1.96 is the 97.5 % quantile of the standard normal distribution."],
     ["B","Which call gives P(X ≥ 3) for X Poisson with mean 2?",["st.poisson.sf(2, 2)","st.poisson.sf(3, 2)","st.poisson.cdf(3, 2)","st.poisson.pmf(3, 2)"],"sf(k) is P(X > k), so P(X ≥ 3) = sf(2)."],
     ["B","For X ~ N(10, 4), which call gives P(X ≤ 12)?",["st.norm.cdf(12, loc=10, scale=2)","st.norm.cdf(12, loc=10, scale=4)","st.norm.ppf(12, loc=10, scale=2)","st.norm.pdf(12, loc=10, scale=2)"],"The variance is 4, and scale takes the standard deviation 2."],
+    ["B","A goodness-of-fit test has 6 classes and one parameter estimated from the data. How many degrees of freedom?",["4","5","6","1"],"6 − 1 − 1 = 4."],
   ]],
   estimation: ["Estimation and confidence intervals", [
     ["B","What does the central limit theorem say?",["The mean of a large sample is approximately normal, whatever the data distribution (with finite variance)","All data become normal when n is large","The sample variance is zero for large n","Every distribution is symmetric"],"It is about the distribution of x̄, not of the individual observations."],
@@ -87,6 +88,7 @@ DECKS['statistics'] = {
     ["B","What is the least squares estimate in matrix form?",["(XᵀX)⁻¹Xᵀy","(XXᵀ)⁻¹y","Xᵀy","X⁻¹yᵀ"],"It solves the normal equations XᵀXβ = Xᵀy."],
     ["B","What is the covariance matrix of the estimated coefficients?",["σ²(XᵀX)⁻¹","σ²XᵀX","σ(XᵀX)","XᵀX/n"],"The standard errors are the square roots of its diagonal, with σ² estimated."],
     ["B","A plot of residuals against fitted values shows a funnel shape. What does it suggest?",["The variance is not constant","The model fits perfectly","The residuals are independent","The slope is zero"],"A transformation of y, often the logarithm, may help."],
+    ["B","In simple regression, where is the confidence interval for the mean of y narrowest?",["At x0 = x̄","At x0 = 0","At the largest x","It has the same width everywhere"],"The term (x0 − x̄)²/Sxx is then zero."],
   ]],
   choice: ["Method choice and critique", [
     ["B","Three production methods are compared on a measured strength. Which analysis fits?",["One-way ANOVA","Three paired t-tests","Chi-square test","Simple regression on the method number"],"One test for all groups avoids inflating the type I error."],

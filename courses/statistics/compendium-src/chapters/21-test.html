@@ -27,6 +27,8 @@
 <h2 id="test-check">Checking the assumptions</h2>
 <p><strong>Model control</strong> (modelkontrol): use a histogram and a qq-plot of the data, or of the residuals, within each group. With small \(n\) and clearly skewed data, try a transformation (often \(\ln\)), a bootstrap, or a non-parametric test.</p>
 
+<p>A <strong>one sample variance test</strong> of \(H_0:\sigma^2=\sigma_0^2\) uses \(\chi^2_{obs}=(n-1)s^2/\sigma_0^2\) with \(n-1\) df. Two-sided p-value: twice the smaller of the two tail probabilities.</p>
+
 <h2 id="test-python">Python</h2>
 <div class="example long"><p class="h">t-tests</p>
 <pre><code>st.ttest_1samp(x, popmean=10)

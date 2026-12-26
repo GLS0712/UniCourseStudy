@@ -9,12 +9,20 @@
 <div class="formula">\[ t_{obs}=\frac{\hat\beta_1-0}{\mathrm{SE}(\hat\beta_1)},\quad \mathrm{SE}(\hat\beta_1)=\frac{\hat\sigma}{\sqrt{S_{xx}}} \qquad \hat\beta_1\pm t_{1-\alpha/2}(n-2)\,\mathrm{SE}(\hat\beta_1) \]</div>
 <p>A <strong>confidence</strong> interval at \(x_0\) is for the mean of \(y\). A <strong>prediction</strong> interval is for one new observation; it includes \(\sigma^2\) as well and is always wider.</p>
 
+<div class="formula">\[ \text{confidence: } \hat y_0\pm t\,\hat\sigma\sqrt{\tfrac1n+\tfrac{(x_0-\bar x)^2}{S_{xx}}} \qquad \text{prediction: } \hat y_0\pm t\,\hat\sigma\sqrt{1+\tfrac1n+\tfrac{(x_0-\bar x)^2}{S_{xx}}} \]</div>
+<div class="example long"><p class="h">Example: a fit by hand</p>
+<p>\(x=1,2,3,4,5\) and \(y=2,4,5,4,5\). \(S_{xx}=10\) and \(\sum(x_i-\bar x)(y_i-\bar y)=6\), so \(\hat\beta_1=0.6\) and \(\hat\beta_0=4-0.6\cdot3=2.2\). \(SSE=2.4\), \(SST=6\), \(R^2=0.6\), \(\hat\sigma^2=0.8\), \(\mathrm{SE}(\hat\beta_1)=0.283\) and \(t_{obs}=2.12\) with 3 df.</p>
+<p class="answer">95 % CI for the slope: 0.6 ± 0.90, so it is not significantly different from 0.</p></div>
+
 <h2 id="reg-r2">Explained variation</h2>
 <div class="formula">\[ R^2=1-\frac{SSE}{SST} \]</div>
 <p>In simple regression \(R^2=r^2\). \(R^2\) never decreases when a variable is added, so use p-values or adjusted \(R^2\) to judge whether it helps.</p>
 
 <h2 id="reg-multiple">Multiple regression</h2>
 <p>\(Y_i=\beta_0+\beta_1x_{1i}+\dots+\beta_px_{pi}+\varepsilon_i\). A coefficient is the change in the mean of \(y\) per unit of that \(x\), <em>with the other variables held fixed</em>. The residual df is \(n-(p+1)\). <strong>Collinearity</strong> (strongly correlated \(x\)'s) makes standard errors large. Backward selection removes the least significant term one at a time and refits.</p>
+
+<p>The <strong>overall F-test</strong> of \(H_0:\beta_1=\dots=\beta_p=0\) is</p>
+<div class="formula">\[ F=\frac{(SST-SSE)/p}{SSE/(n-p-1)} \]</div>
 
 <h2 id="reg-matrix">The general linear model in matrix form</h2>
 <p>\(\mathbf Y=\mathbf X\boldsymbol\beta+\boldsymbol\varepsilon\), where \(\mathbf X\) is the <strong>design matrix</strong> with one row per observation and one column per parameter.</p>

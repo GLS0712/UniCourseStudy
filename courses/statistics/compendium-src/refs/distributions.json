@@ -8,5 +8,6 @@
  "distributions7": "dist-normal",
  "distributions8": "dist-normal",
  "distributions9": "dist-python",
- "distributions10": "dist-python"
+ "distributions10": "dist-python",
+ "distributions11": "dist-fit"
 }

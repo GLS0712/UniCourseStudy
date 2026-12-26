@@ -7,6 +7,9 @@
 <h2 id="count-two">Two proportions</h2>
 <div class="formula">\[ z_{obs}=\frac{\hat p_1-\hat p_2}{\sqrt{\hat p(1-\hat p)\left(\frac1{n_1}+\frac1{n_2}\right)}},\qquad \hat p=\frac{x_1+x_2}{n_1+n_2} \]</div>
 
+<p>Confidence interval for the difference:</p>
+<div class="formula">\[ (\hat p_1-\hat p_2)\pm z_{1-\alpha/2}\sqrt{\frac{\hat p_1(1-\hat p_1)}{n_1}+\frac{\hat p_2(1-\hat p_2)}{n_2}} \]</div>
+
 <h2 id="count-table">Contingency tables</h2>
 <p>For an \(r\times c\) table (antalstabel), the expected count under "no difference" (homogeneity) or "no association" (independence) is</p>
 <div class="formula">\[ e_{ij}=\frac{\text{row total}_i\cdot\text{column total}_j}{n} \qquad \chi^2_{obs}=\sum\frac{(o_{ij}-e_{ij})^2}{e_{ij}},\qquad \text{df}=(r-1)(c-1) \]</div>

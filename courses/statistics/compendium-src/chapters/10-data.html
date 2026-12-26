@@ -32,10 +32,12 @@
 <div class="example long"><p class="h">Summaries and plots</p>
 <pre><code>import numpy as np, matplotlib.pyplot as plt, scipy.stats as st
 x = np.array([4, 7, 7, 10, 12])
+y = np.array([2, 3, 5, 6, 9])
 x.mean(), x.var(ddof=1), x.std(ddof=1), np.median(x)
 np.quantile(x, [0.25, 0.75], method="averaged_inverted_cdf")
 np.corrcoef(x, y)[0, 1]
-plt.hist(x, density=True)
-plt.boxplot(x)
-st.probplot(x, dist="norm", plot=plt)   # qq-normal plot</code></pre></div>
+plt.figure(); plt.hist(x, density=True)
+plt.figure(); plt.boxplot(x)
+plt.figure(); st.probplot(x, dist="norm", plot=plt)   # qq-normal plot
+plt.show()</code></pre></div>
 <div class="note"><p><code>ddof=1</code> is needed: numpy divides by \(n\) by default.</p></div>

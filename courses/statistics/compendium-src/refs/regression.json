@@ -6,5 +6,6 @@
  "regression5": "reg-multiple",
  "regression6": "reg-matrix",
  "regression7": "reg-matrix",
- "regression8": "reg-check"
+ "regression8": "reg-check",
+ "regression9": "reg-inference"
 }

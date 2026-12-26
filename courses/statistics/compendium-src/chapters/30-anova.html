@@ -10,6 +10,10 @@
 <tr><td>Total</td><td>\(n-1\)</td><td>\(SST\)</td><td></td><td></td></tr></table>
 <p>\(MSE\) estimates \(\sigma^2\). A small p-value says that <em>at least one</em> mean differs, not which.</p>
 
+<div class="example long"><p class="h">Example: one-way ANOVA by hand</p>
+<p>Groups A: 4, 5, 6. B: 6, 7, 8. C: 8, 9, 10. The group means are 5, 7, 9 and the overall mean 7. \(SS(Tr)=3(4+0+4)=24\) and \(SSE=2+2+2=6\), so \(F=\dfrac{24/2}{6/6}=12\) with (2, 6) df, \(p=0.008\).</p>
+<p class="answer">At least one group mean differs.</p></div>
+
 <h2 id="anova-post">Comparing pairs afterwards</h2>
 <p>Testing many pairs raises the chance of a false positive. With \(M=k(k-1)/2\) comparisons, the <strong>Bonferroni</strong> method uses level \(\alpha/M\) for each. The pooled standard error is \(\sqrt{MSE\,(1/n_i+1/n_j)}\).</p>
 

@@ -35,3 +35,7 @@ st.norm.cdf(x, loc=mu, scale=sigma)    # scale is sigma, not sigma^2
 st.norm.ppf(0.975)         # quantile: 1.96
 st.norm.rvs(loc=mu, scale=sigma, size=1000)  # simulate</code></pre></div>
 <div class="tip"><p>For a discrete variable \(P(X\ge x)=1-P(X\le x-1)\), so use <code>sf(x-1, ...)</code>.</p></div>
+<h2 id="dist-fit">Checking a distribution</h2>
+<p><strong>Goodness of fit</strong> (kontrol af fordelingslov): use a qq-plot for the normal distribution, and for counts compare observed and expected frequencies with a chi-square test.</p>
+<div class="formula">\[ \chi^2_{obs}=\sum\frac{(o_i-e_i)^2}{e_i},\qquad \text{df}=\text{number of classes}-1-\text{number of estimated parameters} \]</div>
+<p>Merge classes until every expected count is at least about 5. In Python: <code>st.chisquare(obs, exp, ddof=m)</code>, where <code>m</code> is the number of estimated parameters.</p>
