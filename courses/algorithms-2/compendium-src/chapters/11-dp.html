@@ -1,0 +1,56 @@
+<h1 id="dp">Dynamic programming</h1>
+<p>Dynamic programming solves a problem by combining answers to overlapping subproblems, and solves each subproblem only once. This chapter gives the recipe and three central problems: weighted interval scheduling, subset sum and knapsack, and sequence alignment.</p>
+
+<h2 id="dp-recipe">The recipe</h2>
+<ol><li><strong>Subproblems:</strong> define \(\mathrm{OPT}(\dots)\) in words.</li>
+<li><strong>Recurrence:</strong> express OPT by smaller subproblems, one case for each possible last decision, and argue that the cases cover everything.</li>
+<li><strong>Base cases.</strong></li>
+<li><strong>Evaluation order:</strong> bottom-up, or recursion with memoisation.</li>
+<li><strong>Answer and reconstruction:</strong> which entry is the answer, and how to trace back the choices.</li></ol>
+<div class="formula">\[ \text{time}\le\sum_{\text{subproblems}}\text{work to combine}\;\approx\;(\text{number of subproblems})\cdot(\text{work per subproblem}) \]</div>
+<p><strong>Optimal substructure</strong> means an optimal solution is built from optimal solutions to subproblems. Unlike divide-and-conquer, the subproblems <em>overlap</em>: plain recursion solves the same ones again and again, often exponentially many times. Unlike a greedy algorithm, dynamic programming tries all choices before deciding.</p>
+
+<h2 id="dp-memo">Memoisation and bottom-up</h2>
+<p><strong>Memoisation</strong> (top-down) is the recursive algorithm with a table: return the stored value if it exists, otherwise compute and store it. It only visits the subproblems that are needed. <strong>Bottom-up</strong> fills the table with loops in an order where all needed entries are ready; it has no recursion overhead and makes it easier to save space. Both have the same asymptotic time when all subproblems are needed.</p>
+
+<h2 id="dp-interval">Weighted interval scheduling</h2>
+<p>Given \(n\) jobs with start \(s_j\), finish \(f_j\) and value \(v_j\), pick non-overlapping jobs of maximum total value. Sort by finish time and let \(p(j)\) be the last job before \(j\) that is compatible with \(j\) (0 if none).</p>
+<div class="formula">\[ \mathrm{OPT}(0)=0,\qquad \mathrm{OPT}(j)=\max\big(v_j+\mathrm{OPT}(p(j)),\;\mathrm{OPT}(j-1)\big) \]</div>
+<p>The two cases are: job \(j\) is in the solution, or it is not. Sorting and finding every \(p(j)\) by binary search take \(O(n\log n)\); filling the table takes \(O(n)\). The greedy rule "earliest finish time" is optimal only when all values are equal.</p>
+<div class="example long" id="dp-interval-example"><p class="h">Example: six jobs, sorted by finish time</p>
+<table><tr><th>j</th><th>1</th><th>2</th><th>3</th><th>4</th><th>5</th><th>6</th></tr>
+<tr><td>start, finish</td><td>0, 3</td><td>1, 5</td><td>4, 6</td><td>2, 9</td><td>7, 10</td><td>8, 11</td></tr>
+<tr><td>value</td><td>2</td><td>4</td><td>4</td><td>7</td><td>2</td><td>1</td></tr>
+<tr><td>p(j)</td><td>0</td><td>0</td><td>1</td><td>0</td><td>3</td><td>3</td></tr>
+<tr><td>OPT(j)</td><td>2</td><td>4</td><td>6</td><td>7</td><td>8</td><td>8</td></tr></table>
+<p>Trace back from \(j=6\): \(1+\mathrm{OPT}(3)=7<8\), so skip 6. Job 5 is taken (\(2+6=8\)), go to \(p(5)=3\). Job 3 is taken (\(4+2=6\)), go to 1. Job 1 is taken.</p>
+<p class="answer">Jobs {1, 3, 5} with value 8.</p></div>
+
+<h2 id="dp-knapsack">Subset sum and knapsack</h2>
+<p>Items \(i=1,\dots,n\) have positive integer weight \(w_i\) and value \(v_i\); the capacity is \(W\). Let \(\mathrm{OPT}(i,w)\) be the best value using items \(1..i\) with total weight at most \(w\). Each item is used at most once.</p>
+<div class="formula">\[ \mathrm{OPT}(i,w)=\begin{cases}0 & i=0\\ \mathrm{OPT}(i-1,w) & w_i>w\\ \max\big(\mathrm{OPT}(i-1,w),\,v_i+\mathrm{OPT}(i-1,w-w_i)\big) & \text{otherwise}\end{cases} \]</div>
+<p><strong>Subset sum</strong> is the case \(v_i=w_i\): fill the capacity as well as possible. Time and space are \(\Theta(nW)\). If only the value is needed, one array of length \(W+1\) is enough when \(w\) is run <em>downwards</em>, so an item is not used twice.</p>
+<div class="note"><p>\(O(nW)\) is <strong>pseudo-polynomial</strong>: \(W\) is written with about \(\log W\) bits, so the time is exponential in the length of that number. Knapsack is NP-hard.</p></div>
+<div class="example long" id="dp-knapsack-example"><p class="h">Example: W = 6, items (weight, value) = (3, 4), (4, 5), (2, 3)</p>
+<table><tr><th>i \ w</th><th>0</th><th>1</th><th>2</th><th>3</th><th>4</th><th>5</th><th>6</th></tr>
+<tr><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td></tr>
+<tr><td>1</td><td>0</td><td>0</td><td>0</td><td>4</td><td>4</td><td>4</td><td>4</td></tr>
+<tr><td>2</td><td>0</td><td>0</td><td>0</td><td>4</td><td>5</td><td>5</td><td>5</td></tr>
+<tr><td>3</td><td>0</td><td>0</td><td>3</td><td>4</td><td>5</td><td>7</td><td>8</td></tr></table>
+<p>Trace back: \(\mathrm{OPT}(3,6)\ne\mathrm{OPT}(2,6)\), so item 3 is used and \(w=4\) remains. \(\mathrm{OPT}(2,4)\ne\mathrm{OPT}(1,4)\), so item 2 is used and \(w=0\).</p>
+<p class="answer">Items 2 and 3, weight 6, value 8.</p></div>
+
+<h2 id="dp-align">Sequence alignment</h2>
+<p>Align strings \(x_1\dots x_m\) and \(y_1\dots y_n\). Each position is matched with a position in the other string or with a gap, and matches may not cross. A gap costs \(\delta\) and matching letters \(p\) and \(q\) costs \(\alpha_{pq}\) (usually \(\alpha_{pp}=0\)). Minimise the total cost.</p>
+<div class="formula">\[ \mathrm{OPT}(i,j)=\min\begin{cases}\alpha_{x_iy_j}+\mathrm{OPT}(i-1,j-1)\\ \delta+\mathrm{OPT}(i-1,j)\\ \delta+\mathrm{OPT}(i,j-1)\end{cases} \]
+\[ \mathrm{OPT}(i,0)=i\delta,\qquad \mathrm{OPT}(0,j)=j\delta \]</div>
+<p>The three cases: \(x_i\) is matched with \(y_j\), \(x_i\) is against a gap, or \(y_j\) is against a gap. Time and space are \(\Theta(mn)\). The cost alone needs only two rows, \(O(\min(m,n))\) space (when \(\alpha\) is symmetric); recovering the alignment in linear space needs a divide-and-conquer refinement (Hirschberg). With \(\delta=1\), mismatch 1 and match 0, the cost is the <em>edit distance</em>.</p>
+<div class="example long" id="dp-align-example"><p class="h">Example: x = TAG, y = AGT, gap 2, mismatch 3, match 0</p>
+<table><tr><th></th><th>–</th><th>A</th><th>G</th><th>T</th></tr>
+<tr><th>–</th><td>0</td><td>2</td><td>4</td><td>6</td></tr>
+<tr><th>T</th><td>2</td><td>3</td><td>5</td><td>4</td></tr>
+<tr><th>A</th><td>4</td><td>2</td><td>4</td><td>6</td></tr>
+<tr><th>G</th><td>6</td><td>4</td><td>2</td><td>4</td></tr></table>
+<p>Tracing back from the lower right corner gives the alignment T A G – over – A G T.</p>
+<p class="answer">Cost 4: two gaps and two matches.</p></div>
+<div class="tip"><p>Think of the table as a grid graph with diagonal, down and right edges: an optimal alignment is a shortest path from the upper left to the lower right corner.</p></div>

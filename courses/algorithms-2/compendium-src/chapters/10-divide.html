@@ -1,0 +1,53 @@
+<h1 id="dc">Divide-and-conquer and recurrences</h1>
+<p>A divide-and-conquer algorithm splits the input into smaller instances of the same problem, solves them recursively and combines the answers. This chapter shows how to write the running time as a recurrence, how to solve the usual ones, and uses counting inversions as the main example.</p>
+
+<h2 id="dc-pattern">The pattern</h2>
+<ol><li><strong>Divide</strong> the problem into \(a\) subproblems of size about \(n/b\).</li>
+<li><strong>Conquer</strong> them recursively; small inputs are solved directly (the base case).</li>
+<li><strong>Combine</strong> the answers.</li></ol>
+<div class="formula">\[ T(n)=a\,T(n/b)+f(n),\qquad T(1)=\Theta(1) \]</div>
+<p>Here \(f(n)\) is the time to divide and combine. Correctness is proved by induction on the input size: assume the recursive calls are correct and show that the combine step gives a correct answer.</p>
+<p>Recap: mergesort splits in two halves and merges in linear time, so \(T(n)=2T(n/2)+O(n)=O(n\log n)\). Binary search has \(T(n)=T(n/2)+O(1)=O(\log n)\).</p>
+
+<h2 id="dc-tree">Recursion trees</h2>
+<p>Draw one node per recursive call and add up the work level by level. Level \(i\) has \(a^i\) nodes, each with input size \(n/b^i\), and there are \(\log_b n\) levels below the root.</p>
+<ul><li>Work per level <strong>the same</strong>: total is (work per level) · (number of levels).</li>
+<li>Work per level <strong>grows geometrically</strong> downwards: the leaves dominate.</li>
+<li>Work per level <strong>shrinks geometrically</strong>: the root dominates.</li></ul>
+<div class="example"><p class="h">Example: T(n) = 3T(n/2) + cn</p>
+<p>Level \(i\) costs \(3^i\cdot cn/2^i=cn\,(3/2)^i\). This grows, so the last level \(i=\log_2 n\) dominates: \(cn\,(3/2)^{\log_2 n}=c\,3^{\log_2 n}=c\,n^{\log_2 3}\).</p>
+<p class="answer">\(T(n)=\Theta(n^{\log_2 3})\approx\Theta(n^{1.585})\)</p></div>
+
+<h2 id="dc-master">Standard recurrences and the master theorem</h2>
+<div class="formula"><p>For \(T(n)=aT(n/b)+\Theta(n^d)\) with \(a\ge1\), \(b>1\), \(d\ge0\):</p>
+\[ T(n)=\begin{cases}\Theta(n^d) & d>\log_b a\\ \Theta(n^d\log n) & d=\log_b a\\ \Theta(n^{\log_b a}) & d<\log_b a\end{cases} \]</div>
+<table><tr><th>Recurrence</th><th>Solution</th><th>Dominating part</th></tr>
+<tr><td>\(T(n/2)+c\)</td><td>\(\Theta(\log n)\)</td><td>all levels equal</td></tr>
+<tr><td>\(T(n/2)+cn\)</td><td>\(\Theta(n)\)</td><td>root</td></tr>
+<tr><td>\(2T(n/2)+c\)</td><td>\(\Theta(n)\)</td><td>leaves</td></tr>
+<tr><td>\(2T(n/2)+cn\)</td><td>\(\Theta(n\log n)\)</td><td>all levels equal</td></tr>
+<tr><td>\(2T(n/2)+cn^2\)</td><td>\(\Theta(n^2)\)</td><td>root</td></tr>
+<tr><td>\(4T(n/2)+cn\)</td><td>\(\Theta(n^2)\)</td><td>leaves</td></tr>
+<tr><td>\(4T(n/2)+cn^2\)</td><td>\(\Theta(n^2\log n)\)</td><td>all levels equal</td></tr></table>
+<div class="note"><p>The theorem needs subproblems of size \(n/b\). For \(T(n-1)+cn\) (solution \(\Theta(n^2)\)) or \(2T(n-1)+c\) (solution \(\Theta(2^n)\)), unfold the recurrence instead.</p></div>
+
+<h2 id="dc-substitution">Substitution: guess and prove</h2>
+<p>Guess a bound and prove it by induction, with an explicit constant.</p>
+<div class="example"><p class="h">Example: T(n) ≤ 2T(n/2) + cn is O(n log n)</p>
+<p>Claim: \(T(n)\le kn\log_2 n\) for \(n\ge2\). Step: \(T(n)\le 2\cdot k\frac n2\log_2\frac n2+cn=kn\log_2 n-kn+cn\le kn\log_2 n\) when \(k\ge c\). For the base case choose \(k\) so large that \(T(2)\le 2k\).</p></div>
+<div class="note"><p>Prove exactly the claimed inequality. Ending with \(kn\log_2 n+cn\) and calling it \(O(n\log n)\) is not a proof, because the constant would grow at every level.</p></div>
+
+<h2 id="dc-inversions">Counting inversions</h2>
+<p>An inversion in an array \(A\) is a pair \(i<j\) with \(A[i]>A[j]\). The number of inversions measures how far the array is from sorted: 0 for a sorted array and \(n(n-1)/2\) for a reversed one. Checking all pairs takes \(\Theta(n^2)\).</p>
+<p><strong>Idea:</strong> sort while counting. The inversions are those inside the left half, inside the right half, and those with one element in each half. The last kind is counted during the merge of the two <em>sorted</em> halves \(L\) and \(R\): when the next element is taken from \(R\), it is smaller than all elements still left in \(L\), so add the number left in \(L\).</p>
+<div class="example"><p class="h">Example: merging L = [2, 5, 9] and R = [1, 6, 7]</p>
+<table><tr><th>Taken</th><th>From</th><th>Left in L</th><th>Added</th></tr>
+<tr><td>1</td><td>R</td><td>3</td><td>3</td></tr>
+<tr><td>2</td><td>L</td><td>–</td><td>0</td></tr>
+<tr><td>5</td><td>L</td><td>–</td><td>0</td></tr>
+<tr><td>6</td><td>R</td><td>1</td><td>1</td></tr>
+<tr><td>7</td><td>R</td><td>1</td><td>1</td></tr>
+<tr><td>9</td><td>L</td><td>–</td><td>0</td></tr></table>
+<p class="answer">5 inversions between the halves.</p></div>
+<p>The extra work in the merge is constant per element, so \(T(n)=2T(n/2)+O(n)=O(n\log n)\).</p>
+<div class="tip"><p>Sorting is essential: it is what makes one comparison account for many pairs. Reordering inside a half does not change which pairs cross the two halves.</p></div>

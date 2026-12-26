@@ -1,0 +1,49 @@
+<h1 id="ps">Partial sums and dynamic arrays</h1>
+<p>Two indexing problems with the same theme: balance the cost of queries against the cost of updates. Partial sums keeps prefix sums of a changing array; dynamic arrays allows inserting and deleting in the middle of a sequence.</p>
+
+<h2 id="ps-problem">The partial sums problem</h2>
+<p>Maintain an array \(A[1..n]\) under <code>SUM(i)</code>, returning \(A[1]+\dots+A[i]\), and <code>UPDATE(i, Δ)</code>, setting \(A[i]=A[i]+\Delta\). The sum of a range is <code>SUM(j) − SUM(i−1)</code>.</p>
+<table><tr><th>Solution</th><th>SUM</th><th>UPDATE</th><th>Space</th></tr>
+<tr><td>the array itself</td><td>\(O(n)\)</td><td>\(O(1)\)</td><td>\(n\)</td></tr>
+<tr><td>array of prefix sums</td><td>\(O(1)\)</td><td>\(O(n)\)</td><td>\(n\)</td></tr>
+<tr><td>balanced binary tree</td><td>\(O(\log n)\)</td><td>\(O(\log n)\)</td><td>\(O(n)\)</td></tr>
+<tr><td>Fenwick tree</td><td>\(O(\log n)\)</td><td>\(O(\log n)\)</td><td>\(n\), in place</td></tr></table>
+
+<h2 id="ps-tree">Balanced binary tree</h2>
+<p>Store the elements in the leaves; each internal node stores the sum of its subtree. <code>UPDATE</code> adds \(\Delta\) on the path from a leaf to the root. <code>SUM(i)</code> walks from the root to leaf \(i\) and, each time it goes right, adds the sum of the left child.</p>
+
+<h2 id="ps-fenwick">Fenwick tree</h2>
+<p>Let \(\mathrm{lsb}(i)\) be the largest power of 2 that divides \(i\) (the lowest 1-bit; in code <code>i &amp; -i</code>). A Fenwick tree (binary indexed tree) is one array \(F[1..n]\) with</p>
+<div class="formula">\[ F[i]=A[i-\mathrm{lsb}(i)+1]+\dots+A[i] \]</div>
+<div class="cols"><div><p><strong>SUM(i)</strong></p><pre>s = 0
+while i &gt; 0:
+    s = s + F[i]
+    i = i - lsb(i)
+return s</pre></div>
+<div><p><strong>UPDATE(i, Δ)</strong></p><pre>while i &lt;= n:
+    F[i] = F[i] + Δ
+    i = i + lsb(i)</pre></div></div>
+<p>Each step of SUM removes a 1-bit of \(i\), and each step of UPDATE moves to a range at least twice as long, so both take \(O(\log n)\). It can be built in \(O(n)\).</p>
+<div class="example long" id="ps-fenwick-example"><p class="h">Example: n = 8</p>
+<table><tr><th>i</th><th>1</th><th>2</th><th>3</th><th>4</th><th>5</th><th>6</th><th>7</th><th>8</th></tr>
+<tr><td>A[i]</td><td>3</td><td>1</td><td>4</td><td>1</td><td>5</td><td>9</td><td>2</td><td>6</td></tr>
+<tr><td>covers</td><td>1</td><td>1–2</td><td>3</td><td>1–4</td><td>5</td><td>5–6</td><td>7</td><td>1–8</td></tr>
+<tr><td>F[i]</td><td>3</td><td>4</td><td>4</td><td>9</td><td>5</td><td>14</td><td>2</td><td>31</td></tr></table>
+<p><code>SUM(7)</code> = F[7] + F[6] + F[4] = 2 + 14 + 9 = <strong>25</strong>. <code>UPDATE(3, 2)</code> changes F[3], F[4] and F[8] to 6, 11 and 33.</p></div>
+<div class="note"><p>A Fenwick tree is for operations that can be undone by subtraction. It does not directly support range minimum with arbitrary updates.</p></div>
+
+<h2 id="ps-dynarray">The dynamic array problem</h2>
+<p>Maintain a sequence under <code>Access(i)</code>, <code>Insert(i, x)</code> (put \(x\) before position \(i\)) and <code>Delete(i)</code>. A plain array gives \(O(1)\) access but \(O(n)\) insert and delete. A balanced binary tree with the elements in the leaves and subtree <em>sizes</em> in the nodes gives \(O(\log n)\) for all three.</p>
+
+<h2 id="ps-rotated">Rotated arrays</h2>
+<p>Keep the sequence circularly in an array of capacity \(\ell\) with the position \(h\) of the first element: <code>Access(i)</code> returns \(A[(h+i)\bmod\ell]\). Inserting and deleting at either <em>end</em> only moves \(h\) or the end marker, \(O(1)\). In the middle it still takes \(O(\ell)\).</p>
+
+<h2 id="ps-twolevel">Two-level rotated arrays</h2>
+<p>Split the sequence into \(O(\sqrt n)\) rotated arrays \(R_0,R_1,\dots\), each of capacity \(\sqrt n\); all but the last are full. Then <code>Access(i)</code> is element \(i\bmod\sqrt n\) of \(R_{\lfloor i/\sqrt n\rfloor}\), in \(O(1)\).</p>
+<p><strong>Insert:</strong> rebuild the one block that receives \(x\), in \(O(\sqrt n)\). Its last element overflows to the front of the next block, and so on; each of these moves is \(O(1)\) in a rotated array. <strong>Delete</strong> works the other way: each later block gives its first element to the block before it.</p>
+<div class="formula">\[ \text{Access }O(1),\qquad\text{Insert and Delete }O(\sqrt n),\qquad\text{space }O(n) \]</div>
+<p>When \(n\) has grown or shrunk a lot, rebuild with a new block size; the cost is amortized away. This structure is also called a tiered vector.</p>
+<div class="example" id="ps-twolevel-example"><p class="h">Example: block size 3, Insert(1, 3)</p>
+<p>Before: [5 8 1] [9 2 7] [4 6 ·].</p>
+<p>\(R_0\) becomes [5 3 8] and pushes out 1; \(R_1\) becomes [1 9 2] and pushes out 7; \(R_2\) becomes [7 4 6].</p>
+<p class="answer">Sequence 5 3 8 1 9 2 7 4 6; Access(7) is element 1 of \(R_2\), which is 4.</p></div>

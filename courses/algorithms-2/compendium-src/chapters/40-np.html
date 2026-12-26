@@ -1,0 +1,48 @@
+<h1 id="np">NP-completeness</h1>
+<p>Some problems have no known polynomial algorithm, and reductions show that thousands of them stand or fall together. This chapter defines P, NP and NP-completeness and shows how to prove that a problem is NP-complete.</p>
+
+<h2 id="np-classes">Decision problems, P and NP</h2>
+<p>A <strong>decision problem</strong> has the answer yes or no. An optimisation problem has a decision version with a bound: "is there an independent set of size at least \(k\)?".</p>
+<ul><li><strong>P:</strong> problems decided by an algorithm in time polynomial in the input length.</li>
+<li><strong>NP:</strong> problems where every yes-instance has a certificate of polynomial length that a polynomial-time <em>certifier</em> can check, and no certificate is accepted for a no-instance.</li></ul>
+<p>\(\mathrm P\subseteq\mathrm{NP}\). Whether \(\mathrm P=\mathrm{NP}\) is open.</p>
+<div class="note"><p>NP does <em>not</em> mean "not polynomial". It stands for nondeterministic polynomial time.</p></div>
+
+<h2 id="np-reductions">Polynomial-time reductions</h2>
+<p>\(X\le_P Y\) ("\(X\) reduces to \(Y\)"): \(X\) can be solved with a polynomial amount of work plus polynomially many calls to a solver for \(Y\). The usual form transforms an instance \(x\) in polynomial time into an instance \(f(x)\) with</p>
+<div class="formula">\[ x\text{ is a yes-instance of }X\iff f(x)\text{ is a yes-instance of }Y \]</div>
+<p>So \(Y\) is at least as hard as \(X\): if \(Y\in\mathrm P\) then \(X\in\mathrm P\), and if \(X\notin\mathrm P\) then \(Y\notin\mathrm P\). Reductions are transitive.</p>
+
+<h2 id="np-complete">NP-hard and NP-complete</h2>
+<p>\(Y\) is <strong>NP-hard</strong> if every \(X\in\mathrm{NP}\) reduces to \(Y\), and <strong>NP-complete</strong> if it is also in NP. If any NP-complete problem is in P, then P = NP. The Cook-Levin theorem gives the first one: satisfiability (Circuit-SAT, SAT, 3-SAT).</p>
+
+<h2 id="np-recipe">How to prove NP-completeness</h2>
+<ol><li>Show \(Y\in\mathrm{NP}\): give the certificate and the polynomial check.</li>
+<li>Choose a known NP-complete problem \(X\).</li>
+<li>Describe the transformation of any instance of \(X\) into an instance of \(Y\).</li>
+<li>Prove both directions: yes for \(X\) ⇒ yes for \(Y\), and yes for \(Y\) ⇒ yes for \(X\).</li>
+<li>Argue that the transformation takes polynomial time.</li></ol>
+<div class="note"><p>The direction matters: reduce the <em>known hard</em> problem <em>to</em> the new one. Reducing your problem to SAT only shows that it is not harder than SAT.</p></div>
+
+<h2 id="np-is-vc">Independent set, vertex cover and set cover</h2>
+<p>An <strong>independent set</strong> has no edge inside it. A <strong>vertex cover</strong> touches every edge.</p>
+<div class="formula">\[ S\text{ is independent}\iff V\setminus S\text{ is a vertex cover} \]</div>
+<p>So \(G\) has an independent set of size at least \(k\) exactly when it has a vertex cover of size at most \(n-k\): the two problems reduce to each other.</p>
+<p><strong>Vertex cover ≤<sub>P</sub> set cover:</strong> let the universe be the edges, make one set per vertex with its incident edges, and keep \(k\). Choosing \(k\) sets that cover everything is choosing \(k\) vertices that cover all edges.</p>
+
+<h2 id="np-3sat">3-SAT to independent set</h2>
+<p>3-SAT: given clauses of three literals, is there a truth assignment that satisfies all of them? For \(k\) clauses, build a graph with a <strong>triangle</strong> per clause (one vertex per literal) and add <strong>conflict edges</strong> between every \(x\) and \(\lnot x\). Ask for an independent set of size \(k\).</p>
+<ul><li>Satisfiable ⇒ pick one true literal in each clause. No two are adjacent: one per triangle, and \(x\) and \(\lnot x\) cannot both be true.</li>
+<li>Independent set of size \(k\) ⇒ it has exactly one vertex per triangle. Make those literals true (consistent because of the conflict edges); every clause is satisfied.</li></ul>
+<div class="example"><p class="h">Example: (x ∨ y ∨ ¬z) ∧ (¬x ∨ y ∨ z)</p>
+<p>6 vertices, 3 + 3 triangle edges and 2 conflict edges (x with ¬x, ¬z with z), and \(k=2\). Choosing y in both triangles gives an independent set: y = true satisfies both clauses.</p></div>
+
+<h2 id="np-catalogue">Known NP-complete problems</h2>
+<table><tr><th>Type</th><th>Problems</th></tr>
+<tr><td>logic</td><td>Circuit-SAT, SAT, 3-SAT</td></tr>
+<tr><td>packing and covering</td><td>independent set, clique, vertex cover, set cover</td></tr>
+<tr><td>sequencing</td><td>Hamiltonian cycle and path, travelling salesman</td></tr>
+<tr><td>partitioning</td><td>graph 3-colouring, 3-dimensional matching</td></tr>
+<tr><td>numbers</td><td>subset sum, knapsack</td></tr></table>
+<p>Look-alikes in P: 2-SAT, 2-colouring, shortest path (but longest simple path is NP-complete), Euler tour (but not Hamiltonian cycle), bipartite matching (but not 3-dimensional matching).</p>
+<div class="tip"><p>NP-hardness is about general worst-case instances. Small parameters, special graph classes, approximation or pseudo-polynomial algorithms may still solve what you need.</p></div>

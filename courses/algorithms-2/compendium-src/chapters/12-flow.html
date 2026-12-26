@@ -1,0 +1,59 @@
+<h1 id="flow">Network flow</h1>
+<p>A flow network models something that is moved from a source to a sink through edges with limited capacity. This chapter covers flows and cuts, the Ford-Fulkerson method and its faster variants, and how to solve other problems by modelling them as flow.</p>
+
+<h2 id="flow-def">Flows and cuts</h2>
+<p>A network is a directed graph with a capacity \(c(e)\ge0\) on each edge, a source \(s\) and a sink \(t\). Let \(n=|V|\) and \(m=|E|\). A <strong>flow</strong> \(f\) satisfies:</p>
+<div class="formula">\[ \text{capacity: }0\le f(e)\le c(e)\qquad \text{conservation: }\sum_{e\text{ into }v}f(e)=\sum_{e\text{ out of }v}f(e)\quad(v\ne s,t) \]
+\[ \text{value: }v(f)=\sum_{e\text{ out of }s}f(e)-\sum_{e\text{ into }s}f(e) \]</div>
+<p>An <strong>s-t cut</strong> \((A,B)\) splits the vertices with \(s\in A\) and \(t\in B\). Its capacity \(c(A,B)\) is the sum of capacities of edges from \(A\) to \(B\); edges from \(B\) to \(A\) do not count. For every flow and every cut, the value equals the flow from \(A\) to \(B\) minus the flow from \(B\) to \(A\), and therefore \(v(f)\le c(A,B)\) (weak duality).</p>
+
+<h2 id="flow-residual">Residual graph and augmenting paths</h2>
+<p>The residual graph \(G_f\) shows how the current flow can be changed. For each edge \(e=(u,v)\):</p>
+<ul><li>if \(f(e)<c(e)\): a <strong>forward</strong> edge \((u,v)\) with residual capacity \(c(e)-f(e)\),</li>
+<li>if \(f(e)>0\): a <strong>backward</strong> edge \((v,u)\) with residual capacity \(f(e)\), which lets flow be undone.</li></ul>
+<p>An <strong>augmenting path</strong> is a simple \(s\)-\(t\) path in \(G_f\). Its bottleneck \(b\) is the smallest residual capacity on it. Augmenting adds \(b\) on forward edges and subtracts \(b\) on backward edges; the value grows by exactly \(b\).</p>
+
+<h2 id="flow-ff">Ford-Fulkerson</h2>
+<div class="formula"><p>Start with \(f=0\). While \(G_f\) has an \(s\)-\(t\) path: augment \(f\) along it. Return \(f\).</p></div>
+<p>With integer capacities every augmentation adds at least 1, so there are at most \(C=\sum_{e\text{ out of }s}c(e)\) iterations of \(O(m)\) each: \(O(mC)\), which is pseudo-polynomial. The <strong>integrality theorem</strong> says that integer capacities give a maximum flow that is integral on every edge. With irrational capacities and bad path choices the method need not terminate.</p>
+
+<h2 id="flow-mincut">Max-flow min-cut</h2>
+<div class="formula"><p>For a flow \(f\) these are equivalent:</p>
+<ol><li>\(f\) is a maximum flow.</li><li>\(G_f\) has no augmenting path.</li><li>\(v(f)=c(A,B)\) for some cut \((A,B)\).</li></ol>
+\[ \max_f v(f)=\min_{(A,B)}c(A,B) \]</div>
+<p><strong>Finding a minimum cut:</strong> compute a maximum flow and let \(A\) be the vertices reachable from \(s\) in \(G_f\). All edges from \(A\) to \(B\) are saturated and all edges from \(B\) to \(A\) carry no flow.</p>
+<div class="example long" id="flow-example"><p class="h">Example: a network with four vertices</p>
+<svg viewBox="0 0 340 170" width="340" height="170" xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" role="img" aria-label="Flow network with vertices s, a, b and t">
+<defs><marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="currentColor" stroke="none"/></marker></defs>
+<circle cx="30" cy="85" r="15"/><circle cx="170" cy="25" r="15"/><circle cx="170" cy="145" r="15"/><circle cx="310" cy="85" r="15"/>
+<line x1="44" y1="79" x2="155" y2="31" marker-end="url(#arrow)"/><line x1="44" y1="91" x2="155" y2="139" marker-end="url(#arrow)"/>
+<line x1="170" y1="40" x2="170" y2="130" marker-end="url(#arrow)"/><line x1="185" y1="31" x2="296" y2="79" marker-end="url(#arrow)"/><line x1="185" y1="139" x2="296" y2="91" marker-end="url(#arrow)"/>
+<g stroke="none" fill="currentColor" font-size="14" text-anchor="middle"><text x="30" y="90">s</text><text x="170" y="30">a</text><text x="170" y="150">b</text><text x="310" y="90">t</text><text x="88" y="46">8</text><text x="88" y="134">6</text><text x="182" y="90">3</text><text x="252" y="46">4</text><text x="252" y="134">7</text></g></svg>
+<table><tr><th>Augmenting path</th><th>Bottleneck</th><th>Flow value</th></tr>
+<tr><td>s, a, t</td><td>4</td><td>4</td></tr>
+<tr><td>s, b, t</td><td>6</td><td>10</td></tr>
+<tr><td>s, a, b, t</td><td>1</td><td>11</td></tr></table>
+<p>Now \(b\to t\) and \(a\to t\) are full. From \(s\) we reach \(a\) (3 units left) and \(b\) (from \(a\), 2 units left), but not \(t\).</p>
+<p class="answer">Maximum flow 11. Minimum cut A = {s, a, b}, capacity 4 + 7 = 11.</p></div>
+
+<h2 id="flow-scaling">Capacity scaling</h2>
+<p>Prefer augmenting paths with a large bottleneck. Let \(\Delta\) start as the largest power of 2 not above the largest capacity out of \(s\). Augment only in \(G_f(\Delta)\), the residual edges of capacity at least \(\Delta\); when there is no path, halve \(\Delta\). Stop after the phase \(\Delta=1\).</p>
+<div class="formula">\[ O(\log C)\text{ phases}\cdot O(m)\text{ augmentations per phase}\cdot O(m)=O(m^2\log C) \]</div>
+<p>This is polynomial in the input size (integer capacities).</p>
+
+<h2 id="flow-ek">Edmonds-Karp: shortest augmenting paths</h2>
+<p>Always augment along a path with the <em>fewest edges</em>, found by BFS. The distance from \(s\) to each vertex in \(G_f\) never decreases, and each edge can be the bottleneck only \(O(n)\) times, so there are \(O(nm)\) augmentations.</p>
+<div class="formula">\[ \text{Edmonds-Karp: }O(nm^2)\qquad\text{independent of the capacities} \]</div>
+
+<h2 id="flow-matching">Maximum bipartite matching</h2>
+<p>A matching is a set of edges with no shared endpoints. For a bipartite graph with sides \(L\) and \(R\): add \(s\) with an edge to every vertex in \(L\), direct the graph edges from \(L\) to \(R\), add edges from every vertex in \(R\) to \(t\), and give all edges capacity 1. An integral maximum flow picks exactly the edges of a maximum matching. Ford-Fulkerson uses at most \(\min(|L|,|R|)\) augmentations, so \(O(nm)\) time.</p>
+<p><strong>Hall's theorem:</strong> if \(|L|=|R|\), there is a perfect matching if and only if every set \(S\subseteq L\) has at least \(|S|\) neighbours.</p>
+
+<h2 id="flow-paths">Disjoint paths</h2>
+<p>Give every edge capacity 1. The maximum number of <strong>edge-disjoint</strong> \(s\)-\(t\) paths equals the maximum flow. By max-flow min-cut it also equals the minimum number of edges whose removal disconnects \(t\) from \(s\) (Menger's theorem). For an undirected graph, replace each edge by two opposite directed edges.</p>
+
+<h2 id="flow-model">Modelling with flow</h2>
+<ul><li><strong>Vertex capacity</strong> \(k\) on \(v\): split into \(v_{in}\) and \(v_{out}\) joined by an edge of capacity \(k\). This also gives vertex-disjoint paths (\(k=1\)).</li>
+<li><strong>Many sources or sinks:</strong> add a super source and a super sink.</li>
+<li><strong>Assignment with limits</strong> ("each student takes at most 3 courses, each course has 20 seats"): source → students (3), student → course (1), course → sink (20).</li></ul>
+<div class="tip"><p>To answer a modelling question: describe the vertices, edges and capacities; say what one unit of flow means; show that solutions and integral flows correspond both ways; say how to read the answer; and give the running time in terms of the original input.</p></div>

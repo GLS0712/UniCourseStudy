@@ -1,0 +1,12 @@
+{
+ "random1": "rand-types",
+ "random2": "rand-types",
+ "random3": "rand-tools",
+ "random4": "rand-tools",
+ "random5": "rand-select",
+ "random6": "rand-select",
+ "random7": "rand-quicksort",
+ "random8": "rand-quicksort",
+ "random9": "rand-tools",
+ "random10": "rand-quicksort"
+}

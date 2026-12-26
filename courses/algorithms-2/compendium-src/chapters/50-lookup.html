@@ -1,0 +1,53 @@
+<h1 id="look">Quick lookup</h1>
+<p>Short tables for use while solving exercises.</p>
+
+<h2 id="look-times">Running times</h2>
+<table><tr><th>Algorithm or operation</th><th>Time</th></tr>
+<tr><td>counting inversions</td><td>\(O(n\log n)\)</td></tr>
+<tr><td>weighted interval scheduling</td><td>\(O(n\log n)\)</td></tr>
+<tr><td>subset sum, knapsack</td><td>\(O(nW)\), pseudo-polynomial</td></tr>
+<tr><td>sequence alignment</td><td>\(O(mn)\)</td></tr>
+<tr><td>Ford-Fulkerson</td><td>\(O(mC)\)</td></tr>
+<tr><td>capacity scaling</td><td>\(O(m^2\log C)\)</td></tr>
+<tr><td>Edmonds-Karp</td><td>\(O(nm^2)\)</td></tr>
+<tr><td>bipartite matching by flow</td><td>\(O(nm)\)</td></tr>
+<tr><td>randomized selection</td><td>expected \(O(n)\), worst \(O(n^2)\)</td></tr>
+<tr><td>randomized quicksort</td><td>expected \(O(n\log n)\), worst \(O(n^2)\)</td></tr>
+<tr><td>universal hashing, chaining, \(m=\Theta(n)\)</td><td>expected \(O(1)\) per operation</td></tr>
+<tr><td>dynamic table insert</td><td>amortized \(O(1)\)</td></tr>
+<tr><td>Fenwick tree SUM, UPDATE</td><td>\(O(\log n)\)</td></tr>
+<tr><td>two-level rotated array</td><td>access \(O(1)\), update \(O(\sqrt n)\)</td></tr>
+<tr><td>string automaton</td><td>\(O(m|\Sigma|)\) build, \(O(n)\) match</td></tr>
+<tr><td>Knuth-Morris-Pratt</td><td>\(O(n+m)\)</td></tr>
+<tr><td>suffix tree search</td><td>\(O(m+\text{occ})\), constant alphabet</td></tr></table>
+
+<h2 id="look-paradigm">Which technique?</h2>
+<table><tr><th>Sign in the problem</th><th>Try</th></tr>
+<tr><td>splits into independent halves</td><td>divide-and-conquer</td></tr>
+<tr><td>sequence of choices, overlapping subproblems, small integer parameters</td><td>dynamic programming</td></tr>
+<tr><td>a local choice can be proved safe</td><td>greedy</td></tr>
+<tr><td>assignment, pairing, disjoint paths, separating two groups</td><td>flow or min cut</td></tr>
+<tr><td>a bad case only for unlucky fixed choices</td><td>randomization</td></tr>
+<tr><td>many queries on changing data</td><td>a data structure</td></tr>
+<tr><td>choose a best subset under conflicts, nothing else works</td><td>suspect NP-hardness</td></tr></table>
+
+<h2 id="look-answer">Writing an algorithm answer</h2>
+<ol><li><strong>Idea</strong> in one or two sentences.</li><li><strong>Algorithm:</strong> precise steps or pseudocode, with input and output.</li><li><strong>Correctness:</strong> induction, invariant, exchange argument or a two-way correspondence.</li><li><strong>Time and space</strong> in terms of the input size, saying whether it is worst case, expected or amortized.</li></ol>
+
+<h2 id="look-sums">Useful sums</h2>
+<div class="formula">\[ \sum_{i=1}^n i=\frac{n(n+1)}2\qquad\sum_{i=0}^k 2^i=2^{k+1}-1\qquad\sum_{i\ge0}x^i=\frac1{1-x}\;(|x|<1) \]
+\[ H_n=\sum_{k=1}^n\frac1k=\Theta(\log n)\qquad a^{\log_b n}=n^{\log_b a} \]</div>
+
+<h2 id="look-terms">Terms in English and Danish</h2>
+<table><tr><th>English</th><th>Danish</th></tr>
+<tr><td>divide-and-conquer</td><td>del og hersk</td></tr>
+<tr><td>recurrence</td><td>rekursionsligning</td></tr>
+<tr><td>dynamic programming</td><td>dynamisk programmering</td></tr>
+<tr><td>network flow</td><td>netværksstrømning</td></tr>
+<tr><td>augmenting path</td><td>forbedrende sti</td></tr>
+<tr><td>minimum cut</td><td>minimalt snit</td></tr>
+<tr><td>amortized</td><td>amortiseret</td></tr>
+<tr><td>expected running time</td><td>forventet køretid</td></tr>
+<tr><td>partial sums</td><td>partialsummer</td></tr>
+<tr><td>string matching</td><td>strengsøgning</td></tr>
+<tr><td>reduction</td><td>reduktion</td></tr></table>

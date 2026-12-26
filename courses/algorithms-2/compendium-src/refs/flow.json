@@ -1,0 +1,16 @@
+{
+ "flow1": "flow-def",
+ "flow2": "flow-def",
+ "flow3": "flow-residual",
+ "flow4": "flow-residual",
+ "flow5": "flow-mincut",
+ "flow6": "flow-mincut",
+ "flow7": "flow-ff",
+ "flow8": "flow-ek",
+ "flow9": "flow-scaling",
+ "flow10": "flow-matching",
+ "flow11": "flow-matching",
+ "flow12": "flow-paths",
+ "flow13": "flow-model",
+ "flow14": "flow-model"
+}
