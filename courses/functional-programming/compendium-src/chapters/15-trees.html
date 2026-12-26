@@ -1,0 +1,99 @@
+<h1 id="tre">Finite trees</h1>
+<p>A recursive type refers to itself in its own declaration. Trees are the main example: they model hierarchies, expressions and search structures. A function on a tree has one case for each constructor and one recursive call for each subtree.</p>
+
+<h2 id="tre-binary">Binary trees</h2>
+<pre><code>type Tree&lt;'a> =
+    | Leaf
+    | Node of Tree&lt;'a> * 'a * Tree&lt;'a>
+
+let rec size = function
+    | Leaf           -> 0
+    | Node (l, _, r) -> size l + 1 + size r
+
+let rec height = function
+    | Leaf           -> 0
+    | Node (l, _, r) -> 1 + max (height l) (height r)
+
+let rec mirror = function
+    | Leaf           -> Leaf
+    | Node (l, x, r) -> Node (mirror r, x, mirror l)
+
+let rec treeMap f = function
+    | Leaf           -> Leaf
+    | Node (l, x, r) -> Node (treeMap f l, f x, treeMap f r)</code></pre>
+
+<h2 id="tre-traversal">Traversals and folds</h2>
+<p>The three depth-first orders differ in when the node's value is taken.</p>
+<div class="formula"><p>pre-order: node, left, right<br>in-order: left, node, right<br>post-order: left, right, node</p></div>
+<pre><code>let rec inOrder = function
+    | Leaf           -> []
+    | Node (l, x, r) -> inOrder l @ (x :: inOrder r)
+
+let rec preOrder = function
+    | Leaf           -> []
+    | Node (l, x, r) -> x :: (preOrder l @ preOrder r)
+
+// in-order fold without building a list
+let rec foldTree f acc = function
+    | Leaf           -> acc
+    | Node (l, x, r) -> foldTree f (f (foldTree f acc l) x) r</code></pre>
+
+<h2 id="tre-search">Binary search trees</h2>
+<p>Invariant: in every node, all values to the left are smaller and all values to the right are larger. An in-order traversal then gives a sorted list.</p>
+<pre><code>let rec add x t =
+    match t with
+    | Leaf -> Node (Leaf, x, Leaf)
+    | Node (l, v, r) when x &lt; v -> Node (add x l, v, r)
+    | Node (l, v, r) when x > v -> Node (l, v, add x r)
+    | _ -> t
+
+let rec contains x = function
+    | Leaf -> false
+    | Node (l, v, r) ->
+        x = v || (if x &lt; v then contains x l else contains x r)
+
+let tree = List.fold (fun t x -> add x t) Leaf [5; 3; 8; 1]
+let sorted = inOrder tree     // [1; 3; 5; 8]</code></pre>
+<p>Search and insertion take time proportional to the height: about \(\log_2 n\) in a balanced tree, but \(n\) when the elements are added in sorted order.</p>
+
+<h2 id="tre-expr">Expression trees</h2>
+<div class="example long"><p class="h">Example: evaluating expressions with variables</p>
+<pre><code>type Expr =
+    | Num of int
+    | Var of string
+    | Add of Expr * Expr
+    | Mul of Expr * Expr
+
+let rec eval (env: Map&lt;string, int>) = function
+    | Num n      -> n
+    | Var x      -> Map.find x env
+    | Add (a, b) -> eval env a + eval env b
+    | Mul (a, b) -> eval env a * eval env b
+
+// (x + 2) * 3 with x = 4
+let value = eval (Map.ofList ["x", 4]) (Mul (Add (Var "x", Num 2), Num 3))
+// 18</code></pre></div>
+
+<h2 id="tre-general">Trees with any number of children</h2>
+<p>When a node has a <em>list</em> of subtrees, use <code>List.map</code>, <code>List.sumBy</code> or <code>List.collect</code> for the children, or two mutually recursive functions.</p>
+<pre><code>type FileSys = Item of string * FileSys list
+
+let rec count (Item (_, children)) =
+    1 + List.sumBy count children
+
+let rec names (Item (n, children)) =
+    n :: List.collect names children
+
+let fs = Item ("root", [Item ("a", [Item ("b", [])]); Item ("c", [])])
+let k = count fs       // 4
+let ns = names fs      // ["root"; "a"; "b"; "c"]</code></pre>
+<p>Types that refer to each other are declared together with <code>and</code>:</p>
+<pre><code>type Department = { Name: string; Parts: Part list }
+and Part =
+    | Employee of string
+    | Sub of Department
+
+let rec employees d = List.collect fromPart d.Parts
+and fromPart = function
+    | Employee n -> [n]
+    | Sub d      -> employees d</code></pre>

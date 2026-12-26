@@ -1,0 +1,12 @@
+{
+ "collections1": "col-set",
+ "collections2": "col-set",
+ "collections3": "col-set",
+ "collections4": "col-set",
+ "collections5": "col-map",
+ "collections6": "col-map",
+ "collections7": "col-map",
+ "collections8": "col-fold",
+ "collections9": "col-fold",
+ "collections10": "col-choosing"
+}

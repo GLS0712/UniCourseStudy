@@ -1,0 +1,70 @@
+<h1 id="bas">Values, types and functions</h1>
+<p>An F# program is a series of declarations that bind names to values, and expressions that are evaluated to values. Every expression has a type, found by the compiler before the program runs. This chapter covers values, the basic types, function declarations and how recursion works.</p>
+
+<h2 id="bas-values">Declarations and expressions</h2>
+<p>A <strong>declaration</strong> <code>let name = expression</code> evaluates the expression and binds the name to the result. A binding never changes. A later <code>let</code> with the same name makes a new binding that <em>shadows</em> the old one (inside a function or line by line in F# Interactive; the top level of a file may not define a name twice).</p>
+<pre><code>let price = 40
+let total = price * 3          // 120
+let size = if total > 100 then "large" else "small"   // "large"</code></pre>
+<p><code>if</code> is an expression: both branches must have the same type. Indentation shows where a block ends, and a block's value is its last expression.</p>
+<p>A function body uses the values that were in scope where the function was <em>declared</em> (static binding):</p>
+<div class="example"><p class="h">Example: shadowing does not change a function</p>
+<pre><code>let demo () =
+    let a = 1
+    let addA x = x + a
+    let a = 10
+    addA 0        // 1, not 10</code></pre></div>
+
+<h2 id="bas-types">Basic types and operators</h2>
+<table><tr><th>Type</th><th>Values</th><th>Typical operations</th></tr>
+<tr><td><code>int</code></td><td><code>0</code>, <code>-7</code></td><td><code>+ - * / %</code></td></tr>
+<tr><td><code>float</code></td><td><code>2.0</code>, <code>1e-3</code></td><td><code>+ - * / **</code>, <code>sqrt</code></td></tr>
+<tr><td><code>bool</code></td><td><code>true</code>, <code>false</code></td><td><code>&amp;&amp;</code>, <code>||</code>, <code>not</code></td></tr>
+<tr><td><code>char</code></td><td><code>'a'</code></td><td><code>int</code>, comparison</td></tr>
+<tr><td><code>string</code></td><td><code>"abc"</code></td><td><code>+</code>, <code>.Length</code>, <code>.[i]</code>, <code>string</code></td></tr>
+<tr><td><code>unit</code></td><td><code>()</code></td><td>the result of an action such as printing</td></tr></table>
+<p>Arithmetic does not convert between types: <code>1 + 2.0</code> is a type error. Write <code>float 1 + 2.0</code>. Integer division truncates towards zero and <code>%</code> takes the sign of the left operand.</p>
+<pre><code>let q = 7 / 2       // 3
+let m = 7 % 2       // 1
+let q2 = -7 / 2     // -3
+let m2 = -7 % 2     // -1
+let x = float 7 / 2.0   // 3.5</code></pre>
+<p><code>&amp;&amp;</code> and <code>||</code> are lazy in the second operand: it is only evaluated when needed.</p>
+
+<h2 id="bas-functions">Functions</h2>
+<p>A function is declared with <code>let</code> and applied by writing the argument after it, without parentheses. Application binds tighter than any operator and groups to the left.</p>
+<pre><code>let square x = x * x                 // int -> int
+let area (r: float) = System.Math.PI * r * r   // float -> float
+let cube = fun x -> x * x * x        // int -> int, an anonymous function
+let n = square 3 + 1                 // 10, read as (square 3) + 1
+let k = square (3 + 1)               // 16</code></pre>
+<p>Write a negative argument in parentheses: <code>square (-3)</code>. With spaces around the minus, <code>square - 3</code> is read as a subtraction and does not type check.</p>
+<div class="note"><p>Arithmetic operators are overloaded. When nothing decides the type, it defaults to <code>int</code>, so <code>let square x = x * x</code> cannot be used on floats. Add an annotation to get another type.</p></div>
+
+<h2 id="bas-recursion">Recursive functions</h2>
+<p>A function that calls itself must be declared with <code>let rec</code>. A recursive function has one or more <strong>base cases</strong> and one or more <strong>recursive cases</strong> on smaller arguments.</p>
+<div class="formula"><pre><code>let rec f = function
+    | base_pattern -> result
+    | pattern      -> ... f (smaller argument) ...</code></pre></div>
+<div class="example"><p class="h">Example: factorial and power</p>
+<pre><code>let rec fact n =
+    match n with
+    | 0 -> 1
+    | _ -> n * fact (n - 1)
+
+let rec power (x: float, n) =
+    match n with
+    | 0 -> 1.0
+    | _ -> x * power (x, n - 1)
+
+let f4 = fact 4            // 24
+let p = power (2.0, 3)     // 8.0</code></pre></div>
+<p><code>function | ...</code> is short for <code>fun x -> match x with | ...</code>. Mutually recursive functions are joined with <code>and</code>:</p>
+<pre><code>let rec isEven n = if n = 0 then true else isOdd (n - 1)
+and isOdd n = if n = 0 then false else isEven (n - 1)</code></pre>
+<div class="note"><p><code>fact</code> above never reaches its base case for a negative argument. State the precondition, or guard against it.</p></div>
+
+<h2 id="bas-evaluation">Evaluation</h2>
+<p>F# uses <strong>eager</strong> (call-by-value) evaluation: the argument is evaluated to a value before the function body runs. To predict the result of a program, rewrite it step by step.</p>
+<div class="example"><p class="h">Example: evaluating fact 3</p>
+<p><code>fact 3</code><br>→ <code>3 * fact 2</code><br>→ <code>3 * (2 * fact 1)</code><br>→ <code>3 * (2 * (1 * fact 0))</code><br>→ <code>3 * (2 * (1 * 1))</code><br>→ <code>6</code></p></div>

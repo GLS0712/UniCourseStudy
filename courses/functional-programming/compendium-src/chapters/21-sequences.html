@@ -1,0 +1,46 @@
+<h1 id="seq">Sequences and lazy evaluation</h1>
+<p>A sequence, <code>seq&lt;'a></code>, produces its elements only when they are asked for. That makes infinite sequences possible and avoids computing what is never used. A list, in contrast, is built completely at once.</p>
+
+<h2 id="seq-lazy">Delaying a computation</h2>
+<p>Since F# is eager, wrap an expression in a function of <code>unit</code> to delay it. <code>lazy e</code> delays it too, and remembers the result.</p>
+<pre><code>let delayed = fun () -> 1 / 0          // no error yet
+let l = lazy (printfn "working"; 6 * 7)
+let a = l.Force()                      // prints "working", gives 42
+let b = l.Force()                      // 42, prints nothing</code></pre>
+
+<h2 id="seq-create">Making sequences</h2>
+<pre><code>let nat = Seq.initInfinite id                  // 0, 1, 2, ...
+let evens = Seq.map (fun i -> 2 * i) nat
+let firstFour = evens |> Seq.take 4 |> Seq.toList     // [0; 2; 4; 6]
+let third = Seq.item 2 evens                          // 4
+
+let squares = seq { for i in 1 .. 5 -> i * i }
+
+let rec from n =
+    seq { yield n
+          yield! from (n + 1) }</code></pre>
+<p><code>yield</code> gives one element, <code>yield!</code> gives all the elements of another sequence.</p>
+<div class="note"><p><code>Seq.length</code>, <code>Seq.sum</code>, <code>Seq.toList</code> and <code>Seq.sort</code> never finish on an infinite sequence. Cut it first with <code>Seq.take</code> or <code>Seq.takeWhile</code>. <code>Seq.filter</code> is safe to apply, but asking for an element that never comes loops.</p></div>
+
+<h2 id="seq-cache">Recomputation and caching</h2>
+<p>A sequence is computed again every time it is traversed. <code>Seq.cache</code> stores the elements that have been computed, so they are only computed once.</p>
+<pre><code>let mutable calls = 0
+let s = Seq.init 3 (fun i -> calls &lt;- calls + 1; i)
+let x1 = Seq.sum s
+let x2 = Seq.sum s        // calls = 6 now
+let c = Seq.cache s
+let y1 = Seq.sum c
+let y2 = Seq.sum c        // calls = 9: only three more</code></pre>
+
+<h2 id="seq-sieve">Example: the sieve of Eratosthenes</h2>
+<div class="example long"><p class="h">All primes, on demand</p>
+<pre><code>let sift p s = Seq.filter (fun n -> n % p &lt;> 0) s
+
+let rec sieve s =
+    seq { let p = Seq.head s
+          yield p
+          yield! sieve (sift p (Seq.tail s)) }
+
+let primes = sieve (Seq.initInfinite (fun i -> i + 2))
+let ps = primes |> Seq.take 5 |> Seq.toList    // [2; 3; 5; 7; 11]</code></pre>
+<p>The recursion is not a problem: it is only unfolded when the next element is requested. Wrapping <code>sieve</code> in <code>Seq.cache</code> avoids recomputing earlier primes.</p></div>

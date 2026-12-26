@@ -1,0 +1,12 @@
+{
+ "efficiency1": "eff-cost",
+ "efficiency2": "eff-cost",
+ "efficiency3": "eff-cost",
+ "efficiency4": "eff-stack",
+ "efficiency5": "eff-accumulator",
+ "efficiency6": "eff-accumulator",
+ "efficiency7": "eff-accumulator",
+ "efficiency8": "eff-continuation",
+ "efficiency9": "eff-continuation",
+ "efficiency10": "eff-continuation"
+}

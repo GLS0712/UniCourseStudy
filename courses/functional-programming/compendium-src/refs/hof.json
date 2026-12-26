@@ -1,0 +1,16 @@
+{
+ "hof1": "hof-closures",
+ "hof2": "hof-currying",
+ "hof3": "hof-currying",
+ "hof4": "hof-currying",
+ "hof5": "hof-compose",
+ "hof6": "hof-compose",
+ "hof7": "hof-mapfilter",
+ "hof8": "hof-mapfilter",
+ "hof9": "hof-mapfilter",
+ "hof10": "hof-mapfilter",
+ "hof11": "hof-fold",
+ "hof12": "hof-fold",
+ "hof13": "hof-fold",
+ "hof14": "hof-fold"
+}

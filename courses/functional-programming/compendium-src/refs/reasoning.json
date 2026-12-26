@@ -1,0 +1,12 @@
+{
+ "reasoning1": "rea-pure",
+ "reasoning2": "rea-induction",
+ "reasoning3": "rea-induction",
+ "reasoning4": "rea-testing",
+ "reasoning5": "rea-testing",
+ "reasoning6": "rea-lambda",
+ "reasoning7": "rea-lambda",
+ "reasoning8": "rea-lambda",
+ "reasoning9": "rea-lambda",
+ "reasoning10": "rea-lambda"
+}

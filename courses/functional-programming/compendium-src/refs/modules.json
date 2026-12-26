@@ -1,0 +1,8 @@
+{
+ "modules1": "mod-basics",
+ "modules2": "mod-signature",
+ "modules3": "mod-signature",
+ "modules4": "mod-abstract",
+ "modules5": "mod-abstract",
+ "modules6": "mod-abstract"
+}

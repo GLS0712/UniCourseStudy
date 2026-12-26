@@ -1,0 +1,38 @@
+<h1 id="mod">Modules</h1>
+<p>A module collects types and functions under one name. A signature says what is visible from outside, so the representation can be changed without changing the programs that use it.</p>
+
+<h2 id="mod-basics">Modules and names</h2>
+<pre><code>module Temperature =
+    let freezing = 0.0
+    let toFahrenheit c = c * 9.0 / 5.0 + 32.0
+
+let f = Temperature.toFahrenheit Temperature.freezing   // 32.0
+open Temperature
+let g = toFahrenheit 100.0                              // 212.0</code></pre>
+<p><code>open</code> makes the names usable without the prefix.</p>
+
+<h2 id="mod-signature">Signature and implementation files</h2>
+<p>A library is split into a <strong>signature file</strong> (<code>.fsi</code>) with the types of what is exported, and an <strong>implementation file</strong> (<code>.fs</code>) with the definitions. Anything not listed in the signature is private.</p>
+<p>Signature, <code>Queue.fsi</code>:</p>
+<pre class="noexec"><code>module Queue
+type Queue&lt;'a>
+val empty : Queue&lt;'a>
+val put   : 'a -> Queue&lt;'a> -> Queue&lt;'a>
+val get   : Queue&lt;'a> -> ('a * Queue&lt;'a>) option</code></pre>
+<p>Implementation, <code>Queue.fs</code>:</p>
+<pre class="noexec"><code>module Queue
+type Queue&lt;'a> = { Front: 'a list; Rear: 'a list }
+let empty = { Front = []; Rear = [] }
+let put x q = { q with Rear = x :: q.Rear }
+let rec get q =
+    match q.Front with
+    | x :: xs -> Some (x, { q with Front = xs })
+    | [] when q.Rear.IsEmpty -> None
+    | [] -> get { Front = List.rev q.Rear; Rear = [] }</code></pre>
+<p>Compile the signature before the implementation. In a script, <code>#load "Queue.fsi" "Queue.fs"</code> and then <code>open Queue</code>.</p>
+
+<h2 id="mod-abstract">Abstract types</h2>
+<p>In the signature above, <code>type Queue&lt;'a></code> has no definition, so users cannot see or build the record. They can only use the listed operations, and the implementation is free to keep its own <strong>invariant</strong> and to change representation.</p>
+<div class="tip"><p>Two representations of the same queue, such as different splits between front and rear, are not structurally equal. An abstract type that needs its own notion of equality or order must define it (with the attributes <code>CustomEquality</code> and <code>CustomComparison</code>).</p></div>
+<div class="example"><p class="h">Why the two-list queue is efficient</p>
+<p>Each element is consed onto the rear once, reversed once and removed once. A single <code>get</code> may take \(O(n)\), but \(n\) operations take \(O(n)\) in total: <em>amortised</em> constant time.</p></div>

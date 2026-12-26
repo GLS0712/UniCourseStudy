@@ -1,0 +1,73 @@
+<h1 id="eff">Resource use and tail recursion</h1>
+<p>A program's running time grows with the number of evaluation steps, and its memory use with the stack and the heap. This chapter shows how to estimate both, and how accumulators and continuations turn recursion into tail recursion.</p>
+
+<h2 id="eff-cost">Counting the cost</h2>
+<p>Count the recursive calls and the work done in each. Cons and pattern matching take constant time; <code>xs @ ys</code> takes time proportional to the length of <code>xs</code>.</p>
+<table><tr><th>Operation</th><th>Time</th></tr>
+<tr><td><code>x :: xs</code>, <code>List.head</code></td><td>\(O(1)\)</td></tr>
+<tr><td><code>List.length</code>, <code>map</code>, <code>filter</code>, <code>fold</code>, indexing</td><td>\(O(n)\)</td></tr>
+<tr><td><code>xs @ ys</code></td><td>\(O(|xs|)\)</td></tr>
+<tr><td><code>List.sort</code></td><td>\(O(n\log n)\)</td></tr>
+<tr><td><code>Set</code> and <code>Map</code> add, find, remove</td><td>\(O(\log n)\)</td></tr></table>
+<div class="example"><p class="h">Example: naive reverse is quadratic</p>
+<pre><code>let rec naiveRev = function
+    | []      -> []
+    | x :: xs -> naiveRev xs @ [x]</code></pre>
+<p>The append at depth \(k\) copies \(k\) elements, so the total is \(0+1+\dots+(n-1)=n(n-1)/2\).</p>
+<p class="answer">naiveRev takes \(O(n^2)\) time.</p></div>
+
+<h2 id="eff-stack">Stack and heap</h2>
+<p>Each call that still has work to do after the recursive call keeps a <strong>stack frame</strong>. <code>1 + length xs</code> needs one frame per element, so a very long list causes a stack overflow. Values such as lists, trees and closures live on the <strong>heap</strong> and are reclaimed by the garbage collector.</p>
+
+<h2 id="eff-accumulator">Tail recursion with accumulators</h2>
+<p>A call is in <strong>tail position</strong> when its result is the result of the whole function body, with nothing left to do. A tail-recursive function runs as a loop, with one frame. Carry the partial result in an extra argument, the <strong>accumulator</strong>.</p>
+<pre><code>let fact n =
+    let rec loop k acc =
+        if k = 0 then acc else loop (k - 1) (k * acc)
+    loop n 1
+
+let sum xs =
+    let rec loop acc = function
+        | []      -> acc
+        | y :: ys -> loop (acc + y) ys
+    loop 0 xs
+
+let rev xs =                       // O(n) instead of O(n^2)
+    let rec loop acc = function
+        | []      -> acc
+        | y :: ys -> loop (y :: acc) ys
+    loop [] xs</code></pre>
+<div class="note"><p><code>n * fact (n - 1)</code> and <code>x :: map f xs</code> are not tail calls: the multiplication or the cons happens after the call returns.</p></div>
+<p><code>List.fold</code> is tail recursive. An accumulator that collects a list gets it in reverse order, so reverse at the end.</p>
+<div class="example"><p class="h">Example: Fibonacci in linear time</p>
+<pre><code>let rec slowFib n =                   // exponential: repeats the same work
+    if n &lt; 2 then n else slowFib (n - 1) + slowFib (n - 2)
+
+let fib n =
+    let rec loop i a b =
+        if i = n then a else loop (i + 1) b (a + b)
+    loop 0 0 1
+
+let f10 = fib 10                      // 55</code></pre></div>
+
+<h2 id="eff-continuation">Continuations</h2>
+<p>A <strong>continuation</strong> is a function that says what to do with the result. Instead of returning and then working, the work is added to the continuation, so every call becomes a tail call. The pending work is stored in closures on the heap, not on the stack.</p>
+<div class="formula"><p>direct: <code>f : 'a -> 'b</code><br>continuation-passing: <code>fC : 'a -> ('b -> 'c) -> 'c</code>, with <code>fC x k = k (f x)</code></p></div>
+<pre><code>let rec appendC xs ys k =
+    match xs with
+    | []       -> k ys
+    | x :: xs' -> appendC xs' ys (fun r -> k (x :: r))
+
+let r1 = appendC [1; 2] [3] id          // [1; 2; 3]</code></pre>
+<p>Trees have <em>two</em> recursive calls. One accumulator is not enough to make both tail calls, but nested continuations are:</p>
+<div class="example long"><p class="h">Example: counting leaves with a continuation</p>
+<pre><code>type T = L | N of T * T
+
+let leaves t =
+    let rec go t k =
+        match t with
+        | L        -> k 1
+        | N (a, b) -> go a (fun x -> go b (fun y -> k (x + y)))
+    go t id
+
+let three = leaves (N (N (L, L), L))    // 3</code></pre></div>
