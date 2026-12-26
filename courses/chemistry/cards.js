@@ -98,7 +98,7 @@ DECKS['chemistry'] = {
     ["L5", "What is the shape of SF₄?", ["Seesaw", "Tetrahedral", "Square planar", "T-shaped"], "Five domains, one lone pair (equatorial)."],
     ["L5", "What is the shape of XeF₄?", ["Square planar", "Tetrahedral", "Seesaw", "Octahedral"], "Six domains, two lone pairs opposite each other."],
     ["E2005 Q4", "A is from group 15 (not period 2), B from group 16, C from group 17. What shape is the molecule ABC (A central)?", ["Bent", "Linear", "Trigonal planar", "Trigonal pyramidal"], "18 valence electrons: C–A=B with a lone pair on A."],
-    ["E1612 Q4", "Which change takes a central atom from two lone pairs to one?", ["H₂O + H⁺ → H₃O⁺", "NH₃ + H⁺ → NH₄⁺", "BF₃ + F⁻ → BF₄⁻", "CO₂ + H₂O → H₂CO₃"], "O in water has two lone pairs, in H₃O⁺ one."],
+    ["E1612 Q4", "Which change of shape takes a central atom from two lone pairs to one?", ["Square planar (AX₄) → square pyramidal (AX₅)", "Square planar (AX₄) → trigonal bipyramidal (AX₅)", "Seesaw (AX₄) → trigonal bipyramidal (AX₅)", "Tetrahedral (AX₄) → square pyramidal (AX₅)"], "Square planar has 2 lone pairs and square pyramidal 1. Trigonal bipyramidal and tetrahedral have none, seesaw has 1."],
     ["E2208 Q4", "Which set is polar: PCl₃, PCl₅, CF₂Br₂, CO₂, HCN?", ["PCl₃, CF₂Br₂ and HCN", "PCl₃, PCl₅ and CF₂Br₂", "PCl₅ and CO₂", "Only HCN"], "PCl₅ and CO₂ are symmetric."],
     ["E2008 Q4", "Which set is polar: BH₃, NH₃, NH₄⁺, CH₂Cl₂, XeF₂?", ["NH₃ and CH₂Cl₂", "CH₂Cl₂ and NH₄⁺", "BH₃, NH₃ and CH₂Cl₂", "NH₄⁺ and XeF₂"], "The others are symmetric."],
     ["E1612 Q16", "Which has a permanent dipole moment?", ["NH₃", "SO₃", "BH₃", "NO₃⁻"], "Only the pyramidal shape does not cancel."],
