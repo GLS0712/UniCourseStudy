@@ -3,5 +3,6 @@
  "semantics2": "sem-sos",
  "semantics3": "sem-ts",
  "semantics4": "sem-graphs",
- "semantics5": "sem-interp"
+ "semantics5": "sem-interp",
+ "semantics6": "sem-sos"
 }

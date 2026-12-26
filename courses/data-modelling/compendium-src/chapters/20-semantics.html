@@ -11,7 +11,13 @@
 <h2 id="sem-sos">Operational semantics</h2>
 <p><strong>Small step</strong> (structural) semantics describes one step, \(\langle C,\sigma\rangle\to\langle C',\sigma'\rangle\). <strong>Big step</strong> (natural) semantics describes the whole execution, \(\langle C,\sigma\rangle\Downarrow\sigma'\). Rules are written as premises above a line and the conclusion below.</p>
 <div class="formula">\[ \frac{\langle C_1,\sigma\rangle\Downarrow\sigma'\qquad\langle C_2,\sigma'\rangle\Downarrow\sigma''}{\langle C_1;C_2,\sigma\rangle\Downarrow\sigma''} \]
-\[ \frac{b\text{ true in }\sigma\quad\langle C,\sigma\rangle\Downarrow\sigma'\quad\langle\texttt{while }b\texttt{ do }C,\sigma'\rangle\Downarrow\sigma''}{\langle\texttt{while }b\texttt{ do }C,\sigma\rangle\Downarrow\sigma''} \]</div>
+\[ \frac{b\text{ true in }\sigma\quad\langle C,\sigma\rangle\Downarrow\sigma'\quad\langle\texttt{while }b\texttt{ do }C,\sigma'\rangle\Downarrow\sigma''}{\langle\texttt{while }b\texttt{ do }C,\sigma\rangle\Downarrow\sigma''} \]
+\[ \frac{b\text{ false in }\sigma}{\langle\texttt{while }b\texttt{ do }C,\sigma\rangle\Downarrow\sigma} \]
+\[ \langle\texttt{skip},\sigma\rangle\Downarrow\sigma \qquad \langle x:=a,\sigma\rangle\Downarrow\sigma[x\mapsto v]\quad(v\text{ the value of }a\text{ in }\sigma) \]
+\[ \frac{b\text{ true in }\sigma\quad\langle C_1,\sigma\rangle\Downarrow\sigma'}{\langle\texttt{if }b\texttt{ then }C_1\texttt{ else }C_2,\sigma\rangle\Downarrow\sigma'} \qquad\text{(and likewise with }C_2\text{ when }b\text{ is false)} \]</div>
+<p>Typical <strong>small step</strong> rules:</p>
+<div class="formula">\[ \frac{\langle C_1,\sigma\rangle\to\langle C_1',\sigma'\rangle}{\langle C_1;C_2,\sigma\rangle\to\langle C_1';C_2,\sigma'\rangle} \qquad \frac{\langle C_1,\sigma\rangle\to\sigma'}{\langle C_1;C_2,\sigma\rangle\to\langle C_2,\sigma'\rangle} \]
+\[ \langle\texttt{while }b\texttt{ do }C,\sigma\rangle\to\langle\texttt{if }b\texttt{ then }(C;\texttt{while }b\texttt{ do }C)\texttt{ else skip},\sigma\rangle \]</div>
 <p>A non-terminating program has no big step derivation; in small step semantics it has an infinite sequence.</p>
 
 <h2 id="sem-graphs">Program graphs</h2>

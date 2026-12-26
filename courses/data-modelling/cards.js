@@ -33,6 +33,7 @@ DECKS['data-modelling'] = {
     ["B","What does a pushdown automaton add to a finite automaton?",["A stack","A writable tape in both directions","A second input","A counter that only counts to a fixed limit"],"The stack gives unbounded last-in, first-out memory."],
     ["B","What is the job of a lexer?",["Splitting the text into tokens","Building the syntax tree","Type checking","Generating machine code"],"Lexers are built from regular expressions, parsers from grammars."],
     ["B","Under which operation are context-free languages not closed?",["Intersection","Union","Concatenation","Star"],"{aⁿbⁿcᵐ} ∩ {aᵐbⁿcⁿ} = {aⁿbⁿcⁿ}, which is not context-free."],
+    ["B","What is the usual resolution of the dangling else?",["Each else belongs to the nearest unmatched if","Each else belongs to the first if","Else is not allowed after nested ifs","The parser picks at random"],"It is built into the grammar with matched and unmatched statements."],
   ]],
   computability: ["Turing machines and decidability", [
     ["B","What does it mean that a language is decidable?",["A machine always halts and answers whether a string is in it","A machine halts on members but may loop on others","The language is finite","It has a grammar"],"Halting only on members is recognisability."],
@@ -47,6 +48,7 @@ DECKS['data-modelling'] = {
     ["B","A configuration with two different successors shows",["nondeterminism","deadlock","termination","an invariant"],"More than one next step is possible."],
     ["B","What labels the edges of a program graph?",["Actions such as assignments and tests","Program points","Variable types","Line numbers only"],"Nodes are the program points."],
     ["B","When is a compiler correct?",["The compiled program behaves as the semantics of the source says","The output has no syntax errors","The output is shorter than the input","It accepts all input programs"],"Correctness is preservation of meaning."],
+    ["B","Which big step rule applies to while b do C when b is false in σ?",["The result is σ, unchanged","C is executed once","There is no derivation","The loop unfolds again"],"The loop body is not run."],
   ]],
   verification: ["Program verification", [
     ["B","What does partial correctness of {P} C {Q} mean?",["If P holds and C terminates, then Q holds","C terminates whenever P holds","Q holds during the whole execution","P holds after C"],"Termination is proved separately."],

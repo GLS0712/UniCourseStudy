@@ -15,16 +15,24 @@
 <li>Repeat until no new sets appear. A set is accepting if it contains an accepting NFA state.</li></ol>
 <p>An NFA with \(n\) states gives at most \(2^n\) DFA states. The empty set is the dead state.</p>
 
+<div class="example long"><p class="h">Example: subset construction for (a|b)*ab</p>
+<p>NFA: state 0 (start) loops on a and b, \(0\xrightarrow{a}1\), \(1\xrightarrow{b}2\) (accepting).</p>
+<table><tr><th>DFA state</th><th>on a</th><th>on b</th></tr>
+<tr><td>{0} (start)</td><td>{0,1}</td><td>{0}</td></tr>
+<tr><td>{0,1}</td><td>{0,1}</td><td>{0,2}</td></tr>
+<tr><td>{0,2} (accepting)</td><td>{0,1}</td><td>{0}</td></tr></table>
+<p class="answer">Three DFA states are enough, not 8.</p></div>
+
 <h2 id="reg-regex">Regular expressions</h2>
 <div class="formula">\[ r::=\emptyset\mid\varepsilon\mid a\mid r_1\,|\,r_2\mid r_1r_2\mid r^* \]</div>
 <p>Star binds tightest, then concatenation, then choice: \(ab^*|c\) means \((a(b^*))|c\). Useful laws: \((r^*)^*=r^*\), \(r(s|t)=rs|rt\), \((a|b)^*=(a^*b^*)^*\).</p>
 
 <h2 id="reg-convert">Between expressions and automata</h2>
 <p><strong>Expression to NFA (Thompson):</strong> build a small NFA for each symbol, then join them with \(\varepsilon\)-moves for choice, concatenation and star, by structural recursion on \(r\).</p>
-<p><strong>Automaton to expression (state elimination):</strong> add a new start and accept state, label edges with expressions, and remove states one by one. Removing \(q\) with self loop \(s\), incoming \(r\) and outgoing \(t\) adds the edge \(r\,s^*t\).</p>
+<p><strong>Automaton to expression (state elimination):</strong> add a new start and accept state, label edges with expressions, and remove states one by one. To remove \(q\) with self loop \(s\): for every pair of an incoming edge \(r\) from \(p\) and an outgoing edge \(t\) to \(p'\), add \(r\,s^*t\) from \(p\) to \(p'\), combined by \(|\) with any edge already there.</p>
 
 <h2 id="reg-minimise">Minimisation</h2>
-<p>Every regular language has a unique smallest DFA (up to renaming). Remove unreachable states, then split states into accepting and non-accepting groups and keep splitting a group when two of its states go to different groups on some symbol. Each final group is one state.</p>
+<p>Every regular language has a unique smallest DFA (up to renaming). Make the DFA complete (add a dead state if needed), remove unreachable states, then split states into accepting and non-accepting groups and keep splitting a group when two of its states go to different groups on some symbol. Each final group is one state.</p>
 
 <h2 id="reg-closure">Closure and decision properties</h2>
 <p>Regular languages are closed under union, concatenation, star, complement, intersection, difference and reversal. Complement: swap accepting and non-accepting states of a <em>complete DFA</em>. Intersection: run two DFAs in parallel (product construction).</p>

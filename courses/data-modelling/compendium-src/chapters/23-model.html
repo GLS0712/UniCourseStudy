@@ -5,7 +5,7 @@
 <p>The model is a transition system whose states are labelled with atomic propositions. Concurrent processes are combined by <strong>interleaving</strong>, so the number of states grows exponentially with the number of processes: the <strong>state explosion</strong> problem.</p>
 
 <h2 id="mc-properties">Safety and liveness</h2>
-<p><strong>Safety</strong>: something bad never happens (no two processes in the critical section); a violation has a finite trace. <strong>Liveness</strong>: something good eventually happens (every request is answered); a violation is an infinite run. A <strong>deadlock</strong> is a reachable non-final state with no successor. <strong>Fairness</strong> rules out runs where an enabled process is ignored forever.</p>
+<p><strong>Safety</strong>: something bad never happens (no two processes in the critical section); a violation has a finite trace. <strong>Liveness</strong>: something good eventually happens (every request is answered); a violation is an infinite run. A <strong>deadlock</strong> is a reachable non-final state with no successor. <strong>Fairness</strong> rules out runs where a process that stays enabled (weak fairness), or is enabled infinitely often (strong fairness), is ignored forever.</p>
 
 <h2 id="mc-ltl">Linear temporal logic</h2>
 <table><tr><th>Formula</th><th>Meaning on a path</th></tr>
@@ -14,6 +14,10 @@
 <tr><td>\(G\,\varphi\) (\(\Box\))</td><td>always</td></tr>
 <tr><td>\(\varphi\,U\,\psi\)</td><td>\(\varphi\) holds until \(\psi\), and \(\psi\) does happen</td></tr></table>
 <div class="formula">\[ G(\mathit{request}\to F\,\mathit{response}) \qquad \neg F\,\varphi\equiv G\,\neg\varphi \]</div>
+
+<div class="example"><p class="h">Example: checking formulas</p>
+<p>State \(s_0\) (label \(p\)) goes to \(s_1\) (label \(q\)), and \(s_1\) loops to itself. The only path is \(s_0s_1s_1\dots\)</p>
+<p class="answer">G(p → F q) holds, F G q holds, G p fails already in the second state.</p></div>
 
 <h2 id="mc-ctl">Computation tree logic</h2>
 <p>CTL puts a path quantifier before each temporal operator: \(A\) (all paths) or \(E\) (some path). \(AG\,p\): \(p\) in every reachable state. \(EF\,p\): a state with \(p\) is reachable. \(AF\,p\): every path reaches \(p\). LTL and CTL are incomparable in expressive power.</p>
