@@ -1,5 +1,9 @@
 {
   "title": "Data modelling compendium",
-  "intro": "This compendium collects the theory, formulas and worked examples of Data modelling. Each flashcard in UniCourseStudy links to the section here that explains it.",
-  "parts": {}
+  "intro": "This compendium collects baseline theory, algorithms, proofs and worked examples on formal languages and formal methods. It was written from the course's learning goals before the course started, so notation and tools may differ from the lectures. Each flashcard in UniCourseStudy links to the section here that explains it.",
+  "parts": {
+    "10": "Formal languages",
+    "20": "Formal methods",
+    "50": "Quick lookup"
+  }
 }

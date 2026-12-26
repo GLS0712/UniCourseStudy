@@ -1,0 +1,32 @@
+<h1 id="sem">Semantics of programs</h1>
+<p>A semantics says precisely what a program does. It is the basis for interpreters, compilers and every analysis that follows. The examples use a small imperative language.</p>
+
+<h2 id="sem-language">A small language</h2>
+<div class="formula">\[ C::=\texttt{skip}\mid x:=a\mid C_1;C_2\mid\texttt{if }b\texttt{ then }C_1\texttt{ else }C_2\mid\texttt{while }b\texttt{ do }C \]</div>
+<p>A <strong>state</strong> (store) \(\sigma\) maps variables to values.</p>
+
+<h2 id="sem-ts">Transition systems</h2>
+<p>A transition system is a set of configurations, a transition relation \(\to\) and initial configurations. A configuration without successors is <strong>stuck</strong> or final. A computation is a path, finite or infinite. Several successors mean nondeterminism.</p>
+
+<h2 id="sem-sos">Operational semantics</h2>
+<p><strong>Small step</strong> (structural) semantics describes one step, \(\langle C,\sigma\rangle\to\langle C',\sigma'\rangle\). <strong>Big step</strong> (natural) semantics describes the whole execution, \(\langle C,\sigma\rangle\Downarrow\sigma'\). Rules are written as premises above a line and the conclusion below.</p>
+<div class="formula">\[ \frac{\langle C_1,\sigma\rangle\Downarrow\sigma'\qquad\langle C_2,\sigma'\rangle\Downarrow\sigma''}{\langle C_1;C_2,\sigma\rangle\Downarrow\sigma''} \]
+\[ \frac{b\text{ true in }\sigma\quad\langle C,\sigma\rangle\Downarrow\sigma'\quad\langle\texttt{while }b\texttt{ do }C,\sigma'\rangle\Downarrow\sigma''}{\langle\texttt{while }b\texttt{ do }C,\sigma\rangle\Downarrow\sigma''} \]</div>
+<p>A non-terminating program has no big step derivation; in small step semantics it has an infinite sequence.</p>
+
+<h2 id="sem-graphs">Program graphs</h2>
+<p>A program graph is a control-flow graph: nodes are program points and edges are labelled with actions (an assignment or a test). Some courses build these from Dijkstra's <strong>guarded commands</strong>, where <code>if b1 -&gt; C1 [] b2 -&gt; C2 fi</code> picks any branch whose guard is true, and <code>do ... od</code> repeats while some guard is true.</p>
+
+<h2 id="sem-interp">Interpreters and compilers</h2>
+<p>An <strong>interpreter</strong> executes the syntax tree following the semantic rules. A <strong>compiler</strong> translates to another language and is correct when the translated program has the same behaviour.</p>
+<div class="example long"><p class="h">An interpreter in F#</p>
+<pre><code>type Cmd =
+  | Assign of string * Aexp
+  | Seq of Cmd * Cmd
+  | While of Bexp * Cmd
+
+let rec run c s =
+  match c with
+  | Assign (x, a) -&gt; Map.add x (evalA a s) s
+  | Seq (c1, c2)  -&gt; run c2 (run c1 s)
+  | While (b, body) -&gt; if evalB b s then run c (run body s) else s</code></pre></div>

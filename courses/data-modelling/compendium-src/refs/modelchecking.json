@@ -1,0 +1,9 @@
+{
+ "modelchecking1": "mc-model",
+ "modelchecking2": "mc-properties",
+ "modelchecking3": "mc-properties",
+ "modelchecking4": "mc-ltl",
+ "modelchecking5": "mc-ltl",
+ "modelchecking6": "mc-ctl",
+ "modelchecking7": "mc-choose"
+}

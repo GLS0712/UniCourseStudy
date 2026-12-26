@@ -1,0 +1,7 @@
+{
+ "semantics1": "sem-sos",
+ "semantics2": "sem-sos",
+ "semantics3": "sem-ts",
+ "semantics4": "sem-graphs",
+ "semantics5": "sem-interp"
+}

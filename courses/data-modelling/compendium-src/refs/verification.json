@@ -1,0 +1,8 @@
+{
+ "verification1": "ver-triples",
+ "verification2": "ver-rules",
+ "verification3": "ver-rules",
+ "verification4": "ver-invariant",
+ "verification5": "ver-invariant",
+ "verification6": "ver-termination"
+}

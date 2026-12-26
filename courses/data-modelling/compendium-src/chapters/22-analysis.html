@@ -1,0 +1,17 @@
+<h1 id="an">Program and security analysis</h1>
+<p>Static analysis computes properties of a program without running it, by approximating all executions.</p>
+
+<h2 id="an-idea">Over-approximation</h2>
+<p>A <strong>sound</strong> analysis covers every real behaviour, so it may raise false alarms but misses no errors of the kind it checks. A <strong>complete</strong> one raises no false alarms. By Rice's theorem we cannot have both for interesting properties and always terminate.</p>
+
+<h2 id="an-signs">Sign analysis</h2>
+<p>Instead of numbers, track sets of signs \(\{-,0,+\}\) for each variable. For example \((+)+(+)=\{+\}\), but \((+)+(-)=\{-,0,+\}\). Where control paths meet, take the union.</p>
+
+<h2 id="an-fixpoint">Data-flow equations and fixed points</h2>
+<p>Give each program point an unknown set and each edge a transfer function. Iterate with a <strong>worklist</strong>: start with the least sets, propagate until nothing changes. Termination follows because the functions are monotone and the lattice has finite height; the result is the least solution.</p>
+<p>Classic analyses: <em>reaching definitions</em> (forward, may), <em>live variables</em> (backward, may), <em>available expressions</em> (forward, must). A dead assignment writes a variable that is not live afterwards.</p>
+
+<h2 id="an-security">Information flow</h2>
+<p>Label variables <code>high</code> (secret) or <code>low</code> (public). An <strong>explicit flow</strong> is \(l:=h\). An <strong>implicit flow</strong> goes through control:</p>
+<pre><code>if h &gt; 0 then l := 1 else l := 0</code></pre>
+<p>Security means no flow from high to low (<strong>non-interference</strong>): changing secret inputs cannot change public outputs. The dual concern, integrity, forbids untrusted data from influencing trusted data.</p>

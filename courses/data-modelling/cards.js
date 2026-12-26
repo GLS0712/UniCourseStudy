@@ -1,5 +1,75 @@
-// Flashcards for Data modelling. Format: see courses/README.md, "Flashcards".
+// Flashcards for this course. Format: see courses/README.md, "Flashcards".
 // Each card: [source, question, [correct, wrong, wrong, wrong], explanation, {extras}]
+// Source "B" = baseline card, written from the learning goals before the course has slides.
 // Card ids are topic + position, so only ever append to a list: saved progress depends on it.
 DECKS['data-modelling'] = {
+  basics: ["Languages and proofs", [
+    ["B","What is a formal language?",["A set of strings over an alphabet","A programming language with a compiler","A single string","A finite automaton"],"Any subset of Σ* is a language."],
+    ["B","What is ∅* (the star of the empty language)?",["{ε}","∅","Σ*","It is undefined"],"Zero repetitions always give the empty string."],
+    ["B","L = {a, ab}. What is L·L?",["{aa, aab, aba, abab}","{aa, abab}","{a, ab}","{aa, ab, ba, bb}"],"Every string of L followed by every string of L."],
+    ["B","What do you do in the induction step?",["Assume P(n) and show P(n + 1)","Show P(0)","Assume P(n + 1) and show P(n)","Test P on several values of n"],"The base case is separate, and testing values proves nothing about all n."],
+    ["B","In structural induction on e ::= n | (e + e), what may you assume in the case (e1 + e2)?",["That the property holds for e1 and e2","That it holds for (e1 + e2)","That e1 = e2","That e1 and e2 are numbers"],"The induction hypothesis covers the immediate parts."],
+    ["B","Which language is context-free but not regular?",["aⁿbⁿ","a*b*","aⁿbⁿcⁿ","All strings of even length"],"Matching two counts needs a stack; three need more."],
+  ]],
+  regular: ["Automata and regular expressions", [
+    ["B","What distinguishes a DFA from an NFA?",["A DFA has exactly one next state for each state and symbol","A DFA can recognise more languages","A DFA has only one accepting state","A DFA may use ε-moves"],"Both recognise exactly the regular languages."],
+    ["B","When does an NFA accept a string?",["When at least one path reading the string ends in an accepting state","When all paths end in accepting states","When the first path found accepts","When it visits an accepting state at any time"],"Acceptance is existential."],
+    ["B","An NFA has 4 states. What is the largest number of states the subset construction can give?",["16","8","4","24"],"There are 2⁴ subsets."],
+    ["B","In the subset construction, when is a DFA state accepting?",["When the set contains at least one accepting NFA state","When all states in the set are accepting","When the set is empty","When it contains the start state"],"It mirrors the existential acceptance of the NFA."],
+    ["B","How is ab*|c read?",["(a(b*)) | c","((ab)*) | c","a(b*|c)","(a|c)b*"],"Star binds tightest, then concatenation, then choice."],
+    ["B","Which expression describes all strings over {a, b} that end in ab?",["(a|b)*ab","ab(a|b)*","(ab)*","a*b*ab"],"Anything, followed by ab."],
+    ["B","In state elimination, a removed state has incoming label r, self loop s and outgoing label t. What is the new edge?",["r s* t","r s t","(r|s|t)*","r | s* | t"],"You may go round the loop any number of times."],
+    ["B","What is the first split when minimising a DFA?",["Accepting and non-accepting states","States with and without self loops","The start state and the rest","States by number of incoming edges"],"The empty string already distinguishes those two groups."],
+    ["B","How do you build an automaton for the complement of a regular language?",["Swap accepting and non-accepting states in a complete DFA","Swap them in any NFA","Reverse all the arrows","Make the start state accepting"],"In an NFA a string can have both accepting and rejecting paths, so swapping is wrong there."],
+    ["B","How can you decide whether a DFA accepts no string at all?",["Check whether any accepting state is reachable from the start","Try all strings","Count the states","It is undecidable"],"This is a graph search."],
+    ["B","What can the pumping lemma be used for?",["Proving that a language is not regular","Proving that a language is regular","Minimising a DFA","Converting an NFA to a DFA"],"Some non-regular languages also satisfy it."],
+    ["B","For w = aᵖbᵖ and a split with |xy| ≤ p and |y| ≥ 1, what does y contain?",["Only a’s","Only b’s","Both a’s and b’s","Nothing"],"xy lies inside the first p symbols."],
+  ]],
+  contextfree: ["Grammars and parsing", [
+    ["B","Which grammar generates aⁿbⁿ for n ≥ 0?",["S → aSb | ε","S → aS | bS | ε","S → abS | ε","S → aaS | bb"],"Each step adds one a and one b around the middle."],
+    ["B","When is a grammar ambiguous?",["Some string has two different parse trees","Some variable has two rules","It generates an infinite language","It has a recursive rule"],"Several rules per variable are normal."],
+    ["B","In E → E+T | T, T → T*F | F, F → (E) | n, how is n+n*n grouped?",["n + (n*n)","(n+n) * n","Both, it is ambiguous","It cannot be derived"],"* sits lower in the grammar, so it binds tighter."],
+    ["B","Which grammar removes the left recursion in A → Aa | b?",["A → bB, B → aB | ε","A → aA | b","A → bA | a","A → Ba, B → b"],"Both generate b followed by any number of a’s."],
+    ["B","What does a pushdown automaton add to a finite automaton?",["A stack","A writable tape in both directions","A second input","A counter that only counts to a fixed limit"],"The stack gives unbounded last-in, first-out memory."],
+    ["B","What is the job of a lexer?",["Splitting the text into tokens","Building the syntax tree","Type checking","Generating machine code"],"Lexers are built from regular expressions, parsers from grammars."],
+    ["B","Under which operation are context-free languages not closed?",["Intersection","Union","Concatenation","Star"],"{aⁿbⁿcᵐ} ∩ {aᵐbⁿcⁿ} = {aⁿbⁿcⁿ}, which is not context-free."],
+  ]],
+  computability: ["Turing machines and decidability", [
+    ["B","What does it mean that a language is decidable?",["A machine always halts and answers whether a string is in it","A machine halts on members but may loop on others","The language is finite","It has a grammar"],"Halting only on members is recognisability."],
+    ["B","Which problem is undecidable?",["Whether an arbitrary program halts on a given input","Whether a DFA accepts a string","Whether a context-free grammar generates a string","Whether two DFAs are equivalent"],"This is the halting problem."],
+    ["B","What does Rice’s theorem say?",["Every non-trivial property of program behaviour is undecidable","Every property of program text is undecidable","All finite problems are undecidable","No program can be verified"],"Syntactic properties, like the number of lines, are decidable. Particular programs can still be proved correct."],
+    ["B","To show that B is undecidable by reduction, you show that",["a decider for B would give a decider for a known undecidable A","a decider for A would give a decider for B","B is recognisable","B is larger than A"],"The reduction goes from the known hard problem to the new one."],
+    ["B","Which question is undecidable for context-free grammars?",["Whether two grammars generate the same language","Whether a grammar generates a given string","Whether the language is empty","Whether a variable is reachable"],"Ambiguity is undecidable too."],
+  ]],
+  semantics: ["Semantics and transition systems", [
+    ["B","What is the difference between big step and small step semantics?",["Big step relates a program to its final state, small step describes one step at a time","Big step is for large programs only","Small step cannot describe loops","They are two names for the same rules"],"Small step can also describe infinite runs and interleaving."],
+    ["B","What does the big step semantics give for while true do skip?",["No derivation","The initial state","An error state","The empty state"],"The derivation would have to be infinite."],
+    ["B","A configuration with two different successors shows",["nondeterminism","deadlock","termination","an invariant"],"More than one next step is possible."],
+    ["B","What labels the edges of a program graph?",["Actions such as assignments and tests","Program points","Variable types","Line numbers only"],"Nodes are the program points."],
+    ["B","When is a compiler correct?",["The compiled program behaves as the semantics of the source says","The output has no syntax errors","The output is shorter than the input","It accepts all input programs"],"Correctness is preservation of meaning."],
+  ]],
+  verification: ["Program verification", [
+    ["B","What does partial correctness of {P} C {Q} mean?",["If P holds and C terminates, then Q holds","C terminates whenever P holds","Q holds during the whole execution","P holds after C"],"Termination is proved separately."],
+    ["B","What is the weakest precondition of x := x + 1 for the postcondition x > 5?",["x > 4","x > 6","x > 5","x = 6"],"Substitute x + 1 for x: x + 1 > 5."],
+    ["B","What may be concluded after while b do C with invariant I?",["I ∧ ¬b","I ∧ b","¬I","Only b"],"The loop stops only when the guard is false."],
+    ["B","Which is not required of a loop invariant used in a proof?",["That it becomes false when the loop ends","That it holds before the loop","That each iteration preserves it","That with ¬b it implies the postcondition"],"The invariant stays true at exit."],
+    ["B","i := 0; s := 0; while i < n do (i := i+1; s := s+i). Which invariant proves the result?",["s = i(i+1)/2 and i ≤ n","s = n(n+1)/2","s ≥ 0","i < n"],"It holds at entry, is preserved, and gives the result when i = n."],
+    ["B","How do you prove that a loop terminates?",["Find a non-negative integer that decreases in every iteration","Find a true invariant","Run it on many inputs","Show the guard is true at the start"],"A non-negative integer cannot decrease forever."],
+  ]],
+  analysis: ["Static and security analysis", [
+    ["B","What does it mean that an analysis is sound (over-approximating)?",["It covers all real behaviours, so it may give false alarms","It never gives false alarms","It runs the program on all inputs","It only reports errors that happen"],"Missing no behaviour is paid for with imprecision."],
+    ["B","In sign analysis, what is the sign of (+) + (−)?",["{−, 0, +}","{0}","{+}","The empty set"],"Without magnitudes, any sign is possible."],
+    ["B","When does a worklist algorithm stop?",["When no program point’s set changes any more","After one pass over the program","When the program terminates","When all sets are empty"],"It computes a least fixed point."],
+    ["B","Which analysis runs backwards?",["Live variables","Reaching definitions","Available expressions","Sign analysis"],"A variable is live if it may be read later."],
+    ["B","h is secret and l public. What is if h > 0 then l := 1 else l := 0?",["An implicit flow from h to l","An explicit flow from h to l","No flow, since h is never assigned to l","A flow from l to h"],"The value of l reveals something about h."],
+  ]],
+  modelchecking: ["Model checking", [
+    ["B","What is the state explosion problem?",["The number of states grows exponentially with the number of components","The model checker never terminates on finite models","States cannot be labelled","Transitions are lost in interleaving"],"n processes with k states each can give kⁿ states."],
+    ["B","“Two processes are never in the critical section together” is",["a safety property","a liveness property","a fairness assumption","a termination property"],"Something bad never happens."],
+    ["B","“Every request is eventually answered” is",["a liveness property","a safety property","a deadlock","an invariant of single states"],"Something good eventually happens."],
+    ["B","Which LTL formula says that every request is eventually followed by a response?",["G(request → F response)","F(request → G response)","G(request ∧ response)","request U response"],"Globally, a request implies a later (or present) response."],
+    ["B","What is ¬F p equivalent to?",["G ¬p","F ¬p","¬G p","X ¬p"],"“Never eventually p” is “always not p”."],
+    ["B","What does EF p mean in CTL?",["Some path reaches a state where p holds","All paths reach p","p holds in every state","p holds in the next state on all paths"],"E quantifies over paths, F over states along the path."],
+    ["B","Which method is most natural for checking a small concurrent protocol for deadlock?",["Model checking","A context-free grammar","Lexical analysis","Unit tests of one process"],"It explores all interleavings."],
+  ]],
 };

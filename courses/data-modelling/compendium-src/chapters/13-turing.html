@@ -1,0 +1,21 @@
+<h1 id="tm">Turing machines and decidability</h1>
+<p>The limits of what any algorithm can do, and therefore of automatic program analysis.</p>
+
+<h2 id="tm-machine">Turing machines</h2>
+<p>A finite control with a head that reads and writes on an unbounded tape and moves left or right. The <strong>Church-Turing thesis</strong> says that anything computable by an algorithm is computable by a Turing machine.</p>
+
+<h2 id="tm-decidable">Decidable and recognisable</h2>
+<p>A language is <strong>decidable</strong> (afgørlig) if some machine always halts with yes or no. It is <strong>recognisable</strong> (semi-decidable) if a machine halts with yes on its members but may run forever otherwise. If both \(L\) and its complement are recognisable, \(L\) is decidable.</p>
+
+<h2 id="tm-halting">The halting problem</h2>
+<p>"Does program \(P\) halt on input \(x\)?" is undecidable. Suppose \(H(P,x)\) decided it. Let \(D(P)\) loop forever if \(H(P,P)\) says "halts", and halt otherwise. Then \(D(D)\) halts exactly when it does not. Contradiction.</p>
+
+<h2 id="tm-rice">Rice and reductions</h2>
+<p><strong>Rice's theorem:</strong> every non-trivial property of the <em>behaviour</em> (input-output meaning) of programs is undecidable. To show a problem \(B\) undecidable, <strong>reduce</strong> a known undecidable problem \(A\) to it: a method for \(B\) would then solve \(A\).</p>
+<div class="tip"><p>This is why analysers approximate: they may answer "maybe", but what they do report as safe should really be safe.</p></div>
+
+<h2 id="tm-table">Which questions are decidable?</h2>
+<table><tr><th>Question</th><th>Regular</th><th>Context-free</th><th>Turing machines</th></tr>
+<tr><td>Is \(w\) in the language?</td><td>yes</td><td>yes</td><td>no</td></tr>
+<tr><td>Is the language empty?</td><td>yes</td><td>yes</td><td>no</td></tr>
+<tr><td>Are two languages equal?</td><td>yes</td><td>no</td><td>no</td></tr></table>

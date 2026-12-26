@@ -1,0 +1,9 @@
+{
+ "contextfree1": "cfg-grammar",
+ "contextfree2": "cfg-ambiguity",
+ "contextfree3": "cfg-ambiguity",
+ "contextfree4": "cfg-transform",
+ "contextfree5": "cfg-pda",
+ "contextfree6": "cfg-parsing",
+ "contextfree7": "cfg-limits"
+}

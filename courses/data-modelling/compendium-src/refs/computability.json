@@ -1,0 +1,7 @@
+{
+ "computability1": "tm-decidable",
+ "computability2": "tm-halting",
+ "computability3": "tm-rice",
+ "computability4": "tm-rice",
+ "computability5": "tm-table"
+}

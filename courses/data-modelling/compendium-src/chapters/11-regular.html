@@ -1,0 +1,38 @@
+<h1 id="reg">Regular languages</h1>
+<p>Finite automata and regular expressions describe the same languages. They are used for search, lexical analysis and specifications of allowed behaviour.</p>
+
+<h2 id="reg-dfa">Deterministic finite automata</h2>
+<p>A DFA is \((Q,\Sigma,\delta,q_0,F)\): states, alphabet, a transition function \(\delta:Q\times\Sigma\to Q\), a start state and accepting states. It accepts \(w\) when reading \(w\) from \(q_0\) ends in a state of \(F\). There is exactly one move for each state and symbol.</p>
+<div class="example"><p class="h">Example: an even number of a's</p>
+<p>States \(E\) (start, accepting) and \(O\). Reading a switches state, reading b stays.</p></div>
+
+<h2 id="reg-nfa">Nondeterministic automata</h2>
+<p>An NFA may have zero, one or several moves for a symbol, and may have \(\varepsilon\)-moves. It accepts if <em>some</em> path accepts. NFAs are no more expressive than DFAs, but can be exponentially smaller.</p>
+
+<h2 id="reg-subset">NFA to DFA: the subset construction</h2>
+<ol><li>The start state is the \(\varepsilon\)-closure of the NFA's start state.</li>
+<li>For a DFA state \(S\) and symbol \(a\): take all states reachable from \(S\) by \(a\), then the \(\varepsilon\)-closure.</li>
+<li>Repeat until no new sets appear. A set is accepting if it contains an accepting NFA state.</li></ol>
+<p>An NFA with \(n\) states gives at most \(2^n\) DFA states. The empty set is the dead state.</p>
+
+<h2 id="reg-regex">Regular expressions</h2>
+<div class="formula">\[ r::=\emptyset\mid\varepsilon\mid a\mid r_1\,|\,r_2\mid r_1r_2\mid r^* \]</div>
+<p>Star binds tightest, then concatenation, then choice: \(ab^*|c\) means \((a(b^*))|c\). Useful laws: \((r^*)^*=r^*\), \(r(s|t)=rs|rt\), \((a|b)^*=(a^*b^*)^*\).</p>
+
+<h2 id="reg-convert">Between expressions and automata</h2>
+<p><strong>Expression to NFA (Thompson):</strong> build a small NFA for each symbol, then join them with \(\varepsilon\)-moves for choice, concatenation and star, by structural recursion on \(r\).</p>
+<p><strong>Automaton to expression (state elimination):</strong> add a new start and accept state, label edges with expressions, and remove states one by one. Removing \(q\) with self loop \(s\), incoming \(r\) and outgoing \(t\) adds the edge \(r\,s^*t\).</p>
+
+<h2 id="reg-minimise">Minimisation</h2>
+<p>Every regular language has a unique smallest DFA (up to renaming). Remove unreachable states, then split states into accepting and non-accepting groups and keep splitting a group when two of its states go to different groups on some symbol. Each final group is one state.</p>
+
+<h2 id="reg-closure">Closure and decision properties</h2>
+<p>Regular languages are closed under union, concatenation, star, complement, intersection, difference and reversal. Complement: swap accepting and non-accepting states of a <em>complete DFA</em>. Intersection: run two DFAs in parallel (product construction).</p>
+<p>Emptiness, membership and equivalence are all <strong>decidable</strong>. Emptiness: is an accepting state reachable?</p>
+
+<h2 id="reg-pumping">The pumping lemma</h2>
+<p>If \(L\) is regular there is a \(p\) such that every \(w\in L\) with \(|w|\ge p\) splits as \(w=xyz\) with \(|y|\ge1\), \(|xy|\le p\), and \(xy^iz\in L\) for all \(i\ge0\).</p>
+<div class="example long"><p class="h">Example: aⁿbⁿ is not regular</p>
+<p>Assume it is, with pumping length \(p\). Take \(w=a^pb^p\). Since \(|xy|\le p\), \(y\) consists of a's only. Then \(xy^2z\) has more a's than b's, so it is not in \(L\). Contradiction.</p>
+<p class="answer">The language is not regular.</p></div>
+<div class="note"><p>The lemma can only show that a language is <em>not</em> regular. You do not choose \(p\) or the split; you do choose \(w\) and \(i\).</p></div>

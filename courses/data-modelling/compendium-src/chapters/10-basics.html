@@ -1,0 +1,26 @@
+<h1 id="base">Languages and proofs</h1>
+<p>A formal model gives a description one precise meaning. This chapter has the vocabulary of formal languages and the two proof techniques the learning goals name.</p>
+
+<h2 id="base-languages">Alphabets, strings and languages</h2>
+<p>An <strong>alphabet</strong> \(\Sigma\) is a finite set of symbols. A <strong>string</strong> (word) is a finite sequence of symbols; \(\varepsilon\) is the empty string. A <strong>language</strong> (sprog) is any set of strings over \(\Sigma\), that is, a subset of \(\Sigma^*\).</p>
+<div class="formula">\[ L_1L_2=\{uv\mid u\in L_1,\ v\in L_2\} \qquad L^0=\{\varepsilon\} \qquad L^*=\bigcup_{i\ge0}L^i \qquad L^+=\bigcup_{i\ge1}L^i \]</div>
+<div class="note"><p>\(\emptyset\), the language with no strings, differs from \(\{\varepsilon\}\), the language with one string. \(\emptyset^*=\{\varepsilon\}\) and \(L\emptyset=\emptyset\).</p></div>
+
+<h2 id="base-induction">Mathematical induction</h2>
+<p>To prove \(P(n)\) for all \(n\ge0\): prove the <strong>base case</strong> \(P(0)\), then the <strong>step</strong>: assume \(P(n)\) (the induction hypothesis) and show \(P(n+1)\). <em>Strong</em> induction may assume \(P(m)\) for all \(m\le n\).</p>
+
+<h2 id="base-structural">Structural induction</h2>
+<p>For objects built by rules, such as expressions, trees or derivations: prove the property for every basic construction, and prove that each composite construction has it when its parts do.</p>
+<div class="example long"><p class="h">Example: equally many parentheses</p>
+<p>Expressions are \(e::=n\mid(e+e)\). Claim: \(e\) has as many "(" as ")".</p>
+<p><strong>Base:</strong> a number \(n\) has none of either. <strong>Step:</strong> if \(e_1\) has \(k_1\) of each and \(e_2\) has \(k_2\) of each, then \((e_1+e_2)\) has \(k_1+k_2+1\) of each.</p>
+<p class="answer">The claim holds for every expression.</p></div>
+
+<h2 id="base-hierarchy">Expressive power</h2>
+<p>Models differ in which languages they can describe (udtrykskraft).</p>
+<table><tr><th>Class</th><th>Grammar</th><th>Machine</th><th>Example</th></tr>
+<tr><td>Regular</td><td>regular</td><td>finite automaton</td><td>\(a^*b^*\)</td></tr>
+<tr><td>Context-free</td><td>context-free</td><td>pushdown automaton</td><td>\(a^nb^n\)</td></tr>
+<tr><td>Decidable</td><td></td><td>Turing machine that always halts</td><td>\(a^nb^nc^n\)</td></tr>
+<tr><td>Recognisable</td><td>unrestricted</td><td>Turing machine</td><td>the halting problem</td></tr></table>
+<p>Each class is strictly contained in the next. More power means fewer questions can be answered automatically.</p>

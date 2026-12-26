@@ -1,0 +1,25 @@
+<h1 id="cfg">Context-free languages</h1>
+<p>Context-free grammars describe nested structure: programs, expressions and formatted data.</p>
+
+<h2 id="cfg-grammar">Grammars and derivations</h2>
+<p>A grammar \(G=(V,\Sigma,R,S)\) has variables (nonterminals), terminals, rules \(A\to\alpha\) and a start variable. A <strong>derivation</strong> replaces variables until only terminals remain. A <strong>parse tree</strong> shows the structure.</p>
+<div class="formula">\[ S\to aSb\mid\varepsilon \qquad\text{generates}\qquad \{a^nb^n\mid n\ge0\} \]</div>
+
+<h2 id="cfg-ambiguity">Ambiguity</h2>
+<p>A grammar is <strong>ambiguous</strong> (flertydig) if some string has two different parse trees (equivalently, two leftmost derivations). \(E\to E+E\mid E*E\mid n\) is ambiguous for \(n+n*n\). Fix it with one variable per precedence level:</p>
+<div class="formula">\[ E\to E+T\mid T \qquad T\to T*F\mid F \qquad F\to(E)\mid n \]</div>
+<p>Left recursion gives left associativity. Some languages are <em>inherently</em> ambiguous, and whether a grammar is ambiguous is undecidable in general.</p>
+
+<h2 id="cfg-transform">Transforming grammars</h2>
+<p>Remove unreachable and unproductive variables (redundancy). Remove <strong>left recursion</strong> for top-down parsing: \(A\to A\alpha\mid\beta\) becomes</p>
+<div class="formula">\[ A\to\beta A' \qquad A'\to\alpha A'\mid\varepsilon \]</div>
+<p><strong>Left factoring:</strong> \(A\to\alpha\beta\mid\alpha\gamma\) becomes \(A\to\alpha A'\), \(A'\to\beta\mid\gamma\). <strong>Chomsky normal form</strong> allows only \(A\to BC\) and \(A\to a\) (plus \(S\to\varepsilon\)).</p>
+
+<h2 id="cfg-pda">Pushdown automata</h2>
+<p>A PDA is a finite automaton with a <strong>stack</strong>. It recognises exactly the context-free languages. For \(a^nb^n\): push for each a, pop for each b, accept when the stack is empty at the end. Unlike finite automata, deterministic PDAs are <em>weaker</em> than nondeterministic ones.</p>
+
+<h2 id="cfg-parsing">Lexing and parsing</h2>
+<p>The <strong>lexer</strong> uses regular expressions to cut text into tokens (longest match, then rule priority). The <strong>parser</strong> uses a grammar to build a syntax tree. Top-down (LL, recursive descent) starts from \(S\); bottom-up (LR) reduces the input to \(S\). Parser generators report conflicts when the grammar does not fit their method. An <strong>abstract syntax tree</strong> keeps only the structure that matters for meaning.</p>
+
+<h2 id="cfg-limits">Closure and limits</h2>
+<p>Context-free languages are closed under union, concatenation and star, but <strong>not</strong> under intersection or complement. The intersection of a context-free and a regular language is context-free. The pumping lemma for them pumps two parts, \(uv^ixy^iz\), and shows that \(a^nb^nc^n\) is not context-free.</p>

@@ -1,0 +1,14 @@
+{
+ "regular1": "reg-dfa",
+ "regular2": "reg-nfa",
+ "regular3": "reg-subset",
+ "regular4": "reg-subset",
+ "regular5": "reg-regex",
+ "regular6": "reg-regex",
+ "regular7": "reg-convert",
+ "regular8": "reg-minimise",
+ "regular9": "reg-closure",
+ "regular10": "reg-closure",
+ "regular11": "reg-pumping",
+ "regular12": "reg-pumping"
+}

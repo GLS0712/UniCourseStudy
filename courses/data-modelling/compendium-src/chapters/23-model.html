@@ -1,0 +1,28 @@
+<h1 id="mc">Model checking</h1>
+<p>A model checker explores all states of a finite model and either confirms a property or returns a counterexample trace.</p>
+
+<h2 id="mc-model">Models and state spaces</h2>
+<p>The model is a transition system whose states are labelled with atomic propositions. Concurrent processes are combined by <strong>interleaving</strong>, so the number of states grows exponentially with the number of processes: the <strong>state explosion</strong> problem.</p>
+
+<h2 id="mc-properties">Safety and liveness</h2>
+<p><strong>Safety</strong>: something bad never happens (no two processes in the critical section); a violation has a finite trace. <strong>Liveness</strong>: something good eventually happens (every request is answered); a violation is an infinite run. A <strong>deadlock</strong> is a reachable non-final state with no successor. <strong>Fairness</strong> rules out runs where an enabled process is ignored forever.</p>
+
+<h2 id="mc-ltl">Linear temporal logic</h2>
+<table><tr><th>Formula</th><th>Meaning on a path</th></tr>
+<tr><td>\(X\,\varphi\)</td><td>next state satisfies \(\varphi\)</td></tr>
+<tr><td>\(F\,\varphi\) (\(\Diamond\))</td><td>eventually</td></tr>
+<tr><td>\(G\,\varphi\) (\(\Box\))</td><td>always</td></tr>
+<tr><td>\(\varphi\,U\,\psi\)</td><td>\(\varphi\) holds until \(\psi\), and \(\psi\) does happen</td></tr></table>
+<div class="formula">\[ G(\mathit{request}\to F\,\mathit{response}) \qquad \neg F\,\varphi\equiv G\,\neg\varphi \]</div>
+
+<h2 id="mc-ctl">Computation tree logic</h2>
+<p>CTL puts a path quantifier before each temporal operator: \(A\) (all paths) or \(E\) (some path). \(AG\,p\): \(p\) in every reachable state. \(EF\,p\): a state with \(p\) is reachable. \(AF\,p\): every path reaches \(p\). LTL and CTL are incomparable in expressive power.</p>
+
+<h2 id="mc-choose">Choosing a method</h2>
+<table><tr><th>Need</th><th>Method</th></tr>
+<tr><td>Find tokens or patterns</td><td>regular expressions</td></tr>
+<tr><td>Parse nested syntax</td><td>context-free grammar</td></tr>
+<tr><td>Say what programs mean</td><td>operational semantics</td></tr>
+<tr><td>Prove functional correctness, any input size</td><td>Hoare logic</td></tr>
+<tr><td>Automatic warnings on large code</td><td>static analysis</td></tr>
+<tr><td>Check concurrent protocols</td><td>model checking</td></tr></table>

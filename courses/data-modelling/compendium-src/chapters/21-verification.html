@@ -1,0 +1,25 @@
+<h1 id="ver">Program verification</h1>
+<p>Verification proves that a program meets its specification for <em>all</em> inputs, which testing cannot.</p>
+
+<h2 id="ver-triples">Hoare triples</h2>
+<p>\(\{P\}\,C\,\{Q\}\): if precondition \(P\) holds before \(C\) and \(C\) terminates, then postcondition \(Q\) holds after. This is <strong>partial correctness</strong>. <strong>Total correctness</strong> also requires termination.</p>
+
+<h2 id="ver-rules">Proof rules</h2>
+<div class="formula">\[ \{Q[a/x]\}\ x:=a\ \{Q\} \qquad \frac{\{P\}C_1\{R\}\quad\{R\}C_2\{Q\}}{\{P\}C_1;C_2\{Q\}} \]
+\[ \frac{\{P\wedge b\}C_1\{Q\}\quad\{P\wedge\neg b\}C_2\{Q\}}{\{P\}\texttt{ if }b\texttt{ then }C_1\texttt{ else }C_2\ \{Q\}} \qquad \frac{\{I\wedge b\}C\{I\}}{\{I\}\texttt{ while }b\texttt{ do }C\ \{I\wedge\neg b\}} \]</div>
+<p>The <strong>consequence rule</strong> allows strengthening the precondition and weakening the postcondition. The assignment rule is used backwards: replace \(x\) by \(a\) in the postcondition.</p>
+<div class="example"><p class="h">Example: assignment</p>
+<p>\(\{?\}\ x:=x+1\ \{x&gt;5\}\). Substituting gives \(x+1&gt;5\).</p>
+<p class="answer">Precondition: x &gt; 4</p></div>
+
+<h2 id="ver-invariant">Loop invariants</h2>
+<p>An <strong>invariant</strong> \(I\) holds before the loop, is preserved by every iteration, and together with \(\neg b\) implies the postcondition. Finding it is the creative part: usually the postcondition with "so far" in place of "all".</p>
+<div class="example long"><p class="h">Example: summing 1 to n</p>
+<pre><code>i := 0; s := 0;
+while i &lt; n do
+  i := i + 1; s := s + i</code></pre>
+<p>Invariant: \(s=i(i+1)/2\wedge i\le n\). At exit \(i\ge n\), so \(i=n\).</p>
+<p class="answer">s = n(n+1)/2 (for n ≥ 0)</p></div>
+
+<h2 id="ver-termination">Termination and tools</h2>
+<p>Show a <strong>variant</strong> (bound function): a non-negative integer that decreases in every iteration, such as \(n-i\). Verification tools such as Dafny generate proof obligations from annotations and hand them to an SMT solver such as Z3.</p>
