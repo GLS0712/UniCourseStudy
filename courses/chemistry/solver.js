@@ -52,7 +52,7 @@ ${c.f.length ? `<div class="btn-row"><button class="btn btn-sm" type="button" da
   };
   const examHtml = () => `<div class="card" data-card="exam-list"><div class="card-head"><h2 class="card-title">Find a question like yours</h2><span class="card-sub">Search the words of the question, or choose an exam.</span></div>
 <div class="form-grid"><div class="field cc-big"><label for="cc-exam-q">Search</label><input id="cc-exam-q" type="search" autocomplete="off" placeholder="buffer, isomers, limiting ..."></div><div class="field"><label for="cc-exam-s">Exam</label><select id="cc-exam-s"><option value="">All nine</option>${EX.map(e => `<option value="${e.id}">${e.title}</option>`).join('')}</select></div></div>
-<p class="hint">The answers follow the official solutions. The 2017 and 2016 exams have no marked answers in the course files, so theirs are calculated.</p><div class="cc-exams"></div></div>`;
+<p class="hint">The answers are the marked ones from the official solutions.</p><div class="cc-exams"></div></div>`;
   const nav = ([id, name, tag], i) => `<button class="nav-btn${i ? '' : ' active'}" data-mod="${id}"><span>${esc(name)}</span><span class="nav-code">${esc(tag)}</span></button>`;
   const module = ([id, , , h, text], i) => {
     const list = CHEM_CARDS.filter(c => c.mod === id), wide = list.filter(c => c.wide), rest = list.filter(c => !c.wide);
@@ -162,7 +162,7 @@ ${TRAPS[id] ? `<div class="callout trap"><strong>Common traps</strong><ul>${TRAP
       const w = q.value.toLowerCase().trim().split(/\s+/).filter(Boolean);
       list.innerHTML = EX.filter(e => !sel.value || e.id === sel.value).map(e => {
         const r = e.qs.filter(([, t, a, ...l]) => { const s = `${t} ${a} ${l.map(x => titleOf(x[0])).join(' ')}`.toLowerCase(); return w.every(x => s.includes(x)); }); if (!r.length) return '';
-        return `<h2>${e.title}${e.checked ? '' : ' (calculated answers)'}</h2>${r.map(([n, t, a, ...l]) => { const s = `ex-${e.id}-q${n}`; return `<div class="cc-ex"><b>Q${n}</b><div><h3>${esc(t)}</h3><p>Answer: <b>${esc(a)}</b></p></div><div class="btn-row">${l.map((x, i) => `<button type="button" class="btn btn-sm" data-load="${e.id}|${n}|${i}">${esc(titleOf(x[0]))}</button>`).join('')}${hasSec(s) ? `<button type="button" class="btn btn-sm" data-cmp="${s}">Worked example</button>` : ''}</div></div>`; }).join('')}`;
+        return `<h2>${e.title}</h2>${r.map(([n, t, a, ...l]) => { const s = `ex-${e.id}-q${n}`; return `<div class="cc-ex"><b>Q${n}</b><div><h3>${esc(t)}</h3><p>Answer: <b>${esc(a)}</b></p></div><div class="btn-row">${l.map((x, i) => `<button type="button" class="btn btn-sm" data-load="${e.id}|${n}|${i}">${esc(titleOf(x[0]))}</button>`).join('')}${hasSec(s) ? `<button type="button" class="btn btn-sm" data-cmp="${s}">Worked example</button>` : ''}</div></div>`; }).join('')}`;
       }).join('') || '<p>No question matches. Try another word.</p>';
     }
     on(q, 'input', exams); on(sel, 'change', exams); exams();
