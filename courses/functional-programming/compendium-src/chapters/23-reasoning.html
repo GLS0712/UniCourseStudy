@@ -18,6 +18,41 @@ Trees: show \(P(\text{Leaf})\), and show \(P(l)\wedge P(r)\Rightarrow P(\text{No
 = <code>length (x :: xs) + length ys</code> (definition of <code>length</code>).</p></div>
 <div class="tip"><p>For a function with an accumulator, prove a statement for <em>every</em> accumulator, for example <code>loop acc xs = acc + sum xs</code>. A statement about <code>acc = 0</code> only is too weak for the step.</p></div>
 
+<h2 id="rea-accumulator">Proofs about tail-recursive versions</h2>
+<div class="example long"><p class="h">Example: factA (n, acc) = n! · acc</p>
+<p><code>factA (0, acc) = acc</code> and <code>factA (n, acc) = factA (n-1, n*acc)</code> for \(n>0\). Induction on \(n\), for all <code>acc</code>.</p>
+<p><strong>Base:</strong> <code>factA (0, acc)</code> = <code>acc</code> = \(0!\cdot acc\).</p>
+<p><strong>Step:</strong> <code>factA (n+1, acc)</code> = <code>factA (n, (n+1)*acc)</code> = \(n!\cdot((n+1)\cdot acc)\) (hypothesis, used with a new accumulator) = \((n+1)!\cdot acc\).</p></div>
+<div class="example long"><p class="h">Example: sumC xs k = k (sum xs)</p>
+<p>Induction on <code>xs</code>, for all <code>k</code>.</p>
+<p><strong>Base:</strong> <code>sumC [] k</code> = <code>k 0</code> = <code>k (sum [])</code>.</p>
+<p><strong>Step:</strong> <code>sumC (x :: xs) k</code><br>
+= <code>sumC xs (fun v -> k (x + v))</code> (definition of <code>sumC</code>)<br>
+= <code>(fun v -> k (x + v)) (sum xs)</code> (hypothesis)<br>
+= <code>k (x + sum xs)</code><br>
+= <code>k (sum (x :: xs))</code> (definition of <code>sum</code>).</p>
+<p>With <code>k = id</code>: <code>sumC xs id = sum xs</code>.</p></div>
+
+<h2 id="rea-inference">Justifying a type</h2>
+<p>To derive a type by hand:</p>
+<ol><li>Give the function, each argument and the result a fresh type variable.</li>
+<li>Collect constraints from every pattern, every expression and every clause (all clauses have the same type; both sides of <code>=</code> have the same type).</li>
+<li>Solve them. A contradiction means a type error.</li>
+<li>Replace what is still free by <code>'a</code>, <code>'b</code>, ... and add <code>when 'a: equality</code> (used with <code>=</code>) or <code>comparison</code> (used with <code>&lt;</code>). That is the <strong>most general type</strong>.</li></ol>
+<p>An answer should mention every argument, pattern and sub-expression, and say why the type is the most general one: no other constraints exist.</p>
+<div class="example long"><p class="h">Example: a filtering function</p>
+<pre><code>let rec f g x = function
+    | []                   -> []
+    | y :: ys when g y = x -> y :: f g x ys
+    | _ :: ys              -> f g x ys</code></pre>
+<p>Let <code>g: t1</code>, <code>x: t2</code>, the list argument <code>t3</code> and the result <code>t4</code>.</p>
+<ul><li>Patterns <code>[]</code> and <code>y :: ys</code>: <code>t3 = 'a list</code>, <code>y: 'a</code>, <code>ys: 'a list</code>.</li>
+<li><code>g y</code>: <code>t1 = 'a -> t5</code>.</li>
+<li><code>g y = x</code>: <code>t2 = t5</code>, and <code>t5</code> must support equality.</li>
+<li>Result <code>[]</code>: <code>t4 = t6 list</code>. Result <code>y :: f g x ys</code>: <code>t6 = 'a</code>.</li></ul>
+<p class="answer"><code>f: ('a -> 'b) -> 'b -> 'a list -> 'a list when 'b: equality</code></p></div>
+<div class="note"><p>Numbers default to <code>int</code>: <code>let sq x = x * x</code> has type <code>int -> int</code>. A function argument has one type inside the body: <code>let f g = (g 1, g true)</code> cannot be typed. A <code>let</code>-bound function can be used at several types.</p></div>
+
 <h2 id="rea-testing">Property-based testing</h2>
 <p>Instead of single examples, state a property that must hold for all inputs and let a tool such as FsCheck try it on many random ones. A property is a function that returns <code>bool</code>.</p>
 <pre class="noexec"><code>#r "nuget: FsCheck"
@@ -26,7 +61,63 @@ let revTwice (xs: int list) = List.rev (List.rev xs) = xs
 Check.Quick revTwice</code></pre>
 <p>Useful kinds of property: doing and undoing gives the start value; a result satisfies an invariant; a fast function agrees with a simple one. A passing test does not prove the property; a failing one gives a counterexample.</p>
 
+<h2 id="rea-logic">Verification: propositional logic</h2>
+<p>A propositional formula is built from <code>true</code>, <code>false</code>, variables, "not", "and" and "or". An <strong>interpretation</strong> gives each variable a truth value; here it is the set of the true variables. A formula is <strong>satisfiable</strong> if some interpretation makes it true, <strong>valid</strong> if all do, and two formulas are <strong>equivalent</strong> if they are true in the same interpretations.</p>
+<pre><code>type PF =
+    | T
+    | F
+    | Var of string
+    | Not of PF
+    | And of PF * PF
+    | Or  of PF * PF
+
+// syntactic sugar: new operators defined by the old ones
+let implies (a, b) = Or (Not a, b)
+let equiv (a, b) = And (implies (a, b), implies (b, a))
+let xor (a, b) = Not (equiv (a, b))
+
+let rec models i f =                    // is f true in i?
+    match f with
+    | T          -> true
+    | F          -> false
+    | Var x      -> Set.contains x i
+    | Not g      -> not (models i g)
+    | And (a, b) -> models i a &amp;&amp; models i b
+    | Or (a, b)  -> models i a || models i b
+
+let rec vars = function
+    | T | F               -> Set.empty
+    | Var x               -> Set.singleton x
+    | Not g               -> vars g
+    | And (a, b) | Or (a, b) -> Set.union (vars a) (vars b)
+
+let satisfiable f =                     // tries interpretations one at a time
+    let rec search i = function
+        | []        -> models i f
+        | x :: rest -> search (Set.add x i) rest || search i rest
+    search Set.empty (Set.toList (vars f))
+
+let valid f = not (satisfiable (Not f))
+let equivalent (a, b) = valid (equiv (a, b))</code></pre>
+<p>With \(n\) variables there are \(2^n\) interpretations, so this takes exponential time. No polynomial algorithm for satisfiability is known.</p>
+<h3 id="rea-nnf">Negation normal form</h3>
+<p>A formula is in negation normal form when "not" only stands directly in front of variables. Push negations inwards with De Morgan's laws:</p>
+<pre><code>let rec nnf = function
+    | Not T            -> F
+    | Not F            -> T
+    | Not (Not g)      -> nnf g
+    | Not (And (a, b)) -> Or (nnf (Not a), nnf (Not b))
+    | Not (Or (a, b))  -> And (nnf (Not a), nnf (Not b))
+    | And (a, b)       -> And (nnf a, nnf b)
+    | Or (a, b)        -> Or (nnf a, nnf b)
+    | g                -> g             // T, F, Var x, Not (Var x)
+
+let x = Var "x"
+let n = nnf (Not (Or (x, Not x)))       // And (Not (Var "x"), Var "x")
+let ok = valid (Or (x, Not x))          // true</code></pre>
+
 <h2 id="rea-lambda">Lambda calculus</h2>
+<p>Background only: the lecturer has said that the lambda calculus is not examined.</p>
 <div class="formula">\[ t ::= x \mid \lambda x.\,t \mid t_1\,t_2 \]</div>
 <p>A variable, an abstraction (a function) and an application. Application groups to the left, and the body of a \(\lambda\) extends as far to the right as possible.</p>
 <p>An occurrence of \(x\) is <strong>bound</strong> if it is inside a \(\lambda x\), otherwise <strong>free</strong>. Renaming a bound variable does not change the meaning (\(\alpha\)-conversion): \(\lambda x.x\) and \(\lambda y.y\) are the same function.</p>

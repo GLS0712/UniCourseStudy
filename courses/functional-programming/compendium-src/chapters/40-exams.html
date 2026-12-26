@@ -1,0 +1,805 @@
+<h1 id="ex">Solved exams</h1>
+<p>Worked solutions to three exams in 02157: December 16, 2026, December 17, 2025 and the re-exam of May 29, 2026. Each task has the task in short, the code, and what earns the points.</p>
+<div class="note"><p><strong>These solutions are our own, not official.</strong> No official solutions were available. The code has been run in F# on the exam's example data, but the graders may prefer another style.</p></div>
+<div class="tip"><p><strong>Rules in all three exams:</strong> no imperative features (no <code>mutable</code>, <code>&lt;-</code>, arrays or loops). The .NET library (<code>List</code>, <code>Set</code>, <code>Map</code>, <code>Seq</code>) is allowed <em>unless the task says otherwise</em>. Read each task for "without library functions", "without recursion" or "tail-recursive". Code blocks within one exam build on each other, so paste earlier blocks first.</p></div>
+
+<h2 id="ex-e2612">Exam December 16, 2026</h2>
+
+<h3 id="ex-e2612-q1">Task 1: payload, recursively (8 points)</h3>
+<p>Total weight of a list of passengers: 85 kg each plus their bags; an unweighed bag counts 5 kg (carry-on) or 23 kg (checked in). No library functions.</p>
+<div class="example long"><p class="h">Solution</p>
+<pre><code>type PAX = List&lt;Option&lt;int&gt;&gt; * List&lt;Option&lt;int&gt;&gt;
+
+// total weight of one list of bags; def is used when the weight is unknown
+let rec bags def items =
+    match items with
+    | [] -&gt; 0
+    | None :: rest -&gt; def + bags def rest
+    | Some w :: rest -&gt; w + bags def rest
+
+let rec payload (paxs: PAX list) : int =
+    match paxs with
+    | [] -&gt; 0
+    | (carry, checkedIn) :: rest -&gt;
+        85 + bags 5 carry + bags 23 checkedIn + payload rest
+
+payload [([None], [Some 15])]        // 105</code></pre>
+<p><strong>Points:</strong> one recursion per list, all three patterns (<code>[]</code>, <code>None</code>, <code>Some w</code>), the right default for each bag kind, and no <code>List.sum</code> or <code>defaultArg</code>. One helper with a parameter is neater than two nearly equal ones.</p></div>
+
+<h3 id="ex-e2612-q2">Task 2: payload with higher-order functions (7 points)</h3>
+<p>The same result with no recursion, using <code>List.fold</code> and friends.</p>
+<div class="example"><p class="h">Solution</p>
+<pre><code>let bagsHOL def items =
+    List.fold (fun sum item -&gt; sum + defaultArg item def) 0 items
+
+let payloadHOL (paxs: PAX list) : int =
+    List.fold (fun total (carry, checkedIn) -&gt;
+                  total + 85 + bagsHOL 5 carry + bagsHOL 23 checkedIn)
+              0 paxs
+
+payloadHOL [([None], [Some 15])]     // 105</code></pre>
+<p><strong>Points:</strong> no <code>rec</code> anywhere. In <code>List.fold f s xs</code> the accumulator is the <em>first</em> argument of <code>f</code>. <code>defaultArg o d</code> is <code>d</code> when <code>o</code> is <code>None</code>.</p></div>
+
+<h3 id="ex-e2612-q3">Task 3: naive exponential (10 points)</h3>
+<p><code>summand x n</code> is \(x^n/n!\); <code>expN x k</code> adds the summands for \(n=0,\dots,k\).</p>
+<div class="example long"><p class="h">Solution</p>
+<pre><code>let rec power (x: float) n =
+    if n = 0 then 1.0 else x * power x (n - 1)
+
+let rec fact n =                      // float, so it does not overflow
+    if n = 0 then 1.0 else float n * fact (n - 1)
+
+let summand (x: float) (n: int) : float = power x n / fact n
+
+let rec expN (x: float) (k: int) : float =
+    if k = 0 then summand x 0
+    else summand x k + expN x (k - 1)
+
+expN 1.0 10                           // 2.718281801</code></pre>
+<p><strong>Pitfalls:</strong> an <code>int</code> factorial overflows already at \(13!\). F# does not mix <code>int</code> and <code>float</code>, so write <code>float n</code>. The sum has \(k+1\) terms, so the base case is \(k=0\) with value 1.</p></div>
+
+<h3 id="ex-e2612-q4">Task 4: testing (5 points)</h3>
+<p>Given any <code>f : float -&gt; int -&gt; float</code>, find the smallest <code>k</code> with \(|e - f\,1.0\,k| &lt; 0.01\).</p>
+<div class="example"><p class="h">Solution</p>
+<pre><code>let exptest (f: float -&gt; int -&gt; float) : int =
+    let rec search k =
+        if abs (System.Math.E - f 1.0 k) &lt; 0.01 then k
+        else search (k + 1)
+    search 0
+
+exptest expN                          // 4</code></pre>
+<p><strong>Points:</strong> start at 0 and count up, so the first hit is the smallest. Use <code>abs</code>: without it every too small value "passes" at once, since the difference \(f - e\) would be negative.</p></div>
+
+<h3 id="ex-e2612-q5">Task 5: efficient, tail-recursive exp (10 points)</h3>
+<p>Get each summand from the previous one, \(s_{n+1}=s_n\cdot x/(n+1)\), tail-recursively, and compare the number of multiplications with <code>expN</code>.</p>
+<div class="example long"><p class="h">Solution</p>
+<pre><code>let exp (x: float) (k: int) : float =
+    // n = index of the last summand, a = that summand, acc = sum so far
+    let rec loop n a acc =
+        if n &gt;= k then acc
+        else
+            let a' = a * x / float (n + 1)
+            loop (n + 1) a' (acc + a')
+    loop 0 1.0 1.0
+
+exp 1.0 10                            // 2.718281801
+exptest exp                           // 4</code></pre>
+<p><strong>Written answer:</strong> <code>exp</code> does a constant number of multiplications (and divisions) for each summand, so it needs a <strong>linear</strong> number, \(O(k)\). <code>expN</code> computes every summand from scratch: \(x^n\) takes \(n\) multiplications and \(n!\) takes \(n\) more, so the total is \(\sum_{n=0}^{k}2n = k(k+1)\), which is <strong>quadratic</strong>, \(O(k^2)\).</p>
+<p><strong>Points:</strong> full marks need tail recursion, so the recursive call is the last thing done and both the summand and the sum are carried in arguments.</p></div>
+<div class="note"><p>Naming the function <code>exp</code> hides F#'s built-in <code>exp</code> for the rest of the file. That is what the task asks for.</p></div>
+
+<h3 id="ex-e2612-q6">Task 6: extend the data type (5 points)</h3>
+<p>Add exponential, logarithm and composition to <code>Fexpr</code>.</p>
+<div class="example"><p class="h">Solution</p>
+<pre><code>type Fexpr =
+    | Const of float
+    | X
+    | Add of Fexpr * Fexpr
+    | Sub of Fexpr * Fexpr
+    | Mul of Fexpr * Fexpr
+    | Div of Fexpr * Fexpr
+    | Exp of Fexpr
+    | Log of Fexpr
+    | Comp of Fexpr * Fexpr</code></pre>
+<p><strong>Points:</strong> <code>Exp</code> and <code>Log</code> take one sub-expression, <code>Comp</code> takes two. Write out the whole type.</p></div>
+
+<h3 id="ex-e2612-q7">Task 7: semantics of the extension (5 points)</h3>
+<p>Extend <code>compute x</code>; <code>Comp(f, g)</code> at <code>x</code> means \(f(g(x))\).</p>
+<div class="example long"><p class="h">Solution</p>
+<pre><code>let rec compute (x: float) =
+    function
+    | Const r        -&gt; r
+    | X              -&gt; x
+    | Add(fe1, fe2)  -&gt; compute x fe1 + compute x fe2
+    | Sub(fe1, fe2)  -&gt; compute x fe1 - compute x fe2
+    | Mul(fe1, fe2)  -&gt; compute x fe1 * compute x fe2
+    | Div(fe1, fe2)  -&gt; compute x fe1 / compute x fe2
+    | Exp fe         -&gt; System.Math.Exp (compute x fe)
+    | Log fe         -&gt; log (compute x fe)
+    | Comp(fe1, fe2) -&gt; compute (compute x fe2) fe1
+
+compute 2.0 (Comp(Mul(X, X), Add(X, Const 1.0)))   // 9.0</code></pre>
+<p><strong>Points:</strong> in <code>Comp</code>, first evaluate the <em>inner</em> function <code>fe2</code>, then use that number as the value of <code>X</code> in <code>fe1</code>. Swapping them gives \(g(f(x))\).</p></div>
+
+<h3 id="ex-e2612-q8">Task 8: symbolic differentiation (5 points)</h3>
+<p>Extend <code>D</code> with the rules for <code>Exp</code>, <code>Log</code> and <code>Comp</code>.</p>
+<div class="formula">\[ (f\circ g)' = g'\cdot(f'\circ g) \qquad (e^{f})' = f'\cdot e^{f} \qquad (\ln f)' = \frac{f'}{f} \]</div>
+<div class="example long"><p class="h">Solution</p>
+<pre><code>let rec D =
+    function
+    | Const _        -&gt; Const 0.0
+    | X              -&gt; Const 1.0
+    | Add(fe1, fe2)  -&gt; Add(D fe1, D fe2)
+    | Sub(fe1, fe2)  -&gt; Sub(D fe1, D fe2)
+    | Mul(fe1, fe2)  -&gt; Add(Mul(D fe1, fe2), Mul(fe1, D fe2))
+    | Div(fe1, fe2)  -&gt; Div(Sub(Mul(D fe1, fe2), Mul(fe1, D fe2)),
+                            Mul(fe2, fe2))
+    | Exp fe         -&gt; Mul(D fe, Exp fe)
+    | Log fe         -&gt; Div(D fe, fe)
+    | Comp(fe1, fe2) -&gt; Mul(D fe2, Comp(D fe1, fe2))
+
+compute 1.0 (D (Exp(Mul(X, X))))       // 5.436563657 = 2e
+compute 2.0 (D (Log X))                // 0.5
+compute 3.0 (D (Comp(Mul(X, X), Add(X, Const 1.0))))   // 8.0</code></pre>
+<p><strong>Points:</strong> <code>Exp</code> and <code>Log</code> must use the chain rule because their argument can be any expression. When the argument is <code>X</code>, <code>D fe</code> is 1 and the rules give \(e^x\) and \(1/x\). The result of <code>D</code> is an expression, so build it with constructors; do not call <code>compute</code>.</p></div>
+
+<h3 id="ex-e2612-q9">Task 9: Newton iteration (5 points)</h3>
+<p>Return the infinite sequence \(x_0,x_1,\dots\) with \(x_{n+1}=x_n-f(x_n)/f'(x_n)\), and test it on \(x^2-2\).</p>
+<div class="example long"><p class="h">Solution</p>
+<pre><code>let newton (f: Fexpr) (x0: float) : seq&lt;float&gt; =
+    let f' = D f                       // differentiate only once
+    Seq.unfold (fun x -&gt; Some(x, x - compute x f / compute x f')) x0
+
+// test: square root of 2
+newton (Sub(Mul(X, X), Const 2.0)) 2.0 |&gt; Seq.take 5 |&gt; Seq.toList
+// [2.0; 1.5; 1.416666667; 1.414215686; 1.414213562]</code></pre>
+<p>With <code>Seq.unfold f s</code>, <code>f s</code> returns <code>Some(element, nextState)</code>. Returning <code>x</code> itself as the element puts \(x_0\) first. The same as a recursive sequence expression:</p>
+<pre><code>let newtonRec (f: Fexpr) (x0: float) =
+    let f' = D f
+    let rec go x =
+        seq { yield x
+              yield! go (x - compute x f / compute x f') }
+    go x0</code></pre>
+<p><strong>Points:</strong> an infinite <code>seq</code> (a list would never finish) and a test expression that takes finitely many elements.</p></div>
+
+<h3 id="ex-e2612-q10">Task 10: Huffman decoder (10 points)</h3>
+<p>Follow the booleans (<code>false</code> left, <code>true</code> right) to a leaf, output its string, and start again at the root.</p>
+<div class="example long"><p class="h">Solution</p>
+<pre><code>type Huff =
+    | Lf of string
+    | Nd of Huff * Huff
+
+let testhuff =
+    Nd (Nd (Lf "r", Nd (Lf "u", Lf "i")),
+        Nd (Nd (Nd (Lf " ", Lf "s"), Lf "q"), Lf "e"))
+
+let decode (tree: Huff) (bits: bool list) : string =
+    // t = the subtree reached by the booleans read so far
+    let rec walk t bs =
+        match t, bs with
+        | Lf s, [] -&gt; s
+        | Lf s, _ -&gt; s + walk tree bs
+        | Nd(l, r), b :: rest -&gt; walk (if b then r else l) rest
+        | Nd _, [] -&gt; failwith "incomplete code"
+    if List.isEmpty bits then "" else walk tree bits
+
+let code =
+    [ true; true; true; false; false; true; true; false; true
+      false; true; false; false; true; true; false; false; true; true ]
+
+decode testhuff code                   // "esquire"</code></pre>
+<p><strong>Points:</strong> the helper keeps the original <code>tree</code> from the outer function so it can restart. On a leaf no boolean is consumed. The empty input and input that stops in the middle of a path are handled. (A tree that is one single leaf has no codes and is not considered.)</p></div>
+
+<h3 id="ex-e2612-q11">Task 11: Huffman encoder (15 points)</h3>
+<p>Build a <code>Map</code> from each leaf string to its path, then translate a list of strings.</p>
+<div class="example long"><p class="h">Solution</p>
+<pre><code>let tree2map (tree: Huff) : Map&lt;string, bool list&gt; =
+    // path = booleans from the root, in reverse order
+    let rec go path m t =
+        match t with
+        | Lf s -&gt; Map.add s (List.rev path) m
+        | Nd(l, r) -&gt; go (true :: path) (go (false :: path) m l) r
+    go [] Map.empty tree
+
+let rec encode (m: Map&lt;string, bool list&gt;) (strings: string list) : bool list =
+    match strings with
+    | [] -&gt; []
+    | s :: rest -&gt; Map.find s m @ encode m rest
+
+encode (tree2map testhuff) ["e";"s";"q";"u";"i";"r";"e"] = code    // true</code></pre>
+<p><strong>Points:</strong> the map is threaded through both subtrees (the result for the left one is the start map for the right one). The path is built with <code>::</code> and reversed at the leaf. <code>encode</code> can also be written <code>List.collect (fun s -&gt; Map.find s m) strings</code>.</p></div>
+
+<h3 id="ex-e2612-q12">Task 12: derive the type of ft (10 points)</h3>
+<p>Show why <code>ft</code> has the most general type <code>Tree&lt;'a&gt; -&gt; 'b -&gt; ('b -&gt; 'a -&gt; 'b -&gt; 'b) -&gt; 'b</code>.</p>
+<div class="example"><p class="h">The function</p>
+<pre><code>type Tree&lt;'a&gt; =
+    | Lf
+    | Nd of Tree&lt;'a&gt; * 'a * Tree&lt;'a&gt;
+
+let rec ft t e f =
+    match t with
+    | Lf -&gt; e
+    | Nd (l, a, r) -&gt; f (ft l e f) a (ft r e f)</code></pre></div>
+<div class="example long"><p class="h">Derivation (full answer)</p>
+<p>Give the arguments unknown types and collect only the constraints that the program forces. <code>ft : τt -&gt; τe -&gt; τf -&gt; τ</code>, where <code>t : τt</code>, <code>e : τe</code>, <code>f : τf</code> and <code>τ</code> is the result type.</p>
+<ol>
+<li><strong>Patterns.</strong> <code>t</code> is matched with <code>Lf</code> and <code>Nd(l,a,r)</code>, which are the constructors of <code>Tree&lt;'a&gt;</code>. So <code>τt = Tree&lt;'a&gt;</code> for a fresh <code>'a</code>. The type of <code>Nd</code> then gives <code>l : Tree&lt;'a&gt;</code>, <code>a : 'a</code>, <code>r : Tree&lt;'a&gt;</code>.</li>
+<li><strong>First branch.</strong> The result is <code>e</code>, so <code>τ = τe</code>. Call this type <code>'b</code>: nothing says what it is.</li>
+<li><strong>Recursive calls.</strong> <code>ft l e f</code> and <code>ft r e f</code> pass a <code>Tree&lt;'a&gt;</code>, a <code>'b</code> and <code>f</code>, which matches the types of <code>t</code>, <code>e</code> and <code>f</code>. So they are well typed and both have type <code>'b</code>.</li>
+<li><strong>Second branch.</strong> <code>f</code> is applied to three arguments of types <code>'b</code>, <code>'a</code>, <code>'b</code>. Both branches of a <code>match</code> have the same type, so the application has type <code>'b</code>. Hence <code>τf = 'b -&gt; 'a -&gt; 'b -&gt; 'b</code>.</li>
+</ol>
+<p>All subexpressions are now well typed, so <code>ft : Tree&lt;'a&gt; -&gt; 'b -&gt; ('b -&gt; 'a -&gt; 'b -&gt; 'b) -&gt; 'b</code>.</p>
+<p><strong>Most general:</strong> every constraint used comes from the program itself (the constructors, the equal types of the two branches and the applications). No constraint forces <code>'a</code> or <code>'b</code> to be a particular type, or <code>'a = 'b</code>. So every other type of <code>ft</code> is an instance of this one.</p></div>
+<div class="tip"><p>A derivation answer should mention every argument, every pattern, every branch expression, every sub-application and the constructor types, and end with why nothing more is forced.</p></div>
+
+<h3 id="ex-e2612-q13">Task 13: an instance of type int (5 points)</h3>
+<p>Choose <code>et</code>, <code>ee</code>, <code>ef</code> so that <code>ft et ee ef : int</code>.</p>
+<div class="example"><p class="h">Solution</p>
+<pre><code>let et = Nd(Lf, 3, Lf)
+let ee = 0
+let ef = fun l a r -&gt; l + a + r
+
+ft et ee ef          // 3 : int   (the sum of the tree)</code></pre>
+<p>Both this <code>Tree</code> and the <code>Huff</code> type of task 10 use the names <code>Lf</code> and <code>Nd</code>; the later definition hides the earlier one, so test them in separate files.</p>
+<p>Here <code>'a = int</code> and <code>'b = int</code>. Only <code>'b</code> has to be <code>int</code>, because it is the result type.</p></div>
+
+<h2 id="ex-e2512">Exam December 17, 2025</h2>
+
+<h3 id="ex-e2512-q1">Task 1: price of a reservation</h3>
+<p>Sum the fares from the start station to the end station, double it for seats 0 to 99, and fail with "Invalid start" or "Invalid end".</p>
+<div class="example long"><p class="h">Solution</p>
+<pre><code>type Route = (string * int) list
+type Reservation = (int * string * string)
+
+let exroute : Route =
+    [("København H", 3); ("Nørreport", 2); ("Østerport", 5)
+     ("Hellerup", 25); ("Nivå", 16); ("Helsingør", 0)]
+
+let price ((seat, start, stop): Reservation) (route: Route) : int =
+    // fares from here until the end station
+    let rec toEnd r =
+        match r with
+        | [] -&gt; failwith "Invalid end"
+        | (s, _) :: _ when s = stop -&gt; 0
+        | (_, p) :: rest -&gt; p + toEnd rest
+    // skip to the start station
+    let rec fromStart r =
+        match r with
+        | [] -&gt; failwith "Invalid start"
+        | (s, p) :: rest when s = start -&gt; p + toEnd rest
+        | _ :: rest -&gt; fromStart rest
+    let fare = fromStart route
+    if seat &lt; 100 then 2 * fare else fare
+
+price (2, "Hellerup", "Helsingør") exroute      // 82</code></pre>
+<p><strong>Points:</strong> the end station is searched only <em>after</em> the start, which gives the right "Invalid end" for a backwards trip. <code>toEnd</code> gets <code>rest</code>, so a trip from a station to itself is also invalid. Seat 99 is first class, seat 100 is not.</p></div>
+
+<h3 id="ex-e2512-q2">Task 2: revenue</h3>
+<p>Total price of a list of reservations: once by recursion without library functions, once with only <code>List.fold</code>.</p>
+<div class="example long"><p class="h">Solution</p>
+<pre><code>let reslist =
+    [(2, "København H", "Hellerup"); (2, "Hellerup", "Helsingør")
+     (100, "København H", "Helsingør"); (104, "Nørreport", "Nivå")]
+
+let rec revenue (reservations: Reservation list) (route: Route) : int =
+    match reservations with
+    | [] -&gt; 0
+    | res :: rest -&gt; price res route + revenue rest route
+
+let revenueF (reservations: Reservation list) (route: Route) : int =
+    List.fold (fun total res -&gt; total + price res route) 0 reservations
+
+revenue reslist exroute       // 185
+revenueF reslist exroute      // 185</code></pre>
+<p><strong>Points:</strong> reuse <code>price</code>. <code>revenueF</code> has no <code>rec</code> and no other library function (no <code>List.sumBy</code>).</p></div>
+
+<h3 id="ex-e2512-q3">Task 3: seat map</h3>
+<p>Group the reservations into a <code>Map</code> from seat number to its list of trips.</p>
+<div class="example long"><p class="h">Solution</p>
+<pre><code>type SeatPlan = (string * string) list
+type SeatMap = Map&lt;int, SeatPlan&gt;
+
+let reslist2seatmap (reservations: Reservation list) (route: Route) : SeatMap =
+    let addRes (m: SeatMap) (seat, start, stop) =
+        match Map.tryFind seat m with
+        | None -&gt; Map.add seat [(start, stop)] m
+        | Some plan -&gt; Map.add seat ((start, stop) :: plan) m
+    List.fold addRes Map.empty reservations
+
+reslist2seatmap reslist exroute
+// map [(2, [("Hellerup", "Helsingør"); ("København H", "Hellerup")]);
+//      (100, [("København H", "Helsingør")]); (104, [("Nørreport", "Nivå")])]</code></pre>
+<p><strong>Points:</strong> use the three functions from the hint; handle both <code>None</code> and <code>Some</code>. <code>Map.add</code> returns a new map, so it must be the accumulator. The task asks for a <code>route</code> argument, but the map does not need it, since no consistency check is required.</p></div>
+
+<h3 id="ex-e2512-q4">Task 4: gcd and lcm</h3>
+<p>Euclid's algorithm and the least common multiple, without library functions.</p>
+<div class="example"><p class="h">Solution</p>
+<pre><code>let rec gcd a b =
+    if b = 0 then a else gcd b (a % b)
+
+let lcm a b =
+    if a = 0 || b = 0 then 0 else a / gcd a b * b
+
+gcd 4 10      // 2
+lcm 4 10      // 20</code></pre>
+<p><strong>Points:</strong> <code>gcd</code> follows the two bullet points exactly. <code>lcm 0 0</code> would divide by zero without the test. Dividing before multiplying keeps the numbers small.</p></div>
+
+<h3 id="ex-e2512-q5">Task 5: fraction arithmetic on pairs</h3>
+<p>Add, multiply, invert and shorten fractions <code>(a, b)</code> with \(a\ge0\), \(b&gt;0\).</p>
+<div class="example long"><p class="h">Solution</p>
+<pre><code>let shorten (a, b) =
+    let g = gcd a b
+    (a / g, b / g)
+
+let addRaw (a1, b1) (a2, b2) =          // not yet shortened
+    let l = lcm b1 b2
+    (a1 * (l / b1) + a2 * (l / b2), l)
+
+let add x y = shorten (addRaw x y)
+
+let mul (a1, b1) (a2, b2) = shorten (a1 * a2, b1 * b2)
+
+let recip (a, b) =
+    if a = 0 then failwith "reciprocal of 0" else (b, a)
+
+add (1, 3) (1, 6)     // (1, 2)
+mul (2, 3) (3, 4)     // (1, 2)
+recip (3, 5)          // (5, 3)
+shorten (6, 2)        // (3, 1)</code></pre>
+<p><strong>Points:</strong> follow the formula with <code>lcm</code>, and give the error for <code>recip</code> of 0. Splitting off <code>addRaw</code> pays off in the next task: it also works for a negative numerator, but <code>shorten</code> does not (<code>gcd</code> can then be negative and flip both signs).</p></div>
+
+<h3 id="ex-e2512-q6">Task 6: module Fraction</h3>
+<p>Implement the given signature with <code>F of (sign, (a, b))</code>, keep results shortened, and say whether the representation is unique.</p>
+<div class="example long"><p class="h">Signature file Fraction.fsi</p>
+<pre><code>// File: Fraction.fsi
+module Fraction
+
+[&lt;Sealed&gt;]
+type Fraction =
+    static member ( + ) : Fraction * Fraction -&gt; Fraction
+    static member ( * ) : Fraction * Fraction -&gt; Fraction
+    static member recip : Fraction -&gt; Fraction
+    static member toFrac : int * int -&gt; Fraction
+    static member toPair : Fraction -&gt; int * int
+    static member toDouble : Fraction -&gt; double</code></pre></div>
+<div class="example long"><p class="h">Implementation file Fraction.fs</p>
+<pre><code>// File: Fraction.fs
+module Fraction
+
+let rec gcd a b = if b = 0 then a else gcd b (a % b)
+let lcm a b = a / gcd a b * b
+let shorten (a, b) =
+    let g = gcd a b
+    (a / g, b / g)
+let addRaw (a1, b1) (a2, b2) =
+    let l = lcm b1 b2
+    (a1 * (l / b1) + a2 * (l / b2), l)
+let mulPair (a1, b1) (a2, b2) = shorten (a1 * a2, b1 * b2)
+let recipPair (a, b) =
+    if a = 0 then failwith "reciprocal of 0" else (b, a)
+
+type Fraction =
+    | F of (int * (int * int))
+
+    // the only way results are built: shortened, and zero is positive
+    static member norm (s, pair) =
+        let (a, b) = shorten pair
+        F((if a = 0 then 1 else s), (a, b))
+
+    static member ( + ) (F(s1, (a1, b1)), F(s2, (a2, b2))) =
+        let (n, l) = addRaw (s1 * a1, b1) (s2 * a2, b2)
+        Fraction.norm ((if n &lt; 0 then -1 else 1), (abs n, l))
+
+    static member ( * ) (F(s1, p1), F(s2, p2)) =
+        Fraction.norm (s1 * s2, mulPair p1 p2)
+
+    static member recip (F(s, p)) = Fraction.norm (s, recipPair p)
+
+    static member toFrac (a, b) =
+        if b = 0 then failwith "denominator is 0"
+        else
+            let s = if (a &lt; 0) &lt;&gt; (b &lt; 0) then -1 else 1
+            Fraction.norm (s, (abs a, abs b))
+
+    static member toPair (F(s, (a, b))) = (s * a, b)
+
+    static member toDouble (F(s, (a, b))) = double (s * a) / double b</code></pre></div>
+<div class="example long"><p class="h">Test (script file)</p>
+<pre><code>// File: test.fsx
+#load "Fraction.fsi" "Fraction.fs"
+open Fraction
+
+let r = Fraction.toFrac (1, 3)
+        + Fraction.toFrac (2, 5) * Fraction.toFrac (-1, 1)
+
+Fraction.toPair r                              // (-1, 15)
+Fraction.toDouble r                            // -0.0666666...
+Fraction.toPair (Fraction.toFrac (2, -3))      // (-2, 3)</code></pre></div>
+<div class="example"><p class="h">Written answer: is the representation unique?</p>
+<p><strong>Yes.</strong> Because the signature hides the constructor <code>F</code>, a user can only get fractions from the module's functions, and all of them go through <code>norm</code>. So every value has sign 1 or \(-1\), a positive denominator, and numerator and denominator with gcd 1. A rational number has exactly one such form. Zero needs the extra rule: without it <code>F(1,(0,1))</code> and <code>F(-1,(0,1))</code> would both be 0. (This ignores <code>int</code> overflow for very large numbers.)</p></div>
+<div class="tip"><p><strong>Points:</strong> <code>[&lt;Sealed&gt;]</code> and the <code>static member</code> lines in the <code>.fsi</code>; operators written <code>( + )</code> and <code>( * )</code> with spaces (<code>(*</code> starts a comment); <code>b = 0</code> error; shortened results. If you write only one file in the exam, give both the signature and the implementation and label them.</p></div>
+
+<h3 id="ex-e2512-q7">Task 7: search tree with heights</h3>
+<p>Store the height in every node, write <code>insertT</code>, and explain the constraint <code>when 'a : comparison</code>.</p>
+<div class="example long"><p class="h">Solution</p>
+<pre><code>type Tree&lt;'a&gt; =
+    | Leaf
+    | Node of (Tree&lt;'a&gt; * 'a * Tree&lt;'a&gt; * int)     // int = height
+
+let height t =
+    match t with
+    | Leaf -&gt; 0
+    | Node(_, _, _, h) -&gt; h
+
+// smart constructor: computes the height from the children
+let mk l v r = Node(l, v, r, 1 + max (height l) (height r))
+
+let rec insertT (t: Tree&lt;'a&gt;) (x: 'a) : Tree&lt;'a&gt; =
+    match t with
+    | Leaf -&gt; mk Leaf x Leaf
+    | Node(l, v, r, _) when x &lt; v -&gt; mk (insertT l x) v r
+    | Node(l, v, r, _) when x &gt; v -&gt; mk l v (insertT r x)
+    | _ -&gt; t                                       // x is already there</code></pre>
+<p><strong>Written answer:</strong> <code>insertT</code> compares the new element with the node values using <code>&lt;</code> and <code>&gt;</code> to find where it belongs. These operators are only defined for types with an ordering, so F# requires <code>'a : comparison</code>. Function types, for example, cannot be inserted.</p>
+<p><strong>Points:</strong> the height of a rebuilt node is \(1+\max\) of the children's stored heights, so only the nodes on the insertion path are visited. Do not call a recursive height function: that is what the task wants to avoid.</p></div>
+
+<h3 id="ex-e2512-q8">Task 8: list2tree</h3>
+<p>Insert all elements of a list into an empty tree.</p>
+<div class="example"><p class="h">Solution</p>
+<pre><code>let list2tree xs = List.fold insertT Leaf xs
+
+let t1 = list2tree [4; 1; 14; 57; 2; 4; 5]
+let t2 = insertT t1 3</code></pre>
+<p><strong>Points:</strong> <code>insertT</code> has the argument order (tree, element) that <code>List.fold</code> wants, and the fold inserts from the left, as required. <code>List.foldBack</code> would insert from the right and give another tree. The second 4 is ignored. <code>t1</code> has height 3 and <code>t2</code> height 4, as in the figure.</p></div>
+
+<h3 id="ex-e2512-q9">Task 9: balance-checked insertion</h3>
+<p>A variant of <code>insertT</code> that fails if some node gets balance outside \(-1,0,1\).</p>
+<div class="example long"><p class="h">Solution</p>
+<pre><code>let mkB l v r =
+    if abs (height r - height l) &gt; 1 then failwith "unbalanced tree"
+    else mk l v r
+
+let rec insertTB (t: Tree&lt;'a&gt;) (x: 'a) : Tree&lt;'a&gt; =
+    match t with
+    | Leaf -&gt; mk Leaf x Leaf
+    | Node(l, v, r, _) when x &lt; v -&gt; mkB (insertTB l x) v r
+    | Node(l, v, r, _) when x &gt; v -&gt; mkB l v (insertTB r x)
+    | _ -&gt; t
+
+insertTB t1 6      // fine: 6 is put to the right of 5
+// insertTB t1 3   // error: unbalanced tree</code></pre>
+<p><strong>Points:</strong> only nodes on the insertion path change, so checking them is enough when the input tree is acceptable. The check uses the stored heights and the absolute value, so both sides are covered.</p></div>
+
+<h3 id="ex-e2512-q12">Part 4, first task (unnumbered): derive the type of f</h3>
+<p>Show why <code>f</code> has the most general type <code>('a -&gt; bool) -&gt; ('a -&gt; 'a) -&gt; 'a list -&gt; 'a list</code>.</p>
+<div class="example"><p class="h">The function</p>
+<pre><code>let rec f a b c =
+    match c with
+    | [] -&gt; []
+    | x :: xs -&gt; if a x then b x :: f a b xs
+                 else x :: f a b xs</code></pre></div>
+<div class="example long"><p class="h">Derivation (full answer)</p>
+<p>Let <code>a : τa</code>, <code>b : τb</code>, <code>c : τc</code> and let the result have type <code>τ</code>.</p>
+<ol>
+<li><strong>Patterns.</strong> <code>c</code> is matched with <code>[]</code> and <code>x::xs</code>, so it is a list: <code>τc = 'a list</code> for a fresh <code>'a</code>. By the type of <code>::</code>, <code>x : 'a</code> and <code>xs : 'a list</code>.</li>
+<li><strong>Condition.</strong> <code>a x</code> is used in <code>if</code>, so it is a <code>bool</code>: <code>τa = 'a -&gt; bool</code>.</li>
+<li><strong>Branches.</strong> Both branches and the first case <code>[]</code> are lists, so <code>τ</code> is a list type. The <code>else</code> branch <code>x :: f a b xs</code> starts with <code>x : 'a</code>, so <code>τ = 'a list</code>.</li>
+<li><strong>The then branch.</strong> <code>b x :: f a b xs</code> must also be an <code>'a list</code>, so <code>b x : 'a</code>. Hence <code>τb = 'a -&gt; 'a</code>.</li>
+<li><strong>Recursive calls.</strong> <code>f a b xs</code> uses arguments of types <code>'a -&gt; bool</code>, <code>'a -&gt; 'a</code>, <code>'a list</code> and yields <code>'a list</code>, which agrees with the above.</li>
+</ol>
+<p>So <code>f : ('a -&gt; bool) -&gt; ('a -&gt; 'a) -&gt; 'a list -&gt; 'a list</code>.</p>
+<p><strong>Most general:</strong> each equation was forced by the program. Nothing forces <code>'a</code> to be a specific type, so every other type of <code>f</code> is an instance of this one. (<code>b</code> cannot have type <code>'a -&gt; 'd</code> with another <code>'d</code>, because <code>b x</code> and <code>x</code> go into the same list.)</p></div>
+
+<h3 id="ex-e2512-q13">Part 4, second task (unnumbered): an instance of type (int -> int) list</h3>
+<p>Choose <code>ea</code>, <code>eb</code>, <code>ec</code> so that <code>f ea eb ec : (int -&gt; int) list</code>.</p>
+<div class="example"><p class="h">Solution</p>
+<pre><code>let ea = fun (g: int -&gt; int) -&gt; g 0 &gt; 0
+let eb = fun (g: int -&gt; int) -&gt; g &gt;&gt; (fun y -&gt; y * 2)
+let ec = [ fun x -&gt; x + 1 ]
+
+f ea eb ec          // (int -&gt; int) list</code></pre>
+<p>Here <code>'a = int -&gt; int</code>: <code>ea</code> takes a function and gives a <code>bool</code>, <code>eb</code> takes a function and gives a function, and <code>ec</code> is a list of functions.</p></div>
+
+<h3 id="ex-e2512-q14">Part 4, third task (unnumbered): tail-recursive g</h3>
+<p>Write <code>g</code> that behaves like <code>f</code>, with all recursive calls in tail position and no library functions.</p>
+<div class="example long"><p class="h">Solution</p>
+<pre><code>let g a b c =
+    // tail-recursive reverse
+    let rec rev acc xs =
+        match xs with
+        | [] -&gt; acc
+        | y :: ys -&gt; rev (y :: acc) ys
+    // builds the result backwards in acc
+    let rec loop acc xs =
+        match xs with
+        | [] -&gt; rev [] acc
+        | x :: rest -&gt;
+            if a x then loop (b x :: acc) rest
+            else loop (x :: acc) rest
+    loop [] c
+
+g (fun x -&gt; x &gt; 1) (fun x -&gt; x * 10) [1; 2; 3]      // [1; 20; 30]</code></pre>
+<p><strong>Points:</strong> both <code>if</code> branches end in the call to <code>loop</code>, <code>rev</code> is tail-recursive too, and you write <code>rev</code> yourself (<code>List.rev</code> is a library function). Without the final reverse the order is wrong.</p></div>
+
+<h3 id="ex-e2512-q10">Task 10: Heron's algorithm</h3>
+<p>Return the infinite sequence \(x_1,x_2,\dots\) with \(x_{i+1}=\frac12(x_i+a/x_i)\), using <code>Fraction</code>.</p>
+<div class="example long"><p class="h">Solution (needs Fraction from task 6)</p>
+<pre><code>// File: heron.fsx
+#load "Fraction.fsi" "Fraction.fs"
+open Fraction
+
+let heron (a: Fraction) (x0: Fraction) : seq&lt;Fraction&gt; =
+    let half = Fraction.toFrac (1, 2)
+    let next x = half * (x + a * Fraction.recip x)     // a/x = a * (1/x)
+    Seq.unfold (fun x -&gt; let y = next x
+                         Some(y, y)) x0
+
+let two = Fraction.toFrac (2, 1)
+heron two two |&gt; Seq.take 3 |&gt; Seq.map Fraction.toPair |&gt; Seq.toList
+// [(3, 2); (17, 12); (577, 408)]</code></pre>
+<p><strong>Points:</strong> the sequence starts with \(x_1\), not \(x_0\): the unfold returns the <em>new</em> value <code>y</code>. There is no division in the module, so use <code>recip</code>.</p></div>
+<div class="example"><p class="h">With double instead (allowed by the task)</p>
+<pre><code>let heronD (a: double) (x0: double) : seq&lt;double&gt; =
+    let next x = 0.5 * (x + a / x)
+    Seq.unfold (fun x -&gt; let y = next x
+                         Some(y, y)) x0
+
+heronD 2.0 2.0 |&gt; Seq.take 3 |&gt; Seq.toList
+// [1.5; 1.416666667; 1.414215686]</code></pre></div>
+<div class="note"><p>With <code>int</code> fractions the numbers roughly square in each step. Already \(x_5\) overflows for \(a=2\) and gives wrong values. Say so in the answer, or use <code>double</code>.</p></div>
+
+<h3 id="ex-e2512-q11">Task 11: precision</h3>
+<p>Return the first element <code>x</code> of <code>heron a a</code> with \(|a-x^2| &lt; p\).</p>
+<div class="example"><p class="h">Solution (double)</p>
+<pre><code>let sqrtp (a: double) (p: double) : double =
+    heronD a a
+    |&gt; Seq.skipWhile (fun x -&gt; abs (a - x * x) &gt;= p)
+    |&gt; Seq.head
+
+sqrtp 2.0 0.000001        // 1.414213562</code></pre>
+<p><strong>Points:</strong> <code>skipWhile</code> takes the <em>opposite</em> condition (\(\ge p\)). <code>Seq.find (fun x -&gt; abs (a - x * x) &lt; p)</code> does the same. Never call <code>Seq.filter ... |&gt; Seq.toList</code> on an infinite sequence: it does not end. <code>Seq.filter ... |&gt; Seq.head</code> is fine.</p></div>
+
+<h2 id="ex-e2605">Re-exam May 29, 2026</h2>
+<p>The paper numbers only Tasks 1 to 7, and Task 7 is the last part (trees). The unnumbered tasks in between are listed here after task 6, under their part.</p>
+
+<h3 id="ex-e2605-q1">Task 1: data type</h3>
+<p>A type <code>avail</code> for a list of each person's free days.</p>
+<div class="example"><p class="h">Solution</p>
+<pre><code>type avail = string list list
+
+let example : avail =
+    [["mo";"tu"]; ["tu";"we";"th"]; ["mo";"th"]; ["tu";"th"]]</code></pre>
+<p>A type abbreviation is enough, since <code>example</code> can then be typed as <code>avail</code> unchanged. A union <code>Avail of string list list</code> would need the constructor in front of the value.</p></div>
+
+<h3 id="ex-e2605-q2">Task 2: flatten</h3>
+<p>Join all the day lists, keeping duplicates, without library functions (<code>@</code> is allowed).</p>
+<div class="example"><p class="h">Solution</p>
+<pre><code>let rec flatten (av: avail) : string list =
+    match av with
+    | [] -&gt; []
+    | days :: rest -&gt; days @ flatten rest
+
+flatten example
+// ["mo"; "tu"; "tu"; "we"; "th"; "mo"; "th"; "tu"; "th"]</code></pre>
+<p><strong>Pitfall:</strong> not <code>List.concat</code> or <code>List.collect</code>, and do not turn it into a <code>Set</code>: the duplicates are what gets counted.</p></div>
+
+<h3 id="ex-e2605-q3">Task 3: pick the best day</h3>
+<p><code>best0</code> takes the flattened, sorted list and returns a most frequent day; <code>best</code> combines everything.</p>
+<div class="example long"><p class="h">Solution (library functions are allowed here)</p>
+<pre><code>let best0 (days: string list) : string =
+    days |&gt; List.countBy id |&gt; List.maxBy snd |&gt; fst
+
+let best (av: avail) : string =
+    av |&gt; flatten |&gt; List.sort |&gt; best0
+
+best example        // "th"</code></pre></div>
+<div class="example long"><p class="h">Alternative: best0 by recursion, using that the list is sorted</p>
+<pre><code>let best0rec (days: string list) : string =
+    // (bd, bn) = best day so far, (d, n) = the run being counted
+    let rec loop (bd, bn) (d, n) rest =
+        match rest with
+        | [] -&gt; if n &gt; bn then d else bd
+        | x :: xs when x = d -&gt; loop (bd, bn) (d, n + 1) xs
+        | x :: xs -&gt; loop (if n &gt; bn then (d, n) else (bd, bn)) (x, 1) xs
+    match days with
+    | [] -&gt; failwith "no days"
+    | d :: rest -&gt; loop (d, 0) (d, 1) rest
+
+best0rec (List.sort (flatten example))      // "th"</code></pre>
+<p><strong>Points:</strong> the last run must also be compared (the <code>[]</code> case). Either <code>"th"</code> or <code>"tu"</code> is a correct answer.</p></div>
+
+<h3 id="ex-e2605-q4">Task 4: complex type</h3>
+<p>A type for complex numbers, with <code>Re</code>, <code>Im</code> and <code>toComplex</code>. The built-in complex library may not be used.</p>
+<div class="example"><p class="h">Solution</p>
+<pre><code>type complex = C of double * double
+
+let Re (C(a, _)) = a
+let Im (C(_, b)) = b
+let toComplex (x: double) = C(x, 0.0)
+
+Re (toComplex 3.5), Im (toComplex 3.5)      // (3.5, 0.0)</code></pre></div>
+
+<h3 id="ex-e2605-q5">Task 5: addition and multiplication</h3>
+<div class="example"><p class="h">Solution</p>
+<pre><code>let add (C(a1, b1)) (C(a2, b2)) = C(a1 + a2, b1 + b2)
+
+let mul (C(a1, b1)) (C(a2, b2)) =
+    C(a1 * a2 - b1 * b2, a1 * b2 + a2 * b1)
+
+mul (C(2.0, 1.0)) (C(3.0, 1.0))             // C (5.0, 5.0)</code></pre>
+<p><strong>Pitfall:</strong> the numbers are <code>double</code>, so write <code>2.0</code>, not <code>2</code>.</p></div>
+
+<h3 id="ex-e2605-q6">Task 6: polar form</h3>
+<p>A type <code>polar</code>, conversions both ways, and multiplication in polar form.</p>
+<div class="example long"><p class="h">Solution</p>
+<pre><code>type polar = P of double * double           // (r, phi)
+
+let fromPolar (P(r, phi)) = C(r * cos phi, r * sin phi)
+
+let toPolar (C(a, b)) = P(sqrt (a * a + b * b), atan2 b a)
+
+let mulPolar (P(r1, p1)) (P(r2, p2)) = P(r1 * r2, p1 + p2)
+
+fromPolar (P(2.0, System.Math.PI))          // C (-2.0, 2.4e-16), i.e. (-2, 0)
+toPolar (C(-2.0, 0.0))                      // P (2.0, 3.14159...)
+mulPolar (P(2.0, System.Math.PI)) (P(3.0, System.Math.PI))   // P (6.0, 6.28...)</code></pre></div>
+<div class="note"><p>The exam's formula \(\phi=\arctan(b/a)\) is only right for \(a&gt;0\): for \((-2,0)\) it gives angle 0, which is the number \((2,0)\). <code>atan2 b a</code> is the arctangent of \(b/a\) in the right quadrant, and it also works for \(a=0\). Write one line saying why you use it. Small rounding errors such as <code>2.4e-16</code> are normal.</p></div>
+
+<h3 id="ex-e2605-q8">Part 3 (unnumbered): module Complex</h3>
+<p>A module whose values are stored either in standard or in polar form, converting only when needed.</p>
+<div class="example long"><p class="h">Signature file Complex.fsi</p>
+<pre><code>// File: Complex.fsi
+module Complex
+
+type Real = double
+
+[&lt;Sealed&gt;]
+type Complex =
+    static member ( + ) : Complex * Complex -&gt; Complex
+    static member ( * ) : Complex * Complex -&gt; Complex
+    static member StdComplex : Real * Real -&gt; Complex
+    static member PolarComplex : Real * Real -&gt; Complex
+    static member Re : Complex -&gt; Real
+    static member Im : Complex -&gt; Real</code></pre></div>
+<div class="example long"><p class="h">Implementation file Complex.fs</p>
+<pre><code>// File: Complex.fs
+module Complex
+
+type Real = double
+
+type Repr =
+    | Std of Real * Real          // (a, b)
+    | Pol of Real * Real          // (r, phi)
+
+let toStd z =
+    match z with
+    | Std(a, b) -&gt; (a, b)
+    | Pol(r, phi) -&gt; (r * cos phi, r * sin phi)
+
+let toPol z =
+    match z with
+    | Std(a, b) -&gt; (sqrt (a * a + b * b), atan2 b a)
+    | Pol(r, phi) -&gt; (r, phi)
+
+type Complex =
+    | C of Repr
+
+    static member ( + ) (C z1, C z2) =
+        let (a1, b1) = toStd z1
+        let (a2, b2) = toStd z2
+        C(Std(a1 + a2, b1 + b2))
+
+    static member ( * ) (C z1, C z2) =
+        match z1, z2 with
+        | Std(a1, b1), Std(a2, b2) -&gt;
+            C(Std(a1 * a2 - b1 * b2, a1 * b2 + a2 * b1))
+        | _ -&gt;                     // both polar, or mixed
+            let (r1, p1) = toPol z1
+            let (r2, p2) = toPol z2
+            C(Pol(r1 * r2, p1 + p2))
+
+    static member StdComplex (a, b) = C(Std(a, b))
+    static member PolarComplex (r, phi) = C(Pol(r, phi))
+    static member Re (C z) = fst (toStd z)
+    static member Im (C z) = snd (toStd z)</code></pre></div>
+<div class="example long"><p class="h">Test (script file)</p>
+<pre><code>// File: test.fsx
+#load "Complex.fsi" "Complex.fs"
+open Complex
+
+let x = Complex.StdComplex (2.0, 1.0)
+let y = Complex.StdComplex (3.0, 1.0)
+let z = x * y
+Complex.Re z, Complex.Im z                       // (5.0, 5.0)
+
+let w = Complex.PolarComplex (2.0, System.Math.PI) * x
+Complex.Re w, Complex.Im w                       // (-4.0, -2.0) up to rounding
+
+let s = x + Complex.PolarComplex (2.0, System.Math.PI)
+Complex.Re s, Complex.Im s                       // (0.0, 1.0) up to rounding</code></pre></div>
+<div class="tip"><p><strong>Points:</strong> two representations in a union, a match on <em>both</em> numbers in <code>*</code>, conversion in <code>+</code>, <code>Re</code> and <code>Im</code>, and a hidden representation behind <code>[&lt;Sealed&gt;]</code>. <code>Real</code> is not a built-in F# type, so define <code>type Real = double</code> or write <code>double</code>.</p></div>
+
+<h3 id="ex-e2605-q9">Part "Types", first task (unnumbered): derive the type of f</h3>
+<p>Show why <code>f</code> has the most general type <code>'a list -&gt; ('a -&gt; bool) -&gt; 'a list -&gt; 'a list</code>.</p>
+<div class="example"><p class="h">The function</p>
+<pre><code>let rec f a b c =
+    match a with
+    | [] -&gt; c
+    | x :: xs -&gt; if b x then f xs b (x :: c)
+                 else f xs b c</code></pre></div>
+<div class="example long"><p class="h">Derivation (full answer)</p>
+<p>Let <code>a : τa</code>, <code>b : τb</code>, <code>c : τc</code> and let the result have type <code>τ</code>.</p>
+<ol>
+<li><strong>Patterns.</strong> <code>a</code> is matched with <code>[]</code> and <code>x::xs</code>, so <code>τa = 'a list</code> for a fresh <code>'a</code>, with <code>x : 'a</code> and <code>xs : 'a list</code> by the type of <code>::</code>.</li>
+<li><strong>First case.</strong> The result is <code>c</code>, so <code>τ = τc</code>.</li>
+<li><strong>Condition.</strong> <code>b x</code> is used in <code>if</code>, so it is a <code>bool</code>: <code>τb = 'a -&gt; bool</code>.</li>
+<li><strong>Cons.</strong> In <code>x :: c</code> we have <code>x : 'a</code>, so <code>c : 'a list</code>. Hence <code>τc = 'a list</code> and <code>τ = 'a list</code>.</li>
+<li><strong>Recursive calls.</strong> <code>f xs b (x::c)</code> and <code>f xs b c</code> pass an <code>'a list</code>, an <code>'a -&gt; bool</code> and an <code>'a list</code>, and both yield <code>'a list</code>, the same as the other branch. All is well typed.</li>
+</ol>
+<p>So <code>f : 'a list -&gt; ('a -&gt; bool) -&gt; 'a list -&gt; 'a list</code>.</p>
+<p><strong>Most general:</strong> only the constraints forced by the patterns, the condition, <code>::</code> and the equal types of all branches were used. Nothing fixes <code>'a</code>, so every other type of <code>f</code> is an instance of this one.</p></div>
+
+<h3 id="ex-e2605-q10">Part "Types", second task (unnumbered): an instance of type (int -> int) list</h3>
+<div class="example"><p class="h">Solution</p>
+<pre><code>let ea = [ fun x -&gt; x + 1 ]
+let eb = fun (g: int -&gt; int) -&gt; g 0 &gt; 0
+let ec : (int -&gt; int) list = []
+
+f ea eb ec          // (int -&gt; int) list</code></pre>
+<p>Here <code>'a = int -&gt; int</code>. The type must be fixed completely: <code>f [] (fun _ -&gt; true) []</code> alone would stay generic.</p></div>
+
+<h3 id="ex-e2605-q7">Task 7: binary search tree check</h3>
+<p>Check the search tree property through the inorder list, then say whether it can be done tail-recursively.</p>
+<div class="example long"><p class="h">Solution</p>
+<pre><code>type Tree&lt;'a&gt; =
+    | Leaf
+    | Node of (Tree&lt;'a&gt; * 'a * Tree&lt;'a&gt;)
+
+let rec inorder t =
+    match t with
+    | Leaf -&gt; []
+    | Node(l, a, r) -&gt; inorder l @ (a :: inorder r)
+
+let rec sorted xs =
+    match xs with
+    | x :: y :: rest -&gt; x &lt; y &amp;&amp; sorted (y :: rest)
+    | _ -&gt; true
+
+let isBST t = sorted (inorder t)
+
+let t1 =
+    Node(Node(Leaf, 1, Node(Leaf, 2, Leaf)), 4,
+         Node(Node(Leaf, 5, Leaf), 14, Node(Leaf, 57, Leaf)))
+let t2 =
+    Node(Node(Node(Leaf, 3, Leaf), 1, Node(Leaf, 2, Leaf)), 4,
+         Node(Node(Leaf, 5, Leaf), 14, Node(Leaf, 57, Leaf)))
+
+isBST t1     // true
+isBST t2     // false</code></pre>
+<p>Use <code>&lt;</code>, not <code>&lt;=</code>: the property says strictly larger and smaller.</p></div>
+<div class="example long"><p class="h">Tail-recursive version: yes, it is possible</p>
+<p>A tree has two recursive calls, so keep the work that remains in a list: the values and right subtrees still to be visited.</p>
+<pre><code>let inorderTR t =
+    // acc = inorder list so far, reversed; stack = pending (value, right)
+    let rec loop acc t stack =
+        match t, stack with
+        | Node(l, a, r), _ -&gt; loop acc l ((a, r) :: stack)
+        | Leaf, (a, r) :: rest -&gt; loop (a :: acc) r rest
+        | Leaf, [] -&gt; List.rev acc
+    loop [] t []
+
+let isBSTtr t = sorted (inorderTR t)
+
+isBSTtr t1     // true
+isBSTtr t2     // false</code></pre>
+<p><strong>Why it is tail-recursive:</strong> every call of <code>loop</code> is the last thing done. <code>List.rev</code> is tail-recursive, and so is <code>sorted</code>, because the recursive call is the right operand of <code>&amp;&amp;</code>.</p></div>
+<div class="example long"><p class="h">Alternative: continuations</p>
+<pre><code>let inorderK t =
+    let rec go t acc k =
+        match t with
+        | Leaf -&gt; k acc
+        | Node(l, a, r) -&gt; go r acc (fun acc1 -&gt; go l (a :: acc1) k)
+    go t [] id
+
+inorderK t2     // [3; 1; 2; 4; 5; 14; 57]</code></pre>
+<p>It visits the right subtree first, so consing gives the list in the right order without reversing.</p></div>

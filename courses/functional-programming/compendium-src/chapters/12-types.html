@@ -14,6 +14,45 @@ let area = function
 let a = area (Rectangle (2.0, 3.0))   // 6.0</code></pre>
 <p>A union with no data is an enumeration: <code>type Colour = Red | Green | Blue</code>. Values of a union can be compared when their parts can; constructors are ordered as they are declared, so <code>Red &lt; Blue</code>.</p>
 
+<h3 id="typ-constructors">Constructors: the rules that generate values</h3>
+<p>A union (also called a <em>disjoint union</em> or <em>algebraic data type</em>) is an inductive definition. The declaration of <code>Shape</code> says: if <code>r : float</code> then <code>Circle r : Shape</code>, if <code>(w, h) : float * float</code> then <code>Rectangle (w, h) : Shape</code>, and nothing else is a <code>Shape</code>. Three facts follow.</p>
+<ul><li>A constructor is a function, for example <code>Circle : float -> Shape</code>, so it can be passed to <code>List.map</code>.</li>
+<li>Constructors are the only way to build values of the type.</li>
+<li>In a pattern a constructor matches only itself, so one branch per constructor covers every value.</li></ul>
+<pre><code>let circles = List.map Circle [1.0; 2.0]     // [Circle 1.0; Circle 2.0]
+
+type Month =
+    | January | February | March | April | May | June | July
+    | August | September | October | November | December
+
+let daysOfMonth = function                   // Month -> int
+    | February                            -> 28
+    | April | June | September | November -> 30
+    | _                                   -> 31</code></pre>
+<div class="example long"><p class="h">Example: rooms (one constructor per kind of thing)</p>
+<p>An auditorium has a location and a number of seats. A databar has a location, a number of computers and a number of seats.</p>
+<pre><code>type Room =
+    | Auditorium of string * int
+    | Databar of string * int * int
+
+let seatCapacity = function          // Room -> int
+    | Auditorium (_, seats) -> seats
+    | Databar (_, _, seats) -> seats
+
+let computerCapacity = function      // Room -> int option
+    | Auditorium _              -> None
+    | Databar (_, computers, _) -> Some computers</code></pre></div>
+<p>Lists are an algebraic data type too. A home-made version, with <code>Empty</code> for <code>[]</code> and <code>Cons</code> for <code>::</code>:</p>
+<pre><code>type MyList&lt;'a> =
+    | Empty
+    | Cons of 'a * MyList&lt;'a>
+
+let rec length = function            // MyList&lt;'a> -> int
+    | Empty        -> 0
+    | Cons (_, xs) -> 1 + length xs
+
+let three = length (Cons (3, Cons (4, Cons (5, Empty))))   // 3</code></pre>
+
 <h2 id="typ-option">The option type</h2>
 <p><code>'a option</code> is <code>None</code> or <code>Some v</code>. It is the type of a result that may be missing, and it forces the caller to handle both cases.</p>
 <pre><code>let rec tryFind p = function
@@ -25,6 +64,21 @@ let text =
     match tryFind (fun x -> x > 2) [1; 2; 3] with
     | Some v -> "found " + string v
     | None   -> "nothing"</code></pre>
+
+<p><code>option</code> is predefined as <code>type 'a option = None | Some of 'a</code>: a type declaration may have type variables. <code>Some false</code> is a <code>bool option</code>, <code>Some (1, "a")</code> is an <code>(int * string) option</code>, and <code>None</code> is an <code>'a option</code>.</p>
+<div class="example long"><p class="h">Example: first position of an element (counting from 0)</p>
+<pre><code>let rec findPos x = function         // 'a -> 'a list -> int option  when 'a : equality
+    | []                -> None
+    | y :: _ when x = y -> Some 0
+    | _ :: ys           -> Option.map ((+) 1) (findPos x ys)
+
+let p = findPos 'c' ['a'; 'b'; 'c']  // Some 2</code></pre></div>
+<pre><code>// Useful library functions on options
+let a1 = Option.map ((+) 1) (Some 2)       // Some 3   ('a -> 'b) -> 'a option -> 'b option
+let a2 = Option.defaultValue 0 None        // 0        'a -> 'a option -> 'a
+let a3 = Option.isSome (Some 1)            // true     also Option.isNone
+let a4 = Option.get (Some 5)               // 5        raises an exception on None
+let a5 = List.choose (fun x -> if x > 0 then Some (x * 2) else None) [1; -1; 3]   // [2; 6]</code></pre>
 
 <h2 id="typ-exceptions">Exceptions</h2>
 <p><code>failwith "msg"</code> raises an exception. An own exception is declared with <code>exception</code>, raised with <code>raise</code> and caught with <code>try ... with</code>. The branches of <code>try</code> and <code>with</code> must have the same type.</p>
@@ -81,3 +135,11 @@ let lend (isbn: Isbn) (who: Borrower) (lib: Library) : Library option =
     | Some Available -> Some (Map.add isbn (Lent who) lib)
     | _              -> None</code></pre>
 <p>A map gives at most one status per book, and the union rules out a book that is both available and lent. The function returns a new library and does not change the old one.</p></div>
+
+<h2 id="typ-conventions">Naming and style conventions</h2>
+<p>These are the course's habits. They make an exam answer easy to read.</p>
+<ul><li>Type names are descriptive and start with a capital letter (<code>Route</code>). Function names are descriptive and start with a small letter (<code>findRoute</code>).</li>
+<li>Variable names are short and used consistently: <code>lid</code>, <code>lid'</code>, <code>lid1</code> are luggage identifiers, <code>r</code>, <code>r'</code> are routes.</li>
+<li>State the wanted type in a comment above the function, and write types in the declaration only when needed.</li>
+<li>Check that the wanted type is an <em>instance</em> of the inferred type. An inferred <code>'a -> 'a list -> bool</code> is fine where <code>string -> string list -> bool</code> was asked for.</li>
+<li>Split a problem into small helper functions, and use library functions such as <code>List.exists</code>, <code>List.filter</code> and <code>List.fold</code> when they fit.</li></ul>

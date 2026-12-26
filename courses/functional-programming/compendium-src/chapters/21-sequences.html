@@ -1,12 +1,47 @@
 <h1 id="seq">Sequences and lazy evaluation</h1>
 <p>A sequence, <code>seq&lt;'a></code>, produces its elements only when they are asked for. That makes infinite sequences possible and avoids computing what is never used. A list, in contrast, is built completely at once.</p>
 
+<h2 id="seq-strategies">Evaluation strategies</h2>
+<p>Take <code>(fun x -> x * x) (3 + 5)</code>:</p>
+<table><tr><th>Strategy</th><th>What happens</th></tr>
+<tr><td><strong>Eager</strong> (call by value), F#</td><td>The argument is evaluated first: <code>f 8</code>, then <code>8 * 8</code>.</td></tr>
+<tr><td><strong>Call by name</strong></td><td>The expression is inserted unevaluated: <code>(3+5) * (3+5)</code>, so it is computed twice.</td></tr>
+<tr><td><strong>Lazy</strong> (call by need), Haskell</td><td>Like call by name, but the shared expression is computed only once, and only if needed.</td></tr></table>
+<p>All give the same result when they terminate. They differ in <em>when</em> they terminate: with eager evaluation, <code>f (loop 42)</code> never ends if <code>loop 42</code> does not, even if <code>f</code> ignores its argument. Lazy evaluation terminates whenever some strategy does. F# is eager, but <code>&amp;&amp;</code>, <code>||</code> and <code>if</code> only evaluate what they need.</p>
+
 <h2 id="seq-lazy">Delaying a computation</h2>
 <p>Since F# is eager, wrap an expression in a function of <code>unit</code> to delay it. <code>lazy e</code> delays it too, and remembers the result.</p>
 <pre><code>let delayed = fun () -> 1 / 0          // no error yet
 let l = lazy (printfn "working"; 6 * 7)
 let a = l.Force()                      // prints "working", gives 42
 let b = l.Force()                      // 42, prints nothing</code></pre>
+
+<h2 id="seq-lazylist">A lazy list type of your own</h2>
+<p>Putting a <code>unit -> ...</code> function in the constructor gives a cons that does not evaluate its arguments. A sequence task in the exam may be solved this way or with <code>seq</code>.</p>
+<pre><code>type LazyList&lt;'a> =
+    | Nil
+    | Cons of (unit -> 'a * LazyList&lt;'a>)
+
+let rec from n = Cons (fun () -> (n, from (n + 1)))
+
+let rec take n s =
+    match n, s with
+    | 0, _ -> []
+    | _, Nil -> []
+    | _, Cons f ->
+        let (x, rest) = f ()
+        x :: take (n - 1) rest
+
+let rec filter p s =
+    match s with
+    | Nil -> Nil
+    | Cons f ->
+        let (x, rest) = f ()
+        if p x then Cons (fun () -> (x, filter p rest))
+        else filter p rest
+
+let a = take 5 (from 7)                                  // [7; 8; 9; 10; 11]
+let b = take 5 (filter (fun n -> n % 2 = 0) (from 0))    // [0; 2; 4; 6; 8]</code></pre>
 
 <h2 id="seq-create">Making sequences</h2>
 <pre><code>let nat = Seq.initInfinite id                  // 0, 1, 2, ...
@@ -22,15 +57,64 @@ let rec from n =
 <p><code>yield</code> gives one element, <code>yield!</code> gives all the elements of another sequence.</p>
 <div class="note"><p><code>Seq.length</code>, <code>Seq.sum</code>, <code>Seq.toList</code> and <code>Seq.sort</code> never finish on an infinite sequence. Cut it first with <code>Seq.take</code> or <code>Seq.takeWhile</code>. <code>Seq.filter</code> is safe to apply, but asking for an element that never comes loops.</p></div>
 
+<h2 id="seq-library">Useful Seq functions</h2>
+<table><tr><th>Function</th><th>Meaning</th></tr>
+<tr><td><code>Seq.initInfinite f</code></td><td><code>f 0, f 1, f 2, ...</code></td></tr>
+<tr><td><code>Seq.init n f</code></td><td>the first <code>n</code> of these</td></tr>
+<tr><td><code>Seq.unfold g st</code></td><td>from a state: <code>g st</code> is <code>Some (element, newState)</code> or <code>None</code></td></tr>
+<tr><td><code>Seq.singleton x</code>, <code>Seq.empty</code>, <code>Seq.append s1 s2</code></td><td>building sequences</td></tr>
+<tr><td><code>Seq.head</code>, <code>Seq.tail</code>, <code>Seq.item i</code></td><td>first element, the rest, element number <code>i</code> (from 0)</td></tr>
+<tr><td><code>Seq.map</code>, <code>Seq.filter</code>, <code>Seq.take</code>, <code>Seq.skip</code>, <code>Seq.takeWhile</code>, <code>Seq.zip</code></td><td>as for lists, but lazy</td></tr>
+<tr><td><code>Seq.find p</code>, <code>Seq.findIndex p</code></td><td>first element with <code>p</code>, or its index (searches until found)</td></tr>
+<tr><td><code>Seq.ofList</code>, <code>Seq.toList</code></td><td>conversion (<code>toList</code> needs a finite sequence)</td></tr>
+<tr><td><code>Seq.delay (fun () -> s)</code></td><td>do not build <code>s</code> before it is used</td></tr></table>
+<pre><code>let fibs = Seq.unfold (fun (a, b) -> Some (a, (b, a + b))) (0, 1)
+let f8 = fibs |> Seq.take 8 |> Seq.toList      // [0; 1; 1; 2; 3; 5; 8; 13]</code></pre>
+
+<h2 id="seq-expressions">Sequence expressions</h2>
+<div class="formula"><p>Inside <code>seq { ... }</code>:<br>
+<code>yield x</code> one element<br>
+<code>yield! s</code> all elements of the sequence <code>s</code><br>
+two expressions after each other: the sequences are appended<br>
+<code>let</code>, <code>if</code>, <code>match</code>, <code>for x in s do ...</code> (or <code>for x in s -> e</code>) can be used</p></div>
+<pre><code>let ints =                       // 0, 1, -1, 2, -2, ...
+    seq { yield 0
+          for n in Seq.initInfinite (fun i -> i + 1) do
+              yield n
+              yield -n }
+
+let first = Seq.toList (Seq.take 7 ints)   // [0; 1; -1; 2; -2; 3; -3]</code></pre>
+<div class="example long"><p class="h">Example: enumerating all pairs (dovetailing)</p>
+<p>Two infinite loops inside each other would never leave the first value of the outer one. Instead, go through the diagonals with sum \(s=0,1,2,\dots\), each of which is finite.</p>
+<pre><code>let pairs =
+    seq { for s in Seq.initInfinite id do
+            for i in 0 .. s -> (i, s - i) }
+
+let six = Seq.toList (Seq.take 6 pairs)
+// [(0, 0); (0, 1); (1, 0); (0, 2); (1, 1); (2, 0)]</code></pre></div>
+<div class="example long"><p class="h">Example: Collatz sequences</p>
+<pre><code>let rec collatz n =
+    seq { yield n
+          yield! collatz (if n % 2 = 0 then n / 2 else 3 * n + 1) }
+
+let collatzSequences = Seq.initInfinite (fun i -> collatz (i + 1))
+
+// index where 1 first appears, for n = 1, 2, 3, ...
+let stoppingTime = Seq.map (Seq.findIndex ((=) 1)) collatzSequences
+
+let c3 = Seq.toList (Seq.take 8 (collatz 3))      // [3; 10; 5; 16; 8; 4; 2; 1]
+let st = Seq.toList (Seq.take 4 stoppingTime)     // [0; 1; 7; 2]</code></pre></div>
+
 <h2 id="seq-cache">Recomputation and caching</h2>
 <p>A sequence is computed again every time it is traversed. <code>Seq.cache</code> stores the elements that have been computed, so they are only computed once.</p>
-<pre><code>let mutable calls = 0
-let s = Seq.init 3 (fun i -> calls &lt;- calls + 1; i)
-let x1 = Seq.sum s
-let x2 = Seq.sum s        // calls = 6 now
+<pre><code>let s = seq { for i in 1 .. 3 do
+                printfn "computing %d" i
+                yield i }
+let x1 = Seq.sum s        // prints three lines
+let x2 = Seq.sum s        // prints them again
 let c = Seq.cache s
-let y1 = Seq.sum c
-let y2 = Seq.sum c        // calls = 9: only three more</code></pre>
+let y1 = Seq.sum c        // prints three lines
+let y2 = Seq.sum c        // prints nothing</code></pre>
 
 <h2 id="seq-sieve">Example: the sieve of Eratosthenes</h2>
 <div class="example long"><p class="h">All primes, on demand</p>
@@ -44,3 +128,16 @@ let rec sieve s =
 let primes = sieve (Seq.initInfinite (fun i -> i + 2))
 let ps = primes |> Seq.take 5 |> Seq.toList    // [2; 3; 5; 7; 11]</code></pre>
 <p>The recursion is not a problem: it is only unfolded when the next element is requested. Wrapping <code>sieve</code> in <code>Seq.cache</code> avoids recomputing earlier primes.</p></div>
+
+<h2 id="seq-delay">The sieve with Seq.delay</h2>
+<p>The same sieve can be written with library functions only. <code>Seq.delay</code> is then necessary: without it, the argument of <code>Seq.append</code> is evaluated at once (F# is eager), so <code>sieve</code> calls itself forever.</p>
+<pre><code>let sift p s = Seq.filter (fun n -> n % p &lt;> 0) s
+
+let rec sieve s =
+    Seq.delay (fun () ->
+        let p = Seq.head s
+        Seq.append (Seq.singleton p) (sieve (sift p (Seq.tail s))))
+
+let primes = Seq.cache (sieve (Seq.initInfinite (fun i -> i + 2)))
+let p100 = Seq.item 100 primes      // 547</code></pre>
+<div class="note"><p>A recursive function that returns a sequence must put the recursive call inside <code>seq { ... }</code> or <code>Seq.delay</code>.</p></div>

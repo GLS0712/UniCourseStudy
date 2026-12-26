@@ -68,3 +68,128 @@ and isOdd n = if n = 0 then false else isEven (n - 1)</code></pre>
 <p>F# uses <strong>eager</strong> (call-by-value) evaluation: the argument is evaluated to a value before the function body runs. To predict the result of a program, rewrite it step by step.</p>
 <div class="example"><p class="h">Example: evaluating fact 3</p>
 <p><code>fact 3</code><br>→ <code>3 * fact 2</code><br>→ <code>3 * (2 * fact 1)</code><br>→ <code>3 * (2 * (1 * fact 0))</code><br>→ <code>3 * (2 * (1 * 1))</code><br>→ <code>6</code></p></div>
+
+<h2 id="bas-environment">Bindings, environments and static binding</h2>
+<p>A declaration creates a <strong>binding</strong> from a name to a value, written <code>price ↦ 125</code>. A collection of bindings is an <strong>environment</strong>. An expression is always evaluated in an environment. In F# Interactive the name <code>it</code> is bound to the value of the last expression.</p>
+<pre><code>let price = 25 * 5            // environment: price ↦ 125
+let newPrice = 2 * price      // adds newPrice ↦ 250
+let big = newPrice > 500      // adds big ↦ false</code></pre>
+<h3 id="bas-let">Local declarations (let-expressions)</h3>
+<p><code>let x = e1 in e2</code>, or <code>let x = e1</code> followed by <code>e2</code> on the next line, evaluates <code>e1</code> to a value <code>v1</code> and then evaluates <code>e2</code> with <code>x ↦ v1</code> added. The binding of <code>x</code> only exists inside <code>e2</code>.</p>
+<pre><code>let g y =
+    let a = 6
+    let b = y + a
+    y + b
+let r = g 1              // 8 ; a and b are not visible outside g</code></pre>
+<h3 id="bas-static">What is the value? (static binding)</h3>
+<p>The value of a function is a <strong>closure</strong>: the parameter, the body and an environment with the free names of the body, taken <em>where the function is declared</em>. For <code>a ↦ 4</code>, the declaration <code>let f x = x + a</code> gives <code>f ↦ ([x], x + a, [a ↦ 4])</code>. To apply it, evaluate the body in the closure's environment extended with <code>x ↦ argument</code>.</p>
+<div class="example"><p class="h">Example: a local pi does not affect ca</p>
+<pre><code>let pi = 3.14
+let ca r = pi * r * r
+let a =
+    let pi = 1.0
+    ca 1.0               // uses the pi that was in scope when ca was declared</code></pre>
+<p class="answer">a = 3.14</p></div>
+
+<h2 id="bas-operators">Precedence, operators and comparison</h2>
+<div class="formula"><p>Strongest first: function application &gt; <code>* / %</code> &gt; <code>+ -</code> &gt; comparisons (<code>= &lt;&gt; &lt; &gt; &lt;= &gt;=</code>) &gt; <code>&amp;&amp;</code> &gt; <code>||</code></p></div>
+<p>So <code>sqrt 2.0 * sqrt 2.0</code> is <code>(sqrt 2.0) * (sqrt 2.0)</code>, and <code>f n - 1</code> is <code>(f n) - 1</code>. Because <code>||</code> is lazy, the division below is never performed.</p>
+<pre><code>let ok = 1 &lt; 2 || 5 / 0 = 1            // true, no exception</code></pre>
+<p>An infix operator in parentheses is an ordinary curried function. You can declare your own operators from symbols such as <code>! % &amp; * + - / &lt; = &gt; ? @ ^ |</code>.</p>
+<pre><code>let add = (+)                  // int -> int -> int
+let (^^) s n = String.replicate n s
+let t = "ab" ^^ 3              // "ababab"</code></pre>
+<p>Equality and comparison work on basic types and, structurally, on tuples, lists, records and unions, as long as no functions are involved. Ordering is <strong>lexicographic</strong>: compare the first parts, and only if they are equal look further.</p>
+<pre><code>let c1 = true &lt; false                        // false
+let c2 = 'a' &lt; 'A'                           // false
+let c3 = "a" &lt; "ab"                          // true
+let c4 = [1; 2; 3] &lt; [1; 4]                  // true
+let c5 = (2, [1; 2; 3]) > (2, [1; 4])        // false
+let c6 = compare (2, [1; 2; 3]) (2, [1; 4])  // -1</code></pre>
+
+<h2 id="bas-inference">Type inference for simple functions</h2>
+<p>Every expression has a type, written <code>e : t</code>. The rules you need first:</p>
+<ul>
+<li>A constant shows its type: <code>3 : int</code>, <code>3.14 : float</code>, <code>true : bool</code>.</li>
+<li><code>e1 + e2</code> needs both operands of the same type, and gives that type. <code>e1 = e2</code> and <code>e1 &lt; e2</code> need the same type and give <code>bool</code>.</li>
+<li><code>if e0 then e1 else e2</code> needs <code>e0 : bool</code> and <code>e1</code>, <code>e2</code> of one common type.</li>
+<li>In <code>match e with p1 -> e1 | ...</code> the expression and all patterns have one type, and all right-hand sides have one type.</li>
+<li><code>(e1, e2) : t1 * t2</code>. <code>*</code> binds tighter than <code>-></code>.</li>
+</ul>
+<div class="example"><p class="h">Example: if n &gt; 0 then 1.0 else x</p>
+<p><code>n</code> is compared with <code>0 : int</code>, so <code>n : int</code>. The branches must agree and <code>1.0 : float</code>, so <code>x : float</code>. The expression has type <code>float</code>.</p></div>
+<div class="example long"><p class="h">Example: the type of power</p>
+<pre><code>let rec power (x, n) =
+    match n with
+    | 0 -> 1.0
+    | _ -> x * power (x, n - 1)</code></pre>
+<ol><li>The argument is a pair and there is a result, so <code>power : t1 * t2 -> t3</code>.</li>
+<li>Clause 1 returns <code>1.0</code>, so <code>t3 = float</code>.</li>
+<li>Clause 1 matches <code>n</code> against <code>0</code>, so <code>t2 = int</code> (and <code>n - 1 : int</code> agrees).</li>
+<li>In <code>x * power (...)</code> the right operand is <code>float</code>, so <code>x : float</code>, hence <code>t1 = float</code>.</li></ol>
+<p class="answer">power : float * int -> float</p></div>
+<p>Arithmetic defaults to <code>int</code>. Any one annotation is enough to get floats:</p>
+<pre><code>let sq1 (x: float) = x * x        // argument
+let sq2 x : float = x * x         // result
+let sq3 x = x * x : float         // body expression
+let sq4 x = (x : float) * x       // one occurrence</code></pre>
+
+<h2 id="bas-match">Match expressions step by step</h2>
+<p>To evaluate <code>match e with p1 -> e1 | ... | pn -> en</code>: evaluate <code>e</code> to a value <code>v</code>; find the first pattern that matches <code>v</code>; evaluate its right-hand side with the bindings from the pattern. If no pattern matches, the evaluation ends with an error.</p>
+<div class="example"><p class="h">Example: match on a pair</p>
+<pre><code>let m =
+    match (3 + 5, 3 &lt; 5) with
+    | (0, _)     -> 0
+    | (n, false) -> -n
+    | (n, _)     -> 2 * n          // 16</code></pre>
+<p>The pair evaluates to <code>(8, true)</code>. Clauses 1 and 2 fail, clause 3 matches with <code>n ↦ 8</code>.</p></div>
+<div class="example"><p class="h">Example: evaluating power (4.0, 2)</p>
+<p><code>power (4.0, 2)</code><br>⇝ <code>4.0 * power (4.0, 1)</code> (<code>x ↦ 4.0, n ↦ 2</code>)<br>⇝ <code>4.0 * (4.0 * power (4.0, 0))</code><br>⇝ <code>4.0 * (4.0 * 1.0)</code><br>⇝ <code>16.0</code></p></div>
+<p><code>function</code> tabulates argument and result pairs, and an <strong>or-pattern</strong> joins cases:</p>
+<pre><code>let daysInMonth = function
+    | 2              -> 28
+    | 4 | 6 | 9 | 11 -> 30
+    | _              -> 31            // int -> int</code></pre>
+
+<h2 id="bas-examples">Worked recursion examples</h2>
+<pre><code>// 1 + 2 + ... + n, for n >= 0
+let rec sumTo n =
+    match n with
+    | 0 -> 0
+    | _ -> n + sumTo (n - 1)
+
+// m + (m+1) + ... + (m+n), for n >= 0
+let rec sumFrom (m, n) =
+    match n with
+    | 0 -> m
+    | _ -> m + n + sumFrom (m, n - 1)
+
+// Fibonacci numbers, for n >= 0
+let rec fib = function
+    | 0 -> 0
+    | 1 -> 1
+    | n -> fib (n - 1) + fib (n - 2)
+
+// binomial coefficient, for 0 &lt;= k &lt;= n
+let rec bin (n, k) =
+    if k = 0 || k = n then 1
+    else bin (n - 1, k) + bin (n - 1, k - 1)
+
+// the string s repeated n times, for n >= 0
+let rec repeat (s: string, n) =
+    match n with
+    | 0 -> ""
+    | _ -> s + repeat (s, n - 1)
+
+let results = (sumTo 4, sumFrom (3, 2), fib 10, bin (4, 2), repeat ("ab", 3))
+// (10, 12, 55, 6, "ababab")</code></pre>
+
+<h2 id="bas-mistakes">Common mistakes</h2>
+<table><tr><th>Mistake</th><th>Why it fails</th><th>Fix</th></tr>
+<tr><td><code>let fact n = ... fact (n-1)</code></td><td>name not known in its own body</td><td><code>let rec</code></td></tr>
+<tr><td><code>3 * 3.1</code></td><td><code>int</code> mixed with <code>float</code></td><td><code>float 3 * 3.1</code></td></tr>
+<tr><td><code>f n - 1</code> meant as <code>f (n - 1)</code></td><td>application binds tighter</td><td>parentheses</td></tr>
+<tr><td><code>if c then 1</code> without <code>else</code></td><td>the missing branch is <code>unit</code></td><td>add <code>else</code></td></tr>
+<tr><td>a catch-all clause before a special case</td><td>first match wins, the case is never used</td><td>put special cases first</td></tr>
+<tr><td><code>let (x, x) = p</code></td><td>a name is bound twice in a pattern</td><td><code>(x, y) when x = y</code></td></tr></table>
+<div class="note"><p>The course is about pure functions: use recursion and declarations, not assignment, arrays or loops.</p></div>

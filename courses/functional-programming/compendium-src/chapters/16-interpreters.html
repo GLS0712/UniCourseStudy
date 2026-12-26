@@ -1,0 +1,226 @@
+<h1 id="int">Interpreters and compilers</h1>
+<p>A program can be treated as data. The <strong>concrete syntax</strong> is the text (defined by a grammar), the <strong>abstract syntax</strong> is a tree (an algebraic data type), and the <strong>semantics</strong> (the meaning) is a recursive function that follows the structure of the tree. Parentheses and precedence are not needed in the abstract syntax.</p>
+<div class="formula"><p>expression interpreter: <code>eval : Program -> State -> Value</code><br>
+statement interpreter: <code>I : Program -> State -> State</code></p></div>
+<p>A <strong>state</strong> or <strong>environment</strong> binds variable names to values, here a <code>Map&lt;string,int></code>.</p>
+
+<h2 id="int-let">Expressions with local declarations</h2>
+<p><code>Let (s, t1, t2)</code> means <code>let s = t1 in t2</code>: evaluate <code>t1</code> to <code>v1</code> in the environment, then evaluate <code>t2</code> in the environment extended with <code>s</code> bound to <code>v1</code>. The extended map exists only inside <code>t2</code>.</p>
+<pre><code>type ExprTree =
+    | Const of int
+    | Ident of string
+    | Minus of ExprTree
+    | Sum of ExprTree * ExprTree
+    | Diff of ExprTree * ExprTree
+    | Prod of ExprTree * ExprTree
+    | Let of string * ExprTree * ExprTree
+
+let rec eval t env =            // ExprTree -> Map&lt;string,int> -> int
+    match t with
+    | Const n        -> n
+    | Ident s        -> Map.find s env
+    | Minus t        -> - (eval t env)
+    | Sum (t1, t2)   -> eval t1 env + eval t2 env
+    | Diff (t1, t2)  -> eval t1 env - eval t2 env
+    | Prod (t1, t2)  -> eval t1 env * eval t2 env
+    | Let (s, t1, t2) ->
+        let v1 = eval t1 env
+        eval t2 (Map.add s v1 env)
+
+// a * (-3 + (let x = 5 in x + a))
+let et =
+    Prod (Ident "a",
+          Sum (Minus (Const 3),
+               Let ("x", Const 5, Sum (Ident "x", Ident "a"))))
+
+let r = eval et (Map.ofList ["a", -7])   // 35</code></pre>
+
+<h2 id="int-compiler">A small compiler: source, stack machine, translation</h2>
+<p>A compiler translates a source language to a target language. The course's mini-project has a source language of expressions and a target that is a stack machine.</p>
+<h3 id="int-source">Source language and its meaning</h3>
+<pre><code>type Exp =
+    | C of int
+    | V of string
+    | Add of Exp * Exp
+    | Sub of Exp * Exp
+    | Minus of Exp              // change sign
+    | Abs of Exp
+
+type Environment = Map&lt;string, int>
+
+// sem: Environment -> Exp -> int
+let rec sem (env: Environment) = function
+    | C n        -> n
+    | V x        -> Map.find x env       // error if x is not defined
+    | Add (a, b) -> sem env a + sem env b
+    | Sub (a, b) -> sem env a - sem env b
+    | Minus e    -> - (sem env e)
+    | Abs e      -> abs (sem env e)
+
+let env = Map.ofList [("x", 3); ("y", -3)]
+let example = Add (Abs (Minus (C 7)), Sub (V "x", Minus (Add (C 2, V "y"))))
+let n = sem env example      // 9</code></pre>
+<h3 id="int-stack">Target language: the stack machine</h3>
+<p>The stack is a list with the top first. With stack <code>a :: b :: s</code>, <code>ADD</code> gives <code>(b + a) :: s</code> and <code>SUB</code> gives <code>(b - a) :: s</code>. Note the order: <code>b</code> was pushed first.</p>
+<pre><code>type Instruction =
+    | ADD
+    | SUB
+    | SIGN
+    | ABS
+    | PUSH of int
+
+type Stack = int list
+
+// intpInstr: Instruction -> Stack -> Stack
+let intpInstr instr (st: Stack) : Stack =
+    match instr, st with
+    | ADD,    a :: b :: s -> (b + a) :: s
+    | SUB,    a :: b :: s -> (b - a) :: s
+    | SIGN,   a :: s      -> -a :: s
+    | ABS,    a :: s      -> abs a :: s
+    | PUSH r, s           -> r :: s
+    | _ -> failwith "too few elements on the stack"
+
+// exec: Instruction list -> int   (start with the empty stack)
+let exec instrs =
+    let final = List.fold (fun s i -> intpInstr i s) [] instrs
+    match final with
+    | v :: _ -> v
+    | []     -> failwith "empty stack"
+
+let e1 = exec [PUSH 10; PUSH 3; SUB]     // 7</code></pre>
+<h3 id="int-compile">Code generation: postfix</h3>
+<p>In <strong>postfix</strong> (reverse Polish notation) the operator comes after its arguments: \((3+7)+(4-5)\) is <code>3 7 + 4 5 - +</code>. No parentheses are needed, and it is exactly the order a stack machine computes in. So: code for the arguments first, then the operator.</p>
+<pre><code>// compile: Environment -> Exp -> Instruction list
+let rec compile (env: Environment) = function
+    | C n        -> [PUSH n]
+    | V x        -> [PUSH (Map.find x env)]
+    | Add (a, b) -> compile env a @ compile env b @ [ADD]
+    | Sub (a, b) -> compile env a @ compile env b @ [SUB]
+    | Minus e    -> compile env e @ [SIGN]
+    | Abs e      -> compile env e @ [ABS]
+
+let code = compile env (Sub (V "x", C 1))     // [PUSH 3; PUSH 1; SUB]
+let same = exec (compile env example) = sem env example   // true</code></pre>
+<p>The correctness requirement is <code>exec (compile env e) = sem env e</code> for every <code>e</code> and <code>env</code>.</p>
+<h3 id="int-reduce">Optimisation: constant propagation</h3>
+<p>Rewrite the tree before compiling: reduce the subtrees first, then apply a rule at the top, and simplify again when the rule may open a new reduction.</p>
+<pre><code>// red: Exp -> Exp
+let rec red e =
+    match e with
+    | C _ | V _  -> e
+    | Add (a, b) -> simp (Add (red a, red b))
+    | Sub (a, b) -> simp (Sub (red a, red b))
+    | Minus a    -> simp (Minus (red a))
+    | Abs a      -> simp (Abs (red a))
+// simp: the parts of the argument are already reduced
+and simp e =
+    match e with
+    | Add (C i, C j)   -> C (i + j)
+    | Add (a, C 0)     -> a
+    | Add (C 0, a)     -> a
+    | Sub (C i, C j)   -> C (i - j)
+    | Sub (a, C 0)     -> a
+    | Sub (C 0, a)     -> simp (Minus a)
+    | Minus (C i)      -> C (-i)
+    | Minus (Minus a)  -> a
+    | Abs (C i)        -> C (abs i)
+    | Abs (Minus a)    -> simp (Abs a)
+    | Abs (Abs a)      -> Abs a
+    | _                -> e
+
+let o1 = red (Sub (C 0, Minus (Add (V "x", C 0))))   // V "x"
+let o2 = red (Abs (Minus (Add (C 2, C 3))))          // C 5</code></pre>
+<p>The optimiser must keep the meaning: <code>sem env (red e) = sem env e</code>.</p>
+
+<h2 id="int-while">The WHILE language</h2>
+<p>A tiny imperative language. F# does not use assignment here: the state is an immutable map, and each statement returns a new one. Concrete syntax of factorial: <code>y:=1 ; while not(x=0) do (y:=y*x ; x:=x-1)</code>.</p>
+<h3 id="int-arith">Arithmetic and Boolean expressions</h3>
+<pre><code>type AExp =                       // arithmetical expressions
+    | N of int
+    | V of string
+    | Add of AExp * AExp
+    | Mul of AExp * AExp
+    | Sub of AExp * AExp
+
+type BExp =                       // Boolean expressions
+    | TT
+    | FF
+    | Eq of AExp * AExp
+    | Lt of AExp * AExp
+    | Neg of BExp
+    | Con of BExp * BExp          // conjunction
+
+type State = Map&lt;string, int>
+
+// A: AExp -> State -> int
+let rec A a (s: State) =
+    match a with
+    | N n          -> n
+    | V x          -> Map.find x s
+    | Add (a1, a2) -> A a1 s + A a2 s
+    | Mul (a1, a2) -> A a1 s * A a2 s
+    | Sub (a1, a2) -> A a1 s - A a2 s
+
+// B: BExp -> State -> bool
+let rec B b s =
+    match b with
+    | TT           -> true
+    | FF           -> false
+    | Eq (a1, a2)  -> A a1 s = A a2 s
+    | Lt (a1, a2)  -> A a1 s &lt; A a2 s
+    | Neg b        -> not (B b s)
+    | Con (b1, b2) -> B b1 s &amp;&amp; B b2 s</code></pre>
+<h3 id="int-statements">Statements</h3>
+<pre><code>type Stm =
+    | Assign of string * AExp          // x := a
+    | Seq of Stm list                  // s1 ; s2 ; ...
+    | ITE of BExp * Stm * Stm          // if b then s1 else s2
+    | While of BExp * Stm              // while b do s
+
+let update x v s = Map.add x v s
+
+// I: Stm -> State -> State
+let rec I stm s =
+    match stm with
+    | Assign (x, a)    -> update x (A a s) s
+    | Seq stms         -> List.fold (fun s' st -> I st s') s stms
+    | ITE (b, s1, s2)  -> if B b s then I s1 s else I s2 s
+    | While (b, body)  ->
+        if B b s then I stm (I body s)     // run the body, then the loop again
+        else s
+
+let fac =
+    Seq [Assign ("y", N 1)
+         While (Neg (Eq (V "x", N 0)),
+                Seq [Assign ("y", Mul (V "x", V "y"))
+                     Assign ("x", Sub (V "x", N 1))])]
+
+let s1 = I fac (Map.ofList [("x", 4)])     // map [("x", 0); ("y", 24)]</code></pre>
+<h3 id="int-extensions">Extending the language</h3>
+<p>Add a constructor, then add one branch in the interpreter. Skip, if-then and repeat-until can also be written with the existing statements (<em>derived</em> forms).</p>
+<pre><code>let skip = Seq []                                  // does nothing
+let ifThen (b, s) = ITE (b, s, skip)
+let repeatUntil (s, b) = Seq [s; While (Neg b, s)] // body runs at least once</code></pre>
+<div class="example long"><p class="h">Example: an expression with a side effect, inc(x)</p>
+<p><code>inc(x)</code> adds one to <code>x</code> and has the new value. Now evaluating an expression can change the state, so the functions must return the new state too: <code>A : AExp -> State -> int * State</code>, and likewise <code>B : BExp -> State -> bool * State</code>. The state must be passed from the left operand to the right one.</p>
+<pre><code>type AExpI =
+    | Num of int
+    | Var of string
+    | Plus of AExpI * AExpI
+    | Inc of string
+
+let rec evalI a (s: Map&lt;string, int>) =     // returns value and new state
+    match a with
+    | Num n -> (n, s)
+    | Var x -> (Map.find x s, s)
+    | Inc x ->
+        let v = Map.find x s + 1
+        (v, Map.add x v s)
+    | Plus (a1, a2) ->
+        let (v1, s1) = evalI a1 s
+        let (v2, s2) = evalI a2 s1
+        (v1 + v2, s2)
+
+let res = evalI (Plus (Inc "x", Var "x")) (Map.ofList ["x", 1])
+// (4, map [("x", 2)])</code></pre></div>
