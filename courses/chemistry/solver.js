@@ -2,7 +2,7 @@
 // past exams in solver-exams.js. Load solver-data.js, solver-engine.js, solver-cards.js and solver-exams.js before it.
 // The Solver tool (features/solver/solver.js) shows it. Everything works without internet.
 SOLVERS.chemistry = (() => {
-  const { esc } = CHEM, EX = CHEM_EXAMS;
+  const { esc } = CHEMCALC, EX = CHEM_EXAMS;
   // [topic, name in the sidebar, short tag, heading, text, compendium sections]
   const TOPICS = [
     ['mod-exam', 'Past exams', 'Exams', 'Past exams, solved', 'All 180 questions. A button opens the calculator that solves the question with its numbers filled in: change them to yours.', []],
@@ -40,8 +40,8 @@ SOLVERS.chemistry = (() => {
   };
   // The periodic table as a grid of buttons
   const pt = () => {
-    const cell = e => { const g = CHEM.groupNo(e.s), p = CHEM.period(e.s), f = !g; const row = f || (e.Z >= 57 && e.Z <= 71) || (e.Z >= 89 && e.Z <= 103) ? p + 2 : p, col = row > 7 ? e.Z - (p === 6 ? 57 : 89) + 3 : g; return `<button type="button" data-el="${e.s}" style="grid-row:${row};grid-column:${col}" class="pt-${CHEM.METALS.has(e.s) || e.Z > 88 ? (g >= 3 && g <= 12 ? 'd' : f || row > 7 ? 'f' : 'm') : 'n'}" title="${e.name}"><small>${e.Z}</small><b>${e.s}</b><small>${e.M}</small></button>`; };
-    return `<div class="cc-pt-wrap"><div class="cc-pt">${Object.values(CHEM.EL).map(cell).join('')}</div></div>`;
+    const cell = e => { const g = CHEMCALC.groupNo(e.s), p = CHEMCALC.period(e.s), f = !g; const row = f || (e.Z >= 57 && e.Z <= 71) || (e.Z >= 89 && e.Z <= 103) ? p + 2 : p, col = row > 7 ? e.Z - (p === 6 ? 57 : 89) + 3 : g; return `<button type="button" data-el="${e.s}" style="grid-row:${row};grid-column:${col}" class="pt-${CHEMCALC.METALS.has(e.s) || e.Z > 88 ? (g >= 3 && g <= 12 ? 'd' : f || row > 7 ? 'f' : 'm') : 'n'}" title="${e.name}"><small>${e.Z}</small><b>${e.s}</b><small>${e.M}</small></button>`; };
+    return `<div class="cc-pt-wrap"><div class="cc-pt">${Object.values(CHEMCALC.EL).map(cell).join('')}</div></div>`;
   };
   const cardHtml = c => {
     const fs = c.f.filter(f => f.type !== 'tab'), tabs = c.f.filter(f => f.type === 'tab');
@@ -79,11 +79,11 @@ ${TRAPS[id] ? `<div class="callout trap"><strong>Common traps</strong><ul>${TRAP
 <div class="sv-main" id="mainWorkspace">${TOPICS.map(module).join('\n')}</div></div>`;
 
   const byKey = Object.fromEntries(CHEM_CARDS.map(c => [c.key, c]));
-  const num = x => typeof x === 'number' ? x : CHEM.num(x);
+  const num = x => typeof x === 'number' ? x : CHEMCALC.num(x);
   const FC = id => FORMULAS.chemistry.cards.find(c => c.id === id);
 
   function init(hooks) {
-    globalThis.evalMath ||= CHEM.expr;   // the formula calculators read sums such as 0.60/3 with it
+    globalThis.evalMath ||= CHEMCALC.expr;   // the formula calculators read sums such as 0.60/3 with it
     const root = document.getElementById('mainWorkspace').closest('.sv'), $ = s => root.querySelector(s), offs = [];
     const on = (el, ev, f) => { el.addEventListener(ev, f); offs.push(() => el.removeEventListener(ev, f)); };
     // ---- Topics ----

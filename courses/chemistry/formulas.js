@@ -2,7 +2,7 @@
 // top of features/solver/formulas.js. The units are the ones chemistry uses (U below): litres, atm, grams, g/mol and kJ,
 // so the values in def and ex are in the first unit of each menu, except temperatures, which are always in K.
 {
-  const T0 = 273.15, C = CHEM, D = C.D, at = t => t + T0;
+  const T0 = 273.15, C = CHEMCALC, D = C.D, at = t => t + T0;
   const press = { atm: 1, bar: 1 / 1.01325, kPa: 1 / 101.325, Pa: 1 / 101325, mmHg: 1 / 760, torr: 1 / 760 };
   const U = {
     L: [['L', 1], ['mL', 1e-3], ['m³', 1e3], ['cm³', 1e-3]],

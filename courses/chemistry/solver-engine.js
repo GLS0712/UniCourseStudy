@@ -1,11 +1,11 @@
 // The chemistry of the Chemistry solver: reading formulas and equations, balancing, oxidation numbers, electron
 // configurations, shapes, equilibria and so on. Only calculations, no page: the calculators that use it are in
-// solver-cards.js, and its numbers come from solver-data.js. Everything is in CHEM, so no other names reach the page.
+// solver-cards.js, and its numbers come from solver-data.js. Everything is in CHEMCALC, so no other names reach the page.
 //
 // Formulas are typed as in the exams' text: Fe2(SO4)3, FeCl3·6H2O (or *6H2O), [Fe(CN)6]3-, SO4^2- or SO4 2-, Cu2+, e-.
 // Without ^ or a space, digits before the sign are the charge of a single element (Cu2+, S2-) or after a bracket, and
 // otherwise only the last of several digits is (SO42-); NH4+ and MnO4- have charge 1.
-const CHEM = (() => {
+const CHEMCALC = (() => {
   const D = CHEM_DATA;
   const R = 8.314462618, RATM = 0.082057366, F = 96485.33212, NA = 6.02214076e23, H = 6.62607015e-34, C0 = 2.99792458e8, EV = 1.602176634e-19;
   const EL = {}; D.elements.forEach(([s, name, da, M, en, ie, r], i) => { EL[s] = { s, Z: i + 1, name, da, M, en, ie, r }; });

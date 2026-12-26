@@ -9,7 +9,7 @@
 //           throw an Error with a message for the reader. It never touches the page, so solver-exams.js can test it.
 // solver.js makes the page from this list.
 const CHEM_CARDS = (() => {
-  const C = CHEM, D = C.D, { fmt, num, show, esc } = C;
+  const C = CHEMCALC, D = C.D, { fmt, num, show, esc } = C;
   const has = s => String(s ?? '').trim() !== '';
   const n = s => { if (!has(s)) return undefined; const x = num(s); if (Number.isNaN(x)) throw new Error(`"${s}" is not a number`); return x; };
   const res = items => `<div class="res-grid">${items.filter(Boolean).map(([l, v, hi]) => `<div class="res-item${hi ? ' hi' : ''}"><div class="res-label">${l}</div><div class="res-val">${v}</div></div>`).join('')}</div>`;

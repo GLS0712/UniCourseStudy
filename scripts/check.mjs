@@ -139,6 +139,11 @@ function checkDiagrams(at, f) {
   const D = ctx.DIAGRAMS[f.diagrams];
   if (!D) { errors.push(`${at}: diagram studio "${f.diagrams}" is not set by any of its scripts`); return; }
   for (const [id] of D.panes) if (!D.html.includes(`id="${id}"`)) errors.push(`${f.diagrams}: sketchpad ${id} is not in its html`);
+  // The studio's own list of questions with known answers.
+  if (f.checks) {
+    if (!existsSync(join(root, f.checks))) errors.push(`${at}: ${f.checks} not found`);
+    else for (const [name, got, want] of vm.runInContext(readFileSync(join(root, f.checks), 'utf8'), ctx, { filename: f.checks })) if (got !== want) errors.push(`${f.diagrams}: ${name} gives ${got}, not ${want}`);
+  }
   // The Mechanics builder's examples still give their answers.
   const MECH = D.mechanics && vm.runInContext('MECH', ctx);
   for (const p of D.mechanics || []) {
