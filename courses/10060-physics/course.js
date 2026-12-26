@@ -61,14 +61,6 @@ COURSE('10060', {
       compendium: '10060',
     },
     {
-      // The exam calculator workbook (10060_Fysik_Eksamensberegner.xlsx), in the page and as the Excel file.
-      type: 'sheet',
-      id: 'calculator',
-      label: 'Exam calculator',
-      scripts: ['courses/10060-physics/exam-calculator.js'],
-      sheet: '10060',
-    },
-    {
       // Diagram Studio: sketchpads for the questions you answer by drawing (charges, wires, forces, orbits, B(t), ...).
       type: 'diagrams',
       id: 'diagrams',

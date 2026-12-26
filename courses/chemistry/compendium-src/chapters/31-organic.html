@@ -1,33 +1,165 @@
 <h1 id="orga">Organic chemistry</h1>
-<p>Carbon compounds are sorted by their functional groups, which decide how they react.</p>
+<p>Carbon compounds are sorted by their functional groups, which decide how they react. This chapter covers: hydrocarbons and naming, recognising functional groups, isomers, reactions, aromatics, amino acids and peptides, polymers and biomolecules.</p>
+<div class="tip"><p><b>Reading a skeletal (line) structure:</b> every corner and line end is a carbon; each carbon has enough H atoms to make 4 bonds. Other atoms are written out, with their H atoms.</p></div>
 
 <h2 id="orga-hydrocarbons">Hydrocarbons</h2>
-<table><tr><th>Family</th><th>Bond</th><th>Formula (non-cyclic)</th></tr>
-<tr><td>alkane</td><td>single</td><td>CₙH₂ₙ₊₂</td></tr>
-<tr><td>alkene</td><td>one double</td><td>CₙH₂ₙ</td></tr>
-<tr><td>alkyne</td><td>one triple</td><td>CₙH₂ₙ₋₂</td></tr></table>
-<p>Chain names: meth, eth, prop, but, pent, hex, hept, oct.</p>
+<table><tr><th>Family</th><th>Bond</th><th>Formula (one ring lowers H by 2)</th><th>Carbon hybridisation, geometry</th></tr>
+<tr><td>alkane</td><td>single (σ)</td><td>CₙH₂ₙ₊₂</td><td>sp³, tetrahedral, 109.5°</td></tr>
+<tr><td>alkene</td><td>double (σ + π)</td><td>CₙH₂ₙ</td><td>sp², trigonal planar, 120°</td></tr>
+<tr><td>alkyne</td><td>triple (σ + 2π)</td><td>CₙH₂ₙ₋₂</td><td>sp, linear, 180°</td></tr></table>
+<p>Carbon–carbon bond length: C≡C (120 pm) &lt; C=C (134 pm) &lt; aromatic (139 pm) &lt; C–C (154 pm). Higher bond order is shorter and stronger.</p>
+<p><strong>Degree of unsaturation</strong> (rings + π bonds) for C<sub>c</sub>H<sub>h</sub>N<sub>n</sub>X<sub>x</sub>O<sub>o</sub>:</p>
+<div class="formula" data-solver="unsaturation">\[ \mathrm{DBE}=\frac{2c+2+n-h-x}{2}\qquad(\text{O does not count}) \]</div>
+<p><strong>σ and π:</strong> every bond has one σ; a double bond adds one π, a triple two. Hybridisation = number of electron groups on the atom (4 → sp³, 3 → sp², 2 → sp).</p>
 
-<h2 id="orga-groups">Functional groups and names</h2>
-<table><tr><th>Group</th><th>Formula</th><th>Ending</th></tr>
-<tr><td>alcohol</td><td>R–OH</td><td>-ol</td></tr>
-<tr><td>ether</td><td>R–O–R′</td><td>ether</td></tr>
-<tr><td>aldehyde</td><td>R–CHO</td><td>-al</td></tr>
-<tr><td>ketone</td><td>R–CO–R′</td><td>-one</td></tr>
-<tr><td>carboxylic acid</td><td>R–COOH</td><td>-oic acid</td></tr>
-<tr><td>ester</td><td>R–COO–R′</td><td>-oate</td></tr>
-<tr><td>amine</td><td>R–NH₂</td><td>-amine</td></tr>
-<tr><td>amide</td><td>R–CONH₂</td><td>-amide</td></tr></table>
-<p>Name the longest chain and number from the end nearest the group: CH₃CH₂CH₂CH₂OH is butan-1-ol.</p>
+
+<h2 id="orga-naming">IUPAC naming</h2>
+<ol>
+<li>Longest carbon chain containing the main group or multiple bond: meth, eth, prop, but, pent, hex, hept, oct, non, dec (1–10).</li>
+<li>Ending from the highest-ranking group: acid (-oic acid) &gt; ester (-oate) &gt; amide &gt; aldehyde (-al) &gt; ketone (-one) &gt; alcohol (-ol) &gt; amine &gt; alkene (-ene) / alkyne (-yne) &gt; alkane (-ane).</li>
+<li>Number the chain so that group gets the lowest number. Halogens and alkyl groups never decide the direction when a main group exists.</li>
+<li>Substituents as prefixes in <b>alphabetical</b> order with their numbers: bromo, chloro, fluoro, iodo, methyl, ethyl, propyl. (di-, tri- do not count for the alphabet.)</li>
+</ol>
+<p>CH₃CH₂CH₂CH₂OH = butan-1-ol; CH₃COCH₃ = propanone; HOOC–CH=CH–COOH = but-2-enedioic acid (maleic acid if cis). <strong>cis (Z)</strong>: the two groups on the same side of the double bond; <strong>trans (E)</strong>: opposite sides.</p>
+
+<h3 id="ex-e2005-q5">Spring 2020, question 5: name a haloalkene</h3>
+<div class="example"><p class="h">Seven-carbon chain, double bond C2=C3, Cl on C1, Br on C3, methyl on C6</p>
+<p>The double bond is the main group: number from the end that gives it position 2. Prefixes alphabetically (bromo, chloro, methyl): <b>3-bromo-1-chloro-6-methylhept-2-ene</b>.</p></div>
+
+<h2 id="orga-groups">Functional groups</h2>
+<table><tr><th>Group</th><th>Structure</th><th>Ending / name</th><th>How to spot it</th></tr>
+<tr><td>alkene / alkyne</td><td>C=C / C≡C</td><td>-ene / -yne</td><td>multiple C–C bond</td></tr>
+<tr><td>aromatic ring</td><td>benzene ring</td><td>phenyl-, -benzene</td><td>6-ring with alternating double bonds</td></tr>
+<tr><td>halide</td><td>R–X</td><td>halo-</td><td>F, Cl, Br, I on carbon</td></tr>
+<tr><td>alcohol (hydroxyl)</td><td>R–OH</td><td>-ol</td><td>OH on an sp³ carbon</td></tr>
+<tr><td>phenol</td><td>Ar–OH</td><td>-phenol</td><td>OH directly on a benzene ring</td></tr>
+<tr><td>ether</td><td>R–O–R′</td><td>ether</td><td>O between two carbons, neither is C=O (also in rings, sugars, OCH₃)</td></tr>
+<tr><td>peroxide</td><td>R–O–O–R′</td><td>peroxide</td><td>two O joined</td></tr>
+<tr><td>aldehyde</td><td>R–CHO</td><td>-al</td><td>C=O at a chain end, with H</td></tr>
+<tr><td>ketone</td><td>R–CO–R′</td><td>-one</td><td>C=O between two carbons</td></tr>
+<tr><td>carboxylic acid</td><td>R–COOH</td><td>-oic acid</td><td>C=O and OH on the same C</td></tr>
+<tr><td>ester</td><td>R–COO–R′</td><td>-oate</td><td>C=O next to O–C</td></tr>
+<tr><td>amine</td><td>R–NH₂, R₂NH, R₃N</td><td>-amine</td><td>N on carbon, no neighbouring C=O</td></tr>
+<tr><td>amide (peptide bond)</td><td>R–CO–N</td><td>-amide</td><td>N directly on a C=O carbon</td></tr>
+<tr><td>nitrile / nitro</td><td>C≡N / NO₂</td><td>-nitrile / nitro-</td><td>triple bond to N / NO₂ on carbon</td></tr></table>
+<p><b>Carbonyl</b> means any C=O (aldehyde, ketone, acid, ester, amide).</p>
+<div class="note"><p>Classify each C=O by both neighbours. A COOH is not also a ketone and an alcohol; an ester is not a ketone and an ether; an amide is not a ketone and an amine.</p></div>
+
+<h3 id="ex-e2008-q5">August 2020, question 5: groups in neither aspirin nor vanillin</h3>
+<div class="example"><p class="h">Aspirin: benzene ring with COOH and O–CO–CH₃. Vanillin: benzene ring with CHO, OH and OCH₃.</p>
+<p>Aspirin has aromatic, carboxylic acid, ester. Vanillin has aromatic, aldehyde, phenol, ether. Absent in both: <b>ketone and amide</b>.</p></div>
+
+<h3 id="ex-e2208-q5">August 2022, question 5: three groups in one structure</h3>
+<div class="example"><p class="h">Figure question</p>
+<p>Go through each O and N: OH on a carbon = hydroxyl; C=O between two carbons = ketone; N without a C=O neighbour = amine. The answer was <b>hydroxyl, ketone, amine</b>.</p></div>
+
+<h3 id="ex-e1905-q7">Spring 2019, question 7: picrocrocin</h3>
+<div class="example"><p class="h">Which group is missing?</p>
+<p>Picrocrocin is a sugar (several OH, ether oxygen) joined to a ring carrying a CHO and a C=C. There is <b>no ester</b>.</p></div>
+
+<h3 id="ex-e1705-q10">Spring 2017, question 10: groups in lignin</h3>
+<div class="example"><p class="h">Which set of four is all present?</p>
+<p><b>Carbonyl, ether, alcohol, carboxylic acid.</b> Lignin consists of aromatic rings linked by ether bridges with OH and OCH₃ groups; it has no halogen, peptide or peroxide.</p></div>
+
 
 <h2 id="orga-isomers">Isomers</h2>
-<p><strong>Constitutional isomers</strong> connect the atoms differently (ethanol and dimethyl ether). <strong>cis/trans</strong> isomers differ around a double bond. A carbon with four different groups is a <strong>stereocentre</strong> and gives mirror-image <strong>enantiomers</strong>.</p>
+<ul>
+<li><strong>Constitutional (structural)</strong>: same formula, atoms connected differently (ethanol and dimethyl ether).</li>
+<li><strong>cis/trans</strong>: around a C=C where each carbon has two different groups.</li>
+<li><strong>Enantiomers</strong>: a carbon with four different groups is a stereocentre; the mirror images cannot be superimposed.</li>
+<li>Rotating or bending a chain does not make a new isomer. Always renumber: a “branch” at the chain end is just a longer chain.</li>
+</ul>
+<table><tr><th>Formula</th><th>Number of constitutional isomers</th></tr>
+<tr><td>C₄H₁₀</td><td>2</td></tr>
+<tr><td>C₅H₁₂</td><td>3</td></tr>
+<tr><td>C₆H₁₄</td><td>5: hexane, 2-methylpentane, 3-methylpentane, 2,2-dimethylbutane, 2,3-dimethylbutane</td></tr>
+<tr><td>C₇H₁₆</td><td>9</td></tr>
+<tr><td>C₃H₈O</td><td>3 (two propanols, ethyl methyl ether)</td></tr>
+<tr><td>C₄H₁₀O</td><td>7 (four alcohols, three ethers)</td></tr></table>
+
+<h3 id="ex-e2308-q5">August 2023, question 5: isomers of C₆H₁₄</h3>
+<div class="example"><p class="h">Count systematically by main chain length</p><p>Chain 6: 1. Chain 5: 2-methyl, 3-methyl. Chain 4: 2,2- and 2,3-dimethyl. Total <b>5</b>.</p></div>
+
+
+<h3 id="ex-e1612-q6">December 2016, question 6: ether isomers of C₄H₈O</h3>
+<div class="example"><p class="h">Ethers with one ring or double bond (question withdrawn)</p>
+<p>The official “correct answer is 7” counts the cyclic ethers: tetrahydrofuran, 2-methyloxetane, 3-methyloxetane, 2-ethyloxirane, 2,2-dimethyloxirane, 2,3-dimethyloxirane and methoxycyclopropane. A complete count also includes the unsaturated ethers ethoxyethene, 3-methoxypropene, 1-methoxypropene and 2-methoxypropene (11 in all, before cis/trans and mirror images).</p></div>
 
 <h2 id="orga-reactions">Typical reactions</h2>
-<ul><li>Alkanes: combustion, radical substitution.</li>
-<li>Alkenes: addition of H₂, halogens, HX or water.</li>
-<li>Primary alcohol → aldehyde → carboxylic acid. Secondary alcohol → ketone.</li>
-<li>Carboxylic acid + alcohol ⇌ ester + water (acid catalyst).</li></ul>
+<table><tr><th>Reaction</th><th>From → to</th></tr>
+<tr><td>combustion</td><td>C, H, O compound + O₂ → CO₂ + H₂O</td></tr>
+<tr><td>radical substitution</td><td>alkane + X₂ (light) → R–X + HX</td></tr>
+<tr><td>addition</td><td>C=C + H₂, X₂, HX or H₂O (acid) → one group on each of the two carbons</td></tr>
+<tr><td>oxidation</td><td>primary alcohol → aldehyde → carboxylic acid; secondary alcohol → ketone; tertiary alcohol: none</td></tr>
+<tr><td>dehydration (acid, heat)</td><td>alcohol → alkene, or 2 alcohols → ether + H₂O</td></tr>
+<tr><td>esterification</td><td>carboxylic acid + alcohol ⇌ ester + H₂O</td></tr>
+<tr><td>amide formation</td><td>carboxylic acid + amine → amide + H₂O</td></tr>
+<tr><td>acid–base</td><td>RCOOH + OH⁻ → RCOO⁻ + H₂O; RNH₂ + H⁺ → RNH₃⁺</td></tr></table>
+<p>Unsymmetrical HX or water adds by Markovnikov's rule: H goes to the carbon that already has most H.</p>
+
+<h3 id="ex-e1612-q13">December 2016, question 13: BrCl added to maleic acid</h3>
+<div class="example"><p class="h">HOOC–CH=CH–COOH + BrCl</p>
+<p>Br and Cl add to the two carbons of the double bond (C2 and C3 of butanedioic acid): <b>2-bromo-3-chlorobutanedioic acid</b>. The COOH carbons (C1, C4) cannot take a halogen.</p></div>
 
 <h2 id="orga-aromatic">Aromatic compounds</h2>
-<p>In benzene six π electrons are delocalised over the ring. This stabilisation means it mainly undergoes substitution instead of addition.</p>
+<p>Benzene, C₆H₆, is planar with sp² carbons; six π electrons are delocalised over the ring (two equivalent resonance structures, all C–C bonds equal, bond order 1.5). This stabilisation means it mainly undergoes <em>substitution</em>, not addition. Two substituents give three isomers: 1,2- (ortho), 1,3- (meta), 1,4- (para).</p>
+
+<h2 id="orga-properties">Physical and acid–base properties</h2>
+<ul>
+<li>Boiling and melting points at similar size: alkane &lt; ether &lt; aldehyde, ketone, ester &lt; amine, alcohol &lt; carboxylic acid &lt; amide. Hydrogen bond donors need H on O, N or F.</li>
+<li>Longer chain or less branching: higher boiling point. Water solubility rises with OH, COOH and NH₂ groups and falls with a longer carbon chain.</li>
+<li>Carboxylic acids are weak acids (pK<sub>a</sub> 3–5), phenols weaker (about 10), alcohols hardly acidic (about 16). Amines are weak bases; amides are not basic.</li>
+</ul>
+
+<h2 id="orga-peptides">Amino acids and peptides</h2>
+<p>An α-amino acid is H₂N–CH(R)–COOH (at pH 7 the zwitterion ⁺H₃N–CH(R)–COO⁻). A peptide bond is an amide: the COOH of one joins the NH₂ of the next and water leaves. A chain of n amino acids has n − 1 peptide bonds.</p>
+<div class="formula" data-solver="peptide">\[ {}^+\mathrm{H_3N{-}CH(R_1){-}CO{-}NH{-}CH(R_2){-}COO^-}\qquad M_{\text{peptide}}=\sum M_{\text{amino acids}}-(n-1)\cdot18.02 \]</div>
+<table><tr><th>Amino acid</th><th>Side chain R</th></tr>
+<tr><td>glycine (Gly)</td><td>–H</td></tr>
+<tr><td>alanine (Ala)</td><td>–CH₃</td></tr>
+<tr><td>valine (Val)</td><td>–CH(CH₃)₂</td></tr>
+<tr><td>leucine (Leu)</td><td>–CH₂CH(CH₃)₂</td></tr>
+<tr><td>isoleucine (Ile)</td><td>–CH(CH₃)CH₂CH₃</td></tr>
+<tr><td>serine (Ser)</td><td>–CH₂OH</td></tr>
+<tr><td>threonine (Thr)</td><td>–CH(OH)CH₃</td></tr>
+<tr><td>cysteine (Cys)</td><td>–CH₂SH</td></tr>
+<tr><td>methionine (Met)</td><td>–CH₂CH₂SCH₃</td></tr>
+<tr><td>phenylalanine (Phe)</td><td>–CH₂C₆H₅ (benzyl)</td></tr>
+<tr><td>tyrosine (Tyr)</td><td>–CH₂C₆H₄OH</td></tr>
+<tr><td>aspartic / glutamic acid</td><td>–CH₂COOH / –CH₂CH₂COOH</td></tr>
+<tr><td>asparagine / glutamine</td><td>–CH₂CONH₂ / –CH₂CH₂CONH₂</td></tr>
+<tr><td>lysine (Lys)</td><td>–(CH₂)₄NH₂</td></tr></table>
+<p><strong>Picking the right structure:</strong> (1) n amino acids → n − 1 units of –CO–NH– in one unbranched chain; (2) one free amine end and one free acid end; (3) the backbone repeats N–CH–C(=O); (4) each requested R group sits on an α carbon. Reject options with –O–O– or N–N links, or an ester instead of an amide. Any order counts unless the question fixes it (Ser-Val and Val-Ser are different molecules).</p>
+
+<h3 id="ex-e2208-q20">August 2022, question 20: serine–valine dipeptide</h3>
+<div class="example"><p class="h">Find the structure</p><p>One amide bond, ⁺H₃N–CH(CH₂OH)–CO–NH–CH(CH(CH₃)₂)–COO⁻ (or the reverse order).</p></div>
+
+<h3 id="ex-e2308-q20">August 2023, question 20: tripeptide of Ser, Ala, Phe</h3>
+<div class="example"><p class="h">Find the structure</p><p>Two amide bonds in one chain, with the side chains CH₂OH, CH₃ and CH₂–phenyl, a free NH₃⁺ at one end and COO⁻ at the other.</p></div>
+
+<h2 id="orga-polymers">Polymers</h2>
+<p><strong>Addition polymers</strong> come from alkenes: the double bond opens. To find the monomer, take two neighbouring backbone carbons of the repeat unit with their side groups and put a double bond between them.</p>
+<div class="formula" data-solver="none">\[ n\,\mathrm{CH_2{=}CHR}\ \to\ [-\mathrm{CH_2{-}CHR}-]_n \]</div>
+<table><tr><th>Monomer</th><th>Polymer</th></tr>
+<tr><td>ethene CH₂=CH₂</td><td>polyethylene</td></tr>
+<tr><td>propene CH₂=CHCH₃</td><td>polypropylene</td></tr>
+<tr><td>1-butene CH₂=CHCH₂CH₃</td><td>poly(1-butene)</td></tr>
+<tr><td>chloroethene CH₂=CHCl</td><td>PVC</td></tr>
+<tr><td>styrene CH₂=CHC₆H₅</td><td>polystyrene</td></tr>
+<tr><td>CF₂=CF₂</td><td>PTFE (Teflon)</td></tr></table>
+<p><strong>Condensation polymers</strong> lose a small molecule (water) at each link: <em>polyamides</em> from a diamine + dicarboxylic acid (nylon; Kevlar is aromatic, held together by hydrogen bonds) or from amino acids (proteins); <em>polyesters</em> from a diol + dicarboxylic acid (PET). Degree of polymerisation n = M(polymer)/M(repeat unit).</p>
+
+<h3 id="ex-e2408-q20">August 2024, question 20: which monomer?</h3>
+<div class="example"><p class="h">Repeat unit –CH₂–CH(CH₂CH₃)–</p>
+<p>Two backbone carbons with an ethyl side group: CH₂=CH–CH₂CH₃, <b>1-butene</b>. (2-Butene would give methyl groups on both backbone carbons.)</p></div>
+
+<h2 id="orga-biomolecules">Biomolecules</h2>
+<table><tr><th>Class</th><th>Recognise by</th></tr>
+<tr><td>peptide / protein</td><td>repeated –CO–NH– links, with α carbons carrying side chains</td></tr>
+<tr><td>carbohydrate</td><td>rings or chains rich in OH with ether oxygen, about CₙH₂ₙOₙ (glucose, sucrose, sucralose)</td></tr>
+<tr><td>triglyceride (fat)</td><td>glycerol with three esters of long carbon chains</td></tr>
+<tr><td>DNA / RNA</td><td>phosphate + sugar + N-containing base; DNA lacks the 2′-OH that RNA has</td></tr></table>
+
+<h3 id="ex-e1705-q11">Spring 2017, question 11: class of an immunosuppressive drug</h3>
+<div class="example"><p class="h">Large ring structure (figure)</p>
+<p>A ring built of many amide bonds with alkyl side chains is a <b>peptide</b> (such a drug is cyclosporine). It has no phosphate (not DNA/RNA), no glycerol esters and is not sugar-like.</p></div>

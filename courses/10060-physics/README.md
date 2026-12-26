@@ -55,15 +55,6 @@ Physics has a **NumPy & SymPy** tab for looking up how to do something in Python
 - The outputs are saved in the page, so it works without Python and without internet. The address `#10060/python/np-std` opens one entry.
 - The entries are the `.py` files in `courses/10060-physics/pyguide/`; the format is at the top of `scripts/build-pyguide.py`. After editing, run `npm run build-pyguide` (needs numpy, scipy, sympy, matplotlib, uncertainties and pandas). It runs every example and stops if one fails or no longer gives the expected result. `npm run check` tells you when you forgot, and checks the links.
 
-## Exam calculator
-
-Physics has an **Exam calculator** tab with the Excel workbook `courses/10060-physics/10060_Fysik_Eksamensberegner.xlsx`: seven sheets (overview & constants, units & uncertainty, kinematics & dynamics, energy/momentum/rotation, thermodynamics & gases, gravitation, electromagnetism).
-
-- **Open in Excel** downloads the `.xlsx` itself, so you get the real workbook with its formulas, layout and Ctrl+F across sheets. The file in the course folder is the original; the tab never changes it.
-- The tab also shows the same sheets in the page, with the workbook's colours: type in the **yellow** cells and the **green** ones are worked out as you type, with the same formulas as Excel. Enter moves to the next yellow cell. Click a cell to see its formula in the bar above the sheet; the cells it uses get a blue frame. On the first sheet, the "Faneblad 2: ..." lines open that sheet.
-- What you type is saved in the browser, per sheet. **Reset sheet** goes back to the values in the file.
-- After changing the `.xlsx` (save it in Excel, so its values are calculated), run `npm run build-sheet` to update the page's copy (`exam-calculator.js`). It needs Python with `openpyxl` (`pip install openpyxl`). `npm run check` tells you when you forgot, and checks that the page works out every formula to the same value as Excel. The page's formula engine (`features/sheet/sheet.js`) knows the usual maths functions (`SQRT`, `SIN`, `RADIANS`, `PI`, `IF`, `AVERAGE`, `STDEV`, `COUNT`, ...); a formula with one it doesn't know shows `#NAME?` and is reported by the check.
-
 ## Diagram Studio
 
 Physics has a **Diagram Studio** tab (from the Visual Diagram Studio of the exam toolkit) for the questions you answer by drawing. It has 20 sketchpads. The first 13 are: charges with V and E at probe points, straight wires and the B-field, a charged particle in one or two B-field regions, angular momentum of particles, torque on a disk and moment of inertia, free-body diagrams with the A–H compass, Δv / x-v-a graphs / 2D collisions, pulleys and F(t) = kt with a(t), elliptical orbits, Lenz's law B(t) ↔ I(t), field-line density with a heat engine / heat pump box, the Mechanics builder, and the Graph builder.
