@@ -1,5 +1,11 @@
 {
   "title": "Science, Technology and Society compendium",
-  "intro": "This compendium collects the theory, formulas and worked examples of Science, Technology and Society. Each flashcard in UniCourseStudy links to the section here that explains it.",
-  "parts": {}
+  "heading": "Science, Technology and Society (VTS) compendium",
+  "intro": "This compendium collects the baseline concepts, frameworks and worked examples of Science, Technology and Society (Videnskab, teknologi og samfund). It was written from the course's learning goals before the course started, so the readings and emphasis may differ. Each flashcard in UniCourseStudy links to the section here that explains it.",
+  "parts": {
+    "10": "Sustainability",
+    "20": "Technology and society",
+    "30": "Responsibility",
+    "50": "Quick lookup"
+  }
 }
