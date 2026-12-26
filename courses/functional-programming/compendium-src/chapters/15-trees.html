@@ -22,6 +22,24 @@ let rec treeMap f = function
     | Leaf           -> Leaf
     | Node (l, x, r) -> Node (treeMap f l, f x, treeMap f r)</code></pre>
 
+<h3 id="tre-terms">Terminology and notation</h3>
+<p>A <strong>finite tree</strong> is a value with sub-components of the same type. The top node is the <strong>root</strong>, a branch node has subtrees (children), and a node without children is a <strong>leaf</strong>. The declaration is an inductive definition: <code>Leaf</code> is a tree; if <code>t1</code> and <code>t2</code> are trees then <code>Node (t1, n, t2)</code> is a tree; nothing else is.</p>
+<p>The lectures and many exam texts name the constructors <code>Lf</code> and <code>Br</code>. Only the names differ:</p>
+<pre><code>type BinTree&lt;'a> =
+    | Lf
+    | Br of BinTree&lt;'a> * 'a * BinTree&lt;'a>
+
+let rec insert x = function              // search tree insertion
+    | Lf -> Br (Lf, x, Lf)
+    | Br (l, v, r) as t ->
+        if x &lt; v then Br (insert x l, v, r)
+        elif x > v then Br (l, v, insert x r)
+        else t
+
+let t1 = Br (Lf, 3, Br (Lf, 5, Lf))
+let t2 = insert 4 t1     // Br (Lf, 3, Br (Br (Lf, 4, Lf), 5, Lf))</code></pre>
+<p>A function on trees usually does one of three things: <em>gathers</em> information (<code>inOrder</code>, <code>size</code>), <em>inspects</em> the tree (<code>contains</code>) or <em>builds</em> a new tree (<code>insert</code>, <code>mirror</code>).</p>
+
 <h2 id="tre-traversal">Traversals and folds</h2>
 <p>The three depth-first orders differ in when the node's value is taken.</p>
 <div class="formula"><p>pre-order: node, left, right<br>in-order: left, node, right<br>post-order: left, right, node</p></div>
@@ -37,6 +55,23 @@ let rec preOrder = function
 let rec foldTree f acc = function
     | Leaf           -> acc
     | Node (l, x, r) -> foldTree f (f (foldTree f acc l) x) r</code></pre>
+
+<div class="example long"><p class="h">Example: the three orders on one tree</p>
+<pre><code>//        9
+//      /   \
+//     7     21
+//    /     /  \
+//   2    13    25
+let leafNode x = Node (Leaf, x, Leaf)
+let ex = Node (Node (leafNode 2, 7, Leaf), 9, Node (leafNode 13, 21, leafNode 25))
+
+let rec postOrder = function
+    | Leaf           -> []
+    | Node (l, x, r) -> postOrder l @ postOrder r @ [x]
+
+let i = inOrder ex      // [2; 7; 9; 13; 21; 25]
+let p = preOrder ex     // [9; 7; 2; 21; 13; 25]
+let q = postOrder ex    // [2; 7; 13; 25; 21; 9]</code></pre></div>
 
 <h2 id="tre-search">Binary search trees</h2>
 <p>Invariant: in every node, all values to the left are smaller and all values to the right are larger. An in-order traversal then gives a sorted list.</p>
@@ -74,6 +109,53 @@ let rec eval (env: Map&lt;string, int>) = function
 let value = eval (Map.ofList ["x", 4]) (Mul (Add (Var "x", Num 2), Num 3))
 // 18</code></pre></div>
 
+<h2 id="tre-fexpr">Functions of one variable: compute, substitute, differentiate</h2>
+<p>An arithmetic expression in <code>x</code> is a tree: constants and <code>X</code> are leaves, operators are branch nodes. One type then supports many operations.</p>
+<pre><code>type Fexpr =
+    | Const of float
+    | X
+    | Add of Fexpr * Fexpr
+    | Sub of Fexpr * Fexpr
+    | Mul of Fexpr * Fexpr
+    | Div of Fexpr * Fexpr
+
+// compute: float -> Fexpr -> float
+let rec compute x = function
+    | Const c    -> c
+    | X          -> x
+    | Add (a, b) -> compute x a + compute x b
+    | Sub (a, b) -> compute x a - compute x b
+    | Mul (a, b) -> compute x a * compute x b
+    | Div (a, b) -> compute x a / compute x b
+
+let v = compute 4.0 (Mul (X, Add (Const 2.0, X)))    // 24.0
+
+// substX e' e: replace every X in e by e'
+let rec substX e' = function
+    | X          -> e'
+    | Const c    -> Const c
+    | Add (a, b) -> Add (substX e' a, substX e' b)
+    | Sub (a, b) -> Sub (substX e' a, substX e' b)
+    | Mul (a, b) -> Mul (substX e' a, substX e' b)
+    | Div (a, b) -> Div (substX e' a, substX e' b)</code></pre>
+<h3 id="tre-diff">Symbolic differentiation</h3>
+<div class="formula"><p>\( c' = 0,\quad x' = 1,\quad (f \pm g)' = f' \pm g' \)</p>
+<p>\( (fg)' = f'g + fg',\qquad \left(\dfrac{f}{g}\right)' = \dfrac{f'g - fg'}{g^2} \)</p></div>
+<pre><code>// D: Fexpr -> Fexpr
+let rec D = function
+    | Const _    -> Const 0.0
+    | X          -> Const 1.0
+    | Add (a, b) -> Add (D a, D b)
+    | Sub (a, b) -> Sub (D a, D b)
+    | Mul (a, b) -> Add (Mul (D a, b), Mul (a, D b))
+    | Div (a, b) -> Div (Sub (Mul (D a, b), Mul (a, D b)), Mul (b, b))
+
+let d = D (Add (Mul (Const 3.0, X), Mul (X, X)))
+// Add (Add (Mul (Const 0.0, X), Mul (Const 3.0, Const 1.0)),
+//      Add (Mul (Const 1.0, X), Mul (X, Const 1.0)))
+let slope = compute 2.0 d      // 7.0</code></pre>
+<p>The result is correct but not simplified. A simplification function uses the same recursion and then applies rules such as <code>0 * e = 0</code> and <code>e + 0 = e</code>.</p>
+
 <h2 id="tre-general">Trees with any number of children</h2>
 <p>When a node has a <em>list</em> of subtrees, use <code>List.map</code>, <code>List.sumBy</code> or <code>List.collect</code> for the children, or two mutually recursive functions.</p>
 <pre><code>type FileSys = Item of string * FileSys list
@@ -97,3 +179,69 @@ let rec employees d = List.collect fromPart d.Parts
 and fromPart = function
     | Employee n -> [n]
     | Sub d      -> employees d</code></pre>
+
+<h3 id="tre-listtree">List trees and depth-first traversal</h3>
+<p>The type <code>ListTree&lt;'a></code> has one constructor: a value and a list of subtrees. <code>Node (x, [])</code> is a leaf. (It is a different <code>Node</code> from the one in binary trees.) Two techniques handle the list of children: <strong>mutual recursion</strong> (one function for trees, one for lists of trees) or a <strong>more general helper</strong> that works on a list of trees.</p>
+<pre><code>type ListTree&lt;'a> = Node of 'a * ListTree&lt;'a> list
+
+//          1
+//        / | \
+//       2  3  4
+//       |    / \
+//       5   6   7
+let leafT x = Node (x, [])
+let t = Node (1, [Node (2, [leafT 5]); leafT 3; Node (4, [leafT 6; leafT 7])])
+
+// helper on a list of trees: ListTree&lt;'a> list -> 'a list
+let rec depthFirstList = function
+    | []                    -> []
+    | Node (n, ts) :: trest -> n :: depthFirstList (ts @ trest)
+
+let depthFirst t = depthFirstList [t]
+
+// only change: put the children last, and the order is level by level
+let rec breadthFirstList = function
+    | []                    -> []
+    | Node (n, ts) :: trest -> n :: breadthFirstList (trest @ ts)
+
+// the same with mutual recursion
+let rec sumTree (Node (x, ts)) = x + sumList ts
+and sumList = function
+    | []      -> 0
+    | t :: ts -> sumTree t + sumList ts
+
+// or with the List library
+let rec depth (Node (_, ts)) =
+    match ts with
+    | [] -> 1
+    | _  -> 1 + List.max (List.map depth ts)
+
+let rec mapTree f (Node (x, ts)) = Node (f x, List.map (mapTree f) ts)
+
+let d1 = depthFirst t                // [1; 2; 5; 3; 4; 6; 7]
+let b1 = breadthFirstList [t]        // [1; 2; 3; 4; 5; 6; 7]
+let s = sumTree t                    // 28
+let h = depth t                      // 3</code></pre>
+<h3 id="tre-filesystem">Mutually recursive types: a file system</h3>
+<p>A file system is a list of elements; an element is a file or a named directory holding a file system. The two types are declared with <code>and</code>, and so are the functions on them: one function per type.</p>
+<pre><code>type FileSystem = Element list
+and Element =
+    | File of string
+    | Dir of string * FileSystem
+
+let rec namesFileSystem = function          // Element list -> string list
+    | []      -> []
+    | e :: es -> namesElement e @ namesFileSystem es
+and namesElement = function                 // Element -> string list
+    | File s       -> [s]
+    | Dir (s, fs)  -> s :: namesFileSystem fs
+
+let d1 =
+    Dir ("d1", [File "a1"
+                Dir ("d2", [File "a2"; Dir ("d3", [File "a3"])])
+                File "a4"
+                Dir ("d3", [File "a5"])])
+
+let all = namesElement d1
+// ["d1"; "a1"; "d2"; "a2"; "d3"; "a3"; "a4"; "d3"; "a5"]</code></pre>
+<div class="tip"><p>Template for any recursive type: one branch per constructor, one recursive call for every part that has the type itself. For a list of such parts use <code>List.map</code>, <code>List.collect</code>, <code>List.sumBy</code>, <code>List.exists</code> or a mutually recursive function.</p></div>

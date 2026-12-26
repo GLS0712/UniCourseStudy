@@ -1,6 +1,18 @@
 <h1 id="col">Sets and maps</h1>
 <p>A set holds distinct elements and a map holds key-value pairs with distinct keys. Both are immutable and kept in order, so the element and key types must support comparison. Looking up, adding and removing take time proportional to the logarithm of the size.</p>
 
+<p>A list, a set and a multiset differ in what counts. In a list both order and repetition matter. In a set neither does: \(\{1,1,3\}=\{1,3\}\). In a multiset (bag) repetition matters but order does not. A map is a function defined on a finite set of <strong>keys</strong>; a pair (key, value) is an <strong>entry</strong>, and keys are unique.</p>
+<p><code>Set</code> and <code>Map</code> are <strong>abstract data types</strong>: a type with a set of operations, where the representation of the values is hidden (the library uses balanced binary trees). So you cannot pattern match on a set or a map as you do with <code>[]</code> and <code>x :: xs</code>. Use the library functions, or turn it into a list first. A list is a data type but not an abstract one.</p>
+<h3 id="col-notation">Set notation</h3>
+<table><tr><th>Math</th><th>Meaning</th><th>F#</th></tr>
+<tr><td>\(a \in A\)</td><td>member</td><td><code>Set.contains a A</code></td></tr>
+<tr><td>\(A \subseteq B\)</td><td>every element of A is in B</td><td><code>Set.isSubset A B</code></td></tr>
+<tr><td>\(A \cup B\)</td><td>in A or in B</td><td><code>Set.union A B</code></td></tr>
+<tr><td>\(A \cap B\)</td><td>in both</td><td><code>Set.intersect A B</code></td></tr>
+<tr><td>\(A \setminus B\)</td><td>in A but not in B</td><td><code>Set.difference A B</code> or <code>A - B</code></td></tr>
+<tr><td>\(\{x \in A \mid p(x)\}\)</td><td>set comprehension</td><td><code>Set.filter p A</code></td></tr></table>
+<p>Two sets are equal when each is a subset of the other. Sets can also be compared: they are ordered lexicographically, so <code>compare (set ["Ann"; "Jane"]) (set ["Barbara"; "Bob"])</code> is negative. This also means that a set can be an element of a set or a key of a map.</p>
+
 <h2 id="col-set">Sets</h2>
 <pre><code>let s = Set.ofList [3; 1; 3; 2]          // set [1; 2; 3]
 let s2 = Set.add 2 s                     // unchanged: set [1; 2; 3]
@@ -15,6 +27,46 @@ let n = Set.count s                      // 3</code></pre>
 <p><code>Set.map</code>, <code>filter</code>, <code>exists</code>, <code>forall</code> and <code>fold</code> work as for lists. <code>Set.map</code> may give a <em>smaller</em> set, because equal results are merged.</p>
 <pre><code>let small = Set.map (fun x -> x % 2) (set [1; 2; 3; 4])   // set [0; 1]</code></pre>
 
+<h3 id="col-set-library">Set library with types</h3>
+<div class="formula"><pre><code>Set.empty        : Set&lt;'a>
+Set.singleton    : 'a -> Set&lt;'a>
+Set.ofList       : 'a list -> Set&lt;'a>
+Set.toList       : Set&lt;'a> -> 'a list                 // ascending order
+Set.add          : 'a -> Set&lt;'a> -> Set&lt;'a>
+Set.remove       : 'a -> Set&lt;'a> -> Set&lt;'a>
+Set.contains     : 'a -> Set&lt;'a> -> bool
+Set.isEmpty      : Set&lt;'a> -> bool
+Set.count        : Set&lt;'a> -> int
+Set.minElement   : Set&lt;'a> -> 'a                      // exception if empty
+Set.maxElement   : Set&lt;'a> -> 'a                      // exception if empty
+Set.union        : Set&lt;'a> -> Set&lt;'a> -> Set&lt;'a>
+Set.unionMany    : seq&lt;Set&lt;'a>> -> Set&lt;'a>            // a list of sets is fine
+Set.intersect    : Set&lt;'a> -> Set&lt;'a> -> Set&lt;'a>
+Set.difference   : Set&lt;'a> -> Set&lt;'a> -> Set&lt;'a>
+Set.isSubset     : Set&lt;'a> -> Set&lt;'a> -> bool         // is the first inside the second
+Set.filter       : ('a -> bool) -> Set&lt;'a> -> Set&lt;'a>
+Set.partition    : ('a -> bool) -> Set&lt;'a> -> Set&lt;'a> * Set&lt;'a>
+Set.exists       : ('a -> bool) -> Set&lt;'a> -> bool
+Set.forall       : ('a -> bool) -> Set&lt;'a> -> bool
+Set.map          : ('a -> 'b) -> Set&lt;'a> -> Set&lt;'b>
+Set.fold         : ('s -> 'a -> 's) -> 's -> Set&lt;'a> -> 's
+Set.foldBack     : ('a -> 's -> 's) -> Set&lt;'a> -> 's -> 's</code></pre></div>
+<p>Element types must satisfy <code>comparison</code> (functions cannot be in a set). An operation returns a new set; the old one is unchanged.</p>
+<pre><code>let s0 = Set.ofList [3; 2; 0]        // set [0; 2; 3]
+let s1 = Set.add 1 s0                // set [0; 1; 2; 3], s0 is still set [0; 2; 3]
+let first = Set.minElement (set ["Bob"; "Barbara"; "Ben"])   // "Barbara"
+let diff = Set.fold (-) 0 (set [1; 2; 3])                    // ((0-1)-2)-3 = -6
+let all = Set.unionMany [set [1; 2]; set [2; 3]]             // set [1; 2; 3]</code></pre>
+<div class="example long"><p class="h">Example: recursion over a set</p>
+<p>Take out the smallest element and recurse on the rest. A fold is usually shorter.</p>
+<pre><code>let rec sumSet s =                   // Set&lt;int> -> int
+    if Set.isEmpty s then 0
+    else
+        let x = Set.minElement s
+        x + sumSet (Set.remove x s)
+
+let sumSet2 s = Set.fold (+) 0 s     // the same with fold</code></pre></div>
+
 <h2 id="col-map">Maps</h2>
 <pre><code>let m = Map.ofList [("a", 1); ("b", 2)]
 let m1 = Map.add "c" 3 m          // m is unchanged
@@ -24,6 +76,34 @@ let o = Map.tryFind "z" m         // None
 let c = Map.containsKey "a" m     // true
 let m3 = Map.remove "a" m
 let pairs = Map.toList m2         // [("a", 10); ("b", 2)]</code></pre>
+
+<h3 id="col-map-library">Map library with types</h3>
+<div class="formula"><pre><code>Map.empty        : Map&lt;'k,'v>
+Map.ofList       : ('k * 'v) list -> Map&lt;'k,'v>       // a later entry wins
+Map.toList       : Map&lt;'k,'v> -> ('k * 'v) list       // ascending keys
+Map.add          : 'k -> 'v -> Map&lt;'k,'v> -> Map&lt;'k,'v>  // adds or overrides
+Map.remove       : 'k -> Map&lt;'k,'v> -> Map&lt;'k,'v>
+Map.find         : 'k -> Map&lt;'k,'v> -> 'v             // exception if missing
+Map.tryFind      : 'k -> Map&lt;'k,'v> -> 'v option
+Map.containsKey  : 'k -> Map&lt;'k,'v> -> bool
+Map.isEmpty      : Map&lt;'k,'v> -> bool
+Map.count        : Map&lt;'k,'v> -> int
+Map.filter       : ('k -> 'v -> bool) -> Map&lt;'k,'v> -> Map&lt;'k,'v>
+Map.partition    : ('k -> 'v -> bool) -> Map&lt;'k,'v> -> Map&lt;'k,'v> * Map&lt;'k,'v>
+Map.exists       : ('k -> 'v -> bool) -> Map&lt;'k,'v> -> bool
+Map.forall       : ('k -> 'v -> bool) -> Map&lt;'k,'v> -> bool
+Map.map          : ('k -> 'v -> 'w) -> Map&lt;'k,'v> -> Map&lt;'k,'w>
+Map.fold         : ('s -> 'k -> 'v -> 's) -> 's -> Map&lt;'k,'v> -> 's
+Map.foldBack     : ('k -> 'v -> 's -> 's) -> Map&lt;'k,'v> -> 's -> 's
+Map.tryFindKey   : ('k -> 'v -> bool) -> Map&lt;'k,'v> -> 'k option
+Map.tryPick      : ('k -> 'v -> 'b option) -> Map&lt;'k,'v> -> 'b option</code></pre></div>
+<p>In math, a map <em>m</em> has a domain of keys, dom <em>m</em>. <code>find a m</code> is <em>m(a)</em> when <em>a</em> is in dom <em>m</em>. Note that the functions given to <code>filter</code>, <code>exists</code>, <code>forall</code> and <code>map</code> take the key <em>and</em> the value.</p>
+<pre><code>let m0 = Map.ofList [(1, "a"); (2, "b")]
+let keys0 = m0 |> Map.toList |> List.map fst                 // [1; 2]
+let vals0 = m0 |> Map.toList |> List.map snd                 // ["a"; "b"]
+let dom = Map.fold (fun s k _ -> Set.add k s) Set.empty m0   // set [1; 2]
+let e = Map.exists (fun _ v -> v = "b") m0                   // true
+let k = Map.tryFindKey (fun _ v -> v = "b") m0               // Some 2</code></pre>
 
 <h2 id="col-fold">Folding sets and maps</h2>
 <div class="formula"><pre><code>Set.fold     f state set      // f acc x      smallest element first
@@ -51,3 +131,83 @@ let tens = Map.map (fun _ v -> v * 10) m                          // a: 10, b: 2
     List.fold step Map.empty words
 
 let c2 = count ["to"; "be"; "to"]     // be: 1, to: 2</code></pre></div>
+
+<h2 id="col-multiset">Multisets as maps</h2>
+<p>A multiset (bag) can be represented as a map from an element to the number of times it occurs. Keep the invariant that every count is positive.</p>
+<div class="example long"><p class="h">Example: operations on a multiset</p>
+<pre><code>type Multiset&lt;'a when 'a : comparison> = Map&lt;'a, int>
+
+let number x (ms: Multiset&lt;_>) =            // how many times x occurs
+    Option.defaultValue 0 (Map.tryFind x ms)
+
+let insert x n ms =                          // add n copies, n > 0
+    Map.add x (number x ms + n) ms
+
+let delete x ms =                            // remove one copy
+    match number x ms with
+    | 0 -> ms
+    | 1 -> Map.remove x ms
+    | n -> Map.add x (n - 1) ms
+
+let union ms1 ms2 =
+    Map.fold (fun acc x n -> insert x n acc) ms1 ms2
+
+let ms = union (Map.ofList ["a", 2]) (Map.ofList ["a", 1; "b", 1])
+// map [("a", 3); ("b", 1)]</code></pre></div>
+
+<h2 id="col-luggage">Worked example: airport luggage</h2>
+<p>A classic exam-style problem, solved first with lists and then with maps and sets.</p>
+<pre><code>type Lid = string                     // luggage identification
+type Flight = string
+type Airport = string
+type Route = (Flight * Airport) list
+type LuggageCatalogue = (Lid * Route) list
+type ArrivalCatalogue = (Airport * Lid list) list
+
+let lc1 =
+    [("DL 016-914", [("DL 189","ATL"); ("DL 124","BRU"); ("SN 733","CPH")])
+     ("SK 222-142", [("SK 208","ATL"); ("DL 124","BRU"); ("SK 122","JFK")])]
+
+// findRoute: Lid -> LuggageCatalogue -> Route option
+let rec findRoute lid = function
+    | []                                  -> None
+    | (lid', r) :: _ when lid' = lid      -> Some r
+    | _ :: lc                             -> findRoute lid lc
+
+// inRoute: Flight -> Route -> bool
+let inRoute f r = List.exists (fun (f', _) -> f = f') r
+
+// withFlight: Flight -> LuggageCatalogue -> Lid list
+let withFlight f lc =
+    lc |> List.filter (fun (_, r) -> inRoute f r) |> List.map fst
+
+// insert: Lid -> Airport -> ArrivalCatalogue -> ArrivalCatalogue
+let rec insert lid ap = function
+    | []                              -> [(ap, [lid])]
+    | (ap', ls) :: ac when ap' = ap   -> (ap', lid :: ls) :: ac
+    | pair :: ac                      -> pair :: insert lid ap ac
+
+// extend: Lid * Route -> ArrivalCatalogue -> ArrivalCatalogue
+let extend (lid, r) ac =
+    List.fold (fun ac (_, ap) -> insert lid ap ac) ac r
+
+// toArrivalCatalogue: LuggageCatalogue -> ArrivalCatalogue
+let toArrivalCatalogue lc = List.foldBack extend lc []
+
+let w = withFlight "DL 124" lc1        // ["DL 016-914"; "SK 222-142"]</code></pre>
+<p>With <code>Map</code> and <code>Set</code> the types say that there is one route per piece of luggage and no duplicates at an airport, and the search in <code>insert</code> disappears.</p>
+<pre><code>type LuggageMap = Map&lt;Lid, Route>
+type ArrivalMap = Map&lt;Airport, Set&lt;Lid>>
+
+let insertM lid ap (ac: ArrivalMap) : ArrivalMap =
+    let ls = Option.defaultValue Set.empty (Map.tryFind ap ac)
+    Map.add ap (Set.add lid ls) ac
+
+let extendM lid r ac =
+    List.fold (fun ac (_, ap) -> insertM lid ap ac) ac r
+
+let toArrivalMap (lc: LuggageMap) : ArrivalMap =
+    Map.foldBack extendM lc Map.empty
+
+let am = toArrivalMap (Map.ofList lc1)
+let atBru = Map.find "BRU" am          // set ["DL 016-914"; "SK 222-142"]</code></pre>
