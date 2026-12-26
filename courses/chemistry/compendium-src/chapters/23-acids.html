@@ -1,23 +1,165 @@
 <h1 id="acid">Acids and bases</h1>
-<p>Acid–base chemistry is proton transfer, treated as an equilibrium.</p>
+<p>Acid–base chemistry is proton transfer, treated as an equilibrium. This chapter covers: definitions, pH, strong and weak acids and bases, salts, relative strength, buffers and titrations.</p>
+<div class="tip"><p><b>Which case is it?</b> Strong acid/base → the concentration gives pH directly. Weak acid or base alone → √(K·c). Weak acid + its conjugate base (or weak acid + less than equivalent strong base) → buffer formula. Everything neutralised → the conjugate alone (equivalence point). Excess strong acid/base → the excess decides.</p></div>
 
 <h2 id="acid-def">Definitions and conjugate pairs</h2>
-<p>Brønsted: an acid gives H⁺, a base takes it. Removing H⁺ from an acid gives its conjugate base (H₂PO₄⁻ → HPO₄²⁻). Lewis: an acid accepts an electron pair.</p>
+<table><tr><th>Theory</th><th>Acid</th><th>Base</th></tr>
+<tr><td>Arrhenius</td><td>gives H₃O⁺ in water</td><td>gives OH⁻ in water</td></tr>
+<tr><td>Brønsted–Lowry</td><td>proton donor</td><td>proton acceptor</td></tr>
+<tr><td>Lewis</td><td>electron-pair acceptor (BF₃, metal ions)</td><td>electron-pair donor (NH₃, ligands)</td></tr></table>
+<p>Removing one H⁺ from an acid gives its conjugate base (H₂PO₄⁻ → HPO₄²⁻); adding one H⁺ to a base gives its conjugate acid (NH₃ → NH₄⁺). <strong>Amphiprotic</strong> species can do both: H₂O, HCO₃⁻, H₂PO₄⁻, HPO₄²⁻, HSO₃⁻, amino acids.</p>
 
 <h2 id="acid-ph">pH and strong acids and bases</h2>
-<div class="formula">\[ \mathrm{pH}=-\log[\mathrm{H_3O^+}]\qquad \mathrm{pH}+\mathrm{pOH}=14\quad(25\,^\circ\mathrm C) \]</div>
-<p>Strong acids (HCl, HBr, HI, HNO₃, H₂SO₄, HClO₄) and strong bases (NaOH, KOH) dissociate completely. 0.010 mol/L HCl has pH 2.00, 0.010 mol/L NaOH pH 12.00.</p>
+<div class="formula" data-solver="ph">\[ K_w=[\mathrm{H_3O^+}][\mathrm{OH^-}]=1.0\cdot10^{-14}\ (25\,^\circ\mathrm C) \]
+\[ \mathrm{pH}=-\log[\mathrm{H_3O^+}]\quad \mathrm{pOH}=-\log[\mathrm{OH^-}]\quad \mathrm{pH}+\mathrm{pOH}=14\quad [\mathrm{H_3O^+}]=10^{-\mathrm{pH}} \]</div>
+<ul>
+<li>Strong acids: HCl, HBr, HI, HNO₃, HClO₄, H₂SO₄ (first proton). Strong bases: group 1 hydroxides, Ca(OH)₂, Sr(OH)₂, Ba(OH)₂.</li>
+<li>Count the ions: 0.01 M Ba(OH)₂ has [OH⁻] = 0.02 M.</li>
+<li>pH &lt; 7 acidic, 7 neutral, &gt; 7 basic (25 °C). One pH unit = a factor 10 in [H₃O⁺].</li>
+<li>A very dilute acid (c ≲ 10⁻⁷ M) gives pH just below 7, never above.</li>
+</ul>
+<div class="formula" data-solver="ph-change">\[ \%\ \text{change in }[\mathrm{H^+}]=\left(10^{\,\mathrm{pH_{before}}-\mathrm{pH_{after}}}-1\right)\cdot100\,\% \]</div>
+
+<h3 id="ex-e2008-q15">August 2020, question 15: [OH⁻] in gastric juice</h3>
+<div class="example"><p class="h">pH = 1.5</p>
+<p>pOH = 12.5, [OH⁻] = 10⁻¹²·⁵ = <b>3·10⁻¹³ M</b>. (3·10⁻² is [H⁺].)</p></div>
+
+<h3 id="ex-e1905-q8">Spring 2019, question 8: acidification of a lake</h3>
+<div class="example"><p class="h">pH falls from 5.2 to 4.3</p>
+<p>(10<sup>5.2−4.3</sup> − 1)·100 % = (7.9 − 1)·100 % ≈ <b>700 %</b> increase in [H⁺].</p></div>
+
+<h3 id="ex-e1905-q6">Spring 2019, question 6: pH of saturated Ba(OH)₂</h3>
+<div class="example"><p class="h">Ksp = 5.0·10⁻³</p>
+<p>K<sub>sp</sub> = 4s³ → s = 0.108 M, [OH⁻] = 2s = 0.215 M, pH = 14 + log 0.215 = <b>13.3</b>.</p></div>
 
 <h2 id="acid-weak">Weak acids and bases</h2>
-<div class="formula">\[ K_a=\frac{[\mathrm{H_3O^+}][\mathrm{A^-}]}{[\mathrm{HA}]}\qquad [\mathrm{H_3O^+}]\approx\sqrt{K_ac}\qquad K_aK_b=K_w=10^{-14} \]</div>
-<div class="example"><p class="h">0.100 mol/L acetic acid</p><p>\([\mathrm{H_3O^+}]=\sqrt{1.8\cdot10^{-5}\cdot0.100}=1.34\cdot10^{-3}\), pH = 2.87.</p></div>
-<div class="note"><p>The square-root approximation needs less than about 5 % dissociation.</p></div>
+<div class="formula" data-solver="ka-kb">\[ K_a=\frac{[\mathrm{H_3O^+}][\mathrm{A^-}]}{[\mathrm{HA}]}\qquad K_b=\frac{[\mathrm{BH^+}][\mathrm{OH^-}]}{[\mathrm B]}\qquad K_aK_b=K_w \]
+\[ \mathrm pK_a=-\log K_a\qquad \mathrm pK_a+\mathrm pK_b=14 \]</div>
+<p>ICE table for HA + H₂O ⇌ H₃O⁺ + A⁻ with start concentration c: \(K_a=\dfrac{x^2}{c-x}\).</p>
+<div class="formula" data-solver="weak-acid weak-base">\[ \text{weak acid: }[\mathrm{H_3O^+}]\approx\sqrt{K_ac},\quad \mathrm{pH}\approx\tfrac12(\mathrm pK_a-\log c) \]
+\[ \text{weak base: }[\mathrm{OH^-}]\approx\sqrt{K_bc},\quad \mathrm{pH}=14-\mathrm{pOH} \]</div>
+<div class="note"><p>The approximation needs x/c &lt; 5 %; otherwise \(x=\frac{-K+\sqrt{K^2+4Kc}}{2}\). For a base, the square root gives [OH⁻]: finish with pH = 14 − pOH.</p></div>
+<ul>
+<li>Percent ionisation = x/c·100 %. It increases on dilution.</li>
+<li><strong>Ka from a measured pH:</strong> x = 10<sup>−pH</sup>, K<sub>a</sub> = x²/(c − x). Example: 0.0516 M HNO₂ with pH 2.34 gives K<sub>a</sub> = 4.4·10⁻⁴.</li>
+<li><strong>From ΔG°:</strong> \(K_a=e^{-\Delta G^\circ/RT}\). The pK<sub>a</sub> is then compared with a table to identify the compound.</li>
+<li>Weight percent to molarity (density 1.00 g/mL): c = 10·(w%)/M.</li>
+</ul>
+
+<h3 id="ex-e2008-q16">August 2020, question 16: pH of HCN</h3>
+<div class="example"><p class="h">0.5 M, pKa = 9.3</p>
+<p>pH = ½(9.3 − log 0.5) = <b>4.8 ≈ 5</b>.</p></div>
+
+<h3 id="ex-e2208-q16">August 2022, question 16: pH of formic acid</h3>
+<div class="example"><p class="h">0.100 M, pKa = 3.75</p>
+<p>K<sub>a</sub> = 1.78·10⁻⁴, x = √(1.78·10⁻⁵) = 4.2·10⁻³ (4.2 %, acceptable), pH = <b>2.4</b>.</p></div>
+
+<h3 id="ex-e2308-q16">August 2023, question 16: pH of hypochlorous acid</h3>
+<div class="example"><p class="h">0.500 M, Ka = 3.5·10⁻⁸</p>
+<p>[H₃O⁺] = √(3.5·10⁻⁸·0.500) = 1.32·10⁻⁴, pH = <b>3.9</b>.</p></div>
+
+<h3 id="ex-e2005-q16">Spring 2020, question 16: household vinegar</h3>
+<div class="example"><p class="h">32 weight-% acetic acid, density 1.00 g/mL</p>
+<p>320 g/L ÷ 60.05 = 5.33 M. [H₃O⁺] = √(1.74·10⁻⁵·5.33) = 9.6·10⁻³, pH = <b>2.0</b>.</p></div>
+
+<h3 id="ex-e2408-q16">August 2024, question 16: pH of pyridine</h3>
+<div class="example"><p class="h">0.100 M C₅H₅N, Kb = 1.6·10⁻⁹</p>
+<p>[OH⁻] = √(1.6·10⁻¹⁰) = 1.26·10⁻⁵, pOH = 4.9, pH = <b>9.1</b>.</p></div>
+
+<h3 id="ex-e1705-q14">Spring 2017, question 14: concentration of pyridinium</h3>
+<div class="example"><p class="h">7.9 g pyridine in 1 L, Kb = 1.7·10⁻⁹</p>
+<p>c = 7.9/79.1 = 0.100 M. [C₅H₅NH⁺] = [OH⁻] = √(1.7·10⁻¹⁰) = <b>1.3·10⁻⁵ M</b>.</p></div>
+
+<h3 id="ex-e2608-q16">August 2026, question 16: identify a compound from ΔG°</h3>
+<div class="example"><p class="h">ΔG° = +29.7 kJ/mol for dissociation of the conjugate acid</p>
+<p>ln K<sub>a</sub> = −29700/(8.314·298.15) = −11.98, K<sub>a</sub> = 6.2·10⁻⁶, <b>pKa = 5.2</b>.</p>
+<p>The answer options are drawn structures. A conjugate acid with pK<sub>a</sub> ≈ 5.2 is pyridinium, so pick <b>pyridine</b> (compare: aniline 4.6, ammonia 9.25, alkylamines about 10–11).</p></div>
+
+<h2 id="acid-salts">Salts in water</h2>
+<p>Split the salt into ions and ask what each does. Ions of strong acids and strong bases (Na⁺, K⁺, Ca²⁺, Cl⁻, NO₃⁻, ClO₄⁻) do nothing.</p>
+<table><tr><th>Salt from</th><th>Example</th><th>Solution</th><th>Calculate with</th></tr>
+<tr><td>strong acid + strong base</td><td>NaCl, KNO₃</td><td>neutral</td><td>pH 7</td></tr>
+<tr><td>weak acid + strong base</td><td>CH₃COONa, NaCN, Na₂CO₃</td><td>basic</td><td>K<sub>b</sub> = K<sub>w</sub>/K<sub>a</sub></td></tr>
+<tr><td>strong acid + weak base</td><td>NH₄Cl, anilinium chloride</td><td>acidic</td><td>K<sub>a</sub> = K<sub>w</sub>/K<sub>b</sub></td></tr>
+<tr><td>weak acid + weak base</td><td>NH₄CN</td><td>compare</td><td>K<sub>a</sub> &gt; K<sub>b</sub>: acidic</td></tr></table>
+<p>Small, highly charged metal ions (Al³⁺, Fe³⁺) make water acidic. An amphiprotic ion (HCO₃⁻) has pH ≈ ½(pK<sub>a1</sub> + pK<sub>a2</sub>).</p>
+
+<h3 id="ex-e1612-q11">December 2016, question 11: pH of sodium acetate</h3>
+<div class="example"><p class="h">16.4 g CH₃COONa in 1 L, pKa = 4.74</p>
+<p>c = 16.4/82.03 = 0.200 M. pK<sub>b</sub> = 9.26, K<sub>b</sub> = 5.5·10⁻¹⁰. [OH⁻] = √(K<sub>b</sub>c) = 1.05·10⁻⁵, pOH = 4.98, pH = <b>9.0</b>.</p></div>
+
+<h2 id="acid-strength">Relative strength and polyprotic acids</h2>
+<ul>
+<li>Larger K<sub>a</sub> (smaller pK<sub>a</sub>) = stronger acid. The stronger the acid, the weaker its conjugate base. A <em>weak</em> base has a <em>small</em> K<sub>b</sub>.</li>
+<li>Equilibrium favours the side with the weaker acid and base.</li>
+<li>H–X: down a group stronger (HF &lt; HCl &lt; HBr &lt; HI, the bond gets weaker); across a period stronger (CH₄ &lt; NH₃ &lt; H₂O &lt; HF).</li>
+<li>Oxyacids: more O atoms or a more electronegative central atom = stronger (HClO &lt; HClO₂ &lt; HClO₃ &lt; HClO₄; HIO &lt; HBrO &lt; HClO).</li>
+<li>Polyprotic acids ionise stepwise with K<sub>a1</sub> ≫ K<sub>a2</sub> ≫ K<sub>a3</sub>. The pH comes from step 1; the second anion concentration ≈ K<sub>a2</sub> (e.g. [CO₃²⁻] ≈ 4.7·10⁻¹¹ M in carbonic acid).</li>
+</ul>
+
+<h3 id="ex-e2005-q17">Spring 2020, question 17: which statement is wrong?</h3>
+<div class="example"><p class="h">Acid–base statements</p>
+<p>Wrong: <b>“A weak base has a high Kb value”</b> (it has a small one). True: basic means pH &gt; 7; a salt can change pH; a weak acid has a (relatively) strong conjugate base; a buffer has the largest capacity when the concentrations of the pair are high.</p></div>
 
 <h2 id="acid-buffer">Buffers</h2>
-<p>A weak acid and its conjugate base in comparable amounts, for example NH₄Cl and NH₃.</p>
-<div class="formula">\[ \mathrm{pH}=\mathrm pK_a+\log\frac{[\mathrm{A^-}]}{[\mathrm{HA}]} \]</div>
-<div class="example"><p class="h">Buffer</p><p>pKa = 4.76, [A⁻] = 0.50, [HA] = 0.25: pH = 4.76 + log 2 = 5.06.</p></div>
+<p>A weak acid and its conjugate base in comparable amounts (CH₃COOH/CH₃COO⁻, NH₄⁺/NH₃, HNO₂/NaNO₂). It can also be made by neutralising part of a weak acid with strong base (or part of a weak base with strong acid).</p>
+<div class="formula" data-solver="buffer">\[ \mathrm{pH}=\mathrm pK_a+\log\frac{[\mathrm{A^-}]}{[\mathrm{HA}]}=\mathrm pK_a+\log\frac{n(\mathrm{A^-})}{n(\mathrm{HA})} \]</div>
+<ul>
+<li>The volume cancels: use moles.</li>
+<li>pK<sub>a</sub> is that of the <em>acid</em> of the pair (for NH₃/NH₄⁺: 9.25).</li>
+<li>Added OH⁻: HA decreases, A⁻ increases by the same moles. Added H⁺: the opposite. Do this stoichiometry <em>first</em>, then use the formula.</li>
+<li>Choose a buffer with pK<sub>a</sub> within ±1 of the target pH. Capacity is largest with high concentrations and [A⁻] = [HA] (then pH = pK<sub>a</sub>).</li>
+</ul>
+
+<h3 id="ex-e2608-q14">August 2026, question 14: buffer plus NaOH</h3>
+<div class="example"><p class="h">200.0 mL 0.350 M HNO₂ (Ka = 4.6·10⁻⁴) + 300.0 mL 0.450 M NaNO₂ + 0.800 g NaOH</p>
+<table><tr><th>mol</th><th>HNO₂</th><th>OH⁻</th><th>NO₂⁻</th></tr>
+<tr><td>before</td><td>0.0700</td><td>0.0200</td><td>0.135</td></tr>
+<tr><td>after</td><td>0.0500</td><td>0</td><td>0.155</td></tr></table>
+<p>pH = 3.34 + log(0.155/0.0500) = <b>3.83</b>.</p></div>
+
+<h3 id="ex-e1705-q13">Spring 2017, question 13: aspirin plus NaOH</h3>
+<div class="example"><p class="h">12 g acetylsalicylic acid (C₉H₈O₄, pKa 3.49) + 2 g NaOH in 1 L</p>
+<p>n(acid) = 12/180.2 = 0.0666 mol, n(OH⁻) = 0.050 mol. After reaction: A⁻ 0.050, HA 0.0166 mol.</p>
+<p>pH = 3.49 + log(0.050/0.0166) = <b>3.97</b>.</p></div>
 
 <h2 id="acid-titration">Titrations</h2>
-<p>At the equivalence point the moles match (for 1:1, \(c_aV_a=c_bV_b\)). Strong–strong ends at pH 7, weak acid + strong base above 7. At half-equivalence pH = pKa.</p>
-<div class="example"><p class="h">HCl with NaOH</p><p>25.0 mL HCl uses 30.0 mL 0.100 mol/L NaOH: c = 0.120 mol/L.</p></div>
+<p>At the equivalence point the moles of added base match the acid: for 1:1, \(c_aV_a=c_bV_b\) (for H₂SO₄ or Ba(OH)₂ include the factor 2).</p>
+<table><tr><th>Point (weak acid titrated with NaOH)</th><th>pH from</th></tr>
+<tr><td>start</td><td>√(K<sub>a</sub>c)</td></tr>
+<tr><td>before equivalence</td><td>buffer formula with the moles left</td></tr>
+<tr><td>half-equivalence</td><td>pH = pK<sub>a</sub></td></tr>
+<tr><td>equivalence</td><td>A⁻ alone: K<sub>b</sub> = K<sub>w</sub>/K<sub>a</sub>, c = n/V<sub>total</sub>; pH &gt; 7</td></tr>
+<tr><td>after equivalence</td><td>excess [OH⁻] = (n<sub>base</sub> − n<sub>acid</sub>)/V<sub>total</sub></td></tr></table>
+<p>Equivalence pH: strong + strong = 7; weak acid + strong base &gt; 7; weak base + strong acid &lt; 7. An indicator should change colour near the equivalence pH.</p>
+<div class="example"><p class="h">HCl with NaOH</p><p>25.0 mL HCl uses 30.0 mL 0.100 mol/L NaOH: c = 0.100·30.0/25.0 = 0.120 mol/L.</p></div>
+
+<h3 id="ex-e2308-q17">August 2023, question 17: pH at the equivalence point</h3>
+<div class="example"><p class="h">100 mL 50 mM HCN (Ka = 6.2·10⁻¹⁰) with 0.100 M NaOH</p>
+<p>n = 5.00 mmol, so 50 mL NaOH, total 150 mL, [CN⁻] = 0.0333 M.</p>
+<p>K<sub>b</sub> = 10⁻¹⁴/6.2·10⁻¹⁰ = 1.61·10⁻⁵, [OH⁻] = √(K<sub>b</sub>·0.0333) = 7.3·10⁻⁴, pH = <b>10.9</b>.</p>
+<p>Trap: forgetting the new total volume.</p></div>
+
+<h2 id="acid-constants">Table: Ka and Kb at 25 °C</h2>
+<p>Use the value given in the question if there is one: tables differ slightly.</p>
+<table><tr><th>Acid</th><th>Ka</th><th>pKa</th></tr>
+<tr><td>HSO₄⁻</td><td>1.2·10⁻²</td><td>1.92</td></tr>
+<tr><td>H₂SO₃ / HSO₃⁻</td><td>1.6·10⁻² / 6.4·10⁻⁸</td><td>1.80 / 7.19</td></tr>
+<tr><td>H₃PO₄ (steps 1, 2, 3)</td><td>7.5·10⁻³ / 6.2·10⁻⁸ / 4.2·10⁻¹³</td><td>2.12 / 7.21 / 12.38</td></tr>
+<tr><td>HF</td><td>6.4·10⁻⁴</td><td>3.19</td></tr>
+<tr><td>HNO₂</td><td>4.6·10⁻⁴</td><td>3.34</td></tr>
+<tr><td>aspirin</td><td>3.2·10⁻⁴</td><td>3.49</td></tr>
+<tr><td>formic HCOOH</td><td>1.8·10⁻⁴</td><td>3.75</td></tr>
+<tr><td>acetic CH₃COOH</td><td>1.8·10⁻⁵</td><td>4.76</td></tr>
+<tr><td>H₂CO₃ / HCO₃⁻</td><td>4.3·10⁻⁷ / 4.7·10⁻¹¹</td><td>6.37 / 10.33</td></tr>
+<tr><td>H₂S</td><td>8.9·10⁻⁸</td><td>7.05</td></tr>
+<tr><td>HClO</td><td>2.9·10⁻⁸</td><td>7.54</td></tr>
+<tr><td>HBrO</td><td>2.8·10⁻⁹</td><td>8.55</td></tr>
+<tr><td>HCN</td><td>4.9·10⁻¹⁰</td><td>9.31</td></tr></table>
+<table><tr><th>Base</th><th>Kb</th><th>pKa of the conjugate acid</th></tr>
+<tr><td>dimethylamine</td><td>5.9·10⁻⁴</td><td>10.77</td></tr>
+<tr><td>methylamine</td><td>4.4·10⁻⁴</td><td>10.64</td></tr>
+<tr><td>trimethylamine</td><td>6.3·10⁻⁵</td><td>9.80</td></tr>
+<tr><td>ammonia</td><td>1.8·10⁻⁵</td><td>9.25</td></tr>
+<tr><td>pyridine</td><td>1.7·10⁻⁹</td><td>5.23</td></tr>
+<tr><td>aniline</td><td>4.3·10⁻¹⁰</td><td>4.63</td></tr></table>

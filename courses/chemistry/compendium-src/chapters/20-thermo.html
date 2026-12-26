@@ -1,29 +1,77 @@
 <h1 id="ther">Thermodynamics</h1>
-<p>Thermodynamics tells whether a reaction can happen and how much heat it exchanges, not how fast it goes.</p>
+<p>Thermodynamics tells how much heat a reaction exchanges (ΔH), how disorder changes (ΔS) and whether it can happen (ΔG, K). It says nothing about speed: that is <strong>kinetics</strong>. Exam types: heat from an amount of substance, Hess's law, formation enthalpies, calorimetry, ΔG from tables, temperature dependence, ΔG ↔ Q ↔ K and "which statement is wrong".</p>
 
-<h2 id="ther-enthalpy">Heat and enthalpy</h2>
-<p>ΔH is the heat at constant pressure. ΔH &lt; 0 is <strong>exothermic</strong>, ΔH &gt; 0 <strong>endothermic</strong>.</p>
-<div class="formula">\[ q=mc\,\Delta T \]</div>
+<h2 id="ther-enthalpy">Heat, enthalpy and calorimetry</h2>
+<p>First law: energy is conserved. ΔH is the heat at constant pressure. ΔH &lt; 0 is <strong>exothermic</strong> (heat released, surroundings get warmer), ΔH &gt; 0 <strong>endothermic</strong> (heat absorbed). U, H, S and G are <strong>state functions</strong>: only start and end matter. Heat q and work are not.</p>
+<div class="formula" data-solver="calorimetry">\[ q=mc\,\Delta T=C\,\Delta T\qquad q_\text{rxn}=-q_\text{surroundings}\qquad q=n\,\Delta H \]</div>
+<p>ΔH of a thermochemical equation is "per mole of reaction as written". For an amount of substance:</p>
+<div class="formula" data-solver="heat-reaction">\[ q=\frac{n_\text{substance}}{\nu_\text{substance}}\,\Delta H_\text{rxn}\qquad(\nu=\text{its coefficient}) \]</div>
+<p>Doubling the equation doubles ΔH; reversing it changes the sign. ΔH depends on the physical states. The <em>enthalpy of combustion</em> is per mole of the fuel burnt completely (C → CO₂, H → H₂O). Phase changes: q = n·ΔH<sub>fus</sub> or n·ΔH<sub>vap</sub>, and vapour → solid has \(\Delta H=-(\Delta H_\text{vap}+\Delta H_\text{fus})\).</p>
 <div class="example"><p class="h">Warming water</p><p>250 g from 20 to 80 °C: \(q=250\cdot4.18\cdot60=62.7\) kJ.</p></div>
+<div class="example"><p class="h">Calorimeter (solution)</p><p>50.0 mL 1.00 M HCl + 50.0 mL 1.00 M NaOH warm from 22.0 to 28.9 °C. Solution ≈ 100 g with c = 4.18: q<sub>water</sub> = 100·4.18·6.9 = 2.88 kJ released by the reaction. Per mole (0.0500 mol): ΔH = −58 kJ/mol.</p></div>
+<h3 id="ex-e2008-q14">August 2020, question 14: temperature rise when SO₃ dissolves</h3>
+<div class="example"><p class="h">SO₃(g) + H₂O(l) → H₂SO₄, ΔH = −132.5 kJ/mol; 1 mol SO₃ into 1 L water, no heat loss</p>
+<p>The water absorbs 132.5 kJ: ΔT = q/(mc) = 132 500/(1000·4.18) = <strong>31.7 ≈ 32 °C</strong>.</p></div>
+<h3 id="ex-e1905-q12">Spring 2019, question 12: vapour directly to solid</h3>
+<div class="example"><p class="h">Ethanol: ΔH<sub>fus</sub> = 7.61, ΔH<sub>vap</sub> = 39.30 kJ/mol</p>
+<p>Condense (−39.30), then freeze (−7.61): ΔH = <strong>−46.91 kJ/mol</strong> (Hess; reversed processes change sign).</p></div>
+<h3 id="ex-e1612-q10">December 2016, question 10: grams needed to release 500 kJ</h3>
+<div class="example"><p class="h">2A + B → C + 3D; ΔH<sub>f</sub>°: A 103, B −114, C 12, D −47 kJ/mol; M(A) = 59 g/mol</p>
+<p>ΔH = [12 + 3(−47)] − [2·103 + (−114)] = −221 kJ per <strong>2</strong> mol A. n(A) = 2·500/221 = 4.52 mol, m = <strong>267 g</strong>.</p></div>
 
 <h2 id="ther-hess">Hess's law and formation enthalpies</h2>
-<p>ΔH does not depend on the route. ΔH<sub>f</sub>° of an element in its standard state is zero.</p>
-<div class="formula">\[ \Delta H^\circ=\sum n\,\Delta H_f^\circ(\text{products})-\sum n\,\Delta H_f^\circ(\text{reactants}) \]</div>
+<p>If a reaction is the sum of steps, ΔH is the sum of the steps. The same holds for ΔS and ΔG. ΔH<sub>f</sub>° is for forming 1 mol of a compound from its elements in their most stable form at 1 bar (25 °C). It is <strong>zero for those elements</strong> (O₂(g), H₂(g), N₂(g), Cl₂(g), Br₂(l), I₂(s), C(graphite), metals), but not for O₃, diamond, O(g) or Br₂(g).</p>
+<div class="formula" data-solver="reaction-thermo">\[ \Delta H^\circ=\sum \nu\,\Delta H_f^\circ(\text{products})-\sum \nu\,\Delta H_f^\circ(\text{reactants}) \]</div>
+<div class="tip"><p><strong>Method for Hess questions.</strong> (1) Write the target equation. (2) For each substance that appears in only one given equation, turn and multiply that equation so the substance ends on the right side with the right coefficient. (3) Reversed: change the sign of ΔH; multiplied by n: multiply ΔH by n. (4) Add and check that everything else cancels, including the states.</p></div>
+<p>Estimate from bond energies (gases only): \(\Delta H\approx\sum D(\text{bonds broken})-\sum D(\text{bonds formed})\).</p>
 <div class="example"><p class="h">Combustion of methane</p><p>\(-393.5+2(-285.8)-(-74.8)=-890.3\) kJ/mol.</p></div>
+<h3 id="ex-e2608-q5">August 2026, question 5: heat for making SiC</h3>
+<div class="example"><p class="h">SiO₂ + 3C → SiC + 2CO, 120.0 g SiO₂</p>
+<p>Given: (1) Si + O₂ → SiO₂, −910.9; (2) Si + C → SiC, −65.3; (3) C + ½O₂ → CO, −110.5 kJ/mol. Target = −(1) + (2) + 2·(3): ΔH = 910.9 − 65.3 − 221.0 = +624.6 kJ. n(SiO₂) = 120.0/60.09 = 2.00 mol, so q = <strong>1249 kJ absorbed</strong> (positive = endothermic).</p></div>
+<h3 id="ex-e2408-q14">August 2024, question 14: formation of AlCl₃(s)</h3>
+<div class="example"><p class="h">2Al(s) + 3Cl₂(g) → 2AlCl₃(s)</p>
+<p>Given: HCl(g)→HCl(aq) −75; H₂+Cl₂→2HCl(g) −185; AlCl₃(aq)→AlCl₃(s) +323; 2Al+6HCl(aq)→2AlCl₃(aq)+3H₂ −1049. Take the last once, the first 6 times, the second 3 times and the third twice: −1049 + 6(−75) + 3(−185) + 2(323) = <strong>−1408 ≈ −1.4·10³ kJ</strong> (for the equation as written, i.e. 2 mol AlCl₃).</p></div>
+<h3 id="ex-e2308-q14">August 2023, question 14: hydrogenation of ethene</h3>
+<div class="example"><p class="h">C₂H₄ + H₂ → C₂H₆</p>
+<p>Formation: C₂H₄ +52.5, C₂H₆ −83.8 kJ/mol; H₂ is an element (0). ΔH = −83.8 − (+52.5) = <strong>−136.3 kJ/mol</strong>.</p></div>
+<h3 id="ex-e2208-q14">August 2022, question 14: heat from 1 L liquid toluene</h3>
+<div class="example"><p class="h">ρ = 0.87 g/mL; ΔH<sub>f</sub>°: C₇H₈(g) 50, CO₂ −394, H₂O(l) −286; ΔH<sub>vap</sub> = 38 kJ/mol</p>
+<p>Balance: C₇H₈ + 9O₂ → 7CO₂ + 4H₂O. Gas combustion: 7(−394) + 4(−286) − 50 = −3952. From the <em>liquid</em> you must first evaporate (+38): −3914 kJ/mol. n = 870/92.1 = 9.45 mol, so ΔH = <strong>−37.0·10³ kJ</strong>.</p></div>
 
 <h2 id="ther-entropy">Entropy</h2>
-<p>S measures the number of ways the energy and particles can be arranged. It rises from solid to liquid to gas and when the number of gas molecules grows. The second law: the entropy of the universe increases in a spontaneous process.</p>
+<p>S measures the number of ways (microstates W) energy and particles can be arranged: \(S=k\ln W\) (k = 1.38·10⁻²³ J/K) and \(\Delta S=q_\text{rev}/T\), so for a phase change \(\Delta S=\Delta H_\text{trans}/T\).</p>
+<ul><li>S(solid) &lt; S(liquid) ≪ S(gas); S rises with temperature, volume and molecular complexity.</li>
+<li>Reaction: look at the change in <strong>moles of gas</strong> first. More gas → ΔS &gt; 0.</li>
+<li>Precipitation from ions usually has ΔS &lt; 0; dissolving a solid or mixing usually ΔS &gt; 0.</li></ul>
+<div class="formula" data-solver="reaction-thermo">\[ \Delta S^\circ=\sum \nu S^\circ(\text{products})-\sum \nu S^\circ(\text{reactants})\qquad \Delta S_\text{univ}=\Delta S_\text{sys}+\Delta S_\text{surr},\quad\Delta S_\text{surr}=-\frac{\Delta H_\text{sys}}{T} \]</div>
+<p><strong>Second law</strong>: ΔS<sub>universe</sub> &gt; 0 for a spontaneous process. <strong>Third law</strong>: S = 0 for a perfect pure crystal at 0 K, so S° is absolute and S° of an element is <em>not</em> zero.</p>
 
 <h2 id="ther-gibbs">Gibbs energy and spontaneity</h2>
-<div class="formula">\[ \Delta G=\Delta H-T\Delta S\qquad T_\text{switch}=\frac{\Delta H}{\Delta S} \]</div>
+<div class="formula" data-solver="gibbs">\[ \Delta G=\Delta H-T\Delta S=-T\,\Delta S_\text{univ}\qquad \Delta G^\circ=\sum\nu\Delta G_f^\circ(\text{prod})-\sum\nu\Delta G_f^\circ(\text{react}) \]</div>
+<p>ΔG &lt; 0: spontaneous to the right; ΔG = 0: equilibrium; ΔG &gt; 0: spontaneous to the left. ΔG<sub>f</sub>° of a standard-state element is 0. Spontaneous does not mean fast. ΔG of coupled reactions adds, so a reaction with ΔG &lt; 0 can drive one with ΔG &gt; 0.</p>
 <table><tr><th>ΔH</th><th>ΔS</th><th>Spontaneous (ΔG &lt; 0)</th></tr>
 <tr><td>−</td><td>+</td><td>at all temperatures</td></tr>
 <tr><td>+</td><td>−</td><td>never</td></tr>
-<tr><td>−</td><td>−</td><td>at low temperature</td></tr>
-<tr><td>+</td><td>+</td><td>at high temperature</td></tr></table>
-<div class="note"><p>ΔH is usually in kJ and ΔS in J/K. Convert before subtracting.</p></div>
+<tr><td>−</td><td>−</td><td>at low temperature, T &lt; ΔH/ΔS</td></tr>
+<tr><td>+</td><td>+</td><td>at high temperature, T &gt; ΔH/ΔS</td></tr></table>
+<div class="formula" data-solver="gibbs">\[ T_\text{switch}=\frac{\Delta H^\circ}{\Delta S^\circ}\quad(\Delta G^\circ=0;\text{ also the boiling point for a vaporisation}) \]</div>
+<p>At another temperature use ΔG°(T) ≈ ΔH° − TΔS° with the 298 K values (do not use ΔG<sub>f</sub>° tables).</p>
+<div class="note"><p>ΔH is in kJ and ΔS in J/K: convert before subtracting. T is in kelvin.</p></div>
 <div class="example"><p class="h">Ammonia synthesis at 298 K</p><p>\(\Delta G=-92.2-298\cdot(-0.1988)=-33.0\) kJ.</p></div>
+<h3 id="ex-e2608-q20">August 2026, question 20: does NOCl decompose?</h3>
+<div class="example"><p class="h">2NOCl → 2NO + Cl₂ at 25 °C. ΔH<sub>f</sub>°: NOCl 51.7, NO 90.3 kJ/mol; S°: NOCl 261.7, NO 210.8, Cl₂ 223.1 J/(mol·K)</p>
+<p>ΔH° = 2·90.3 − 2·51.7 = 77.2 kJ. ΔS° = 2·210.8 + 223.1 − 2·261.7 = 121.3 J/K. ΔG° = 77.2 − 298.15·0.1213 = <strong>+41 kJ, not spontaneous</strong>.</p></div>
+<h3 id="ex-e2008-q13">August 2020, question 13: ΔG° for burning ethane</h3>
+<div class="example"><p class="h">2C₂H₆(g) + 7O₂ → 4CO₂(g) + 6H₂O(l)</p>
+<p>ΔG° = 4(−394.4) + 6(−237.1) − 2(−32.0) = <strong>−2935 kJ</strong> (for 2 mol ethane; O₂ is 0).</p></div>
+<h3 id="ex-e2005-q14">Spring 2020, question 14: steam reforming, which statement is false?</h3>
+<div class="example"><p class="h">CH₄(g) + H₂O(g) → 3H₂(g) + CO(g)</p>
+<p>ΔH° = −110.5 − (−74.85 − 241.8) = +206 kJ; ΔS° = 3·131 + 197.9 − 186.2 − 188.7 = +216 J/K. At 300 °C: ΔG = 206 − 573·0.216 = +82 kJ (not spontaneous). The false statement is <strong>"heat is evolved"</strong>: ΔH° &gt; 0. True: entropy rises, ΔG = 0 at equilibrium, H is a state function.</p></div>
+<h3 id="ex-e1705-q2">Spring 2017, question 2: which statement is not correct?</h3>
+<div class="example"><p class="h">True or false</p><p><strong>False:</strong> "A reaction is always spontaneous and fast if ΔG is very negative" (speed depends on E<sub>a</sub>). True: there is an absolute zero for entropy; exothermic means ΔH &lt; 0 and heat released; endothermic the opposite; Hess's law works for ΔG, ΔS and ΔH.</p></div>
 
 <h2 id="ther-k">Gibbs energy and equilibrium</h2>
-<div class="formula">\[ \Delta G=\Delta G^\circ+RT\ln Q\qquad \Delta G^\circ=-RT\ln K \]</div>
-<p>K &gt; 1 means ΔG° &lt; 0. For K = 1.0·10⁵ at 298 K, ΔG° = −28.5 kJ/mol.</p>
+<div class="formula" data-solver="gibbs-k gibbs-q">\[ \Delta G=\Delta G^\circ+RT\ln Q\qquad \Delta G^\circ=-RT\ln K\qquad \Delta G=RT\ln\frac QK\qquad K=e^{-\Delta G^\circ/RT} \]</div>
+<p>K &gt; 1 ⇔ ΔG° &lt; 0. Q &lt; K ⇒ ΔG &lt; 0 ⇒ goes right. At equilibrium ΔG = 0 and Q = K (<em>not</em> Q = 1). R = 8.314 J/(mol·K), so work in joules. K from ΔG° is K<sub>p</sub> (bar) for gases, K<sub>c</sub>-type for solutions; it also gives K<sub>sp</sub>, K<sub>a</sub> (pK<sub>a</sub> = ΔG°/(2.303RT)) and K from E° (redox chapter).</p>
+<p>Temperature dependence (van 't Hoff): \(\ln\dfrac{K_2}{K_1}=\dfrac{\Delta H^\circ}{R}\left(\dfrac1{T_1}-\dfrac1{T_2}\right)\). Plot ln K against 1/T: slope = −ΔH°/R, intercept = ΔS°/R. Exothermic: K falls when T rises.</p>
+<div class="example"><p class="h">Both directions</p><p>K = 1.0·10⁵ at 298 K gives ΔG° = −28.5 kJ/mol. An acid whose dissociation has ΔG° = +29.7 kJ/mol has ln K<sub>a</sub> = −29 700/(8.314·298) = −11.98, pK<sub>a</sub> = 5.2 (then look pK<sub>a</sub> up in a table to identify the compound).</p></div>

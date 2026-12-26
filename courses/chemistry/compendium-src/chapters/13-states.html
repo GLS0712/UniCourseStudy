@@ -1,23 +1,138 @@
-<h1 id="stat">Gases, forces and solutions</h1>
-<p>Whether something is a gas, liquid or solid depends on how strong the forces between the particles are compared with their thermal motion.</p>
+<h1 id="stat">Gases, liquids and solids</h1>
+<p>Whether a substance is a gas, liquid or solid depends on how strong the forces between the particles are compared with their thermal motion. This chapter covers the gas laws, intermolecular forces, vapour pressure and phase changes, and crystalline solids with unit-cell calculations.</p>
 
 <h2 id="stat-gas">Ideal gases</h2>
-<div class="formula">\[ pV=nRT\qquad M=\frac{\rho RT}{p}\qquad R=8.314\ \mathrm{J/(mol\,K)} \]</div>
-<p>Use Pa, m³ and K (1 bar = 10⁵ Pa, 1 m³ = 1000 L). Partial pressure in a mixture: \(p_i=x_ip\).</p>
+<div class="formula" data-solver="ideal-gas gas-change">\[ pV=nRT\qquad M=\frac{mRT}{pV}=\frac{\rho RT}{p}\qquad \frac{p_1V_1}{n_1T_1}=\frac{p_2V_2}{n_2T_2} \]</div>
+<p>Boyle: p ∝ 1/V. Charles: V ∝ T. Gay-Lussac: p ∝ T. Avogadro: V ∝ n. <strong>T is always in kelvin</strong> (°C + 273.15).</p>
+<table>
+<tr><th>R</th><th>use with</th></tr>
+<tr><td>8.314 J/(mol·K)</td><td>Pa and m³ (or kPa and L)</td></tr>
+<tr><td>0.08206 L·atm/(mol·K)</td><td>atm and L</td></tr>
+<tr><td>0.08314 L·bar/(mol·K)</td><td>bar and L</td></tr>
+</table>
+<p>1 atm = 101 325 Pa = 1.01325 bar = 760 mmHg = 760 torr. 1 m³ = 1000 L. Molar volume: 22.41 L at 0 °C, 1 atm; 22.71 L at 0 °C, 1 bar; 24.47 L at 25 °C, 1 atm.</p>
 <div class="example"><p class="h">Volume of 2.00 mol at 298 K and 1.00 bar</p><p>\(V=2.00\cdot8.314\cdot298/10^5=0.0496\) m³ = 49.6 L.</p></div>
-<p>Real gases deviate most at high pressure and low temperature.</p>
+<h3 id="ex-e2008-q12">August 2020, question 12: air in a bicycle tube</h3>
+<div class="example"><p class="h">V = 2 L, p = 2 atm, 25 °C, pure N₂. Mass?</p>
+<p>n = 2 · 2/(0.08206 · 298) = 0.164 mol, m = 0.164 · 28.02 = <strong>≈ 4.5 g</strong>.</p></div>
+<h3 id="ex-e1905-q4">Spring 2019, question 4: evaporating liquid nitrogen</h3>
+<div class="example"><p class="h">1 L liquid N₂ (0.807 g/mL) as gas at 25 °C, 1 atm</p>
+<p>m = 807 g, n = 28.8 mol, V = nRT/p = 28.8 · 0.08206 · 298 = <strong>≈ 700 L</strong>.</p></div>
 
-<h2 id="stat-forces">Intermolecular forces</h2>
-<ul><li><strong>London dispersion:</strong> in all molecules, stronger with more electrons and larger contact area.</li>
+<h2 id="stat-gasmix">Partial pressures and gas collected over water</h2>
+<div class="formula" data-solver="gas-mixture gas-over-water">\[ p_{tot}=\sum p_i\qquad p_i=x_i\,p_{tot}\qquad x_i=\frac{n_i}{n_{tot}} \]</div>
+<p>Volume percent equals mole percent for ideal gases. Air is about 20 % O₂ (p = 0.2 atm), so <strong>V(air) = 5 · V(O₂)</strong>. A gas collected over water is wet: \(p_{gas}=p_{tot}-p_{H_2O}(T)\).</p>
+<table>
+<tr><th>T / °C</th><td>15</td><td>20</td><td>22</td><td>25</td><td>30</td><td>35</td><td>40</td></tr>
+<tr><th>p(H₂O) / kPa</th><td>1.71</td><td>2.33</td><td>2.64</td><td>3.17</td><td>4.24</td><td>5.63</td><td>7.37</td></tr>
+</table>
+<h3 id="ex-e2608-q8">August 2026, question 8: KClO₃ purity, O₂ over water</h3>
+<div class="example"><p class="h">12.26 g impure KClO₃ → O₂ in 3.00 L at 25 °C, total 1.045 atm, p(H₂O) = 3173 Pa. Mass percent?</p>
+<p>p(O₂) = 1.045 − 0.0313 = 1.0137 atm. n(O₂) = pV/RT = 0.1243 mol. 2 KClO₃ → 3 O₂ gives n(KClO₃) = 0.0829 mol = 10.16 g, i.e. <strong>83 %</strong>.</p></div>
+<h3 id="ex-e2408-q12">August 2024, question 12: CO₂ partial pressure in exhaust</h3>
+<div class="example"><p class="h">1.0 L/min of exhaust (25 °C, 1 atm) for 10 min gives 4.03 g BaCO₃</p>
+<p>n(CO₂) = 4.03/197.3 = 0.0204 mol → V = 0.50 L of the 10 L, so x = 0.05 and p = <strong>0.05 atm</strong>.</p></div>
+
+<h2 id="stat-gasstoich">Gas stoichiometry</h2>
+<p>Moles from the balanced equation, volumes from \(V=nRT/p\) at the <em>product</em> conditions. For gases at the same T and p, volume ratios equal mole ratios. With two gas samples, convert each to moles first and find the limiting one. Count only species that are gases (H₂O is a gas when hot).</p>
+<h3 id="ex-e2408-q13">August 2024, question 13: air to burn nitromethane</h3>
+<div class="example"><p class="h">4 CH₃NO₂ + 5 O₂ → 4 CO₂ + 6 H₂O + 4 NO. Air for 100 mL (1.14 g/mL) at 25 °C, 1 atm</p>
+<p>n = 114/61.04 = 1.87 mol, n(O₂) = 5/4 · 1.87 = 2.33 mol, V = 57 L O₂, air = 5 · 57 = <strong>286 L</strong>.</p></div>
+<h3 id="ex-e2308-q12">August 2023, question 12: air flow to an engine</h3>
+<div class="example"><p class="h">5.0 g nitromethane per minute, same reaction</p>
+<p>n = 0.0819 mol/min, O₂ 0.1024 mol/min = 2.51 L/min, air <strong>12.5 L/min</strong>.</p></div>
+<h3 id="ex-e2208-q12">August 2022, question 12: air flow to a fuel cell</h3>
+<div class="example"><p class="h">587 L/min H₂, 2 H₂ + O₂ → 2 H₂O, same T and p</p>
+<p>O₂ = 587/2 = 293.5 L/min, air = 5 · 293.5 = <strong>1468 L/min</strong>.</p></div>
+<h3 id="ex-e2308-q13">August 2023, question 13: CO₂ volume from two gas samples</h3>
+<div class="example"><p class="h">CH₄ (2.80 L, 25 °C, 1.65 atm) + O₂ (35.0 L, 31 °C, 1.25 atm). CO₂ volume at 2.50 atm, 125 °C?</p>
+<p>n(CH₄) = 0.189 mol, n(O₂) = 1.75 mol: CH₄ limits. n(CO₂) = 0.189 mol, V = 0.189 · 0.08206 · 398/2.50 = <strong>2.5 L</strong>.</p></div>
+<h3 id="ex-e2208-q13">August 2022, question 13: airbag</h3>
+<div class="example"><p class="h">2 NaN₃ → 2 Na + 3 N₂. NaN₃ for 70 L N₂ at STP (the answer uses 0 °C, 1 atm)</p>
+<p>n(N₂) = 70/22.41 = 3.12 mol, n(NaN₃) = ⅔ · 3.12 = 2.08 mol, m = <strong>135 g</strong>.</p></div>
+<h3 id="ex-e2008-q10">August 2020, question 10: chlorine from chlor-alkali electrolysis</h3>
+<div class="example"><p class="h">2 NaCl + 2 H₂O → 2 NaOH + Cl₂ + H₂. Cl₂ volume from 1 kg NaCl at 25 °C, 1 atm</p>
+<p>n(NaCl) = 17.1 mol, n(Cl₂) = 8.56 mol, V = 8.56 · 24.47 = <strong>209 L</strong>.</p></div>
+<h3 id="ex-e2005-q13">Spring 2020, question 13: CO₂ from potash</h3>
+<div class="example"><p class="h">25 g K₂CO₃, all carbon to CO₂ at 200 °C, 1 atm</p>
+<p>n = 25/138.2 = 0.181 mol, V = 0.181 · 0.08206 · 473 = <strong>7 L</strong>.</p></div>
+<h3 id="ex-e1612-q17">December 2016, question 17: gas from a decomposition</h3>
+<div class="example"><p class="h">(NH₄)₂Zn(CrO₄)₂ → ZnCr₂O₄ + N₂ + 4 H₂O(g). Gas volume from 3.45 g at 565 K, 1 atm</p>
+<p>M = 333.4 g/mol, n = 0.01035 mol, gas = 5n = 0.0517 mol, V = 0.0517 · 0.08206 · 565 = <strong>≈ 2.4 L</strong> (option 2.45 L).</p></div>
+<h3 id="ex-e1705-q7">Spring 2017, question 7: rocket exhaust</h3>
+<div class="example"><p class="h">2 C₁₂H₂₆ + 37 O₂ → 24 CO₂ + 26 H₂O. Gas volume from 1 kg fuel at 3000 °C, 1 atm</p>
+<p>n(fuel) = 1000/170.3 = 5.87 mol, gas = 25 · 5.87 = 147 mol, V = 147 · 0.08206 · 3273 = <strong>3.95·10⁴ L</strong>.</p></div>
+
+<h2 id="stat-kinetic">Kinetic-molecular theory, effusion and real gases</h2>
+<p>Assumptions: tiny particles in straight-line motion, elastic collisions, no forces between them, average kinetic energy ∝ T. Higher T gives a faster, broader speed distribution; at the same T lighter molecules move faster.</p>
+<div class="formula" data-solver="none">\[ \overline{E_k}=\tfrac32RT\ \text{per mol}\qquad u_{rms}=\sqrt{\frac{3RT}{M}}\ (M\text{ in kg/mol})\qquad \frac{\text{rate}_A}{\text{rate}_B}=\sqrt{\frac{M_B}{M_A}} \]</div>
+<p>The last formula is <strong>Graham's law</strong> (effusion and diffusion). A gas effusing 1.66 times faster than CO₂ has M = 44.0/1.66² = 16 g/mol (CH₄). Effusion time is proportional to √M.</p>
+<div class="formula" data-solver="none">\[ \left(p+\frac{n^2a}{V^2}\right)(V-nb)=nRT \qquad\text{(van der Waals)} \]</div>
+<p>Real gases deviate most at <strong>high pressure and low temperature</strong>. a corrects for attraction (lowers p), b for the molecules' own volume.</p>
+
+<h2 id="stat-forces">Intermolecular forces and boiling points</h2>
+<ul><li><strong>London dispersion:</strong> in all molecules; stronger with more electrons (polarizability) and larger contact area.</li>
 <li><strong>Dipole–dipole:</strong> between polar molecules.</li>
-<li><strong>Hydrogen bonds:</strong> H on N, O or F attracted to a lone pair. Explains the high boiling point of water.</li>
+<li><strong>Hydrogen bonds:</strong> H on N, O or F attracted to a lone pair on N, O or F. Water, alcohols, carboxylic acids, amides, sugars.</li>
 <li><strong>Ion–dipole:</strong> ions dissolved in polar solvents.</li></ul>
-<p>Stronger forces give higher boiling point and lower vapour pressure. "Like dissolves like".</p>
+<p>Stronger forces give <strong>higher boiling and melting point</strong>, higher ΔH<sub>vap</sub>, viscosity and surface tension, and <strong>lower vapour pressure</strong>. Cohesive forces act between like molecules, adhesive forces between different ones (capillary rise).</p>
+<div class="tip">Ranking recipe: (1) ionic or network solids far highest; (2) hydrogen bonding, more O–H/N–H groups higher; (3) polar; (4) size and shape. Among isomers the <strong>unbranched</strong> chain boils highest. Hydrides of N, O, F boil unusually high.</div>
+<h3 id="ex-e2408-q5">August 2024, question 5: highest boiling C₆H₁₄ isomer</h3>
+<div class="example"><p class="h">Hexane, 2,2-dimethylbutane, 2-methylpentane, 3-methylpentane</p>
+<p>Same M and only London forces; the straight chain has the largest contact area: <strong>hexane</strong>.</p></div>
+<h3 id="ex-e1705-q6">Spring 2017, question 6: why sucralose melts high</h3>
+<div class="example"><p class="h">Sucralose and sucrose (many OH groups) melt at 125 and 186 °C, 18-crown-6 (only ethers) at 40 °C</p>
+<p>The OH groups donate hydrogen bonds; crown ether cannot. Answer: <strong>hydrogen bonding</strong>.</p></div>
+
+<h2 id="stat-vapour">Vapour pressure and Clausius–Clapeyron</h2>
+<p><strong>Vapour pressure</strong> is the pressure of vapour in equilibrium with the liquid. It rises with T, and the liquid <strong>boils</strong> when it equals the external pressure (normal boiling point: 1 atm).</p>
+<div class="formula" data-solver="clausius-clapeyron">\[ \ln p=-\frac{\Delta H_{vap}}{RT}+\ln A\qquad \ln\frac{P_2}{P_1}=\frac{\Delta H_{vap}}{R}\left(\frac1{T_1}-\frac1{T_2}\right) \]</div>
+<p>ΔH in J/mol, T in K, pressures in the same unit. A plot of ln p against 1/T has slope −ΔH<sub>vap</sub>/R.</p>
+<div class="example"><p class="h">ΔH from two points</p><p>10.0 kPa at 34.0 °C and 100.0 kPa at 98.8 °C: ΔH = R ln 10 / (1/307.15 − 1/371.95) = 33.8 kJ/mol.</p></div>
+<h3 id="ex-e2005-q6">Spring 2020, question 6: temperature at a new vapour pressure</h3>
+<div class="example"><p class="h">ΔH<sub>vap</sub> = 50 kJ/mol, 200 mmHg at 30 °C. When is it 400 mmHg?</p>
+<p>\(\dfrac1{T_2}=\dfrac1{303.15}-\dfrac{8.314\ln 2}{50000}\) gives T₂ = 314 K = <strong>41 °C</strong>.</p></div>
+
+<h2 id="stat-heating">Phase changes and heating curves</h2>
+<p>Solid → liquid: fusion (melting); liquid → gas: vaporization; solid → gas: sublimation; reverse: freezing, condensation, deposition. Melting, vaporizing and sublimating absorb heat (ΔH &gt; 0); the reverse releases it, and \(\Delta H_{sub}=\Delta H_{fus}+\Delta H_{vap}\).</p>
+<div class="formula" data-solver="calorimetry">\[ q=mc\,\Delta T\ \text{(within a phase)}\qquad q=n\,\Delta H_{\text{change}}\ \text{(at the phase change, T constant)} \]</div>
+<p>Water: c(ice) 2.09, c(liquid) 4.184, c(steam) 2.01 J/(g·K); ΔH<sub>fus</sub> = 6.01, ΔH<sub>vap</sub> = 40.7 kJ/mol. From ice to steam add the five steps.</p>
+<p>Worked exam question (ethanol vapour → solid): <a href="#ex-e1905-q12">Spring 2019, question 12</a>.</p>
 
 <h2 id="stat-phase">Phase diagrams</h2>
-<p>A p–T diagram shows the stable phase. On a line two phases are in equilibrium, at the <strong>triple point</strong> all three. Beyond the <strong>critical point</strong> liquid and gas cannot be told apart.</p>
+<p>A p–T diagram shows the stable phase: solid at low T and high p, gas at high T and low p. On a line two phases are in equilibrium, at the <strong>triple point</strong> all three. Beyond the <strong>critical point</strong> liquid and gas cannot be told apart (supercritical fluid). The solid–liquid line slopes right for most substances; for water it slopes <strong>left</strong> (pressure melts ice). Below the triple-point pressure, heating a solid sublimes it (CO₂ at 1 atm). To answer a path question, follow the horizontal (heating) or vertical (compressing) line and note each boundary crossed.</p>
 
-<h2 id="stat-colligative">Colligative properties</h2>
-<p>They depend on the number of dissolved particles, not their kind. i is the number of particles per formula unit (glucose 1, NaCl about 2, CaCl₂ about 3) and m the molality.</p>
-<div class="formula">\[ \Delta T_b=iK_bm\qquad \Delta T_f=iK_fm\qquad \Pi=icRT \]</div>
-<div class="example"><p class="h">Examples</p><p>0.500 mol/kg glucose in water: \(\Delta T_b=0.512\cdot0.500=0.256\) K. A 0.100 mol/L non-electrolyte at 298 K: \(\Pi=100\cdot8.314\cdot298=248\) kPa (c in mol/m³).</p></div>
+<h2 id="stat-solids">Types of crystalline solids</h2>
+<table>
+<tr><th>Type</th><th>Particles and forces</th><th>Properties, examples</th></tr>
+<tr><td>Ionic</td><td>ions, electrostatic</td><td>hard, brittle, high melting, conducts when molten or dissolved: NaCl, CuCl, CaO</td></tr>
+<tr><td>Metallic</td><td>cations in an electron sea</td><td>conducts, malleable: Cu, Fe, Pb</td></tr>
+<tr><td>Covalent network</td><td>atoms, covalent bonds throughout</td><td>very hard, very high melting: diamond, SiO₂, SiC, graphite (conducts)</td></tr>
+<tr><td>Molecular</td><td>molecules or noble-gas atoms, intermolecular forces</td><td>soft, low melting: ice, sugar, I₂, CO₂, Ar</td></tr>
+</table>
+<h3 id="ex-e2008-q6">August 2020, question 6: classify CuCl, SiO₂, Ar</h3>
+<div class="example"><p class="h">Which crystal types?</p>
+<p>Metal + non-metal: CuCl <strong>ionic</strong>. SiO₂: <strong>covalent network</strong>. Ar (atoms held by London forces): <strong>molecular</strong>.</p></div>
+
+<h2 id="stat-cells">Unit cells and density</h2>
+<p>The unit cell is the repeating box of a crystal. A corner atom counts ⅛, a face atom ½, an edge atom ¼, a centre atom 1.</p>
+<table>
+<tr><th>Cubic cell</th><th>Atoms Z</th><th>Coordination number</th><th>Edge a and radius r</th><th>Space filled</th></tr>
+<tr><td>Simple (SC)</td><td>1</td><td>6</td><td>a = 2r</td><td>52 %</td></tr>
+<tr><td>Body-centred (BCC)</td><td>2</td><td>8</td><td>√3·a = 4r</td><td>68 %</td></tr>
+<tr><td>Face-centred (FCC = cubic close packed)</td><td>4</td><td>12</td><td>√2·a = 4r</td><td>74 %</td></tr>
+</table>
+<div class="formula" data-solver="unit-cell particles">\[ \rho=\frac{Z\,M}{N_A\,a^3}\qquad Z=\frac{\rho\,a^3N_A}{M}\qquad \text{number of cells}=\frac{N_{\text{atoms}}}{Z} \]</div>
+<p>Units: a in cm (1 pm = 10⁻¹⁰ cm), M in g/mol, ρ in g/cm³. Unknown structure: compute Z and round (1, 2 or 4), then r from the table. Hexagonal close packing also has coordination number 12 and 74 %. Ionic cells: count cations and anions separately with the same fractions; the ratio gives the formula.</p>
+<h3 id="ex-e2608-q11">August 2026, question 11: structure and radius</h3>
+<div class="example"><p class="h">M = 197.0 g/mol, ρ = 19.3 g/cm³, a = 407.8 pm</p>
+<p>Z = 19.3 · (4.078·10⁻⁸)³ · 6.022·10²³/197.0 = 4.00: <strong>FCC</strong>. r = √2·407.8/4 = <strong>144 pm</strong>.</p></div>
+<h3 id="ex-e2208-q7">August 2022, question 7: density of nickel</h3>
+<div class="example"><p class="h">FCC, a = 352.4 pm, M = 58.69</p>
+<p>ρ = 4 · 58.69/(6.022·10²³ · (3.524·10⁻⁸)³) = <strong>8.9 g/cm³</strong>.</p></div>
+<h3 id="ex-e2408-q7">August 2024, question 7: unit cells in a lead ball</h3>
+<div class="example"><p class="h">Pb, FCC, ρ = 11.34 g/cm³, diameter 1.0 cm</p>
+<p>V = π/6 = 0.524 cm³, m = 5.94 g, N = 5.94/207.2 · N<sub>A</sub> = 1.73·10²² atoms, cells = N/4 = <strong>4.3·10²¹</strong>.</p></div>
+<h3 id="ex-e2308-q7">August 2023, question 7: unit cells in 1.0 g lithium</h3>
+<div class="example"><p class="h">Li, BCC</p>
+<p>N = 1.0/6.94 · N<sub>A</sub> = 8.68·10²² atoms, cells = N/2 = <strong>4.33·10²²</strong>.</p></div>

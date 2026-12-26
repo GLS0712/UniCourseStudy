@@ -1,26 +1,133 @@
 <h1 id="stoi">Moles and stoichiometry</h1>
-<p>Reactions count particles, but we weigh and measure volumes. The mole connects the two.</p>
+<p>Reactions count particles, but we weigh masses and measure volumes. Almost every calculation follows one chain: <strong>given quantity → moles → mole ratio from the balanced equation → wanted quantity</strong>. This chapter covers formulas, names, reaction types, yields, limiting reactants and analysis. Gas volumes are in <a href="#stat-gas">Ideal gases</a>, concentration units in <a href="#soln-conc">Concentration units</a>.</p>
 
 <h2 id="stoi-mole">Amount of substance</h2>
-<div class="formula">\[ n=\frac mM\qquad N=nN_A\qquad N_A=6.022\cdot10^{23}\ \mathrm{mol^{-1}} \]</div>
-<p>The <strong>empirical formula</strong> is the smallest whole-number ratio of atoms (glucose: CH₂O), the <strong>molecular formula</strong> the actual numbers (C₆H₁₂O₆).</p>
+<div class="formula" data-solver="moles molar-mass">\[ n=\frac mM\qquad N=nN_A\qquad m=\rho V\qquad N_A=6.022\cdot10^{23}\ \mathrm{mol^{-1}} \]</div>
+<p>The molar mass M (g/mol) of a compound is the sum of the atomic masses. For a hydrate such as FeCl₃·6H₂O include the water.</p>
+<ul>
+<li><strong>Sphere or particle → atoms:</strong> \(V=\tfrac43\pi r^3\) in cm³ (1 nm = 10⁻⁷ cm), then \(m=\rho V\), \(n=m/M\), \(N=nN_A\).</li>
+<li><strong>Atoms inside a formula:</strong> 1 mol Al₂(SO₄)₃ holds 2 mol Al, 3 mol S, 12 mol O.</li>
+</ul>
+<h3 id="ex-e2208-q10">August 2022, question 10: atoms in a platinum nanoparticle</h3>
+<div class="example"><p class="h">Pt (ρ = 21.43 g/cm³), sphere of diameter 5 nm. How many atoms?</p>
+<p>r = 2.5·10⁻⁷ cm, \(V=\tfrac43\pi r^3=6.54\cdot10^{-20}\) cm³, m = 1.40·10⁻¹⁸ g, n = m/195.1 = 7.19·10⁻²¹ mol, N = <strong>≈ 4330 atoms</strong>.</p></div>
+<div class="note">Diameter is not radius, and r is cubed: using the diameter gives a result 8 times too large.</div>
+
+<h2 id="stoi-isotopes">Atoms, isotopes and average atomic mass</h2>
+<p>Z = protons (identifies the element), A = protons + neutrons. Isotopes have the same Z and different A. Electrons = Z − charge.</p>
+<div class="formula" data-solver="isotopes">\[ \bar M=\sum_i x_i M_i \qquad(x_i=\text{fractional abundance},\ \textstyle\sum x_i=1) \]</div>
+<p>With two isotopes and known average: \(x_1=\dfrac{\bar M-M_2}{M_1-M_2}\).</p>
+<p>Worked exam question (element from two isotopes, then its sulfate): <a href="#ex-e2608-q1">August 2026, question 1</a>.</p>
+
+<h2 id="stoi-names">Formulas and names of compounds</h2>
+<ul>
+<li><strong>Ionic</strong> (metal + non-metal): charges add to zero. Metal name + anion (-ide), or polyatomic ion name. Variable charge is written with Roman numerals: FeCl₃ = iron(III) chloride.</li>
+<li><strong>Molecular</strong> (non-metals): prefixes mono, di, tri, tetra, penta, hexa: N₂O₅ = dinitrogen pentoxide.</li>
+<li><strong>Hydrates:</strong> CuSO₄·5H₂O = copper(II) sulfate pentahydrate.</li>
+</ul>
+<table>
+<tr><th>Charge</th><th>Polyatomic ions</th></tr>
+<tr><td>+1</td><td>NH₄⁺ ammonium, H₃O⁺ oxonium</td></tr>
+<tr><td>−1</td><td>OH⁻ hydroxide, NO₃⁻ nitrate, NO₂⁻ nitrite, CH₃COO⁻ (C₂H₃O₂⁻) acetate, HCO₃⁻ hydrogen carbonate, CN⁻ cyanide, ClO⁻ hypochlorite, ClO₂⁻ chlorite, ClO₃⁻ chlorate, ClO₄⁻ perchlorate, MnO₄⁻ permanganate</td></tr>
+<tr><td>−2</td><td>SO₄²⁻ sulfate, SO₃²⁻ sulfite, CO₃²⁻ carbonate, CrO₄²⁻ chromate, Cr₂O₇²⁻ dichromate, O₂²⁻ peroxide, S₂O₃²⁻ thiosulfate</td></tr>
+<tr><td>−3</td><td>PO₄³⁻ phosphate</td></tr>
+</table>
+<p>Usual monatomic charges: group 1: +1, group 2: +2, group 13 (Al, Ga): +3, group 15: −3, group 16: −2, group 17: −1; Ag⁺, Zn²⁺, Cd²⁺.</p>
+
+<h2 id="stoi-composition">Empirical formulas and combustion analysis</h2>
+<p>The <strong>empirical formula</strong> is the smallest whole-number ratio of atoms (glucose: CH₂O), the <strong>molecular formula</strong> the actual numbers (C₆H₁₂O₆ = factor M/M<sub>empirical</sub> = 6). Isomers share the molecular formula.</p>
+<div class="formula" data-solver="molar-mass percent-molarity">\[ \text{mass \% of X}=\frac{(\text{number of X})\cdot M_X}{M_{\text{compound}}}\cdot100\,\% \]</div>
+<p><strong>From mass percentages:</strong> take 100 g, convert each element to moles, divide by the smallest, multiply to whole numbers (×2, ×3, ×4, ×5).</p>
+<p><strong>From combustion analysis</strong> (compound of C, H, O):</p>
+<div class="formula" data-solver="empirical combustion">\[ n_C=\frac{m_{CO_2}}{44.01}\qquad n_H=2\cdot\frac{m_{H_2O}}{18.016}\qquad m_O=m_{\text{sample}}-12.011\,n_C-1.008\,n_H\qquad n_O=\frac{m_O}{16.00} \]</div>
+<h3 id="ex-e2608-q4">August 2026, question 4: combustion analysis</h3>
+<div class="example"><p class="h">1.822 g of a C,H,O compound gives 4.225 g CO₂ and 0.865 g H₂O. Which compound?</p>
+<p>n<sub>C</sub> = 0.0960 mol (1.153 g), n<sub>H</sub> = 0.0960 mol (0.0968 g), m<sub>O</sub> = 1.822 − 1.153 − 0.097 = 0.572 g, so n<sub>O</sub> = 0.0358 mol. Ratio C : H : O = 2.68 : 2.68 : 1, times 3 gives 8 : 8 : 3: <strong>C₈H₈O₃</strong> (e.g. vanillin). Pick the structure with that formula.</p></div>
+<div class="tip">With structural options: count C, H and O in each drawing (every corner is a carbon, hydrogens fill up to four bonds).</div>
+
+<h2 id="stoi-reactions">Reaction types and solubility rules</h2>
+<ul>
+<li><strong>Precipitation:</strong> ions form an insoluble solid. Net ionic equation: cancel the spectator ions, e.g. Ag⁺ + Cl⁻ → AgCl(s).</li>
+<li><strong>Acid–base:</strong> proton transfer. Strong acid + strong base: H⁺ + OH⁻ → H₂O. CO₂ + Ba(OH)₂ → BaCO₃(s) + H₂O.</li>
+<li><strong>Redox:</strong> oxidation numbers change (<a href="#stoi-oxnum">below</a>). Combustion is redox.</li>
+<li><strong>Decomposition</strong> (one reactant → several) and <strong>combustion</strong> (+O₂ → CO₂ + H₂O).</li>
+</ul>
+<table>
+<tr><th>Soluble</th><th>Exceptions (insoluble)</th></tr>
+<tr><td>Group 1 cations, NH₄⁺</td><td>none</td></tr>
+<tr><td>NO₃⁻, CH₃COO⁻, HCO₃⁻, ClO₃⁻</td><td>none</td></tr>
+<tr><td>Cl⁻, Br⁻, I⁻</td><td>Ag⁺, Hg₂²⁺, Pb²⁺</td></tr>
+<tr><td>F⁻</td><td>group 2 cations, Pb²⁺, Fe³⁺</td></tr>
+<tr><td>SO₄²⁻</td><td>Ag⁺, Ca²⁺, Sr²⁺, Ba²⁺, Hg₂²⁺, Pb²⁺</td></tr>
+<tr><th>Insoluble</th><th>Exceptions (soluble)</th></tr>
+<tr><td>CO₃²⁻, CrO₄²⁻, PO₄³⁻, S²⁻</td><td>group 1 cations, NH₄⁺</td></tr>
+<tr><td>OH⁻ (and most oxides)</td><td>group 1 cations, Ba²⁺</td></tr>
+</table>
+<h3 id="ex-e1705-q4">Spring 2017, question 4: all three salts soluble</h3>
+<div class="example"><p class="h">Which set is entirely soluble: PbSO₄/Mg(OH)₂/(NH₄)₂SO₄, NaNO₃/AgCl/CuS, CuS/AgNO₃/PbSO₄, AgNO₃/Li₃PO₄/NaNO₃, Mg(OH)₂/Li₃PO₄/AgNO₃?</p>
+<p>Cross out every set with PbSO₄, AgCl, CuS or Mg(OH)₂. Left: <strong>AgNO₃, Li₃PO₄, NaNO₃</strong> (all nitrate or group 1). (Real Li₃PO₄ is poorly soluble, but the course rule says group 1 salts are soluble.)</p></div>
+<h3 id="ex-e1612-q7">December 2016, question 7: all three salts easily soluble</h3>
+<div class="example"><p class="h">NaF/KNO₃/SrCO₃, NaCl/FeCl₂/SrCO₃, NaF/KNO₃/FeCl₂, NaCl/K₃PO₄/CuO, NaCl/KCl/Zn(OH)₂</p>
+<p>SrCO₃, CuO and Zn(OH)₂ are insoluble. Answer: <strong>NaF, KNO₃, FeCl₂</strong>.</p></div>
 
 <h2 id="stoi-balance">Balancing equations</h2>
-<p>Every element and the total charge must be the same on both sides. Change coefficients, never subscripts. For combustion balance C, then H, then O.</p>
-<div class="example"><p class="h">Propane</p><p>C₃H₈ + 5 O₂ → 3 CO₂ + 4 H₂O</p></div>
+<p>Every element and the total charge must be the same on both sides. Change coefficients, never subscripts. Order: the elements found in only one compound per side first, C, then H, then O (or a free element) last. A fraction such as 25/2 O₂ is removed by doubling everything.</p>
+<div class="formula" data-solver="combustion balance">\[ C_xH_yO_z+\left(x+\frac y4-\frac z2\right)O_2\to x\,CO_2+\frac y2H_2O \]</div>
+<p>Redox equations in acidic or basic solution: <a href="#redx-balance">half-reaction method</a>. Quick check for multiple choice: count each atom and the charge in every option.</p>
+<h3 id="ex-e1705-q5">Spring 2017, question 5: propane burnt in N₂O</h3>
+<div class="example"><p class="h">C₃H₈ + N₂O → CO₂ + N₂ + H₂O</p>
+<p>C: 3 CO₂. H: 4 H₂O. O on the right: 6 + 4 = 10, so 10 N₂O, which gives 10 N₂. <strong>1, 10 → 3, 10, 4</strong>.</p></div>
 
-<h2 id="stoi-calc">Mass calculations and yield</h2>
-<p>Mass → moles → mole ratio from the equation → mass.</p>
+<h2 id="stoi-calc">Mass calculations, limiting reactant and yield</h2>
+<ol>
+<li>Balance the equation.</li>
+<li>Find n of every given reactant (\(n=m/M\), \(cV\) or \(pV/RT\)).</li>
+<li>Divide each n by its coefficient. The <strong>smallest</strong> value marks the limiting reactant.</li>
+<li>n(product) = that smallest value × the product's coefficient. Convert to g or L.</li>
+<li>Percent yield = actual / theoretical.</li>
+</ol>
+<div class="formula" data-solver="percent-yield">\[ \text{yield}=\frac{\text{actual}}{\text{theoretical}}\cdot100\,\% \]</div>
 <div class="example"><p class="h">CO₂ from 16.0 g methane</p><p>CH₄ + 2 O₂ → CO₂ + 2 H₂O. \(n=16.0/16.04=0.998\) mol CH₄ gives the same amount of CO₂, \(m=0.998\cdot44.01=43.9\) g.</p></div>
-<p>The <strong>limiting reactant</strong> has the smallest n divided by its coefficient. It decides the theoretical yield.</p>
-<div class="formula">\[ \text{yield}=\frac{\text{actual}}{\text{theoretical}}\cdot100\,\% \]</div>
+<h3 id="ex-e2608-q3">August 2026, question 3: thermite percent yield</h3>
+<div class="example"><p class="h">2 Al + Fe₂O₃ → Al₂O₃ + 2 Fe. 54.0 g Al and 200.0 g Fe₂O₃ give 83.8 g Fe. Yield?</p>
+<p>Al: 2.00 mol /2 = 1.00. Fe₂O₃: 1.25 mol /1 = 1.25. Al is limiting: 2.00 mol Fe = 111.7 g. Yield = 83.8/111.7 = <strong>75 %</strong>.</p></div>
+<h3 id="ex-e2408-q10">August 2024, question 10: SnI₄ theoretical yield</h3>
+<div class="example"><p class="h">Sn + 2 I₂ → SnI₄ from 5.0 g Sn and 9.0 g I₂</p>
+<p>Sn: 0.0421 mol. I₂: 9.0/253.8 = 0.0355 mol, /2 = 0.0177 (limiting). m = 0.0177 · 626.3 = <strong>11 g</strong>.</p></div>
+<h3 id="ex-e2308-q10">August 2023, question 10: N₂ from NH₃ and CuO</h3>
+<div class="example"><p class="h">18.1 g NH₃ and 90.4 g CuO. Maximum mass of N₂?</p>
+<p>2 NH₃ + 3 CuO → N₂ + 3 Cu + 3 H₂O. NH₃: 1.063/2 = 0.531. CuO: 1.136/3 = 0.379 (limiting). m = 0.379 · 28.02 = <strong>10.6 g</strong>.</p></div>
+<h3 id="ex-e1612-q3">December 2016, question 3: ammonia from N₂ and H₂</h3>
+<div class="example"><p class="h">Grams of NH₃ from 77.3 g N₂ and 14.2 g H₂</p>
+<p>N₂ + 3 H₂ → 2 NH₃. N₂: 2.76 mol. H₂: 7.04/3 = 2.35 (limiting). m = 2.35 · 2 · 17.03 = <strong>80 g</strong> (option 79.7 g).</p></div>
+<h3 id="ex-e2005-q10">Spring 2020, question 10: synthetic cryolite</h3>
+<div class="example"><p class="h">3 NaOH + 6 HF + Al(OH)₃ → Na₃AlF₆ + 6 H₂O, 100 kg of each reactant</p>
+<p>n/coefficient in mol: NaOH 2500/3 = 833.4, HF 4998/6 = 833.1, Al(OH)₃ 1282/1. HF limits (barely): 833 mol · 209.9 g/mol = <strong>175 kg</strong>.</p></div>
+<h3 id="ex-e1905-q5">Spring 2019, question 5: LiFePO₄</h3>
+<div class="example"><p class="h">3 Li₂CO₃ + 6 NH₄H₂PO₄ + 2 Fe₃O₄ → 6 LiFePO₄ + gases, 50 g of each</p>
+<p>n/coefficient: Li₂CO₃ 0.677/3 = 0.226, NH₄H₂PO₄ 0.435/6 = 0.0725 (limiting), Fe₃O₄ 0.216/2 = 0.108. n(LiFePO₄) = 0.435 mol, m = <strong>≈ 70 g</strong>. (The official solution uses the molar mass of Fe₂O₃ by mistake; the answer is unaffected.)</p></div>
+<h3 id="ex-e1705-q3">Spring 2017, question 3: SO₂ from sulfur and oxygen</h3>
+<div class="example"><p class="h">S + O₂ → SO₂ with 5 g S and 12.5 g O₂</p>
+<p>S 0.156 mol, O₂ 0.391 mol: S limits. m = 0.156 · 64.06 = <strong>10 g</strong>.</p></div>
+<h3 id="ex-e1705-q16">Spring 2017, question 16: CO₂ from a diamond</h3>
+<div class="example"><p class="h">Burn 621 g of carbon</p>
+<p>n(CO₂) = n(C) = 621/12.01 = 51.7 mol, m = 51.7 · 44.01 = <strong>2.28 kg</strong>.</p></div>
 
 <h2 id="stoi-solutions">Concentration and dilution</h2>
-<div class="formula">\[ c=\frac nV=\frac{m}{MV}\qquad c_1V_1=c_2V_2 \]</div>
+<div class="formula" data-solver="concentration dilution">\[ c=\frac nV=\frac{m}{MV}\qquad n=cV\qquad c_1V_1=c_2V_2 \]</div>
+<p>Mixing two solutions dilutes both: \(c_{\text{new}}=cV/V_{\text{total}}\). Ion concentrations follow the formula: 0.10 M CaCl₂ has [Cl⁻] = 0.20 M.</p>
 <div class="example"><p class="h">Two quick ones</p><p>4.00 g NaOH in 250 mL: \(c=4.00/(40.00\cdot0.250)=0.400\) mol/L. 25.0 mL of 2.00 mol/L diluted to 500 mL: \(c_2=0.100\) mol/L.</p></div>
+<h3 id="ex-e2208-q11">August 2022, question 11: dilution of KOH</h3>
+<div class="example"><p class="h">Make 25 mL of 50 mM from 1250 mM stock</p>
+<p>V₁ = c₂V₂/c₁ = 50 · 25/1250 = <strong>1.0 mL</strong>.</p></div>
+
+<h2 id="stoi-analysis">Titration and gravimetric analysis</h2>
+<p>At the <strong>equivalence point</strong> the reactants have been mixed in exactly the stoichiometric ratio: \(n_A/a=n_B/b\). HCl + NaOH: 1:1; H₂SO₄ + 2 NaOH: 1:2. pH at equivalence: <a href="#acid-titration">titrations</a>.</p>
+<p><strong>Gravimetric analysis:</strong> weigh the precipitate, find its moles, use the formula ratio to get the moles of the unknown.</p>
+<div class="example"><p class="h">MgSO₄ content</p><p>0.4550 g sample gives 0.6168 g BaSO₄ (233.4 g/mol): 0.002643 mol, so m(MgSO₄) = 0.002643 · 120.4 = 0.318 g = 69.9 %.</p></div>
 
 <h2 id="stoi-oxnum">Oxidation numbers</h2>
 <ul><li>Elements: 0. Monatomic ions: the charge.</li>
-<li>F is −1, O usually −2 (−1 in peroxides), H usually +1 (−1 in metal hydrides).</li>
+<li>F is −1, other halogens usually −1; O usually −2 (−1 in peroxides), H usually +1 (−1 in metal hydrides).</li>
 <li>The sum equals the charge of the species.</li></ul>
 <div class="example"><p class="h">Sulfur in SO₄²⁻</p><p>\(x+4(-2)=-2\), so x = +6.</p></div>

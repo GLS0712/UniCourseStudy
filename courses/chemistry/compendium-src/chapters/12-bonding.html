@@ -1,32 +1,133 @@
 <h1 id="bond">Bonding and molecular shape</h1>
-<p>Atoms bond by transferring or sharing electrons. Lewis structures give the electron pairs, VSEPR the shape, and the shape decides the polarity.</p>
+<p><strong>Overview.</strong> Exam questions here: ionic character, choosing a valid Lewis structure, octet exceptions, VSEPR shape, polarity, hybridisation and σ/π bonds, bond length and energy. Order of work: count valence electrons → Lewis structure → electron domains → shape → polarity and hybridisation.</p>
 
 <h2 id="bond-types">Ionic, covalent and metallic bonds</h2>
-<p><strong>Ionic:</strong> ions held by electrostatic attraction, typically metal + non-metal with a large electronegativity difference. <strong>Covalent:</strong> shared electron pairs, polar when the difference is moderate. <strong>Metallic:</strong> positive ions in a sea of delocalised electrons.</p>
+<p><strong>Ionic:</strong> ions held by electrostatic attraction in a lattice (metal + non-metal). <strong>Covalent:</strong> shared electron pairs (non-metals). <strong>Metallic:</strong> positive ions in a sea of delocalised electrons. Crystal types: <a href="#stat">states of matter</a>.</p>
+
+<h2 id="bond-en">Electronegativity and ionic character</h2>
+<p>The larger the difference ΔEN, the more ionic the bond: ≈ 0–0.4 non-polar covalent, 0.4–1.8 polar covalent, &gt; 1.8 ionic (a guide, not a sharp limit).</p>
+<table><tr><th colspan="8">Electronegativity (Pauling)</th></tr>
+<tr><td>H 2.1</td><td>Li 1.0</td><td>Be 1.5</td><td>B 2.0</td><td>C 2.5</td><td>N 3.0</td><td>O 3.5</td><td>F 4.0</td></tr>
+<tr><td></td><td>Na 0.9</td><td>Mg 1.2</td><td>Al 1.5</td><td>Si 1.8</td><td>P 2.1</td><td>S 2.5</td><td>Cl 3.0</td></tr>
+<tr><td></td><td>K 0.8</td><td>Ca 1.0</td><td>Ga 1.6</td><td>Ge 1.8</td><td>As 2.0</td><td>Se 2.4</td><td>Br 2.8</td></tr>
+<tr><td></td><td>Rb 0.8</td><td>Sr 1.0</td><td>In 1.7</td><td>Sn 1.8</td><td>Sb 1.9</td><td>Te 2.1</td><td>I 2.5</td></tr>
+<tr><td></td><td>Cs 0.7</td><td>Ba 0.9</td><td>Cr 1.6</td><td>Fe 1.8</td><td>Cu 1.9</td><td>Zn 1.6</td><td>Ag 1.9</td></tr></table>
+<h3 id="ex-e2208-q3">August 2022, question 3: order by ionic character</h3>
+<div class="example"><p class="h">E2208 Q3</p><p>ΔEN: CuS 0.6, HF 1.9, MgO 2.3, CaO 2.5, KF 3.2 → <strong>CuS &lt; HF &lt; MgO &lt; CaO &lt; KF</strong>.</p></div>
+<h3 id="ex-e2308-q4">August 2023, question 4: order by ionic character</h3>
+<div class="example"><p class="h">E2308 Q4</p><p>ΔEN: F₂ 0, HCl 0.9, LiI 1.5, CsI 1.8, RbBr 2.0 → <strong>F₂ &lt; HCl &lt; LiI &lt; CsI &lt; RbBr</strong>.</p></div>
 
 <h2 id="bond-lewis">Lewis structures</h2>
-<ol><li>Count the valence electrons (add for negative charge, subtract for positive).</li>
-<li>Connect the atoms with single bonds, the least electronegative in the middle.</li>
-<li>Give outer atoms octets, then the central atom. Make multiple bonds if it lacks one.</li></ol>
-<p>Water has two bonds and two lone pairs on oxygen. Period 3 and later elements can exceed the octet.</p>
+<ol><li>Count valence electrons (add for negative charge, subtract for positive).</li>
+<li>Skeleton with single bonds: least electronegative atom in the centre (never H or F).</li>
+<li>Give outer atoms octets (H only 2), put the rest on the centre.</li>
+<li>If the centre lacks an octet, move lone pairs from outer atoms into double or triple bonds.</li>
+<li>Check formal charges; show the ion charge outside brackets.</li></ol>
+<div class="tip"><p><strong>Checking answer options:</strong> (1) total electrons drawn = valence count, (2) octets (2 for H; 3rd period may exceed), (3) formal charges small and summing to the ion charge.</p></div>
+<table><tr><th>Species</th><th>e⁻</th><th>Structure</th></tr>
+<tr><td>H₂O</td><td>8</td><td>two O–H, 2 lone pairs on O</td></tr>
+<tr><td>CO₂</td><td>16</td><td>O=C=O</td></tr>
+<tr><td>N₂ / CO / CN⁻</td><td>10</td><td>triple bond, one lone pair on each atom</td></tr>
+<tr><td>CO₃²⁻ / NO₃⁻</td><td>24</td><td>one double, two single (3 resonance forms)</td></tr>
+<tr><td>NO₂⁻ / O₃</td><td>18</td><td>one double, one single, lone pair on centre</td></tr>
+<tr><td>N₃⁻ (azide)</td><td>16</td><td>[N=N=N]⁻, two lone pairs on each end N, none on the middle</td></tr>
+<tr><td>SO₄²⁻ / PO₄³⁻</td><td>32</td><td>four bonds to O; preferred form has P=O once (S=O twice)</td></tr></table>
+
+<h2 id="bond-formal">Formal charge and resonance</h2>
+<div class="formula" data-solver="none">\[ \text{FC}=(\text{valence electrons})-(\text{lone-pair electrons})-\tfrac12(\text{bonding electrons}) \]</div>
+<p>Shortcut: FC = valence e⁻ − dots − lines. Best structure: formal charges closest to zero, negative charge on the more electronegative atom, no like charges on neighbours. The sum equals the charge of the species.</p>
+<p><strong>Resonance:</strong> several structures with the same atom positions differ only in electron placement. The real molecule is the average: the bonds are <em>equal</em>, with fractional bond order = (bond pairs between centre and outer atoms)/(number of those links). CO₃²⁻ and NO₃⁻: 4/3; NO₂⁻, O₃: 3/2; benzene C–C: 3/2.</p>
+<h3 id="ex-e2308-q3">August 2023, question 3: Lewis structure of phosphate</h3>
+<div class="example"><p class="h">E2308 Q3</p><p>PO₄³⁻ has 5 + 4·6 + 3 = <strong>32 electrons</strong>. Valid: P with one P=O (O has 2 lone pairs, FC 0) and three P–O⁻ (3 lone pairs, FC −1); P has 5 bonds (expanded octet, FC 0). Charges sum to −3. Reject options with a different electron count or with O lacking an octet.</p></div>
+<h3 id="ex-e2408-q3">August 2024, question 3: Lewis structure of azide</h3>
+<div class="example"><p class="h">E2408 Q3</p><p>N₃⁻: 3·5 + 1 = 16 electrons. <strong>[N=N=N]⁻</strong> with two lone pairs on each terminal N: all octets. FC: ends −1, middle +1, sum −1.</p></div>
+
+<h2 id="bond-octet">Exceptions to the octet rule</h2>
+<ul><li><strong>Odd electron count:</strong> NO (11), NO₂ (17), ClO₂: radicals, paramagnetic.</li>
+<li><strong>Incomplete octet:</strong> Be (4 e⁻) and B (6 e⁻): BeH₂, BH₃, BF₃, BCl₃.</li>
+<li><strong>Expanded octet</strong> (period 3 and higher only): PCl₅, SF₄, SF₆, XeF₂, XeF₄, and the preferred (FC = 0) forms of SO₂, SO₃, SO₄²⁻, SO₃²⁻, SOCl₂, PO₄³⁻.</li></ul>
+<h3 id="ex-e1905-q9">Spring 2019, question 9: which molecule obeys the octet rule?</h3>
+<div class="example"><p class="h">E1905 Q9</p><p>SOCl₂: S has 10 e⁻ (S=O). NO: odd number. BCl₃: B has 6. SO₃²⁻: preferred form has S=O, 10 e⁻. <strong>COCl₂</strong>: C=O and two C–Cl, octets everywhere.</p></div>
 
 <h2 id="bond-vsepr">VSEPR shapes</h2>
-<table><tr><th>Domains</th><th>Lone pairs</th><th>Shape</th><th>Angle</th><th>Example</th></tr>
-<tr><td>2</td><td>0</td><td>linear</td><td>180°</td><td>CO₂</td></tr>
-<tr><td>3</td><td>0</td><td>trigonal planar</td><td>120°</td><td>BF₃</td></tr>
-<tr><td>4</td><td>0</td><td>tetrahedral</td><td>109.5°</td><td>CH₄</td></tr>
-<tr><td>4</td><td>1</td><td>trigonal pyramidal</td><td>107°</td><td>NH₃</td></tr>
-<tr><td>4</td><td>2</td><td>bent</td><td>104.5°</td><td>H₂O</td></tr></table>
-<p>A multiple bond counts as one domain. Lone pairs repel more than bonding pairs.</p>
+<p>Count electron domains on the central atom: each bonded atom (single, double or triple bond alike) = 1, each lone pair = 1, a single unpaired electron = 1 small domain. AXₙEₘ: n atoms, m lone pairs. Lone pairs take the most room and compress the angles. Electron geometry uses all domains; molecular shape names only the atoms.</p>
+<table><tr><th>AXE</th><th>Domains</th><th>Shape</th><th>Angle</th><th>Hybrid</th><th>Examples</th><th>Polar if outer atoms equal?</th></tr>
+<tr><td>AX₂</td><td>2</td><td>linear</td><td>180°</td><td>sp</td><td>CO₂, BeCl₂, HCN, C₂H₂</td><td>no</td></tr>
+<tr><td>AX₃</td><td>3</td><td>trigonal planar</td><td>120°</td><td>sp²</td><td>BF₃, BH₃, SO₃, NO₃⁻, CO₃²⁻</td><td>no</td></tr>
+<tr><td>AX₂E</td><td>3</td><td>bent</td><td>&lt;120°</td><td>sp²</td><td>SO₂, O₃, NO₂⁻, NOCl</td><td>yes</td></tr>
+<tr><td>AX₄</td><td>4</td><td>tetrahedral</td><td>109.5°</td><td>sp³</td><td>CH₄, NH₄⁺, BF₄⁻, SiCl₄, SO₄²⁻</td><td>no</td></tr>
+<tr><td>AX₃E</td><td>4</td><td>trigonal pyramidal</td><td>≈107°</td><td>sp³</td><td>NH₃, PCl₃, H₃O⁺, SO₃²⁻, SOCl₂</td><td>yes</td></tr>
+<tr><td>AX₂E₂</td><td>4</td><td>bent</td><td>≈104.5°</td><td>sp³</td><td>H₂O, H₂S, OCl₂, SF₂</td><td>yes</td></tr>
+<tr><td>AX₅</td><td>5</td><td>trigonal bipyramidal</td><td>90°, 120°</td><td>sp³d</td><td>PCl₅</td><td>no</td></tr>
+<tr><td>AX₄E</td><td>5</td><td>seesaw</td><td>&lt;90°, &lt;120°</td><td>sp³d</td><td>SF₄</td><td>yes</td></tr>
+<tr><td>AX₃E₂</td><td>5</td><td>T-shaped</td><td>&lt;90°</td><td>sp³d</td><td>ClF₃</td><td>yes</td></tr>
+<tr><td>AX₂E₃</td><td>5</td><td>linear</td><td>180°</td><td>sp³d</td><td>XeF₂, I₃⁻</td><td>no</td></tr>
+<tr><td>AX₆</td><td>6</td><td>octahedral</td><td>90°</td><td>sp³d²</td><td>SF₆</td><td>no</td></tr>
+<tr><td>AX₅E</td><td>6</td><td>square pyramidal</td><td>&lt;90°</td><td>sp³d²</td><td>BrF₅</td><td>yes</td></tr>
+<tr><td>AX₄E₂</td><td>6</td><td>square planar</td><td>90°</td><td>sp³d²</td><td>XeF₄</td><td>no</td></tr></table>
+<p>With 5 domains, lone pairs sit equatorially; with 6, two lone pairs sit opposite each other.</p>
+<div class="tip"><p>Lone pairs on the centre = (valence e⁻ of centre − electrons it uses in bonds − charge)/2. Uses: 1 per H or halogen, 2 per =O, 1 per –O⁻, 3 per ≡N.</p></div>
+
+<h3 id="ex-e2408-q4">August 2024, question 4: shape of BF₄⁻</h3>
+<div class="example"><p class="h">E2408 Q4</p><p>3 + 4·7 + 1 = 32 e⁻: four B–F bonds, no lone pair on B (AX₄) → <strong>tetrahedral</strong>.</p></div>
+<h3 id="ex-e2608-q9">August 2026, question 9: NO₃⁻ and NO₂⁻</h3>
+<div class="example"><p class="h">E2608 Q9</p><p>NO₃⁻ (24 e⁻): AX₃, <strong>trigonal planar</strong>, three equal N–O bonds (resonance). NO₂⁻ (18 e⁻): AX₂E, <strong>bent</strong>, two equal N–O bonds. Trap: resonance never gives one "true" double and one single bond.</p></div>
+<h3 id="ex-e1905-q10">Spring 2019, question 10: which molecule is linear?</h3>
+<div class="example"><p class="h">E1905 Q10</p><p>SiCl₄ AX₄ tetrahedral; OCl₂ and H₂S AX₂E₂ bent; O₃ AX₂E bent; <strong>XeF₂</strong> AX₂E₃ linear.</p></div>
+<h3 id="ex-e2005-q4">Spring 2020, question 4: shape of ABC</h3>
+<div class="example"><p class="h">E2005 Q4</p><p>A from group 15 (period 3+), B group 16, C group 17: 5 + 6 + 7 = 18 e⁻, like NOCl. A (least electronegative) is central: C–A=B with one lone pair on A, AX₂E → <strong>bent</strong>.</p></div>
+<h3 id="ex-e1612-q4">December 2016, question 4: from two lone pairs to one</h3>
+<div class="example"><p class="h">E1612 Q4 (method; the options are drawn as figures)</p><p>For each side find the lone pairs on the central atom, then pick the reaction going 2 → 1. Two lone pairs: H₂O, H₂S, OCl₂, NH₂⁻. One: NH₃, H₃O⁺, PCl₃, SO₂, O₃. So for example H₂O + H⁺ → H₃O⁺ or NH₂⁻ + H⁺ → NH₃.</p></div>
+<h3 id="ex-e1705-q20">Spring 2017, question 20: shape of UnH₄</h3>
+<div class="example"><p class="h">E1705 Q20 (the Lewis structure is a figure)</p><p>Read the lone pairs on Un in the figure: 0 lone pairs → tetrahedral; 1 (10 electrons around Un, AX₄E) → <strong>seesaw</strong>; 2 (12 electrons, AX₄E₂) → square planar.</p></div>
 
 <h2 id="bond-polarity">Molecular polarity</h2>
-<p>Bond dipoles add as vectors. In symmetric shapes with equal outer atoms (CO₂, BF₃, CCl₄) they cancel. H₂O, NH₃ and CHCl₃ are polar.</p>
+<p>A molecule is polar if its bond dipoles (and lone pairs) do not cancel as vectors.</p>
+<ol><li>Draw Lewis structure and shape.</li>
+<li>Non-polar: equal outer atoms in linear (AX₂, AX₂E₃), trigonal planar, tetrahedral, trigonal bipyramidal, octahedral or square planar shapes. Also noble gases, X₂ and hydrocarbons (practically).</li>
+<li>Polar: a lone pair giving an unsymmetrical shape, or different outer atoms (CH₂Cl₂, CF₂Br₂, CHCl₃, HCN).</li></ol>
+<h3 id="ex-e2208-q4">August 2022, question 4: PCl₃, PCl₅, CF₂Br₂, CO₂, HCN</h3>
+<div class="example"><p class="h">E2208 Q4</p><p>PCl₃ pyramidal: <strong>polar</strong>. PCl₅ trigonal bipyramidal: non-polar. CF₂Br₂: <strong>polar</strong>. CO₂ linear: non-polar. HCN: <strong>polar</strong>.</p></div>
+<h3 id="ex-e2008-q4">August 2020, question 4: BH₃, NH₃, NH₄⁺, CH₂Cl₂, XeF₂</h3>
+<div class="example"><p class="h">E2008 Q4</p><p>BH₃ no; NH₃ <strong>yes</strong>; NH₄⁺ no; CH₂Cl₂ <strong>yes</strong>; XeF₂ no.</p></div>
+<h3 id="ex-e1612-q16">December 2016, question 16: permanent dipole</h3>
+<div class="example"><p class="h">E1612 Q16</p><p>SO₃, BH₃, NO₃⁻ trigonal planar and CO₂ linear cancel. <strong>NH₃</strong> is pyramidal and polar.</p></div>
 
 <h2 id="bond-hybrid">Hybridisation, σ and π bonds</h2>
-<table><tr><th>Domains</th><th>Hybrid</th><th>Example</th></tr>
-<tr><td>2</td><td>sp</td><td>ethyne</td></tr><tr><td>3</td><td>sp²</td><td>ethene</td></tr><tr><td>4</td><td>sp³</td><td>methane</td></tr></table>
-<p>A single bond is one σ bond, a double bond σ + π, a triple bond σ + 2π. π bonds prevent rotation.</p>
+<p>Hybrid orbitals = electron domains on that atom: 2 → sp (linear), 3 → sp² (trigonal planar), 4 → sp³ (tetrahedral), 5 → sp³d, 6 → sp³d². Count every atom separately.</p>
+<ul><li>Single bond = σ. Double = σ + π. Triple = σ + 2π.</li>
+<li>σ: head-on overlap along the axis (hybrid or s orbitals). π: sideways overlap of unhybridised p orbitals, above and below the axis; blocks rotation (→ cis/trans).</li>
+<li>Count σ = all bonded atom pairs (including every C–H and O–H); π = extra lines.</li>
+<li>Carbon: 4 single bonds sp³; one double bond sp²; a triple or two doubles sp.</li></ul>
+<h3 id="ex-e2608-q12">August 2026, question 12: acrylic acid, CH₂=CH–COOH</h3>
+<div class="example"><p class="h">E2608 Q12</p><p>True: it has an <strong>alkene and a carboxylic acid group, and all three C are sp²</strong> (each has three domains). False: ester; C=O is one σ and one π (not a single π); central C sp³; σ/π count: it has 8 σ (3 C–H, C=C, C–C, C=O, C–O, O–H) and 2 π.</p></div>
+
+<h2 id="bond-length">Bond order, length and strength</h2>
+<p>Higher bond order = shorter and stronger: C–C 154 pm, 345 kJ/mol; C⋯C in benzene 139 pm; C=C 134 pm, 611; C≡C 120 pm, 837. For equal order, bigger atoms give longer, weaker bonds (HF &lt; HCl &lt; HBr &lt; HI in length).</p>
+<h3 id="ex-e2008-q3">August 2020, question 3: shortest carbon–carbon distance</h3>
+<div class="example"><p class="h">E2008 Q3</p><p>C₂H₂ (triple), C₂H₄ (double), C₂H₆, CH₃COOH, CH₃CH₂OH (single) → <strong>C₂H₂</strong>.</p></div>
+
+<h2 id="bond-energy">Bond energies</h2>
+<p>Energy to break 1 mol of bonds in the gas phase (always positive). Breaking costs, forming releases:</p>
+<div class="formula" data-solver="reaction-thermo">\[ \Delta H\approx\sum D_\text{broken}-\sum D_\text{formed} \]</div>
+<table><tr><th colspan="6">Average bond energies (kJ/mol)</th></tr>
+<tr><td>H–H 436</td><td>C–H 415</td><td>N–H 390</td><td>O–H 464</td><td>F–H 569</td><td>Cl–H 432</td></tr>
+<tr><td>Br–H 370</td><td>I–H 295</td><td>S–H 340</td><td>C–C 345</td><td>C=C 611</td><td>C≡C 837</td></tr>
+<tr><td>C–N 290</td><td>C=N 615</td><td>C≡N 891</td><td>C–O 350</td><td>C=O 741 (CO₂ 799)</td><td>C≡O 1080</td></tr>
+<tr><td>C–F 439</td><td>C–Cl 330</td><td>C–Br 275</td><td>N–N 160</td><td>N=N 418</td><td>N≡N 946</td></tr>
+<tr><td>N–O 200</td><td>O–O 140</td><td>O=O 498</td><td>F–F 160</td><td>Cl–Cl 243</td><td>Br–Br 190</td></tr>
+<tr><td>I–I 150</td><td>C–S 260</td><td>S–S 215</td><td>P–Cl 330</td><td>Si–O 370</td><td>Si–H 395</td></tr></table>
+<div class="example"><p class="h">H₂ + Cl₂ → 2 HCl</p><p>ΔH ≈ 436 + 243 − 2·432 = −185 kJ/mol.</p></div>
+
+<h2 id="bond-lattice">Lattice energy and Born–Haber cycle</h2>
+<p>Lattice energy (solid → gaseous ions) grows with higher charges and smaller ions: ∝ |Q₁Q₂|/r. So MgO ≫ NaF &gt; KF &gt; CsF; it raises melting point and hardness.</p>
+<div class="formula" data-solver="none">\[ \Delta H_f=\Delta H_\text{sublimation}+\text{IE}+\tfrac12 D(X_2)+\text{EA}-U_\text{lattice} \]</div>
+<p>(EA is negative when energy is released.) It is Hess's law around a cycle: solve for the unknown term.</p>
 
 <h2 id="bond-mo">Molecular orbitals and bond order</h2>
-<div class="formula">\[ \text{bond order}=\frac{n_\text{bonding}-n_\text{antibonding}}{2} \]</div>
-<p>O₂ has bond order (8 − 4)/2 = 2 and two unpaired electrons, so it is paramagnetic. Lewis structures do not show this.</p>
+<div class="formula" data-solver="none">\[ \text{bond order}=\frac{n_\text{bonding}-n_\text{antibonding}}{2} \]</div>
+<p>Two atomic orbitals give one bonding and one antibonding (*) orbital; fill by Aufbau, Pauli and Hund. Bond order 0 = no molecule (He₂). Unpaired electrons = paramagnetic.</p>
+<table><tr><th>Species</th><td>H₂</td><td>He₂⁺</td><td>He₂</td><td>B₂</td><td>C₂</td><td>N₂</td><td>O₂⁺</td><td>O₂</td><td>O₂⁻</td><td>O₂²⁻</td><td>F₂</td><td>Ne₂</td></tr>
+<tr><th>Bond order</th><td>1</td><td>0.5</td><td>0</td><td>1</td><td>2</td><td>3</td><td>2.5</td><td>2</td><td>1.5</td><td>1</td><td>1</td><td>0</td></tr>
+<tr><th>Unpaired</th><td>0</td><td>1</td><td>–</td><td>2</td><td>0</td><td>0</td><td>1</td><td>2</td><td>1</td><td>0</td><td>0</td><td>–</td></tr></table>
+<p>Order up to N₂: σ2s σ*2s π2p σ2p π*2p σ*2p; for O₂, F₂, Ne₂ σ2p lies below π2p. CO and CN⁻ are like N₂ (bond order 3); NO has 2.5.</p>

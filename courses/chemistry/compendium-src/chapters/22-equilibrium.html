@@ -1,23 +1,197 @@
 <h1 id="equi">Equilibrium and solubility</h1>
-<p>Reversible reactions settle where the forward and reverse rates are equal.</p>
+<p>A reversible reaction settles where the forward and reverse rates are equal. This chapter covers: writing K and Q, converting between K<sub>c</sub> and K<sub>p</sub>, combining equilibria, predicting shifts (Le Chatelier), ICE-table calculations, and solubility and precipitation.</p>
 
 <h2 id="equi-constant">The equilibrium constant</h2>
-<p>For aA + bB ⇌ cC + dD:</p>
-<div class="formula">\[ K=\frac{[C]^c[D]^d}{[A]^a[B]^b}\qquad K_p=K_c\,(RT)^{\Delta n} \]</div>
-<p>Pure solids and liquids are left out: for CaCO₃(s) ⇌ CaO(s) + CO₂(g), K = p(CO₂)/p°. K depends only on temperature. In the K<sub>p</sub> relation use R = 0.08314 L·bar/(mol·K).</p>
-<div class="example"><p class="h">H₂ + I₂ ⇌ 2 HI</p><p>\(K=1.56^2/(0.22\cdot0.22)=50.3\).</p></div>
+<p>For aA + bB ⇌ cC + dD (values <em>at equilibrium</em>):</p>
+<div class="formula" data-solver="equilibrium kp-kc">\[ K_c=\frac{[C]^c[D]^d}{[A]^a[B]^b}\qquad K_p=\frac{p_C^{\,c}\,p_D^{\,d}}{p_A^{\,a}\,p_B^{\,b}}\qquad K_p=K_c\,(RT)^{\Delta n} \]</div>
+<ul>
+<li>Δn = moles of gas in products − moles of gas in reactants.</li>
+<li>R = 0.08206 L·atm/(mol·K) when pressures are in atm (0.08314 for bar); T in kelvin.</li>
+<li>Pure solids and pure liquids (also the solvent water) are left out. CaCO₃(s) ⇌ CaO(s) + CO₂(g) has K<sub>p</sub> = p(CO₂).</li>
+<li>K is treated as having no unit. It depends only on temperature and on how the equation is written.</li>
+<li>K ≫ 1: mostly products. K ≪ 1: mostly reactants. K says nothing about how fast.</li>
+<li>At equilibrium the concentrations are constant, not necessarily equal, and both reactions still run.</li>
+</ul>
+<div class="note"><p>Exam traps: forgetting the exponents, turning the fraction upside down, and answering K<sub>c</sub> when K<sub>p</sub> is asked.</p></div>
 
-<h2 id="equi-q">Reaction quotient</h2>
-<p>Q has the same form as K with the current values. Q &lt; K: towards products. Q &gt; K: towards reactants. Q = K: equilibrium. For unknown concentrations set up an ICE table (initial, change, equilibrium).</p>
+<h3 id="ex-e2408-q9">August 2024, question 9: Kc from concentrations</h3>
+<div class="example"><p class="h">3 H₂ + N₂ ⇌ 2 NH₃</p>
+<p>[H₂] = 0.100, [N₂] = 0.040, [NH₃] = 0.003 M.</p>
+<p>\(K_c=\dfrac{0.003^2}{0.100^3\cdot 0.040}=\mathbf{0.225}\).</p></div>
+
+<h3 id="ex-e2308-q9">August 2023, question 9: K for ammonia synthesis</h3>
+<div class="example"><p class="h">N₂ + 3 H₂ ⇌ 2 NH₃</p>
+<p>[N₂] = 8.5·10⁻¹, [H₂] = 3.1·10⁻³, [NH₃] = 3.1·10⁻² M.</p>
+<p>\(K=\dfrac{(3.1\cdot10^{-2})^2}{0.85\cdot(3.1\cdot10^{-3})^3}=\mathbf{3.8\cdot10^4}\).</p></div>
+
+<h3 id="ex-e2208-q9">August 2022, question 9: Kp from partial pressures</h3>
+<div class="example"><p class="h">2A(g) + B(g) ⇌ 3C(g) + D(g)</p>
+<p>p(A) = 0.4, p(B) = 0.25, p(C) = 0.5, p(D) = 0.2 atm.</p>
+<p>\(K_p=\dfrac{0.5^3\cdot0.2}{0.4^2\cdot0.25}=\mathbf{0.625}\).</p></div>
+
+<h3 id="ex-e2008-q9">August 2020, question 9: Kp from concentrations</h3>
+<div class="example"><p class="h">2 AB₃(g) ⇌ A₂(g) + 3 B₂(g) at 300 °C</p>
+<p>[AB₃] = 0.25, [A₂] = 0.11, [B₂] = 1.91 M. Find K<sub>p</sub>.</p>
+<p>\(K_c=\dfrac{0.11\cdot1.91^3}{0.25^2}=12.3\). Δn = 4 − 2 = 2.</p>
+<p>\(K_p=12.3\cdot(0.08206\cdot573)^2=\mathbf{2.71\cdot10^4}\). (The option 12 is K<sub>c</sub>, a trap.)</p></div>
+
+<h2 id="equi-coupled">Combining equilibria</h2>
+<table><tr><th>You do this to the equation</th><th>K becomes</th></tr>
+<tr><td>reverse it</td><td>1/K</td></tr>
+<tr><td>multiply all coefficients by n</td><td>Kⁿ (halving gives √K)</td></tr>
+<tr><td>add two equations</td><td>K₁·K₂</td></tr>
+<tr><td>subtract equation 2 from 1</td><td>K₁/K₂</td></tr></table>
+<p>This is like Hess's law, but the constants are multiplied, not added. (ΔG° values are added, because ΔG° = −RT ln K.)</p>
+<p>In a chain of coupled equilibria, follow the disturbance step by step: a species made in one step can be consumed in another, and a strong effect (H₃O⁺ reacting with a basic ion) pulls the later equilibria along.</p>
+
+<h3 id="ex-e1905-q15">Spring 2019, question 15: dissolving AgCl in ammonia</h3>
+<div class="example"><p class="h">Can K₁ be found from Ksp and Kf?</p>
+<p>(1) AgCl(s) + 2 NH₃ ⇌ Ag(NH₃)₂⁺ + Cl⁻. (2) AgCl(s) ⇌ Ag⁺ + Cl⁻, K₂ = K<sub>sp</sub>. (3) Ag⁺ + 2 NH₃ ⇌ Ag(NH₃)₂⁺, K₃ = K<sub>f</sub> (formation constant).</p>
+<p>Equation 1 = equation 2 + equation 3, so <b>K₁ = K₂·K₃</b> (yes).</p></div>
+
+<h3 id="ex-e2608-q17">August 2026, question 17: CO₂ and the ocean</h3>
+<div class="example"><p class="h">Coupled equilibria</p>
+<p>CO₂(g) ⇌ CO₂(aq); CO₂(aq) + H₂O ⇌ H₂CO₃; H₂CO₃ ⇌ HCO₃⁻ + H₃O⁺; HCO₃⁻ ⇌ CO₃²⁻ + H₃O⁺; Ca²⁺ + CO₃²⁻ ⇌ CaCO₃(s). What happens when CO₂(g) increases?</p>
+<p>More CO₂ pushes the first three steps right and makes more H₃O⁺. The extra H₃O⁺ takes up CO₃²⁻ (turns it into HCO₃⁻), so CO₃²⁻ is removed from the last equilibrium: <b>reaction 5 shifts left and CaCO₃ dissolves</b>. The pH falls. Raising the temperature does not push gas into water: gases are less soluble in warm water.</p></div>
+
+<h2 id="equi-q">Reaction quotient and ICE tables</h2>
+<p>Q has the same form as K, with the <em>current</em> values.</p>
+<div class="formula" data-solver="gibbs-q">\[ Q&lt;K:\ \rightarrow\ \text{products}\qquad Q&gt;K:\ \leftarrow\ \text{reactants}\qquad Q=K:\ \text{equilibrium} \]
+\[ \Delta G^\circ=-RT\ln K\qquad \Delta G=\Delta G^\circ+RT\ln Q=RT\ln\frac{Q}{K} \]</div>
+<p>R = 8.314 J/(mol·K) in the ΔG formulas. ΔG° is for standard conditions (Q = 1); ΔG is for the actual mixture and is 0 at equilibrium.</p>
+<p><strong>ICE method</strong> (unknown equilibrium composition):</p>
+<ol>
+<li>Balance the equation and write K.</li>
+<li><b>I</b>nitial: concentrations (mol/L = n/V) or partial pressures. <b>C</b>hange: −coefficient·x for reactants, +coefficient·x for products. <b>E</b>quilibrium: I + C.</li>
+<li>Insert E in K and solve for x.</li>
+<li>Reject roots that give a negative concentration. Answer the quantity asked, not just x.</li>
+</ol>
+<p>Ways to solve for x:</p>
+<ul>
+<li><b>Quadratic:</b> \(ax^2+bx+c=0\Rightarrow x=\dfrac{-b\pm\sqrt{b^2-4ac}}{2a}\). Or use the calculator's solver.</li>
+<li><b>Small-x approximation</b> (K very small): replace c − x by c. Valid if x/c &lt; 5 %.</li>
+<li><b>Perfect square</b> (equal starting amounts, e.g. x²/(c − x)²): take the square root of both sides.</li>
+<li><b>Test the options</b> (multiple choice): insert each option into K and see which reproduces it.</li>
+</ul>
+
+<h3 id="ex-e2608-q19">August 2026, question 19: phosgene ICE table</h3>
+<div class="example"><p class="h">CO + Cl₂ ⇌ COCl₂, Kc = 4.00</p>
+<p>0.60 mol CO and 0.60 mol Cl₂ in 3.00 L: initial 0.200 M each.</p>
+<p>\(4.00=\dfrac{x}{(0.200-x)^2}\Rightarrow 4x^2-2.60x+0.160=0\Rightarrow x=0.069\) or 0.58 (impossible). <b>[COCl₂] = 0.07 M</b>.</p>
+<p>Trap: assuming x ≪ 0.2 gives 0.16 M, which is wrong because x/0.2 is far above 5 %.</p></div>
+
+<h3 id="ex-e2005-q9">Spring 2020, question 9: all equilibrium concentrations</h3>
+<div class="example"><p class="h">2 AB₃ ⇌ A₂ + 3 B₂, Kc = 0.92</p>
+<p>16 g AB₃ (21 g/mol) in 2 L: c₀ = 16/21/2 = 0.381 M.</p>
+<p>E: [AB₃] = 0.381 − 2x, [A₂] = x, [B₂] = 3x, so \(\dfrac{x\,(3x)^3}{(0.381-2x)^2}=0.92\), giving x = 0.1385.</p>
+<p><b>[AB₃] = 0.104, [A₂] = 0.138, [B₂] = 0.415 M.</b> Shortcut: the right option must have [B₂] = 3[A₂], [AB₃] = 0.381 − 2[A₂] and reproduce K.</p></div>
+
+<h3 id="ex-e2608-q15">August 2026, question 15: decomposition of HBr</h3>
+<div class="example"><p class="h">2 HBr ⇌ H₂ + Br₂, Kp = 2.8·10⁻¹³</p>
+<p>At equilibrium p(HBr) = 25.0 atm and p(H₂) = p(Br₂) = x.</p>
+<p>\(x=\sqrt{K_p\,p_{HBr}^2}=25.0\sqrt{2.8\cdot10^{-13}}=\mathbf{1.3\cdot10^{-5}}\) atm.</p></div>
+
+<h3 id="ex-e2005-q15">Spring 2020, question 15: unknown partial pressure</h3>
+<div class="example"><p class="h">SO₂ + ½ O₂ ⇌ SO₃, Kp = 4.79</p>
+<p>p(SO₂) = p(O₂) = 0.1 atm (at equilibrium).</p>
+<p>\(p_{SO_3}=K_p\,p_{SO_2}\,p_{O_2}^{1/2}=4.79\cdot0.1\cdot\sqrt{0.1}=\mathbf{0.15}\) atm.</p></div>
+
+<h3 id="ex-e1612-q9">December 2016, question 9: Q and ΔG</h3>
+<div class="example"><p class="h">2A + 3B ⇌ 2C + 3D, K = 48, T = 298 K</p>
+<p>[A] = [B] = 0.5, [C] = 0.2, [D] = 0.1 M.</p>
+<p>\(Q=\dfrac{0.2^2\cdot0.1^3}{0.5^2\cdot0.5^3}=1.28\cdot10^{-3}\).</p>
+<p>\(\Delta G=RT\ln(Q/K)=8.314\cdot298\cdot\ln\dfrac{1.28\cdot10^{-3}}{48}=\mathbf{-26\ kJ/mol}\) (option ≈ −25). Negative: the reaction runs forward.</p></div>
+
+<h3 id="ex-e1705-q15">Spring 2017, question 15: ΔG for α-glucose → β-glucose</h3>
+<div class="example"><p class="h">Measured after a day at 25 °C</p>
+<p>[α] = 0.97, [β] = 1.75 M. These are equilibrium values, so K = 1.75/0.97 = 1.80.</p>
+<p>\(\Delta G^\circ=-RT\ln K=-8.314\cdot298\cdot\ln1.80=\mathbf{-1.5\ kJ/mol}\).</p>
+<p>The question says “ΔG”, but it means ΔG°: in the equilibrium mixture itself ΔG = 0.</p></div>
 
 <h2 id="equi-lechatelier">Le Chatelier's principle</h2>
 <p>A disturbed equilibrium shifts to counteract the change.</p>
-<ul><li>Add a reactant: towards products.</li>
-<li>Smaller volume: towards fewer gas molecules.</li>
-<li>Higher temperature: in the endothermic direction, and K changes.</li>
-<li>Catalyst, or inert gas at constant volume: no shift.</li></ul>
+<table><tr><th>Change</th><th>Shift</th><th>K</th></tr>
+<tr><td>add reactant / remove product</td><td>towards products</td><td>same</td></tr>
+<tr><td>add product / remove reactant</td><td>towards reactants</td><td>same</td></tr>
+<tr><td>smaller volume (higher pressure)</td><td>towards fewer moles of gas</td><td>same</td></tr>
+<tr><td>higher T, exothermic reaction (ΔH &lt; 0)</td><td>towards reactants</td><td>decreases</td></tr>
+<tr><td>higher T, endothermic reaction (ΔH &gt; 0)</td><td>towards products</td><td>increases</td></tr>
+<tr><td>catalyst</td><td>none, equilibrium reached faster</td><td>same</td></tr>
+<tr><td>inert gas at constant volume</td><td>none</td><td>same</td></tr>
+<tr><td>adding a pure solid or liquid</td><td>none</td><td>same</td></tr></table>
+<p>Treat heat as a product of an exothermic reaction. Equal moles of gas on both sides: pressure has no effect.</p>
+
+<h3 id="ex-e1905-q11">Spring 2019, question 11: why is NH₃ synthesis run hot?</h3>
+<div class="example"><p class="h">N₂ + 3 H₂ → 2 NH₃, exothermic</p>
+<p>Heat actually moves the equilibrium the wrong way (exothermic, and ΔS &lt; 0 since 4 mol gas → 2 mol). The reason is <b>kinetic</b>: breaking the N≡N triple bond needs a very high activation energy, so the reaction is far too slow at room temperature. High pressure and a catalyst help.</p></div>
 
 <h2 id="equi-ksp">Solubility product</h2>
-<div class="formula">\[ \mathrm{AB}:\ K_{sp}=s^2\qquad \mathrm{AB_2}:\ K_{sp}=4s^3 \]</div>
-<div class="example"><p class="h">Molar solubility</p><p>AgCl, K<sub>sp</sub> = 1.8·10⁻¹⁰: s = 1.34·10⁻⁵ mol/L. CaF₂, K<sub>sp</sub> = 3.9·10⁻¹¹: s = (K<sub>sp</sub>/4)^(1/3) = 2.1·10⁻⁴ mol/L.</p></div>
-<p>A precipitate forms when Q &gt; K<sub>sp</sub>. A <strong>common ion</strong> (NaCl added to AgCl) lowers the solubility.</p>
+<p>For a slightly soluble salt M<sub>x</sub>A<sub>y</sub>(s) ⇌ x Mⁿ⁺ + y Aᵐ⁻, with molar solubility s (mol/L):</p>
+<div class="formula" data-solver="ksp precipitation">\[ K_{sp}=[M]^x[A]^y=x^x\,y^y\,s^{\,x+y} \]</div>
+<table><tr><th>Salt type</th><th>Example</th><th>Ksp</th><th>s</th></tr>
+<tr><td>MA</td><td>AgCl, BaSO₄</td><td>s²</td><td>√K<sub>sp</sub></td></tr>
+<tr><td>MA₂ or M₂A</td><td>CaF₂, PbCl₂, Ag₂SO₄</td><td>4s³</td><td>(K<sub>sp</sub>/4)<sup>1/3</sup></td></tr>
+<tr><td>MA₃</td><td>Al(OH)₃</td><td>27s⁴</td><td>(K<sub>sp</sub>/27)<sup>1/4</sup></td></tr>
+<tr><td>M₃A₂</td><td>Ca₃(PO₄)₂</td><td>108s⁵</td><td>(K<sub>sp</sub>/108)<sup>1/5</sup></td></tr></table>
+<p><strong>From solubility in g/L to Ksp:</strong> s = (g/L)/M; multiply by the number of each ion; insert with exponents. Remember both the factor and the exponent: in Ag₂SO₄, [Ag⁺] = 2s, so K<sub>sp</sub> = (2s)²·s.</p>
+
+<h3 id="ex-e2408-q17">August 2024, question 17: Ksp of Ag₂SO₄</h3>
+<div class="example"><p class="h">Solubility 1.4 g per 100 mL at 100 °C</p>
+<p>s = 1.4/311.8/0.100 = 0.0449 M; [Ag⁺] = 0.0898 M.</p>
+<p>K<sub>sp</sub> = 0.0898²·0.0449 = <b>3.6·10⁻⁴</b>.</p></div>
+
+<h3 id="ex-e2208-q17">August 2022, question 17: Ksp of K₂CO₃</h3>
+<div class="example"><p class="h">Solubility 1103 g/L</p>
+<p>s = 1103/138.21 = 7.98 M; [K⁺] = 15.96, [CO₃²⁻] = 7.98.</p>
+<p>K<sub>sp</sub> = 15.96²·7.98 = <b>2033 M³</b>. The same method is used even for a very soluble salt.</p></div>
+
+<h3 id="ex-e1612-q12">December 2016, question 12: solubility of Ca₃(PO₄)₂</h3>
+<div class="example"><p class="h">Ksp = 1.3·10⁻³²</p>
+<p>K<sub>sp</sub> = (3s)³(2s)² = 108s⁵, so s = (1.3·10⁻³²/108)<sup>1/5</sup> = <b>1.64·10⁻⁷ mol/L</b>.</p></div>
+
+<h2 id="equi-precipitation">Precipitation problems</h2>
+<p>A precipitate forms if Q<sub>sp</sub> &gt; K<sub>sp</sub>; none if Q<sub>sp</sub> &lt; K<sub>sp</sub>. A <strong>common ion</strong> (NaCl added to AgCl) lowers the solubility but leaves K<sub>sp</sub> unchanged: for AgCl in c mol/L Cl⁻, s ≈ K<sub>sp</sub>/c.</p>
+<p><strong>Mass of precipitate after mixing two solutions:</strong></p>
+<ol>
+<li>Dilute: each concentration becomes c·V<sub>part</sub>/V<sub>total</sub>.</li>
+<li>Check Q<sub>sp</sub> &gt; K<sub>sp</sub>.</li>
+<li>Let the reaction go completely (limiting ion) → moles of solid.</li>
+<li>If K<sub>sp</sub> is not tiny, let some redissolve: solve K<sub>sp</sub> for the ions left and subtract.</li>
+</ol>
+<p><strong>Back-calculating from a precipitate</strong> (excess reagent added): moles of solid = m/M, then use the formula ratio to get moles of the wanted ion, then c = n/V.</p>
+
+<h3 id="ex-e2608-q6">August 2026, question 6: mass of PbF₂</h3>
+<div class="example"><p class="h">Ksp = 3.30·10⁻⁸</p>
+<p>50.0 mL 0.200 M Pb(NO₃)₂ diluted to 500 mL gives 0.0200 M. Then 100 mL of this + 100 mL 0.0400 M NaF: [Pb²⁺] = 0.0100, [F⁻] = 0.0200 M.</p>
+<p>Q = 0.0100·0.0200² = 4.0·10⁻⁶ &gt; K<sub>sp</sub>, so it precipitates. Full precipitation: 0.00200 mol.</p>
+<p>Left in solution: x(2x)² = K<sub>sp</sub> → x = 2.02·10⁻³ M → 4.04·10⁻⁴ mol in 200 mL.</p>
+<p>m = (0.00200 − 0.000404)·245.2 = <b>0.39 g</b>. (0.49 g ignores K<sub>sp</sub>.)</p></div>
+
+<h3 id="ex-e2408-q11">August 2024, question 11: concentration of HF</h3>
+<div class="example"><p class="h">1.5 g CaF₂ from 100 mL acid with excess CaCl₂</p>
+<p>n(CaF₂) = 1.5/78.08 = 0.0192 mol; n(HF) = 2·0.0192 = 0.0384 mol; c = <b>0.38 ≈ 0.4 M</b>.</p></div>
+
+<h3 id="ex-e2308-q11">August 2023, question 11: NaCl needed to precipitate Ag⁺</h3>
+<div class="example"><p class="h">1.50 L 0.100 M AgNO₃</p>
+<p>n(Ag⁺) = 0.150 mol, ratio 1:1, m(NaCl) = 0.150·58.44 = <b>8.77 g</b>.</p></div>
+
+<h2 id="equi-solubility-rules">Solubility rules and selective precipitation</h2>
+<table><tr><th>Easily soluble</th><th>Important exceptions</th></tr>
+<tr><td>Group 1 (Li⁺, Na⁺, K⁺…) and NH₄⁺ salts</td><td>none for exam purposes</td></tr>
+<tr><td>nitrates NO₃⁻, acetates CH₃COO⁻, HCO₃⁻, chlorates ClO₃⁻</td><td>none</td></tr>
+<tr><td>chlorides, bromides, iodides</td><td>Ag⁺, Pb²⁺, Hg₂²⁺ insoluble</td></tr>
+<tr><td>fluorides</td><td>Ca²⁺, Sr²⁺, Ba²⁺, Mg²⁺, Pb²⁺ poorly soluble</td></tr>
+<tr><td>sulfates SO₄²⁻</td><td>Ba²⁺, Sr²⁺, Pb²⁺, Hg₂²⁺ insoluble; Ca²⁺, Ag⁺ sparingly</td></tr></table>
+<table><tr><th>Poorly soluble</th><th>Soluble exceptions</th></tr>
+<tr><td>carbonates CO₃²⁻, phosphates PO₄³⁻, chromates</td><td>group 1, NH₄⁺</td></tr>
+<tr><td>sulfides S²⁻</td><td>group 1, NH₄⁺ (group 2 sulfides dissolve by reacting)</td></tr>
+<tr><td>hydroxides OH⁻</td><td>group 1, Ba²⁺ (Sr²⁺, Ca²⁺ moderately)</td></tr>
+<tr><td>oxides (CuO, Fe₂O₃…)</td><td>group 1 and some group 2 (react with water)</td></tr></table>
+<p><strong>Selective precipitation:</strong> choose an anion that is insoluble with the target cations and soluble with all the others. Which salt precipitates first when a reagent is added slowly? The one that needs the lowest reagent concentration: solve the K<sub>sp</sub> expression for the reagent concentration for each salt.</p>
+<p>Salts of a basic anion (OH⁻, CO₃²⁻, F⁻, S²⁻, PO₄³⁻) dissolve better in acid. Complex formation (NH₃ with Ag⁺) also increases solubility.</p>
+
+
+
+<h3 id="ex-e1905-q3">Spring 2019, question 3: removing heavy metals</h3>
+<div class="example"><p class="h">Na⁺, Ca²⁺, Cu²⁺, Hg₂²⁺, Pb²⁺: precipitate only Hg₂²⁺ and Pb²⁺</p>
+<p><b>Cl⁻</b>. S²⁻ and OH⁻ also take Cu²⁺ (and Ca²⁺), SO₄²⁻ also takes Ca²⁺, NO₃⁻ precipitates nothing.</p></div>

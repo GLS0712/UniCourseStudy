@@ -1,0 +1,96 @@
+<h1 id="soln">Solutions and colligative properties</h1>
+<p>A solution is a homogeneous mixture of a solute in a solvent. This chapter covers dissolution and solubility, concentration units and the properties that depend only on <em>how many</em> particles are dissolved: vapour pressure, boiling point, freezing point and osmotic pressure.</p>
+
+<h2 id="soln-dissolution">Dissolution, electrolytes and solubility</h2>
+<p>Dissolving breaks solute–solute and solvent–solvent attractions (endothermic) and forms solute–solvent attractions (solvation, exothermic); the increase in disorder favours mixing. <strong>Like dissolves like:</strong> polar and ionic solutes in water, non-polar in non-polar solvents. Liquids mixing in all proportions are miscible.</p>
+<p><strong>Strong electrolytes</strong> dissociate completely (soluble salts, strong acids and bases), <strong>weak electrolytes</strong> partly (weak acids and bases), non-electrolytes not at all (sugars, alcohols, urea, glycol). A <strong>saturated</strong> solution holds the maximum amount at that temperature. Solids are usually more soluble when hot, gases less.</p>
+
+<h2 id="soln-henry">Gas solubility: Henry's law</h2>
+<div class="formula" data-solver="none">\[ C_g=k\,P_g\qquad\frac{C_1}{P_1}=\frac{C_2}{P_2} \]</div>
+<p>Gas solubility is proportional to its partial pressure and falls with rising T. It deviates when the gas reacts with the solvent (CO₂, NH₃, HCl in water).</p>
+<div class="example"><p class="h">Oxygen in water</p><p>1.38·10⁻³ M at p(O₂) = 101.3 kPa, so at 20.7 kPa (air): 1.38·10⁻³ · 20.7/101.3 = 2.82·10⁻⁴ M.</p></div>
+
+<h2 id="soln-conc">Concentration units and conversions</h2>
+<table>
+<tr><th>Unit</th><th>Definition</th><th>Used for</th></tr>
+<tr><td>Molarity c (M)</td><td>mol solute / L solution</td><td>equilibria, osmosis (changes with T)</td></tr>
+<tr><td>Molality m</td><td>mol solute / kg <strong>solvent</strong></td><td>ΔT<sub>b</sub>, ΔT<sub>f</sub></td></tr>
+<tr><td>Mole fraction x</td><td>n<sub>i</sub> / n<sub>tot</sub></td><td>Raoult, gases</td></tr>
+<tr><td>Mass percent</td><td>mass solute / mass solution · 100 %</td><td>labels</td></tr>
+<tr><td>Volume percent, ppm, ppb</td><td>V<sub>i</sub>/V; 10⁻⁶ and 10⁻⁹ parts by mass (1 ppm ≈ 1 mg/L in water)</td><td>dilute mixtures</td></tr>
+</table>
+<div class="formula" data-solver="percent-molarity">\[ c=\frac{10\cdot w\%\cdot\rho}{M}\quad(\rho\text{ in g/mL})\qquad m=\frac{w\%/M}{(100-w\%)/1000} \]</div>
+<p><strong>Conversion method:</strong> pick a convenient amount (100 g of solution for mass percent, 1 L for molarity, 1 kg solvent for molality), find the moles and the masses, and use ρ to move between mass and volume.</p>
+<h3 id="ex-e2005-q11">Spring 2020, question 11: mass percent nitrogen in fertilizer</h3>
+<div class="example"><p class="h">1.5 M NH₄NO₃, density of water</p>
+<p>1 L = 1000 g contains 1.5 · 2 = 3.0 mol N = 42 g: <strong>≈ 4 %</strong>. (Each NH₄NO₃ has two N.)</p></div>
+
+<h2 id="stat-colligative">Colligative properties</h2>
+<p>They depend on the number of dissolved particles, not their kind. The <strong>van 't Hoff factor</strong> i is the number of particles per formula unit; m is the molality.</p>
+<table>
+<tr><th>Solute</th><th>ideal i</th></tr>
+<tr><td>glucose, sucrose, urea, ethylene glycol, alcohols, other molecules</td><td>1</td></tr>
+<tr><td>weak acids such as CH₃COOH</td><td>slightly above 1</td></tr>
+<tr><td>NaCl, KCl, HCl, KNO₃, MgSO₄</td><td>2</td></tr>
+<tr><td>CaCl₂, K₂SO₄, Ba(OH)₂</td><td>3</td></tr>
+<tr><td>FeCl₃, AlCl₃, Na₃PO₄</td><td>4</td></tr>
+</table>
+<p>Real i is a little lower (ion pairing); use a given value.</p>
+<div class="formula" data-solver="freezing boiling osmotic colligative-rank">\[ \Delta T_b=iK_bm\qquad \Delta T_f=iK_fm\qquad \Pi=icRT \]</div>
+<p>\(T_b=T_b^\circ+\Delta T_b\) (up), \(T_f=T_f^\circ-\Delta T_f\) (down).</p>
+<table>
+<tr><th>Solvent</th><th>T<sub>b</sub> / °C</th><th>K<sub>b</sub> / (°C·kg/mol)</th><th>T<sub>f</sub> / °C</th><th>K<sub>f</sub></th></tr>
+<tr><td>Water</td><td>100.0</td><td>0.512</td><td>0.0</td><td>1.86</td></tr>
+<tr><td>Acetic acid</td><td>118.1</td><td>3.07</td><td>16.6</td><td>3.9</td></tr>
+<tr><td>Benzene</td><td>80.1</td><td>2.53</td><td>5.5</td><td>5.12</td></tr>
+<tr><td>Chloroform</td><td>61.3</td><td>3.63</td><td>−63.5</td><td>4.68</td></tr>
+<tr><td>Nitrobenzene</td><td>210.9</td><td>5.24</td><td>5.7</td><td>8.1</td></tr>
+</table>
+<div class="example"><p class="h">Examples</p><p>0.500 mol/kg glucose in water: \(\Delta T_b=0.512\cdot0.500=0.256\) K. A 0.100 mol/L non-electrolyte at 298 K: \(\Pi=100\cdot8.314\cdot298=248\) kPa (c in mol/m³).</p></div>
+
+<h2 id="soln-raoult">Vapour-pressure lowering: Raoult's law</h2>
+<div class="formula" data-solver="none">\[ P_A=x_A\,P_A^\circ\qquad P_{tot}=x_AP_A^\circ+x_BP_B^\circ\qquad \Delta P=x_{\text{solute}}P_A^\circ \]</div>
+<p>A non-volatile solute lowers the solvent's vapour pressure, which raises the boiling point and lowers the freezing point. Count ions as separate particles in x.</p>
+<div class="example"><p class="h">Glycerol in ethanol</p><p>92.1 g glycerol (1.00 mol) + 184.4 g ethanol (4.00 mol): P = 0.800 · 0.178 atm = 0.142 atm.</p></div>
+
+<h2 id="soln-bpfp">Boiling-point elevation and freezing-point depression</h2>
+<p><strong>Method:</strong> moles of solute → molality (kg of solvent) → multiply by i and K → add to T<sub>b</sub> or subtract from T<sub>f</sub>. <strong>Comparing solutions:</strong> just compare i·m; the largest i·m gives the lowest freezing point and highest boiling point. <strong>Molar mass:</strong></p>
+<div class="formula" data-solver="freezing boiling">\[ M=\frac{i\,K\,m_{\text{solute}}}{\Delta T\cdot m_{\text{solvent}}\,[\text{kg}]} \]</div>
+<h3 id="ex-e2008-q7">August 2020, question 7: lowest freezing point</h3>
+<div class="example"><p class="h">0.2 m NaCl, 0.15 m CaCl₂, 0.25 m glycol, 0.12 m FeCl₃, 0.3 m urea</p>
+<p>i·m = 0.40, 0.45, 0.25, 0.48, 0.30: <strong>0.12 m FeCl₃</strong>.</p></div>
+<h3 id="ex-e1905-q17">Spring 2019, question 17: largest depression</h3>
+<div class="example"><p class="h">2.0 M Na₃PO₄, 3.0 M ethanol, 2.0 M CaCl₂, 3.0 M CH₃COOH, 2.0 M HCl</p>
+<p>i·m = 8, 3, 6, ≈3, 4: <strong>Na₃PO₄</strong>.</p></div>
+<h3 id="ex-e2408-q6">August 2024, question 6: boiling point of FeCl₃·6H₂O solution</h3>
+<div class="example"><p class="h">15.0 g FeCl₃·6H₂O in 200 mL water, i = 3.4, K<sub>b</sub> = 0.52</p>
+<p>n = 15.0/270.3 = 0.0555 mol. The crystal water (6 · 0.0555 · 18.02 = 6.0 g) joins the solvent: 0.206 kg, m = 0.269. ΔT = 3.4 · 0.52 · 0.269 = 0.48, <strong>100.5 °C</strong>.</p></div>
+<h3 id="ex-e2308-q6">August 2023, question 6: freezing point of 1 % NaCl</h3>
+<div class="example"><p class="h">1 % (w/w), i = 1.9, K<sub>f</sub> = 1.86</p>
+<p>1 g NaCl in 99 g water: m = 0.0171/0.099 = 0.173. ΔT = 1.9 · 1.86 · 0.173 = 0.61, <strong>−0.61 °C</strong>.</p></div>
+<h3 id="ex-e2208-q6">August 2022, question 6: K<sub>f</sub> of CCl₄</h3>
+<div class="example"><p class="h">60.5 g CHCl₃ in 1 L CCl₄ (1.59 g/cm³) lowers T<sub>f</sub> by 10 °C</p>
+<p>n = 0.507 mol, solvent 1.59 kg, m = 0.319. K<sub>f</sub> = 10/0.319 = <strong>31.4 °C/m</strong> (positive by definition).</p></div>
+<h3 id="ex-e2005-q7">Spring 2020, question 7: molar mass from freezing point</h3>
+<div class="example"><p class="h">5.0 g hydrocarbon in 200 g cyclohexane (K<sub>f</sub> = 20.0), ΔT = 4.0 °C</p>
+<p>m = 4.0/20.0 = 0.20 mol/kg, n = 0.040 mol, M = 5.0/0.040 = <strong>125 g/mol</strong>.</p></div>
+<h3 id="ex-e1612-q15">December 2016, question 15: antifreeze</h3>
+<div class="example"><p class="h">Ethylene glycol (62.07 g/mol) in 3 L water for −6 °C</p>
+<p>m = 6/1.86 = 3.23 mol/kg, n = 9.68 mol, mass = <strong>≈ 600 g</strong>.</p></div>
+<h3 id="ex-e1705-q12">Spring 2017, question 12: boiling point of maple syrup</h3>
+<div class="example"><p class="h">68 g sucrose (342.3 g/mol) per 100 g syrup</p>
+<p>Water 32 g: m = 0.199/0.032 = 6.21. ΔT = 0.512 · 6.21 = 3.2, <strong>103.2 °C</strong>. Trap: dividing by 100 g instead of the water.</p></div>
+
+<h2 id="soln-osmotic">Osmotic pressure and molar mass</h2>
+<p>Solvent moves through a semipermeable membrane towards the higher particle concentration. The pressure that stops it is Π. It is measurable even for very dilute solutions, so it is used for proteins and polymers.</p>
+<div class="formula" data-solver="osmotic">\[ \Pi=icRT\qquad M=\frac{i\,m\,RT}{\Pi V} \]</div>
+<p>Π in atm with R = 0.08206 and V in L (1 mmHg = 1/760 atm). Isotonic: same Π; a cell swells in a hypotonic and shrinks in a hypertonic solution. Reverse osmosis: apply more than Π. Repeat unit of a polymer or average residue of a protein: divide M by the number of units.</p>
+<h3 id="ex-e2608-q10">August 2026, question 10: polymer repeat unit</h3>
+<div class="example"><p class="h">3.20 g in 400.0 mL, Π = 2.85 mmHg at 25 °C, 300 units per chain</p>
+<p>Π = 3.75·10⁻³ atm. n = ΠV/RT = 6.13·10⁻⁵ mol, M = 5.22·10⁴ g/mol, per unit <strong>174 g/mol</strong>.</p></div>
+<h3 id="ex-e1612-q14">December 2016, question 14: average amino acid mass</h3>
+<div class="example"><p class="h">10 g protein in 1 L, Π = 0.0075 atm at 25 °C, 306 amino acids</p>
+<p>n = 0.0075/(0.08206 · 298) = 3.07·10⁻⁴ mol, M = 3.26·10⁴ g/mol, /306 = <strong>107 g/mol</strong>.</p></div>
+
+<h2 id="soln-colloids">Colloids</h2>
+<p>A colloid has dispersed particles of about 1–1000 nm: too small to settle, large enough to scatter light (<strong>Tyndall effect</strong>). A solution has smaller particles, a suspension larger ones that settle. Types: aerosol (fog, smoke), foam, emulsion (milk), sol (paint), gel (jelly). Soaps and detergents form micelles with non-polar tails inside, which dissolve grease.</p>

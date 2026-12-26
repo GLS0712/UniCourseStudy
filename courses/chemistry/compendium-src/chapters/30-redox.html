@@ -1,26 +1,88 @@
 <h1 id="redx">Redox and electrochemistry</h1>
-<p>Redox reactions transfer electrons. Separating the two halves gives an electric current.</p>
+<p>Redox reactions transfer electrons. Separating the two halves gives an electric current. Exam types: recognise a redox reaction, balance in acid or base, cell potential, which metal can oxidise which, ΔG° and K from E°, Nernst, anode/cathode half-reactions and electrolysis.</p>
 
-<h2 id="redx-basics">Oxidation and reduction</h2>
-<p><strong>Oxidation</strong> is loss of electrons, <strong>reduction</strong> gain. The oxidising agent is reduced, the reducing agent oxidised. In Zn + Cu²⁺ → Zn²⁺ + Cu, Cu²⁺ is the oxidising agent. Balance by writing half-reactions, adding H₂O, H⁺ and electrons, and matching the electrons.</p>
+<h2 id="redx-basics">Oxidation numbers, oxidation and reduction</h2>
+<p><strong>Oxidation</strong> is loss of electrons (oxidation number up), <strong>reduction</strong> gain (down). The <strong>oxidising agent</strong> is reduced, the reducing agent oxidised. Rules, in order of priority:</p>
+<ol><li>Free element: 0. Monatomic ion: its charge.</li><li>Sum over a species = its charge.</li><li>F −1; group 1 +1; group 2 +2; Al +3.</li><li>H +1 (−1 in metal hydrides).</li><li>O −2 (peroxides such as H₂O₂: −1).</li><li>Other halogens usually −1 (positive with O).</li></ol>
+<p>A reaction is <strong>redox</strong> only if some oxidation number changes. Precipitation, acid–base, condensation and pure addition of HCl to a C=C are usually not counted; combustion, reaction of an element and oxidation of an alcohol are.</p>
+<h3 id="ex-e1905-q13">Spring 2019, question 13: which reaction is redox?</h3>
+<div class="example"><p class="h">CH₃CH₂OH + O₂ → CH₃COOH + H₂O</p><p>The carbon goes from −2 (average) to 0 and O from 0 to −2: <strong>redox</strong>. AgCl precipitation, neutralisation, ether formation and HCl addition to ethene are the other options and not the answer.</p></div>
 
-<h2 id="redx-cells">Electrochemical cells</h2>
-<p>Oxidation at the <strong>anode</strong>, reduction at the <strong>cathode</strong>. In a galvanic cell the anode is negative and the salt bridge keeps the solutions neutral.</p>
-<div class="formula">\[ E^\circ_\text{cell}=E^\circ_\text{cathode}-E^\circ_\text{anode} \]</div>
-<p>Both are reduction potentials. Daniell cell: 0.34 − (−0.76) = 1.10 V.</p>
+<h2 id="redx-balance">Balancing redox equations</h2>
+<p><strong>Acidic solution</strong> (half-reaction method):</p>
+<ol><li>Split into the oxidation and the reduction half.</li><li>Balance all atoms except O and H.</li><li>Balance O with H₂O, then H with H⁺.</li><li>Balance charge with e⁻.</li><li>Multiply so the electrons cancel, add, simplify.</li><li>Check atoms <em>and</em> charge.</li></ol>
+<p><strong>Basic solution:</strong> balance as in acid, then add as many OH⁻ to both sides as there are H⁺; H⁺ + OH⁻ → H₂O; cancel water.</p>
+<div class="tip"><p><strong>Fast exam check:</strong> the electrons lost must equal the electrons gained (change in oxidation number × number of atoms), and the total charge must be equal on both sides. That usually eliminates all but one option.</p></div>
+<p>If a product also precipitates, balance the redox part first and then add the counter-ions.</p>
+<h3 id="ex-e2408-q18">August 2024, question 18: MnO₄⁻ + H₂O₂</h3>
+<div class="example"><p class="h">a H⁺ + b MnO₄⁻ + c H₂O₂ → d Mn²⁺ + e O₂ + f H₂O</p><p>MnO₄⁻ + 8H⁺ + 5e⁻ → Mn²⁺ + 4H₂O (×2); H₂O₂ → O₂ + 2H⁺ + 2e⁻ (×5). Sum: <strong>6, 2, 5, 2, 5, 8</strong>.</p></div>
+<h3 id="ex-e2308-q18">August 2023, question 18: dichromate + ethanol</h3>
+<div class="example"><p class="h">a H⁺ + b Cr₂O₇²⁻ + c C₂H₅OH → d Cr³⁺ + e CO₂ + f H₂O</p><p>Each C goes −2 → +4: ethanol gives 12 e⁻; Cr₂O₇²⁻ takes 6. So 2 dichromate per ethanol: <strong>16, 2, 1, 4, 2, 11</strong>.</p></div>
+<h3 id="ex-e2208-q18">August 2022, question 18: Fe²⁺ + dichromate</h3>
+<div class="example"><p class="h">Result</p><p>6Fe²⁺ + Cr₂O₇²⁻ + 14H⁺ → 6Fe³⁺ + 2Cr³⁺ + 7H₂O: <strong>6, 1, 14, 6, 2, 7</strong>.</p></div>
+<h3 id="ex-e1612-q5">December 2016, question 5: FeO₂ + H₂S</h3>
+<div class="example"><p class="h">FeO₂ + H₂S → Fe²⁺ + SO₄²⁻ (acid)</p><p>Fe +4 → +2 (2 e⁻), S −2 → +6 (8 e⁻): 4 FeO₂ per H₂S. 4FeO₂ + H₂S + 6H⁺ → 4Fe²⁺ + SO₄²⁻ + 4H₂O. Order FeO₂, H⁺, SO₄²⁻, H₂O: <strong>4, 6, 1, 4</strong>.</p></div>
+<h3 id="ex-e1705-q17">Spring 2017, question 17: Ni in nitric acid</h3>
+<div class="example"><p class="h">Ni + NO₃⁻ → Ni²⁺ + NO</p><p>Ni loses 2, N gains 3: 3Ni + 2NO₃⁻ + 8H⁺ → 3Ni²⁺ + 2NO + 4H₂O. Ni, NO₃⁻, NO, H⁺, H₂O: <strong>3, 2, 2, 8, 4</strong>.</p></div>
+<h3 id="ex-e2005-q12">Spring 2020, question 12: Cu + HNO₃, sum of coefficients</h3>
+<div class="example"><p class="h">Cu + HNO₃ → Cu²⁺ + NO + H₂O, H⁺ allowed</p><p>3Cu + 2HNO₃ + 6H⁺ → 3Cu²⁺ + 2NO + 4H₂O; sum 3+2+6+3+2+4 = <strong>20</strong>. (Writing HNO₃ and H⁺ separately is what the exam does.)</p></div>
+<h3 id="ex-e2008-q11">August 2020, question 11: V + ClO₃⁻ in base</h3>
+<div class="example"><p class="h">V + ClO₃⁻ → HV₂O₇³⁻ + Cl⁻</p><p>2 V (0 → +5) lose 10 e⁻; Cl (+5 → −1) gains 6. So 6 V and 5 ClO₃⁻: 6V + 5ClO₃⁻ + 9OH⁻ → 3HV₂O₇³⁻ + 5Cl⁻ + 3H₂O. Sum V, ClO₃⁻, HV₂O₇³⁻, Cl⁻ = <strong>19</strong>.</p></div>
+<h3 id="ex-e1905-q19">Spring 2019, question 19: red lead + HCl</h3>
+<div class="example"><p class="h">Pb₃O₄ + Cl⁻ → PbCl₂(s) + Cl₂: how many H₂O?</p><p>Four O atoms can only leave as water (with 8 H⁺): Pb₃O₄ + 8H⁺ + 8Cl⁻ → 3PbCl₂ + Cl₂ + 4H₂O: <strong>4</strong>.</p></div>
 
-<h2 id="redx-gibbs">Cell potential and Gibbs energy</h2>
-<div class="formula">\[ \Delta G^\circ=-nFE^\circ\qquad F=96\,485\ \mathrm{C/mol} \]</div>
-<p>E &gt; 0 means spontaneous. For the Daniell cell ΔG° = −212 kJ/mol.</p>
+<h2 id="redx-cells">Electrochemical cells and standard potentials</h2>
+<p><strong>Anode = oxidation, cathode = reduction</strong> in every cell. Galvanic (spontaneous): anode −, cathode +, electrons go anode → cathode, anions move through the salt bridge towards the anode. Cell notation: anode | anode solution ‖ cathode solution | cathode. An inert electrode (Pt, C) carries electrons when no metal takes part.</p>
+<div class="formula" data-solver="cell-potential">\[ E^\circ_\text{cell}=E^\circ_\text{cathode}-E^\circ_\text{anode} \]</div>
+<p>Both are <em>reduction</em> potentials from the table (vs. the hydrogen electrode, E° = 0; 1 M, 1 bar, 25 °C). <strong>Never multiply E° by the coefficients.</strong></p>
+<ul><li>High E°: strong oxidising agent (F₂, MnO₄⁻, Cl₂). Very negative E°: its reduced form is a strong reducing agent (Li, K, Mg).</li>
+<li>A species is oxidised spontaneously by any couple with a <strong>higher</strong> E°.</li>
+<li>E°<sub>cell</sub> &gt; 0 ⇔ spontaneous as written. A metal dissolves in 1 M H⁺ if its E° &lt; 0.</li></ul>
+<div class="example"><p class="h">Daniell cell</p><p>Zn | Zn²⁺ ‖ Cu²⁺ | Cu: 0.34 − (−0.76) = 1.10 V.</p></div>
+<h3 id="ex-e2608-q18">August 2026, question 18: dichromate + Sn²⁺</h3>
+<div class="example"><p class="h">E°: Cr₂O₇²⁻/Cr³⁺ +1.33 V, Sn⁴⁺/Sn²⁺ +0.15 V</p><p>Cr₂O₇²⁻ + 3Sn²⁺ + 14H⁺ → 2Cr³⁺ + 3Sn⁴⁺ + 7H₂O. E° = 1.33 − 0.15 = <strong>+1.18 V</strong> (not tripled for 3 Sn²⁺).</p></div>
+<h3 id="ex-e2008-q17">August 2020, question 17: a cathode for a lead anode</h3>
+<div class="example"><p class="h">Which of Li, Na, Al, Cr, Hg can oxidise Pb?</p><p>The cathode couple needs E° &gt; E°(Pb²⁺/Pb) = −0.13 V: only <strong>Hg</strong> (Hg²⁺/Hg +0.85 V).</p></div>
+<h3 id="ex-e2005-q18">Spring 2020, question 18: which is not spontaneous?</h3>
+<div class="example"><p class="h">Answer: 3Fe²⁺ → Fe + 2Fe³⁺</p><p>E° = E°(Fe²⁺/Fe) − E°(Fe³⁺/Fe²⁺) = −0.45 − 0.77 = −1.22 V &lt; 0. The other options (Na + Cl₂, Zn + O₂, Ag + MnO₂ + Cl⁻, Cd + Pb²⁺) have E° &gt; 0.</p></div>
+
+<h2 id="redx-gibbs">Cell potential, Gibbs energy and K</h2>
+<div class="formula" data-solver="gibbs-k cell-potential">\[ \Delta G^\circ=-nFE^\circ\qquad\ln K=\frac{nFE^\circ}{RT}\qquad\log K=\frac{nE^\circ}{0.0592}\;(25\,^\circ\mathrm C)\qquad F=96\,485\ \mathrm{C/mol} \]</div>
+<p>n = moles of electrons transferred in the <em>balanced</em> overall equation (RT/F = 0.02569 V at 25 °C). E° &gt; 0 ⇔ ΔG° &lt; 0 ⇔ K &gt; 1. ΔG° gives ΔG<sub>f</sub>° when the reaction forms one compound from elements. To combine half-reactions into a new half-reaction add ΔG° = −nFE° (not E°).</p>
+<h3 id="ex-e2408-q15">August 2024, question 15: K for Sn²⁺ + Mn</h3>
+<div class="example"><p class="h">E°: Sn²⁺/Sn −0.14, Mn²⁺/Mn −1.18 V</p><p>E° = 1.04 V, n = 2: ln K = 2·1.04/0.02569 = 81, K = <strong>1.4·10³⁵</strong>.</p></div>
+<h3 id="ex-e2308-q15">August 2023, question 15: tetrathionate + Cr²⁺</h3>
+<div class="example"><p class="h">S₄O₆²⁻ + 2Cr²⁺ ⇌ 2Cr³⁺ + 2S₂O₃²⁻; E° 0.17 V and −0.50 V</p><p>E° = 0.67 V, n = 2 (Cr³⁺ + <strong>1</strong> e⁻; the "2e⁻" printed in the question is a typo): log K = 2·0.67/0.0592 = 22.6, K ≈ <strong>5·10²²</strong>.</p></div>
+<h3 id="ex-e2208-q15">August 2022, question 15: Fe²⁺ + Cd</h3>
+<div class="example"><p class="h">E°: Fe²⁺/Fe −0.44, Cd²⁺/Cd −0.40 V</p><p>E° = −0.44 − (−0.40) = −0.04 V, n = 2: ln K = 2(−0.04)/0.0257 = −3.11, K = <strong>4.45·10⁻²</strong>.</p></div>
+<h3 id="ex-e2008-q18">August 2020, question 18: K for Sn + Fe³⁺</h3>
+<div class="example"><p class="h">Sn + 2Fe³⁺ → Sn²⁺ + 2Fe²⁺</p><p>E° = 0.771 − (−0.14) = 0.91 V, n = 2: K = e<sup>2·0.91/0.02569</sup> ≈ <strong>6·10³⁰</strong> (option 5.7·10³⁰; K is very sensitive to E°).</p></div>
+<h3 id="ex-e1905-q1">Spring 2019, question 1: ΔG<sub>f</sub>° of Li₂O₂ from E°</h3>
+<div class="example"><p class="h">2Li + O₂ → Li₂O₂, E° = 3.1 V, n = 2</p><p>ΔG° = −2·96 485·3.1 = −598 kJ. The reactants are elements, so ΔG<sub>f</sub>° = <strong>≈ −600 kJ/mol</strong>.</p></div>
+<h3 id="ex-e2008-q19">August 2020, question 19: which statement is false?</h3>
+<div class="example"><p class="h">2Al³⁺ + 3Mg → 2Al + 3Mg²⁺</p><p>E° = −1.66 − (−2.37) = 0.71 V (spontaneous); n = 6, ΔG° = −411 kJ; E does not depend on how the equation is scaled; raising [Al³⁺] lowers Q and raises E. <strong>False: "at equilibrium Q = 1"</strong> (at equilibrium Q = K and E = 0).</p></div>
 
 <h2 id="redx-nernst">The Nernst equation</h2>
-<div class="formula">\[ E=E^\circ-\frac{RT}{nF}\ln Q=E^\circ-\frac{0.0592}{n}\log Q\quad(25\,^\circ\mathrm C) \]</div>
-<div class="example"><p class="h">Daniell cell away from standard state</p><p>[Zn²⁺] = 1.0, [Cu²⁺] = 0.010: Q = 100 and E = 1.10 − 0.059 = 1.04 V.</p></div>
+<div class="formula" data-solver="nernst">\[ E=E^\circ-\frac{RT}{nF}\ln Q=E^\circ-\frac{0.0592}{n}\log Q\quad(25\,^\circ\mathrm C) \]</div>
+<p>Q = products/reactants of the cell reaction with coefficients as powers; solids and pure liquids are left out, gases in bar. E = 0 at equilibrium. More reactant or less product raises E. A <strong>concentration cell</strong> (same couple both sides) has E° = 0 and the dilute side is the anode. An H⁺-containing half-reaction depends on pH.</p>
+<div class="example"><p class="h">Daniell cell away from standard state</p><p>[Zn²⁺] = 1.0, [Cu²⁺] = 0.010: Q = 100, E = 1.10 − (0.0592/2)·2 = 1.04 V.</p></div>
+<h3 id="ex-e2005-q19">Spring 2020, question 19: Ag/Ni cell</h3>
+<div class="example"><p class="h">2.00 M AgNO₃, 0.300 M Ni(NO₃)₂, 298 K</p><p>Ni + 2Ag⁺ → Ni²⁺ + 2Ag, E° = 0.80 − (−0.25) = 1.05 V, n = 2, Q = 0.300/2.00² = 0.075. E = 1.05 − (0.0592/2)·log 0.075 = <strong>1.08 V</strong>.</p></div>
+
+<h2 id="redx-batteries">Batteries and fuel cells</h2>
+<p>Primary batteries are single use, secondary ones rechargeable; a fuel cell is fed from outside. To get a half-reaction from an overall battery reaction, find what is oxidised (that is the anode) and balance it in the battery's medium.</p>
+<table><tr><th>Cell</th><th>Anode (oxidation)</th><th>Cathode (reduction)</th></tr>
+<tr><td>alkaline</td><td>Zn + 2OH⁻ → ZnO + H₂O + 2e⁻</td><td>2MnO₂ + H₂O + 2e⁻ → Mn₂O₃ + 2OH⁻</td></tr>
+<tr><td>lead–acid (discharge)</td><td>Pb + HSO₄⁻ → PbSO₄ + H⁺ + 2e⁻</td><td>PbO₂ + HSO₄⁻ + 3H⁺ + 2e⁻ → PbSO₄ + 2H₂O</td></tr>
+<tr><td>H₂/O₂ fuel cell (acid)</td><td>H₂ → 2H⁺ + 2e⁻</td><td>O₂ + 4H⁺ + 4e⁻ → 2H₂O</td></tr></table>
+<h3 id="ex-e1705-q18">Spring 2017, question 18: anode of an alkaline battery</h3>
+<div class="example"><p class="h">Zn + 2MnO₂ → ZnO + Mn₂O₃</p><p>Zn is oxidised, the medium is basic (no H⁺ allowed): <strong>Zn + 2OH⁻ → ZnO + H₂O + 2e⁻</strong>.</p></div>
 
 <h2 id="redx-electrolysis">Electrolysis</h2>
-<div class="formula">\[ Q=It\qquad m=\frac{MIt}{zF} \]</div>
-<p>Q here is charge and z the electrons per ion.</p>
+<p>External power drives a non-spontaneous reaction (E<sub>cell</sub> &lt; 0; at least |E| volts needed). Anode is now the + pole, still oxidation.</p>
+<div class="formula" data-solver="none">\[ Q=It\qquad n(e^-)=\frac{It}{F}\qquad m=\frac{MIt}{zF} \]</div>
+<p>Q is charge (C), t in seconds, z the electrons per formula unit of product (Cu²⁺: 2, Al³⁺: 3, Cl₂: 2, H₂: 2, O₂: 4). Gas volume: V = nRT/p. In water, metals like Na⁺, K⁺, Mg²⁺, Al³⁺ are not reduced (H₂ forms instead); SO₄²⁻ and NO₃⁻ are not oxidised (O₂ forms). Brine gives Cl₂, H₂ and NaOH: 2NaCl + 2H₂O → 2NaOH + Cl₂ + H₂.</p>
 <div class="example"><p class="h">Copper plating</p><p>2.00 A for 30.0 min: \(m=63.55\cdot2.00\cdot1800/(2\cdot96485)=1.19\) g.</p></div>
 
 <h2 id="redx-corrosion">Corrosion</h2>
-<p>Iron rusts in a small galvanic cell with water and oxygen. A coating of zinc protects it: zinc has the lower reduction potential and is oxidised first (sacrificial anode).</p>
+<p>Iron rusts in a small galvanic cell with water and oxygen: anode Fe → Fe²⁺ + 2e⁻, cathode O₂ + 4H⁺ + 4e⁻ → 2H₂O; Fe²⁺ is further oxidised to Fe₂O₃·xH₂O. Salt (conductivity) and acid speed it up. Protection: paint, or a metal with <em>lower</em> E° (zinc, magnesium) that is oxidised instead (sacrificial anode, galvanising).</p>
