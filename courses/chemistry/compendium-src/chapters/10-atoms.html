@@ -1,33 +1,150 @@
 <h1 id="atom">Atoms and the periodic table</h1>
-<p>An atom is a nucleus of protons and neutrons surrounded by electrons. The arrangement of the electrons explains the periodic table and most of chemistry.</p>
+<p><strong>Overview.</strong> Exam questions here: isotope averages, photon and ionisation calculations, the photoelectric effect, quantum numbers, electron configurations of atoms and ions (counting s, p, valence and unpaired electrons), periodic trends and ion charges.</p>
 
-<h2 id="atom-isotopes">Atoms and isotopes</h2>
-<p>The atomic number Z is the number of protons and fixes the element. The mass number is A = Z + N. <strong>Isotopes</strong> have the same Z but different numbers of neutrons N. The atomic mass in the table is a weighted average over the natural abundances x.</p>
-<div class="formula">\[ \bar M=\sum_i x_i m_i \]</div>
+<h2 id="atom-isotopes">Atoms, isotopes and average atomic mass</h2>
+<p>The atomic number Z is the number of protons and fixes the element. The mass number is A = Z + N. A neutral atom has Z electrons; an ion of charge q has Z − q electrons. <strong>Isotopes</strong> have the same Z but different numbers of neutrons. The mass in the periodic table is the abundance-weighted average (x as a fraction).</p>
+<div class="formula" data-solver="isotopes">\[ \bar M=\sum_i x_i m_i\qquad \text{two isotopes: } x_1=\frac{\bar M-m_2}{m_1-m_2},\quad x_2=1-x_1 \]</div>
 <div class="example"><p class="h">Chlorine</p><p>\(0.7577\cdot34.97+0.2423\cdot36.97=35.45\ \mathrm{u}\).</p></div>
 
+<h3 id="ex-e2608-q1">August 2026, question 1: identify the element from its isotopes</h3>
+<div class="example"><p class="h">E2608 Q1</p>
+<p>Two isotopes: 68.93 u (60.11 %) and 70.92 u (39.89 %). Which element is it, and what is the formula of its sulfate?</p>
+<p>\(\bar M=68.93\cdot0.6011+70.92\cdot0.3989=69.72\) u → <strong>Ga</strong> (group 13, forms Ga³⁺). Sulfate is SO₄²⁻. Cross the charges: <strong>Ga₂(SO₄)₃</strong>.</p></div>
+
+<h2 id="atom-ions">Common ion charges and ionic formulas</h2>
+<table><tr><th>Group</th><th>1</th><th>2</th><th>13</th><th>15</th><th>16</th><th>17</th></tr>
+<tr><td>ion</td><td>+1</td><td>+2</td><td>+3</td><td>−3</td><td>−2</td><td>−1</td></tr></table>
+<p>Transition metals: Ag⁺, Zn²⁺, Cd²⁺, Sc³⁺; several states for Fe (2+, 3+), Cu (1+, 2+), Co (2+, 3+), Cr (2+, 3+, 6+), Mn (2+, 4+, 7+). Also Sn²⁺/Sn⁴⁺, Pb²⁺/Pb⁴⁺, Hg²⁺ and Hg₂²⁺.</p>
+<table><tr><th>Polyatomic ion</th><th>Formula</th><th>Polyatomic ion</th><th>Formula</th></tr>
+<tr><td>ammonium</td><td>NH₄⁺</td><td>sulfate / sulfite</td><td>SO₄²⁻ / SO₃²⁻</td></tr>
+<tr><td>hydroxide</td><td>OH⁻</td><td>nitrate / nitrite</td><td>NO₃⁻ / NO₂⁻</td></tr>
+<tr><td>carbonate / hydrogencarbonate</td><td>CO₃²⁻ / HCO₃⁻</td><td>phosphate</td><td>PO₄³⁻</td></tr>
+<tr><td>acetate</td><td>CH₃COO⁻</td><td>cyanide</td><td>CN⁻</td></tr>
+<tr><td>permanganate</td><td>MnO₄⁻</td><td>dichromate / chromate</td><td>Cr₂O₇²⁻ / CrO₄²⁻</td></tr>
+<tr><td>chlorate / perchlorate</td><td>ClO₃⁻ / ClO₄⁻</td><td>azide / peroxide</td><td>N₃⁻ / O₂²⁻</td></tr></table>
+<p>A neutral compound has total charge zero: cross the charges and reduce (Al₂(SO₄)₃, Ca₃(PO₄)₂, MgO).</p>
+
 <h2 id="atom-light">Light and energy levels</h2>
-<div class="formula">\[ E=h\nu=\frac{hc}{\lambda}\qquad \Delta E_{n_i\to n_f}=R\left(\frac1{n_f^2}-\frac1{n_i^2}\right) \]</div>
-<p>\(h=6.626\cdot10^{-34}\) J·s, \(c=2.998\cdot10^8\) m/s, and for hydrogen \(R=2.18\cdot10^{-18}\) J. The second formula is the energy of the photon emitted when an electron falls from level \(n_i\) to \(n_f\).</p>
-<div class="example"><p class="h">Red hydrogen line (3 → 2)</p><p>\(\Delta E=2.18\cdot10^{-18}(1/4-1/9)=3.03\cdot10^{-19}\) J, so \(\lambda=hc/\Delta E=656\) nm.</p></div>
+<div class="formula" data-solver="photon">\[ c=\lambda\nu\qquad E_\text{photon}=h\nu=\frac{hc}{\lambda}\qquad E_\text{per mole}=N_A\frac{hc}{\lambda} \]</div>
+<p>\(h=6.626\cdot10^{-34}\) J·s, \(c=2.998\cdot10^8\) m/s, \(N_A=6.022\cdot10^{23}\) mol⁻¹. Useful: \(hc=1.986\cdot10^{-25}\) J·m, \(N_Ahc=0.1196\) J·m/mol, 1 eV = 1.602·10⁻¹⁹ J = 96.5 kJ/mol.</p>
+<h3 id="atom-spectrum">Electromagnetic spectrum</h3>
+<table><tr><th>Region</th><th>Wavelength</th><th>Photon energy (J)</th></tr>
+<tr><td>gamma</td><td>&lt; 0.01 nm</td><td>&gt; 2·10⁻¹⁴</td></tr>
+<tr><td>X-ray</td><td>0.01–10 nm</td><td>2·10⁻¹⁷ – 2·10⁻¹⁴</td></tr>
+<tr><td>ultraviolet</td><td>10–400 nm</td><td>5·10⁻¹⁹ – 2·10⁻¹⁷</td></tr>
+<tr><td>visible: violet 400, blue 470, green 530, yellow 580, orange 600, red 650–750</td><td>400–750 nm</td><td>2.7 – 5.0·10⁻¹⁹</td></tr>
+<tr><td>infrared</td><td>750 nm – 1 mm</td><td>2·10⁻²² – 2.7·10⁻¹⁹</td></tr>
+<tr><td>microwave</td><td>1 mm – 1 m</td><td>2·10⁻²⁵ – 2·10⁻²²</td></tr>
+<tr><td>radio</td><td>&gt; 1 m</td><td>&lt; 2·10⁻²⁵</td></tr></table>
+<p>Short wavelength = high frequency = high energy.</p>
+
+<h3 id="atom-threshold">Method: longest wavelength that ionises or breaks a bond</h3>
+<p>The photon must deliver at least the energy E (kJ/mol, from a table: ionisation energy or bond energy) <em>per particle</em>:</p>
+<div class="formula" data-solver="photon">\[ \lambda_\text{max}=\frac{N_Ahc}{E}=\frac{0.1196\ \mathrm{J\,m/mol}}{E\ (\mathrm{J/mol})} \qquad\Big(\lambda(\text{nm})=\frac{1.196\cdot10^{5}}{E\ (\mathrm{kJ/mol})}\Big) \]</div>
+<div class="note"><p>Convert kJ → J and divide by N<sub>A</sub>. Forgetting N<sub>A</sub> gives answers near 10⁻³¹ m.</p></div>
+
+<h3 id="ex-e2008-q2">August 2020, question 2: ionising argon</h3>
+<div class="example"><p class="h">E2008 Q2</p><p>Maximum wavelength that ionises Ar. Table: IE₁(Ar) = 1521 kJ/mol. \(\lambda=0.1196/1.521\cdot10^{6}=\) <strong>7.9·10⁻⁸ m</strong> (79 nm, UV).</p></div>
+<h3 id="ex-e1612-q18">December 2016, question 18: ionising silver</h3>
+<div class="example"><p class="h">E1612 Q18</p><p>IE(Ag) = 727 kJ/mol. λ = 1.196·10⁵/727 = <strong>165 nm</strong>.</p></div>
+<h3 id="ex-e2005-q3">Spring 2020, question 3: photon that splits HI</h3>
+<div class="example"><p class="h">E2005 Q3</p><p>Bond energy H–I ≈ 298 kJ/mol (<a href="#bond-energy">bond energy table</a>: 295). λ = 1.196·10⁵/298 = <strong>401 nm ≈ 400 nm</strong>.</p></div>
+<h3 id="ex-e2308-q2">August 2023, question 2: which radiation?</h3>
+<div class="example"><p class="h">E2308 Q2</p><p>E = 4.2·10⁻¹⁹ J. \(\lambda=hc/E=1.986\cdot10^{-25}/4.2\cdot10^{-19}=4.7\cdot10^{-7}\) m = 470 nm → <strong>visible light</strong>.</p></div>
+
+<h2 id="atom-photoelectric">Photoelectric effect</h2>
+<p>A photon ejects an electron only if hν ≥ work function Φ (threshold frequency ν₀ = Φ/h). Excess energy becomes kinetic energy. More intense light gives more electrons, not faster ones.</p>
+<div class="formula" data-solver="photoelectric">\[ E_k=h\nu-\Phi=\frac{hc}{\lambda}-\frac{\Phi_\text{mol}}{N_A}\qquad E_k=\tfrac12 m_ev^2,\quad m_e=9.109\cdot10^{-31}\ \mathrm{kg} \]</div>
+<p>Matter waves (de Broglie): \(\lambda=h/(mv)\).</p>
+<h3 id="ex-e2208-q2">August 2022, question 2: kinetic energy of ejected electrons</h3>
+<div class="example"><p class="h">E2208 Q2</p><p>Φ(K) = 221 kJ/mol, λ = 150 nm.</p>
+<p>Photon: \(1.986\cdot10^{-25}/1.50\cdot10^{-7}=1.32\cdot10^{-18}\) J. Work function per atom: \(221000/6.022\cdot10^{23}=3.67\cdot10^{-19}\) J. \(E_k=\) <strong>9.6·10⁻¹⁹ J</strong>.</p>
+<p>Trap: 1.3·10⁻¹⁸ J is the photon energy, not E<sub>k</sub>.</p></div>
+
+<h2 id="atom-bohr">Hydrogen atom: Bohr levels</h2>
+<div class="formula" data-solver="photon">\[ E_n=-R\frac{Z^2}{n^2}\qquad E_\text{photon}=R Z^2\left(\frac1{n_f^2}-\frac1{n_i^2}\right),\quad R=2.18\cdot10^{-18}\ \mathrm{J} \]</div>
+<p>For one-electron species only (H, He⁺, Li²⁺). Emission: n falls, photon out. Absorption: n rises. n = 1 is the ground state; ionisation is n<sub>f</sub> = ∞ (13.6 eV = 1312 kJ/mol for H). Series: to n = 1 UV (Lyman), to n = 2 visible (Balmer), to n = 3 IR.</p>
+<div class="example"><p class="h">Red hydrogen line (3 → 2)</p><p>\(E=2.18\cdot10^{-18}(1/4-1/9)=3.03\cdot10^{-19}\) J, λ = 656 nm.</p></div>
 
 <h2 id="atom-orbitals">Quantum numbers and orbitals</h2>
-<table><tr><th>Number</th><th>Values</th><th>Tells</th></tr>
+<table><tr><th>Number</th><th>Allowed values</th><th>Tells</th></tr>
 <tr><td>n</td><td>1, 2, 3, …</td><td>shell, size and energy</td></tr>
-<tr><td>l</td><td>0 … n − 1</td><td>subshell: s, p, d, f</td></tr>
-<tr><td>mₗ</td><td>−l … l</td><td>which orbital</td></tr>
-<tr><td>mₛ</td><td>±½</td><td>spin</td></tr></table>
-<p>The s, p, d and f subshells hold 2, 6, 10 and 14 electrons.</p>
+<tr><td>l</td><td>0 … n − 1</td><td>subshell and shape: 0 = s, 1 = p, 2 = d, 3 = f</td></tr>
+<tr><td>mₗ</td><td>−l … +l (2l + 1 orbitals)</td><td>orientation</td></tr>
+<tr><td>mₛ</td><td>+½ or −½</td><td>spin</td></tr></table>
+<table><tr><th>Subshell</th><th>s</th><th>p</th><th>d</th><th>f</th></tr>
+<tr><td>orbitals</td><td>1</td><td>3 (pₓ, p<sub>y</sub>, p<sub>z</sub>)</td><td>5 (d<sub>xy</sub>, d<sub>xz</sub>, d<sub>yz</sub>, d<sub>x²−y²</sub>, d<sub>z²</sub>)</td><td>7</td></tr>
+<tr><td>electrons</td><td>2</td><td>6</td><td>10</td><td>14</td></tr></table>
+<p>Shell n has n² orbitals and holds 2n² electrons. Not existing: 1p, 2d, 3f.</p>
+<h3 id="ex-e2005-q1">Spring 2020, question 1: orbital from quantum numbers</h3>
+<div class="example"><p class="h">E2005 Q1</p><p>n = 4, l = 2, mₛ = −½: l = 2 means d, so a <strong>4d</strong> orbital (4d<sub>xy</sub>). mₛ says nothing about the orbital.</p></div>
 
 <h2 id="atom-config">Electron configurations</h2>
-<ul><li><strong>Aufbau:</strong> fill in the order 1s 2s 2p 3s 3p 4s 3d 4p 5s 4d …</li>
-<li><strong>Pauli:</strong> at most two electrons per orbital, with opposite spins.</li>
+<ul><li><strong>Aufbau:</strong> 1s 2s 2p 3s 3p 4s 3d 4p 5s 4d 5p 6s 4f 5d 6p 7s.</li>
+<li><strong>Pauli:</strong> at most two electrons per orbital, opposite spins (no two electrons have the same four quantum numbers).</li>
 <li><strong>Hund:</strong> orbitals of equal energy are filled singly with parallel spins first.</li></ul>
-<div class="note"><p>Transition metal ions lose the 4s electrons before the 3d electrons: Fe is [Ar] 3d⁶ 4s², Fe²⁺ is [Ar] 3d⁶. Cr (3d⁵ 4s¹) and Cu (3d¹⁰ 4s¹) are exceptions to Aufbau.</p></div>
+<table><tr><th>Noble gas core</th><th>Full configuration</th></tr>
+<tr><td>[He] (2)</td><td>1s²</td></tr>
+<tr><td>[Ne] (10)</td><td>1s² 2s² 2p⁶</td></tr>
+<tr><td>[Ar] (18)</td><td>[Ne] 3s² 3p⁶</td></tr>
+<tr><td>[Kr] (36)</td><td>[Ar] 4s² 3d¹⁰ 4p⁶</td></tr>
+<tr><td>[Xe] (54)</td><td>[Kr] 5s² 4d¹⁰ 5p⁶</td></tr></table>
+<div class="note"><p><strong>Exceptions:</strong> Cr [Ar] 3d⁵ 4s¹, Cu [Ar] 3d¹⁰ 4s¹, Mo [Kr] 4d⁵ 5s¹, Ag [Kr] 4d¹⁰ 5s¹, Au [Xe] 4f¹⁴ 5d¹⁰ 6s¹, Ru [Kr] 4d⁷ 5s¹.</p>
+<p><strong>Ions:</strong> cations lose the highest n first: the ns electrons leave <em>before</em> (n−1)d. Fe is [Ar] 3d⁶ 4s², Fe²⁺ is [Ar] 3d⁶, Fe³⁺ is [Ar] 3d⁵. Anions add electrons to the open p subshell (O²⁻, F⁻, Na⁺ are isoelectronic with Ne).</p></div>
+<div class="tip"><p>d electrons of a transition metal ion = group number − charge. Fe²⁺: 8 − 2 = d⁶; Co²⁺: 9 − 2 = d⁷; Ni²⁺: 10 − 2 = d⁸; Cr³⁺: 6 − 3 = d³.</p></div>
+
+<h2 id="atom-counting">Counting s, p, valence and unpaired electrons</h2>
+<ol><li>Write the neutral atom, then add or remove electrons for the ion.</li>
+<li>Sum the superscripts of the letter asked for (all shells).</li>
+<li>Unpaired: only partly filled subshells count. p¹ p² p³ p⁴ p⁵ p⁶ → 1 2 3 2 1 0; d¹…d¹⁰ → 1 2 3 4 5 4 3 2 1 0.</li></ol>
+<p><strong>Valence electrons:</strong> main group = group number (1, 2) or group − 10 (13–18); transition metals = group number (ns + (n−1)d).</p>
+<table><tr><th>p electrons</th><td>B–Ne: 1–6</td><td>Al–Ar: 7–12</td><td>Ga–Kr: 13–18</td><td>In–Xe: 19–24</td></tr></table>
+
+<h3 id="ex-e2208-q1">August 2022, question 1: unpaired electrons in S</h3>
+<div class="example"><p class="h">E2208 Q1</p><p>S: [Ne] 3s² 3p⁴. p⁴ = one pair + two singles → <strong>2</strong>.</p></div>
+<h3 id="ex-e2308-q1">August 2023, question 1: element from configuration</h3>
+<div class="example"><p class="h">E2308 Q1</p><p>1s² 2s² 2p⁶ 3s² 3p³: 15 electrons → Z = 15, <strong>P</strong>.</p></div>
+<h3 id="ex-e2408-q1">August 2024, question 1: same number of valence electrons</h3>
+<div class="example"><p class="h">E2408 Q1</p><p>Pairs offered: C/Mg, C/B, C/Al, C/Cr. C has 4; Mg 2, B 3, Al 3, Cr 6 → <strong>none of the options</strong>.</p></div>
+<h3 id="ex-e2008-q1">August 2020, question 1: s electrons in Cu²⁺, Ag and I⁻</h3>
+<div class="example"><p class="h">E2008 Q1</p>
+<p>Cu²⁺: [Ar] 3d⁹ → 1s 2s 3s = <strong>6</strong>. Ag: [Kr] 4d¹⁰ 5s¹ → 1s–4s (8) + 5s¹ = <strong>9</strong>. I⁻: [Kr] 4d¹⁰ 5s² 5p⁶ → <strong>10</strong>.</p></div>
+<h3 id="ex-e1612-q1">December 2016, question 1: s electrons in Na⁺, Tc and Br⁻</h3>
+<div class="example"><p class="h">E1612 Q1</p><p>Na⁺: 1s² 2s² → 4. Tc: [Kr] 4d⁵ 5s² → 10. Br⁻: [Ar] 3d¹⁰ 4s² 4p⁶ → 8. Answer <strong>4, 10, 8</strong>.</p></div>
+<h3 id="ex-e1705-q1">Spring 2017, question 1: p electrons in F⁻, Cl⁻, Br⁻</h3>
+<div class="example"><p class="h">E1705 Q1</p><p>F⁻ 2p⁶ → 6; Cl⁻ 2p⁶ 3p⁶ → 12; Br⁻ 2p⁶ 3p⁶ 4p⁶ → 18. Answer <strong>6, 12, 18</strong>.</p></div>
+<h3 id="ex-e1905-q20">Spring 2019, question 20: most p electrons</h3>
+<div class="example"><p class="h">E1905 Q20</p><p>F 5, Cl 11, As 15, Se 16, Br 17 → <strong>Br</strong>. Further down and further right in the p block gives more p electrons.</p></div>
+<h3 id="ex-e1905-q2">Spring 2019, question 2: configurations in NiO</h3>
+<div class="example"><p class="h">E1905 Q2</p><p>O is −2, so Ni is +2. Ni²⁺: 1s² 2s² 2p⁶ 3s² 3p⁶ 3d⁸ (4s removed first). O²⁻: 1s² 2s² 2p⁶.</p></div>
+<h3 id="ex-e2005-q2">Spring 2020, question 2: configurations in Ru₂O₃</h3>
+<div class="example"><p class="h">E2005 Q2</p><p>2x + 3(−2) = 0 → Ru³⁺. Ru (Z = 44) loses 5s first, then 4d: Ru³⁺ = [Kr] 4d⁵ = 1s² 2s² 2p⁶ 3s² 3p⁶ 4s² 3d¹⁰ 4p⁶ 4d⁵. O²⁻: 1s² 2s² 2p⁶.</p></div>
 
 <h2 id="atom-trends">Periodic trends</h2>
 <table><tr><th>Property</th><th>Down a group</th><th>Right in a period</th></tr>
 <tr><td>atomic radius</td><td>increases</td><td>decreases</td></tr>
 <tr><td>first ionisation energy</td><td>decreases</td><td>increases (mostly)</td></tr>
-<tr><td>electronegativity</td><td>decreases</td><td>increases</td></tr></table>
-<p>The trends follow from the effective nuclear charge and the shell number. Helium has the highest first ionisation energy, fluorine the highest electronegativity.</p>
+<tr><td>electronegativity</td><td>decreases</td><td>increases</td></tr>
+<tr><td>electron affinity (released energy)</td><td>weaker</td><td>stronger (more exothermic)</td></tr>
+<tr><td>polarisability</td><td>increases</td><td>decreases</td></tr>
+<tr><td>metallic character</td><td>increases</td><td>decreases</td></tr></table>
+<p><strong>Why:</strong> right in a period the effective nuclear charge Z<sub>eff</sub> (≈ Z − shielding by core electrons) grows while the shell is the same; down a group a new, more distant shell is added.</p>
+<ul><li><strong>Polarisability</strong> (how easily the electron cloud is distorted) grows with size and number of electrons; it sets the strength of <a href="#stat-forces">dispersion forces</a>, so it raises melting point, boiling point and heat of vaporisation.</li>
+<li><strong>Ionic radius:</strong> cation &lt; atom &lt; anion. In an isoelectronic series more protons = smaller: O²⁻ &gt; F⁻ &gt; Na⁺ &gt; Mg²⁺ &gt; Al³⁺.</li>
+<li><strong>Successive ionisation energies</strong> always increase; a huge jump appears when a core electron is removed (the number before the jump = valence electrons).</li>
+<li><strong>Dips in IE₁:</strong> Be &gt; B (2p is higher than 2s), N &gt; O (O has a paired 2p electron). Same for Mg &gt; Al, P &gt; S.</li>
+<li>Most transition metals have several oxidation states.</li></ul>
+<table><tr><th colspan="8">First ionisation energies IE₁ (kJ/mol)</th></tr>
+<tr><td>H 1312</td><td>He 2372</td><td>Li 520</td><td>Be 900</td><td>B 801</td><td>C 1086</td><td>N 1402</td><td>O 1314</td></tr>
+<tr><td>F 1681</td><td>Ne 2081</td><td>Na 496</td><td>Mg 738</td><td>Al 578</td><td>Si 786</td><td>P 1012</td><td>S 1000</td></tr>
+<tr><td>Cl 1251</td><td>Ar 1521</td><td>K 419</td><td>Ca 590</td><td>Fe 762</td><td>Cu 746</td><td>Zn 906</td><td>Br 1140</td></tr>
+<tr><td>Kr 1351</td><td>Rb 403</td><td>Ag 731</td><td>I 1008</td><td>Xe 1170</td><td>Cs 376</td><td>Au 890</td><td>Pb 716</td></tr></table>
+
+<h3 id="ex-e2608-q7">August 2026, question 7: Na, Si and Cl</h3>
+<div class="example"><p class="h">E2608 Q7</p><p>True: <strong>Cl has a higher first ionisation energy than Na</strong> because Z<sub>eff</sub> is higher in the same shell (n = 3). False: Si larger than Na (radius falls to the right); Cl larger than Si; Si being 3s¹ 3p³ (ground state is 3s² 3p²).</p></div>
+<h3 id="ex-e2408-q2">August 2024, question 2: polarisability in group 1</h3>
+<div class="example"><p class="h">E2408 Q2</p><p>Larger atom = more polarisable: <strong>Li &lt; Na &lt; K &lt; Rb &lt; Cs</strong>.</p></div>
+<h3 id="ex-e1612-q2">December 2016, question 2: which statement is not correct?</h3>
+<div class="example"><p class="h">E1612 Q2</p><p>Not correct: "it is generally easier to remove electrons from atoms to the <em>right</em> in a period". Ionisation energy increases to the right. (Down a group is easier, radius grows down a group, electron attraction grows to the right, d-block metals have several oxidation states: all true.)</p></div>
+<h3 id="ex-e1612-q20">December 2016, question 20: smaller for Ar than for Ne</h3>
+<div class="example"><p class="h">E1612 Q20</p><p>Ar is bigger, so it has higher polarisability, melting point, boiling point and heat of vaporisation. Smaller for Ar: <strong>first ionisation energy</strong> (1521 vs 2081 kJ/mol).</p></div>

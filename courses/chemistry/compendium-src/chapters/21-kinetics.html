@@ -1,24 +1,70 @@
 <h1 id="kin">Kinetics</h1>
-<p>Kinetics is about how fast reactions go and why.</p>
+<p>Kinetics is about how fast reactions go and why. Exam types: rate law from data, unit of k, amount left or time needed (integrated laws), half-life, identifying the order from a table, the Arrhenius equation (E<sub>a</sub>, k, T, A), mechanisms and catalysts.</p>
 
 <h2 id="kin-rate">Reaction rate</h2>
 <p>For aA + bB → cC:</p>
-<div class="formula">\[ v=-\frac1a\frac{\Delta[A]}{\Delta t}=-\frac1b\frac{\Delta[B]}{\Delta t}=\frac1c\frac{\Delta[C]}{\Delta t} \]</div>
+<div class="formula" data-solver="none">\[ v=-\frac1a\frac{d[A]}{dt}=-\frac1b\frac{d[B]}{dt}=\frac1c\frac{d[C]}{dt} \]</div>
+<p>So in 2N₂O₅ → 4NO₂ + O₂, NO₂ forms twice as fast as N₂O₅ disappears. Rate increases with concentration (or gas pressure), temperature, surface area of solids and a catalyst.</p>
 
 <h2 id="kin-law">Rate laws and order</h2>
-<div class="formula">\[ v=k[A]^m[B]^n \]</div>
-<p>The orders are found by experiment. Only for an elementary step do they equal the coefficients. If doubling [A] multiplies the rate by 2ᵐ, the order in A is m. The unit of k is s⁻¹ for first order and L/(mol·s) for second order.</p>
+<div class="formula" data-solver="order-fit">\[ v=k[A]^m[B]^n\qquad\text{overall order}=m+n \]</div>
+<p>Orders are found by experiment. Only for an <em>elementary</em> step do they equal the coefficients. k depends on temperature and catalyst, not on concentrations.</p>
+<p><strong>Method of initial rates:</strong> pick two experiments where only [A] changes: \(v_2/v_1=([A]_2/[A]_1)^m\), so \(m=\ln(v_2/v_1)/\ln([A]_2/[A]_1)\). Repeat for B, then insert one experiment to get k.</p>
+<table><tr><th>Overall order</th><th>0</th><th>1</th><th>2</th><th>3</th></tr>
+<tr><td>unit of k</td><td>M·s⁻¹</td><td>s⁻¹</td><td>M⁻¹s⁻¹</td><td>M⁻²s⁻¹</td></tr></table>
+<p>The unit of k therefore reveals the order.</p>
+<div class="example"><p class="h">NO + O₃ → NO₂ + O₂</p><p>Doubling [NO] doubles the rate, doubling [O₃] doubles the rate: v = k[NO][O₃], second order overall.</p></div>
 
 <h2 id="kin-integrated">Integrated rate laws and half-life</h2>
-<table><tr><th>Order</th><th>[A] at time t</th><th>Straight line</th><th>Half-life</th></tr>
-<tr><td>0</td><td>[A]₀ − kt</td><td>[A] vs t</td><td>[A]₀/(2k)</td></tr>
-<tr><td>1</td><td>[A]₀·e^(−kt)</td><td>ln[A] vs t</td><td>ln 2/k</td></tr>
-<tr><td>2</td><td>1/[A] = 1/[A]₀ + kt</td><td>1/[A] vs t</td><td>1/(k[A]₀)</td></tr></table>
-<div class="example"><p class="h">First order</p><p>k = 0.0231 s⁻¹ gives t½ = 30.0 s. With [A]₀ = 0.80 mol/L, k = 0.10 s⁻¹ and t = 20 s: \([A]=0.80\,e^{-2}=0.108\) mol/L.</p></div>
+<table><tr><th>Order</th><th>[A] at time t</th><th>Straight line (slope)</th><th>Half-life</th></tr>
+<tr><td>0</td><td>[A] = [A]₀ − kt</td><td>[A] vs t (−k)</td><td>[A]₀/(2k)</td></tr>
+<tr><td>1</td><td>[A] = [A]₀e<sup>−kt</sup></td><td>ln[A] vs t (−k)</td><td>ln 2/k</td></tr>
+<tr><td>2</td><td>1/[A] = 1/[A]₀ + kt</td><td>1/[A] vs t (+k)</td><td>1/(k[A]₀)</td></tr></table>
+<p>These are for v = k[A]<sup>n</sup>. If the equation is written aA → … and v = −(1/a)d[A]/dt, use ak in place of k; the exam problems normally define k as above. A large excess of the other reactant gives <strong>pseudo-first order</strong>.</p>
+<ul><li>First order: the same fraction disappears in the same time. After n half-lives (½)<sup>n</sup> is left: \(t=t_{1/2}\log_2([A]_0/[A])\). Any amount unit (mass, mol, pressure) may be used in the ratio.</li>
+<li>Second order: the half-life doubles each time.</li></ul>
+<div class="tip"><p><strong>Which order from a [A]–t table?</strong> Order 0: equal steps in [A] per equal time. Order 1: equal ratios. Order 2: equal steps in 1/[A] (e.g. 80, 160, 240 …). Or check [A]·t: roughly constant also points to second order.</p></div>
+<div class="example"><p class="h">First order</p><p>k = 0.0231 s⁻¹ gives t½ = 30.0 s. With [A]₀ = 0.80 M, k = 0.10 s⁻¹, t = 20 s: \([A]=0.80\,e^{-2}=0.108\) M.</p></div>
+<h3 id="ex-e2208-q8">August 2022, question 8: k from a halving time</h3>
+<div class="example"><p class="h">The amount halves every minute</p><p>First order with t½ = 60 s: k = ln 2/60 = <strong>0.0115 s⁻¹</strong>.</p></div>
+<h3 id="ex-e1612-q8">December 2016, question 8: time until 15 g is left</h3>
+<div class="example"><p class="h">First order, k = 0.23 s⁻¹; 240 g → 15 g</p><p>240 → 120 → 60 → 30 → 15 is 4 half-lives of 3.0 s: <strong>≈ 12 s</strong>. (Same as t = ln(240/15)/k.)</p></div>
+<h3 id="ex-e1905-q16">Spring 2019, question 16: second-order half-life</h3>
+<div class="example"><p class="h">v = k[NO₂]²; [NO₂] = 0.0100 (0 s), 0.0056 (150 s), 0.0039 (300 s) M</p><p>1/[A] = 100, 179, 256 M⁻¹: slope k = 0.52 M⁻¹s⁻¹. t½ = 1/(k[A]₀) = 1/(0.52·0.0100) = <strong>192 ≈ 200 s</strong>.</p></div>
+<h3 id="ex-e2005-q8">Spring 2020, question 8: find the start concentration</h3>
+<div class="example"><p class="h">10³[A] = 12.46, 6.24, 4.16, 3.12, 2.50, 2.08 at t = 10 … 60 s</p><p>"10³[A] = 12.46" means [A] = 0.01246 M. 1/[A] = 80, 160, 240, 321, 400, 481: rises by 80 every 10 s, so second order with k = 8.0 M⁻¹s⁻¹. The line cuts t = 0 near 1/[A]₀ ≈ 0.17, so [A]₀ ≈ <strong>5.8 M</strong> (very sensitive to rounding; pick the nearest option). Do not extrapolate [A] itself linearly.</p></div>
 
 <h2 id="kin-arrhenius">Temperature and activation energy</h2>
-<div class="formula">\[ k=Ae^{-E_a/RT}\qquad \ln\frac{k_2}{k_1}=\frac{E_a}{R}\left(\frac1{T_1}-\frac1{T_2}\right) \]</div>
+<p>Collision theory: molecules must collide with the right orientation and at least the activation energy E<sub>a</sub>. A higher T gives a larger fraction with enough energy.</p>
+<div class="formula" data-solver="arrhenius arrhenius-two arrhenius-fit">\[ k=Ae^{-E_a/RT}\qquad\ln k=\ln A-\frac{E_a}{R}\cdot\frac1T\qquad\ln\frac{k_2}{k_1}=\frac{E_a}{R}\left(\frac1{T_1}-\frac1{T_2}\right) \]</div>
+<p>Solved for each unknown:</p>
+<div class="formula" data-solver="arrhenius arrhenius-two">\[ E_a=\frac{R\ln(k_2/k_1)}{1/T_1-1/T_2}\qquad E_a=RT\ln\frac Ak\qquad T=\frac{E_a}{R\ln(A/k)}\qquad A=k\,e^{E_a/RT} \]</div>
+<p><strong>Table of k at several T:</strong> plot ln k against 1/T (K⁻¹); slope = −E<sub>a</sub>/R, intercept = ln A. Or just use the first and last points in the two-point formula. For the energy profile: ΔH = E<sub>a</sub>(forward) − E<sub>a</sub>(reverse).</p>
+<div class="note"><p>Kelvin, E<sub>a</sub> in J/mol with R = 8.314. A has the same unit as k.</p></div>
 <div class="example"><p class="h">Rate doubles from 298 to 308 K</p><p>\(E_a=8.314\ln2/(1/298-1/308)=52.9\) kJ/mol.</p></div>
+<h3 id="ex-e2608-q13">August 2026, question 13: E<sub>a</sub> from four temperatures</h3>
+<div class="example"><p class="h">27, 37, 47, 57 °C: k = 0.0120, 0.0315, 0.0780, 0.1840 M⁻¹s⁻¹</p><p>End points: E<sub>a</sub> = 8.314·ln(0.1840/0.0120)/(1/300.15 − 1/330.15) = 75 kJ/mol; a fit of ln k vs 1/T gives slope −9090 K, E<sub>a</sub> = <strong>76 kJ/mol</strong>.</p></div>
+<h3 id="ex-e2408-q8">August 2024, question 8: temperature from k</h3>
+<div class="example"><p class="h">k = 4.0·10⁻³ s⁻¹, A = 8.4·10¹³ s⁻¹, E<sub>a</sub> = 100 kJ/mol</p><p>T = 100 000/(8.314·ln(8.4·10¹³/4.0·10⁻³)) = 320 K = <strong>47 °C</strong>.</p></div>
+<h3 id="ex-e2308-q8">August 2023, question 8: E<sub>a</sub> from k and A</h3>
+<div class="example"><p class="h">298 K, k = 3.18·10⁻⁴ s⁻¹, A = 5.11·10¹³ s⁻¹</p><p>E<sub>a</sub> = 8.314·298·ln(5.11·10¹³/3.18·10⁻⁴) = <strong>98 kJ/mol</strong>.</p></div>
+<h3 id="ex-e2008-q8">August 2020, question 8: half-life at a new temperature</h3>
+<div class="example"><p class="h">First order, k = 8·10⁻⁴ s⁻¹ at 30 °C, E<sub>a</sub> = 85 kJ/mol; t½ at 50 °C?</p><p>ln(k₂/k₁) = (85 000/8.314)(1/303.15 − 1/323.15) = 2.09, k₂ = 6.4·10⁻³ s⁻¹, t½ = ln 2/k₂ = <strong>107 s</strong>.</p></div>
+<h3 id="ex-e1612-q19">December 2016, question 19: k up 40 times</h3>
+<div class="example"><p class="h">270 K → 320 K</p><p>E<sub>a</sub> = 8.314·ln 40/(1/270 − 1/320) = <strong>53 kJ/mol</strong>.</p></div>
+<h3 id="ex-e1705-q8">Spring 2017, question 8: E<sub>a</sub> from two k values</h3>
+<div class="example"><p class="h">k = 3.19·10⁻⁵ s⁻¹ (120 °C), 1.77·10⁻⁴ s⁻¹ (150 °C)</p><p>E<sub>a</sub> = 8.314·ln(5.55)/(1/393.15 − 1/423.15) = <strong>79 kJ/mol</strong>.</p></div>
+<h3 id="ex-e1705-q9">Spring 2017, question 9: half-life with a catalyst</h3>
+<div class="example"><p class="h">E<sub>a</sub> = 50 kJ/mol, A = 2·10² s⁻¹, 600 K, first order</p><p>k = 200·e<sup>−50 000/(8.314·600)</sup> = 8.9·10⁻³ s⁻¹; t½ = <strong>78 s</strong>.</p></div>
+<h3 id="ex-e1905-q14">Spring 2019, question 14: k 100 times larger</h3>
+<div class="example"><p class="h">0 °C → 30 °C, same A</p><p>E<sub>a</sub> = 8.314·ln 100/(1/273.15 − 1/303.15) = <strong>≈ 100 kJ/mol</strong> (106).</p></div>
+
+<h2 id="kin-mechanism">Reaction mechanisms</h2>
+<p>A mechanism is a series of elementary steps whose sum is the overall reaction. An <strong>intermediate</strong> is formed in one step and used in a later one; a <strong>catalyst</strong> is used first and regenerated later. Neither appears in the overall equation. Molecularity (uni-, bi-, termolecular) is the number of particles in an elementary step, and it gives that step's rate law.</p>
+<ul><li>The <strong>slowest step</strong> is rate-determining. If it is first, the rate law is that step's.</li>
+<li>If a fast equilibrium comes first, write the slow step's rate law and replace the intermediate using K = k<sub>f</sub>/k<sub>r</sub> of the fast step.</li>
+<li>A valid mechanism must add up to the overall reaction <em>and</em> give the measured rate law.</li></ul>
+<div class="example"><p class="h">2NO + Cl₂ → 2NOCl</p><p>(1) NO + Cl₂ ⇌ NOCl₂ (fast), (2) NOCl₂ + NO → 2NOCl (slow). v = k₂[NOCl₂][NO] and [NOCl₂] = K[NO][Cl₂], so v = k[NO]²[Cl₂].</p></div>
 
 <h2 id="kin-catalyst">Catalysts</h2>
-<p>A catalyst gives another mechanism with lower activation energy and is regenerated. It speeds up both directions, so ΔG and K do not change. Enzymes are biological catalysts.</p>
+<p>A catalyst gives another mechanism with lower E<sub>a</sub> and is regenerated. It speeds up forward and reverse reaction equally, so ΔH, ΔG and K do not change: equilibrium is only reached sooner. Homogeneous = same phase as the reactants, heterogeneous = another phase (usually a solid surface, so large surface area matters). Enzymes are biological catalysts.</p>
