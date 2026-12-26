@@ -45,7 +45,7 @@ DECKS['mat-a'] = {
 };
 ```
 
-- **Source**: `L5` for lecture 5, `E24 Q3` for exam 2024 question 3. When a year has more than one exam, add the month: `E2412 Q3` is the December 2024 exam, and `E2412T Q3` a training exam. Several sources are separated by `, `. The "From" menu filters on these.
+- **Source**: `B` for a baseline card, written from the learning goals before the course has slides; `L5` for lecture 5, `E24 Q3` for exam 2024 question 3. When a year has more than one exam, add the month: `E2412 Q3` is the December 2024 exam, and `E2412T Q3` a training exam. Several sources are separated by `, `. The "From" menu filters on these.
 - **Options**: always four, with the correct answer first. The page shuffles them.
 - **Extras** (optional): `{c: "code block"}` shows code under the question, `{i: "name"}` shows `<images>name.png`.
 - **Calculation cards**: add `{n: [value, "unit"]}`. The four options are then formulas, with the right one first. After picking a formula, a field asks for the result in that unit, which is checked against `value` within 2 % (set `tol: 0.05` for 5 %). The card counts as correct only when both the formula and the result are right. Write the given numbers and the unit in the question, and the worked solution in the explanation. Results can be typed as `3.87e6`, `3,87·10^6` or `3.87·10⁶`.

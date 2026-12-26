@@ -27,7 +27,7 @@ FEATURES.flashcards = {
 <div class="pick">
   <label id="semwrap">Semester<select id="sem"><option value="all">Both semesters</option></select></label>
   <label>Topic<select id="topic"></select></label>
-  <label>From<select id="src"><option value="all">Slides and exams</option><option value="L">Slides</option><option value="E">Past exams</option></select></label>
+  <label>From<select id="src"><option value="all">All sources</option><option value="L">Slides</option><option value="E">Past exams</option></select></label>
   <label id="kindwrap">Type<select id="kind"><option value="all">All cards</option><option value="calc">Calculations</option><option value="text">Other questions</option></select></label>
   <label>Cards<select id="pile"><option value="all">All</option><option value="new">Not answered yet</option><option value="miss">Missed last time</option><option value="star">Starred</option></select></label>
 </div>
@@ -101,14 +101,14 @@ FEATURES.flashcards = {
     // queue item: {id, order, pick, num}  pick: undefined = open, -1 = answer shown, 0..3 = chosen option
     // num (calculation cards): undefined = not checked yet, null = answer shown, otherwise the typed text
     const item = id => ({ id, order: mix([0, 1, 2, 3]) });
-    // "L4" = lecture 4. "E24 Q3" = exam 2024, question 3. "E2412 Q3" = exam December 2024. "E2412T Q3" = training exam.
+    // "B" = baseline, written from the learning goals before there are slides. "L4" = lecture 4. "E24 Q3" = exam 2024, question 3. "E2412 Q3" = exam December 2024. "E2412T Q3" = training exam.
     const MONTHS = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
     const exam = x => {
       const [, y, m, t, q] = x.match(/^E(\d\d)(\d\d)?(T?) Q(\d+)$/) || [];
       if (!y) return x;
       return (t ? 'Training exam ' : 'Exam ') + (m ? MONTHS[m - 1] + ' ' : '') + '20' + y + ', question ' + q;
     };
-    const where = (s, sem) => s.split(', ').map(x => x[0] == 'L' ? (sem ? SEMESTERS[sem] + ' lecture ' : 'Lecture ') + x.slice(1) : exam(x)).join(' · ');
+    const where = (s, sem) => s.split(', ').map(x => x == 'B' ? 'Baseline (learning goals)' : x[0] == 'L' ? (sem ? SEMESTERS[sem] + ' lecture ' : 'Lecture ') + x.slice(1) : exam(x)).join(' · ');
     // Links to the compendium: the section that explains the card, and the solved exam question.
     const CMP = config.compendium && typeof COMPENDIA != 'undefined' ? COMPENDIA[config.compendium] : null;
     const BOOK = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5.5C5.5 4 8.5 4 12 6c3.5-2 6.5-2 9-.5V19c-2.5-1.5-5.5-1.5-9 .5-3.5-2-6.5-2-9-.5z"/><path d="M12 6v13.5"/></svg>';

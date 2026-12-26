@@ -58,7 +58,7 @@ function checkDeck(at, f) {
   const DECK = ctx.DECKS[f.deck];
   if (!DECK) { errors.push(`${at}: deck "${f.deck}" is not set by any of its scripts`); return; }
   decks++;
-  const one = String.raw`(L\d+|E\d\d((0[1-9]|1[0-2])T?)? Q\d+)`;
+  const one = String.raw`(B|L\d+|E\d\d((0[1-9]|1[0-2])T?)? Q\d+)`;
   const source = new RegExp(`^${one}(, ${one})*$`);
   for (const [topic, entry] of Object.entries(DECK)) {
     if (!Array.isArray(entry) || typeof entry[0] !== 'string' || !Array.isArray(entry[1])) {
@@ -70,7 +70,7 @@ function checkDeck(at, f) {
       const id = `${f.deck}/${topic}${i + 1}`;
       cards++;
       const [src, q, opts, why, extra = {}] = card;
-      if (typeof src !== 'string' || !source.test(src)) errors.push(`${id}: source "${src}" should look like "L4", "E24 Q3" or "E2412 Q3"`);
+      if (typeof src !== 'string' || !source.test(src)) errors.push(`${id}: source "${src}" should look like "B", "L4", "E24 Q3" or "E2412 Q3"`);
       if (typeof q !== 'string' || !q.trim()) errors.push(`${id}: missing question`);
       if (!Array.isArray(opts) || opts.length !== 4) errors.push(`${id}: needs exactly 4 options (the correct one first)`);
       else if (new Set(opts).size !== 4) errors.push(`${id}: has duplicate options`);
