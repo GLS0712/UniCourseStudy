@@ -1,44 +1,327 @@
 <h1 id="gr">Undirected graphs, BFS and DFS</h1>
-<p>A graph models things and the connections between them. Many problems become easy once the right graph and the right search are chosen.</p>
+<p>A graph models things (vertices) and the connections between them (edges). Two searches, depth-first and breadth-first, visit everything that can be reached in \(O(n+m)\) time. Almost every graph question in the course is one of these searches plus a little extra bookkeeping. In this chapter \(n=|V|\) is the number of vertices and \(m=|E|\) the number of edges, and times are for adjacency lists.</p>
+<table><tr><th>Question</th><th>Algorithm</th><th>Time</th><th>Where</th></tr>
+<tr><td>What can \(s\) reach? Is there a path from \(s\) to \(t\)?</td><td>DFS or BFS from \(s\)</td><td style="white-space:nowrap">\(O(n+m)\)</td><td><a data-see="gr-dfs"></a></td></tr>
+<tr><td>Fewest edges from \(s\) to every vertex</td><td>BFS from \(s\)</td><td style="white-space:nowrap">\(O(n+m)\)</td><td><a data-see="gr-bfs"></a></td></tr>
+<tr><td>Connected components</td><td>DFS from every unmarked vertex</td><td style="white-space:nowrap">\(O(n+m)\)</td><td><a data-see="gr-components"></a></td></tr>
+<tr><td>Is there a cycle?</td><td>DFS, look for a marked vertex that is not the parent</td><td>\(O(n)\)</td><td><a data-see="gr-cycle"></a></td></tr>
+<tr><td>Is the graph bipartite?</td><td>BFS, look for an edge inside a layer</td><td style="white-space:nowrap">\(O(n+m)\)</td><td><a data-see="gr-bipartite"></a></td></tr>
+<tr><td>Number of shortest paths from \(s\) to \(t\)</td><td>BFS with counters</td><td style="white-space:nowrap">\(O(n+m)\)</td><td><a data-see="gr-paths"></a></td></tr>
+<tr><td>Euler tour (every edge once)</td><td>all degrees even; join cycles</td><td style="white-space:nowrap">\(O(n+m)\)</td><td><a data-see="gr-euler"></a></td></tr>
+<tr><td>Diameter of a tree</td><td>two BFS runs, or heights bottom-up</td><td>\(O(n)\)</td><td><a data-see="gr-diameter"></a></td></tr></table>
+<p>All of them use \(O(n+m)\) space including the graph.</p>
 
 <h2 id="gr-terms">Terms</h2>
-<p>A graph \(G=(V,E)\) has \(n=|V|\) vertices and \(m=|E|\) edges. The <strong>degree</strong> of a vertex is its number of edges. A <strong>path</strong> follows edges without repeating vertices, and a <strong>cycle</strong> returns to its start. A graph is <strong>connected</strong> if there is a path between every two vertices; a <strong>tree</strong> is a connected graph without cycles.</p>
-<div class="formula">\[ \sum_{v}\deg(v)=2m\qquad m\le\frac{n(n-1)}{2}\qquad \text{tree: } m=n-1 \]</div>
+<ul><li><strong>Undirected graph</strong> \(G=(V,E)\): a set of vertices and a set of edges, where each edge is a pair of vertices.</li>
+<li><strong>Neighbours</strong>: two vertices joined by an edge. The <strong>degree</strong> \(\deg(v)\) is the number of neighbours of \(v\), which is the number of edges at \(v\).</li>
+<li><strong>Path</strong>: a sequence of vertices joined by edges. Its length is its number of edges. A <strong>cycle</strong> is a path that starts and ends at the same vertex (and does not use an edge twice).</li>
+<li>Two vertices are <strong>connected</strong> if there is a path between them. A graph is connected if all pairs are.</li>
+<li><strong>Tree</strong>: a connected graph without cycles. <strong>Forest</strong>: a graph without cycles.</li>
+<li><strong>Sparse</strong>: \(m\) is close to \(n\). <strong>Dense</strong>: \(m\) is close to \(n^2\). Real-world graphs are often sparse.</li></ul>
+<figure><!--fig {"t": "graph", "at": {"0": [0.0, 0.0], "1": [0.56, 1.0], "2": [1.96, 1.19], "3": [0.96, 2.1], "4": [0.0, 3.0], "5": [2.85, 2.69], "6": [2.85, 0.77], "7": [5.69, 0.77], "8": [4.19, 0.77], "9": [4.19, 1.88], "10": [5.69, 1.88], "11": [4.19, 2.98], "12": [5.69, 2.98]}, "e": ["0 1", "0 2", "0 4 - on", "2 3 - on", "2 5 - on", "3 4", "3 5", "4 5 - on", "6 7", "6 8", "9 10 - ok", "9 11 - ok", "9 12", "10 12 - ok", "11 12 - ok"], "on": ["2"], "bend": {"6 7": 34}} --><figcaption>The example graph of this chapter, n = 13 and m = 15. Dark: the path 0, 4, 5, 2, 3. Warm: the cycle 9, 10, 12, 11, 9. Vertex 2 has degree 3.</figcaption></figure>
+<div class="formula">\[ \sum_{v\in V}\deg(v)=2m\qquad 0\le m\le\frac{n(n-1)}{2} \]\[ \text{tree: }m=n-1\qquad\text{forest with }c\text{ components: }m=n-c \]</div>
+<p><strong>Why the sum is \(2m\):</strong> the edge \((u,v)\) is counted twice, once in \(\deg(u)\) and once in \(\deg(v)\). It follows that the number of vertices with odd degree is always even.</p>
+<div class="tip"><p><strong>Quick check:</strong> a degree list such as 3, 3, 2, 1 has the odd sum 9, so no graph has it. A connected graph has \(m\ge n-1\), so then \(O(n+m)=O(m)\). In every graph \(m=O(n^2)\), so \(\log m=O(\log n)\).</p></div>
+<p><strong>Problems on graphs.</strong> Similar names can hide very different difficulty.</p>
+<table><tr><th>Problem</th><th>Question</th><th>Known efficient algorithm?</th></tr>
+<tr><td>Shortest path</td><td>which path from s to t is shortest?</td><td>yes: BFS; with weights <a data-see="sp-dijkstra"></a></td></tr>
+<tr><td>Longest path</td><td>which path is longest?</td><td>no, but yes in a DAG</td></tr>
+<tr><td>Euler tour</td><td>cycle with every <em>edge</em> once?</td><td>yes, \(O(n+m)\)</td></tr>
+<tr><td>Hamilton cycle</td><td>cycle with every <em>vertex</em> once?</td><td>no</td></tr>
+<tr><td>Minimum spanning tree</td><td>cheapest way to connect all?</td><td>yes, <a data-see="mst-definition"></a></td></tr>
+<tr><td>Biconnectivity</td><td>can removing one vertex disconnect it?</td><td>yes (not covered further)</td></tr>
+<tr><td>Planarity</td><td>drawable without crossings?</td><td>yes (not covered further)</td></tr>
+<tr><td>Graph isomorphism</td><td>same graph up to names?</td><td>no polynomial-time one known</td></tr></table>
 
 <h2 id="gr-representation">Representation</h2>
-<table><tr><th></th><th>Adjacency lists</th><th>Adjacency matrix</th></tr>
-<tr><td>space</td><td>\(\Theta(n+m)\)</td><td>\(\Theta(n^2)\)</td></tr>
-<tr><td>is \((u,v)\) an edge?</td><td>\(O(\deg u)\)</td><td>\(\Theta(1)\)</td></tr>
-<tr><td>list neighbours of \(v\)</td><td>\(\Theta(\deg v)\)</td><td>\(\Theta(n)\)</td></tr></table>
-<div class="tip"><p>Use lists unless the graph is dense or you mostly test single edges.</p></div>
+<p>A graph must support three operations. <code>ADJACENT(v, u)</code>: are \(v\) and \(u\) neighbours? <code>NEIGHBORS(v)</code>: return all neighbours of \(v\). <code>INSERT(v, u)</code>: add the edge \((v,u)\) unless it is already there.</p>
+<ul><li><strong>Adjacency matrix:</strong> an \(n\times n\) array with \(A[i,j]=1\) if \(i\) and \(j\) are neighbours and 0 otherwise. For an undirected graph it is symmetric.</li>
+<li><strong>Adjacency list:</strong> an array \(A[0..n-1]\) where \(A[i]\) is a linked list of the neighbours of \(i\). Every edge is stored twice.</li></ul>
+<figure><!--fig {"t": "row", "items": [{"t": "graph", "at": {"0": [0, 0], "1": [1, 0], "2": [2, 0], "3": [1, 0.9]}, "e": ["0 1", "0 3", "1 2", "1 3", "2 3"]}, {"t": "grid", "rows": [[0, 1, 0, 1], [1, 0, 1, 1], [0, 1, 0, 1], [1, 1, 1, 0]], "idx": true, "cell": 26, "ok": [[0, 1], [0, 3], [1, 0], [1, 2], [1, 3], [2, 1], [2, 3], [3, 0], [3, 1], [3, 2]]}, {"t": "array", "idx": false, "rows": [{"name": "0", "v": [1, 3]}, {"name": "1", "v": [0, 2, 3]}, {"name": "2", "v": [1, 3]}, {"name": "3", "v": [0, 1, 2]}], "gap": 0}], "text": ["the graph", "adjacency matrix", "adjacency list"], "gap": 50, "middle": true} --></figure>
+<table><tr><th>Data structure</th><th>ADJACENT</th><th>NEIGHBORS</th><th>INSERT</th><th>Space</th></tr>
+<tr><td>adjacency matrix</td><td>\(O(1)\)</td><td>\(O(n)\)</td><td>\(O(1)\)</td><td>\(O(n^2)\)</td></tr>
+<tr><td>adjacency list</td><td>\(O(\deg(v))\)</td><td>\(O(\deg(v))\)</td><td>\(O(\deg(v))\)</td><td>\(O(n+m)\)</td></tr></table>
+<p>The list space is \(O(n+\sum_v\deg(v))=O(n+2m)=O(n+m)\). INSERT takes \(O(\deg(v))\) because the list is first searched for the edge.</p>
+<div class="tip"><p>Use lists for searches and for sparse graphs. Use the matrix for a dense graph, or when the algorithm mostly asks "is \((u,v)\) an edge?". DFS and BFS on a matrix take \(O(n^2)\), because each of the \(n\) calls to NEIGHBORS costs \(O(n)\).</p></div>
 
 <h2 id="gr-dfs">Depth-first search</h2>
-<pre>DFS(v):
+<p><strong>Idea:</strong> walk from \(s\) in some direction until there is a dead end. Go back to the last vertex that still has an unmarked neighbour, and continue from there. Each vertex gets a <strong>discovery time</strong> \(v.d\) (first visit) and a <strong>finish time</strong> \(v.f\) (last visit). \(u.\pi\) is the parent of \(u\).</p>
+<pre style="break-inside:avoid">DFS(s)
+    time = 0
+    DFS-VISIT(s)
+
+DFS-VISIT(v)
+    v.d = time++
     mark v
-    for each neighbour u of v:
-        if u is not marked:
-            parent[u] = v
-            DFS(u)</pre>
-<p>Go as deep as possible, then backtrack. It takes \(\Theta(n+m)\) for the whole graph, and the parent edges form a spanning tree of each component. A stack can replace the recursion.</p>
+    for each unmarked neighbor u
+        u.π = v
+        DFS-VISIT(u)
+    v.f = time++</pre>
+<p><code>time++</code> uses the current value and then adds one, so the first discovery time is 0. If \(k\) vertices are visited, the times are \(0,1,\dots,2k-1\), each used once.</p>
+<div class="example long"><p class="h" style="break-after:avoid">Example: DFS from s, neighbours in alphabetical order</p>
+<p>Edges: s–a, s–b, s–c, a–d, b–e, b–f, b–g, d–f, d–h, f–i, h–i.</p>
+<p class="answer">Visit order: s, a, d, f, b, e, g, i, h, c. The vertex b is found through f, although it is a neighbour of s.</p>
+<figure><!--fig {"t": "row", "items": [{"t": "graph", "at": {"s": [0, 0], "a": [1.24, -0.45], "b": [0.89, 0.73], "c": [0.29, 1.27], "d": [2.3, -0.37], "e": [1.52, 0.16], "f": [1.9, 1.18], "g": [1.52, 1.8], "h": [3, 0.79], "i": [2.7, 2.16]}, "e": ["s a - on", "s b", "s c", "a d - on", "b e - on", "b f - on", "b g", "d f - on", "d h", "f i", "h i"], "on": ["e"], "ok": ["s", "a", "d", "f", "b"], "unit": 50}, {"t": "graph", "at": {"s": [0, 0], "a": [1.24, -0.45], "b": [0.89, 0.73], "c": [0.29, 1.27], "d": [2.3, -0.37], "e": [1.52, 0.16], "f": [1.9, 1.18], "g": [1.52, 1.8], "h": [3, 0.79], "i": [2.7, 2.16]}, "e": ["s a - on", "s b", "s c", "a d - on", "b e - ok", "b f - ok", "b g - ok", "d f - on", "d h", "f i - on", "h i - on"], "on": ["h"], "ok": ["s", "a", "d", "f", "i"], "off": ["b", "e", "g"], "unit": 50}, {"t": "graph", "at": {"s": [0, 0], "a": [1.24, -0.45], "b": [0.89, 0.73], "c": [0.29, 1.27], "d": [2.3, -0.37], "e": [1.52, 0.16], "f": [1.9, 1.18], "g": [1.52, 1.8], "h": [3, 0.79], "i": [2.7, 2.16]}, "e": ["s a - on", "s b", "s c - on", "a d - on", "b e - on", "b f - on", "b g - on", "d f - on", "d h", "f i - on", "h i - on"], "ok": ["s", "a", "b", "c", "d", "e", "f", "g", "h", "i"], "unit": 50}], "text": ["1: first dead end, at e", "2: b, e, g done, now at h", "3: the DFS tree"], "gap": 12} --><figcaption>Dark vertex: where the search is now. Thick warm vertices: marked and not finished (1 and 2). Pale: finished. Thick edges: tree edges.</figcaption></figure>
+<table><tr><th>vertex</th><th>s</th><th>a</th><th>d</th><th>f</th><th>b</th><th>e</th><th>g</th><th>i</th><th>h</th><th>c</th></tr>
+<tr><td>d (discovery)</td><td>0</td><td>1</td><td>2</td><td>3</td><td>4</td><td>5</td><td>7</td><td>10</td><td>11</td><td>17</td></tr>
+<tr><td>f (finish)</td><td>19</td><td>16</td><td>15</td><td>14</td><td>9</td><td>6</td><td>8</td><td>13</td><td>12</td><td>18</td></tr>
+<tr><td>π (parent)</td><td>none</td><td>s</td><td>a</td><td>d</td><td>f</td><td>b</td><td>b</td><td>f</td><td>i</td><td>s</td></tr></table>
+</div>
+<h3 id="gr-dfs-method">DFS by hand</h3>
+<ol><li>Write the adjacency lists in the order the task says (usually sorted). The order decides the answer.</li>
+<li>Keep a stack column on paper: the vertices from \(s\) down to the current one. Keep a clock that starts at 0.</li>
+<li>At the top vertex \(v\), take its <em>first</em> neighbour that is unmarked <em>now</em>. If there is one: write its parent, give it \(d\), push it. If there is none: give \(v\) its \(f\) and pop it.</li>
+<li>Stop when \(s\) is popped. Check: \(s.f=2k-1\) for \(k\) visited vertices.</li></ol>
+<div class="note"><p><strong>Common mistakes.</strong> Marking all neighbours of \(v\) before going deeper (that is not DFS). Forgetting that a neighbour may have been marked during an earlier recursive call. Using times from 1 when the pseudocode starts at 0.</p></div>
+<p><strong>Running time.</strong> DFS-VISIT runs once per vertex and spends \(O(\deg(v))\) on the list of \(v\). The total is \(O(n+\sum_v\deg(v))=O(n+m)\). Only vertices connected to \(s\) are visited.</p>
+<p style="break-after:avoid"><strong>Properties to check options with:</strong></p>
+<ul><li>The intervals \([v.d,v.f]\) never overlap partly. Interval of \(u\) inside interval of \(v\) means that \(u\) is a descendant of \(v\). Disjoint intervals mean that neither is an ancestor of the other.</li>
+<li>In an undirected graph, every edge outside the DFS tree joins a vertex and one of its ancestors.</li>
+<li>Is a given order a possible DFS order? For each next vertex, go back from the latest vertex along the parents to the first one that still has an unmarked neighbour. The next vertex must be a neighbour of <em>that</em> vertex.</li></ul>
+<div class="example"><p class="h" style="break-after:avoid">Exercise 2: DFS without recursion</p>
+<p class="src" style="break-after:avoid">Weekplan: Introduction to graphs, exercise 2</p>
+<p style="break-inside:avoid">Keep the waiting vertices on an explicit stack, and mark a vertex when it is <em>popped</em>:</p>
+<pre style="break-inside:avoid">DFS-STACK(s)
+    S.PUSH(s)
+    while S is not empty
+        v = S.POP()
+        if v is unmarked
+            mark v
+            for each unmarked neighbor u of v, in reverse order
+                u.π = v
+                S.PUSH(u)</pre>
+<p>Pushing in reverse order puts the first neighbour on top, so the visit order is the same as in the recursive version. A vertex can be on the stack several times; later copies are skipped, because the vertex is marked by then. There is at most one push per list entry, so the time is \(O(n+m)\) and the stack uses \(O(m)\) space. <strong>Trap:</strong> marking when a vertex is <em>pushed</em> still finds all reachable vertices, but in general not in a DFS order.</p></div>
 
 <h2 id="gr-bfs">Breadth-first search</h2>
-<pre>BFS(s):
-    mark s; d[s] = 0; Q = [s]
-    while Q is not empty:
-        v = dequeue(Q)
-        for each neighbour u of v:
-            if u is not marked:
-                mark u; d[u] = d[v] + 1; parent[u] = v
-                enqueue(Q, u)</pre>
-<p>BFS visits vertices in order of distance, so \(d[v]\) is the fewest edges from \(s\) to \(v\). Time \(\Theta(n+m)\).</p>
-<div class="example long"><p class="h">Example: edges 0–1, 0–2, 1–3, 2–3, 2–4, 3–5, 4–5</p>
-<p>Neighbours are taken in increasing order, starting at 0.</p>
-<p><strong>BFS:</strong> order 0, 1, 2, 3, 4, 5 with distances 0, 1, 1, 2, 2, 3.</p>
-<p><strong>DFS:</strong> 0 → 1 → 3 → 2 → 4 → 5, so the order is 0, 1, 3, 2, 4, 5.</p></div>
+<p><strong>Idea:</strong> explore in all directions at the same speed. A queue makes sure that vertices are handled in order of distance from \(s\).</p>
+<pre style="break-inside:avoid">BFS(s)
+    mark s
+    s.d = 0
+    Q.ENQUEUE(s)
+    repeat until Q.ISEMPTY()
+        v = Q.DEQUEUE()
+        for each unmarked neighbor u
+            mark u
+            u.d = v.d + 1
+            u.π = v
+            Q.ENQUEUE(u)</pre>
+<div class="example long"><p class="h" style="break-after:avoid">Example: BFS from s in the same graph, neighbours in alphabetical order</p>
+<p class="answer">Order: s, a, b, c, d, e, f, g, h, i. Layers: L₀ = {s}, L₁ = {a, b, c}, L₂ = {d, e, f, g}, L₃ = {h, i}.</p>
+<table><tr><th>Dequeue</th><th>New (marked, enqueued)</th><th>Distance</th><th>Queue afterwards (front first)</th></tr>
+<tr><td>s</td><td>a, b, c</td><td>1</td><td>a, b, c</td></tr>
+<tr><td>a</td><td>d</td><td>2</td><td>b, c, d</td></tr>
+<tr><td>b</td><td>e, f, g</td><td>2</td><td>c, d, e, f, g</td></tr>
+<tr><td>c</td><td>none</td><td></td><td>d, e, f, g</td></tr>
+<tr><td>d</td><td>h</td><td>3</td><td>e, f, g, h</td></tr>
+<tr><td>e</td><td>none</td><td></td><td>f, g, h</td></tr>
+<tr><td>f</td><td>i</td><td>3</td><td>g, h, i</td></tr>
+<tr><td>g, h, i</td><td>none</td><td></td><td>empty in the end</td></tr></table>
+<figure><!--fig {"t": "row", "items": [{"t": "graph", "at": {"s": [0, 0], "a": [1.24, -0.45], "b": [0.89, 0.73], "c": [0.29, 1.27], "d": [2.3, -0.37], "e": [1.52, 0.16], "f": [1.9, 1.18], "g": [1.52, 1.8], "h": [3, 0.79], "i": [2.7, 2.16]}, "e": ["s a - on", "s b - on", "s c - on", "a d", "b e", "b f", "b g", "d f", "d h", "f i", "h i"], "on": ["s"], "ok": ["a", "b", "c"], "unit": 50}, {"t": "graph", "at": {"s": [0, 0], "a": [1.24, -0.45], "b": [0.89, 0.73], "c": [0.29, 1.27], "d": [2.3, -0.37], "e": [1.52, 0.16], "f": [1.9, 1.18], "g": [1.52, 1.8], "h": [3, 0.79], "i": [2.7, 2.16]}, "e": ["s a - on", "s b - on", "s c - on", "a d - on", "b e - on", "b f - on", "b g - on", "d f", "d h", "f i", "h i"], "on": ["b"], "ok": ["a", "c", "d", "e", "f", "g"], "off": ["s"], "unit": 50}, {"t": "graph", "at": {"s": [0, 0], "a": [1.24, -0.45], "b": [0.89, 0.73], "c": [0.29, 1.27], "d": [2.3, -0.37], "e": [1.52, 0.16], "f": [1.9, 1.18], "g": [1.52, 1.8], "h": [3, 0.79], "i": [2.7, 2.16]}, "e": ["s a - on", "s b - on", "s c - on", "a d - on", "b e - on", "b f - on", "b g - on", "d f", "d h - on", "f i - on", "h i"], "ok": ["s", "a", "b", "c", "d", "e", "f", "g", "h", "i"], "unit": 50}], "text": ["1: after s", "2: after b", "3: the BFS tree"], "gap": 12} --></figure>
+</div>
+<h3 id="gr-bfs-method">BFS by hand</h3>
+<ol><li>Write the adjacency lists in the given order.</li>
+<li>Make the table: dequeued vertex, new vertices, queue. Mark a vertex when it <em>enters</em> the queue.</li>
+<li>Write the distance of each new vertex as the distance of the dequeued vertex plus 1, and its parent as the dequeued vertex.</li>
+<li>To give a shortest path to \(t\), follow the parents from \(t\) back to \(s\) and reverse.</li></ol>
+<p><strong>Layers.</strong> \(L_0=\{s\}\), and \(L_i\) holds the neighbours of \(L_{i-1}\) that are in no earlier layer. So \(L_i\) is all vertices at distance exactly \(i\) from \(s\).</p>
+<div class="formula"><p><strong>Lemma.</strong> BFS finds the length of the shortest path (fewest edges) from \(s\) to every vertex.</p></div>
+<p><strong>Why:</strong> by induction on \(i\). Assume the vertices at distance up to \(i-1\) are in the right layers. A vertex \(u\) at distance \(i\) has a neighbour at distance \(i-1\), so it is marked at the latest when that neighbour is dequeued. It cannot be marked earlier from a vertex in a layer before \(L_{i-1}\), since that would give a path shorter than \(i\). So \(u\) lands in \(L_i\).</p>
+<p><strong>Running time.</strong> Each vertex is enqueued at most once and costs \(O(\deg(v))\) when dequeued: \(O(n+m)\) in total. Only vertices connected to \(s\) are visited.</p>
+<table><tr><th></th><th>DFS</th><th>BFS</th></tr>
+<tr><td>waiting vertices</td><td>stack (or recursion)</td><td>queue</td></tr>
+<tr><td>tree</td><td>often long and thin</td><td>path in the tree = shortest path</td></tr>
+<tr><td>edges outside the tree (undirected)</td><td>between a vertex and an ancestor</td><td>inside a layer or between two layers next to each other</td></tr>
+<tr><td>typical use</td><td>cycles, components, finishing order</td><td>fewest edges, fewest moves, bipartite test</td></tr></table>
+<div class="note"><p>BFS gives shortest paths only when every edge costs the same. With weights use Dijkstra's algorithm, <a data-see="sp-dijkstra"></a>.</p></div>
+<div class="tip"><p><strong>Rule out options:</strong> along a BFS order the distances never decrease. An edge can never join two layers with numbers that differ by 2 or more.</p></div>
 
-<h2 id="gr-components">Connected components</h2>
-<p>Loop over all vertices and start a search at each one that is still unmarked, giving everything it reaches the same component number. The total time is \(\Theta(n+m)\).</p>
+<h2 id="gr-components">Connected components and flood fill</h2>
+<p>A <strong>connected component</strong> is a maximal set of connected vertices: all pairs in it are connected, and no further vertex can be added.</p>
+<pre style="break-inside:avoid">unmark all vertices
+while there is an unmarked vertex
+    choose an unmarked vertex v and run DFS from v
+    (everything marked in this run is one component)</pre>
+<p>Each vertex and edge is handled in one run only, and the scan for the next unmarked vertex moves through \(0..n-1\) once. The total is \(O(n+m)\). Do not say "\(n\) searches of \(O(n+m)\)": the marks are kept between the runs.</p>
+<figure><!--fig {"t": "graph", "at": {"0": [0.0, 0.0], "1": [0.56, 1.0], "2": [1.96, 1.19], "3": [0.96, 2.1], "4": [0.0, 3.0], "5": [2.85, 2.69], "6": [2.85, 0.77], "7": [5.69, 0.77], "8": [4.19, 0.77], "9": [4.19, 1.88], "10": [5.69, 1.88], "11": [4.19, 2.98], "12": [5.69, 2.98]}, "e": ["0 1", "0 2", "0 4", "2 3", "2 5", "3 4", "3 5", "4 5", "6 7", "6 8", "9 10", "9 11", "9 12", "10 12", "11 12"], "on": ["6", "7", "8"], "ok": ["0", "1", "2", "3", "4", "5"], "bend": {"6 7": 34}} --><figcaption>Three components: {0, 1, 2, 3, 4, 5}, {6, 7, 8} and {9, 10, 11, 12}.</figcaption></figure>
+<p>Store a component number at each vertex. After that, "are \(u\) and \(v\) connected?" takes \(O(1)\). If edges are <em>added</em> between the questions, use union-find instead, <a data-see="uf-connectivity"></a>.</p>
+<p><strong>Flood fill.</strong> Change the colour of a connected area of green pixels. Build the <strong>grid graph</strong>: a vertex for each pixel, an edge between neighbouring pixels of the same colour. The area is a connected component, so DFS from the chosen pixel finds it. A picture of \(w\times h\) pixels has \(n=wh\) and \(m\le 2wh\), so the time is \(O(wh)\).</p>
+
+<h2 id="gr-cycle">Finding a cycle</h2>
+<div class="example long"><p class="h" style="break-after:avoid">Exercise 3: Find a cycle</p>
+<p class="src" style="break-after:avoid">Weekplan: Introduction to graphs, exercise 3</p>
+<p style="break-inside:avoid">Decide if an undirected graph contains a cycle.</p>
+<p><strong>Algorithm.</strong> Run DFS from every unmarked vertex. When \(v\) is visited, look at each neighbour \(u\). If \(u\) is marked and \(u\ne v.\pi\), stop: there is a cycle. If this never happens, there is none.</p>
+<p><strong>Why it works.</strong> A marked \(u\) that is not the parent of \(v\) is joined to \(v\) by a path of tree edges, and the edge \((v,u)\) closes that path to a cycle. In the other direction, if every edge is a tree edge, the graph is a forest and has no cycle.</p>
+<p><strong>The cycle itself:</strong> at the moment of the stop \(u\) is an ancestor of \(v\). Follow the parents from \(v\) up to \(u\) and add the edge \((v,u)\).</p>
+<figure><!--fig {"t": "graph", "at": {"s": [0, 0], "a": [1.24, -0.45], "b": [0.89, 0.73], "c": [0.29, 1.27], "d": [2.3, -0.37], "e": [1.52, 0.16], "f": [1.9, 1.18], "g": [1.52, 1.8], "h": [3, 0.79], "i": [2.7, 2.16]}, "e": ["s a - on", "s b - ok", "s c", "a d - on", "b e", "b f - on", "b g", "d f - on", "d h", "f i", "h i"], "on": ["b", "s"], "ok": ["a", "d", "f"], "unit": 50} --><figcaption>DFS from s reaches b through f. The neighbour s of b is marked and is not the parent of b, so s, a, d, f, b, s is a cycle.</figcaption></figure>
+<p><strong>Time.</strong> DFS takes \(O(n+m)\). It is even \(O(n)\): the search stops at the first edge that is not a tree edge, and there are at most \(n-1\) tree edges before that.</p>
+<p class="answer">DFS with the parent check, O(n).</p></div>
+<div class="tip"><p><strong>By counting:</strong> a connected graph has a cycle exactly when \(m\ge n\). A graph with \(c\) components has a cycle exactly when \(m&gt;n-c\).</p></div>
+<div class="note"><p>Do not forget the check \(u\ne v.\pi\). Without it every single edge looks like a cycle. For directed graphs the test is different: <a data-see="dg-cycles"></a>.</p></div>
 
 <h2 id="gr-bipartite">Bipartite graphs</h2>
-<p>A graph is <strong>bipartite</strong> if its vertices can be coloured with two colours so that every edge joins different colours. This holds exactly when there is no odd cycle. Test it by colouring BFS layers alternately and checking that no edge joins two vertices of the same layer.</p>
-<div class="note"><p>Remember to start the search in every component.</p></div>
+<p>A graph is <strong>bipartite</strong> if its vertices can be coloured red and blue so that every edge has one red and one blue endpoint. Equivalent: \(V\) can be split into \(V_1\) and \(V_2\) so that all edges go between \(V_1\) and \(V_2\). Uses: assigning jobs to machines, clients to servers, students to advisors.</p>
+<figure><!--fig {"t": "row", "items": [{"t": "graph", "at": {"7": [0, 0.9], "1": [0.8, 0], "6": [0.8, 0.9], "5": [0.8, 1.8], "2": [2.2, 0], "4": [2.2, 1.8], "3": [2.9, 0.9]}, "e": ["1 2", "1 7", "1 4", "2 6", "2 5", "2 3", "3 4", "4 5", "4 6", "5 7", "6 7"], "on": ["1", "3", "5", "6"]}, {"t": "graph", "at": {"1": [0, 0], "6": [0, 0.6], "3": [0, 1.2], "5": [0, 1.8], "2": [1.9, 0.3], "7": [1.9, 0.9], "4": [1.9, 1.5]}, "e": ["1 2", "1 7", "1 4", "2 6", "2 5", "2 3", "3 4", "4 5", "4 6", "5 7", "6 7"], "on": ["1", "3", "5", "6"]}], "text": ["as drawn", "the same graph in two columns"], "gap": 70} --><figcaption>BFS from 1 gives the layers {1}, {2, 4, 7}, {3, 5, 6}. Even layers are one colour (dark), odd layers the other. Edges: 1–2, 1–7, 1–4, 2–6, 2–5, 2–3, 3–4, 4–5, 4–6, 5–7, 6–7.</figcaption></figure>
+<div class="formula"><p><strong>Lemma.</strong> \(G\) is bipartite if and only if all cycles in \(G\) have even length.</p></div>
+<p><strong>Proof.</strong> (⇒) Each step along an edge changes side. A cycle ends on the side where it started, so it has an even number of steps. (⇐) Take \(G\) connected (else one component at a time) and run BFS from any vertex. Suppose an edge \((x,y)\) had both ends in the same layer \(L_i\). Follow the tree paths from \(x\) and \(y\) up to where they first meet, in layer \(L_j\). They form a cycle of length \(2(i-j)+1\), which is odd: a contradiction. So all edges go between neighbouring layers, and colouring the layers alternately works.</p>
+<pre style="break-inside:avoid">for each component: run BFS from some vertex in it
+for each edge (x, y) in G
+    if x.d == y.d
+        return "not bipartite"
+return "bipartite"             (colour = v.d mod 2)</pre>
+<p><strong>Time:</strong> \(O(n+m)\) for BFS and \(O(m)\) for the edge check, so \(O(n+m)\).</p>
+<div class="example"><p class="h" style="break-after:avoid">Example: a graph that is not bipartite</p>
+<figure><!--fig {"t": "graph", "at": {"s": [0, 0], "a": [1.24, -0.45], "b": [0.89, 0.73], "c": [0.29, 1.27], "d": [2.3, -0.37], "e": [1.52, 0.16], "f": [1.9, 1.18], "g": [1.52, 1.8], "h": [3, 0.79], "i": [2.7, 2.16]}, "e": ["s a - ok", "s b - ok", "s c", "a d - ok", "b e", "b f - ok", "b g", "d f - on", "d h", "f i", "h i"], "on": ["d", "f"], "ok": ["s", "a", "b"], "unit": 42} --><figcaption>The graph from the BFS example. d and f are both in layer 2 and are joined by an edge.</figcaption></figure>
+<p class="answer">Not bipartite: the odd cycle s, a, d, f, b, s has length 5. (Another edge inside a layer is h–i.)</p></div>
+<div class="tip"><p><strong>By hand:</strong> look for a triangle or a 5-cycle first; one odd cycle is a full proof of "no". For "yes", give the two sets. Trees, forests and grid graphs are always bipartite.</p></div>
+
+<h2 id="gr-paths">Number of shortest paths</h2>
+<div class="example long"><p class="h" style="break-after:avoid">Exercise 4: Number of shortest paths</p>
+<p class="src" style="break-after:avoid">Weekplan: Introduction to graphs, exercise 4</p>
+<p style="break-inside:avoid">Given \(s\) and \(t\), return how many different shortest paths there are between them.</p>
+<p><strong>Algorithm.</strong> Run BFS from \(s\) and keep a counter \(v.c\), the number of shortest paths from \(s\) to \(v\).</p>
+<pre style="break-inside:avoid">mark s;  s.d = 0;  s.c = 1;  Q.ENQUEUE(s)
+repeat until Q.ISEMPTY()
+    v = Q.DEQUEUE()
+    for each neighbor u of v
+        if u is unmarked
+            mark u;  u.d = v.d + 1;  u.c = v.c;  Q.ENQUEUE(u)
+        else if u.d == v.d + 1
+            u.c = u.c + v.c
+return t.c                     (0 if t is unmarked)</pre>
+<figure><!--fig {"t": "graph", "at": {"s": [0, 0.75], "a": [1, 0.25], "b": [1, 1.25], "c": [2, 0], "d": [2, 0.75], "e": [2, 1.5], "t": [3, 0.75]}, "e": ["s a", "s b", "a c", "a d", "b d", "b e", "c t", "d t", "e t"], "on": ["s"], "ok": ["t"], "sub": {"s": "1", "a": "1", "b": "1", "c": "1", "d": "2", "e": "1", "t": "4"}} --><figcaption>The counters under the vertices. d gets 1 + 1 = 2 (from a and b), t gets 1 + 2 + 1 = 4 (from c, d and e).</figcaption></figure>
+<p><strong>Why it works.</strong> The last edge of a shortest path to \(u\) comes from a neighbour \(v\) in the layer before. Paths with different \(v\) are different, so \(u.c\) is the sum of \(v.c\) over those neighbours. All of that layer is dequeued before \(u\), so \(u.c\) is final when it is used.</p>
+<p class="answer">Time O(n + m): BFS with constant extra work per edge.</p></div>
+
+<h2 id="gr-euler">Euler tours and Euler paths</h2>
+<p>Let \(G\) be connected. An <strong>Euler tour</strong> is a cycle that contains every edge exactly once. An <strong>Euler path</strong> is a path that contains every edge exactly once. Vertices may be visited many times.</p>
+<table><tr><th>Vertices with odd degree</th><th>Euler tour</th><th>Euler path</th></tr>
+<tr><td>0</td><td>yes</td><td>yes (the tour itself)</td></tr>
+<tr><td>2</td><td>no</td><td>yes, from one odd vertex to the other</td></tr>
+<tr><td>4 or more</td><td>no</td><td>no</td></tr></table>
+<div class="example"><p class="h" style="break-after:avoid">Exercise 7.1: Drawing without lifting the pencil</p>
+<p class="src">Weekplan: Introduction to graphs, exercise 7.1</p>
+<figure><!--fig {"t": "row", "items": [{"t": "graph", "at": {"a": [0, 0.75], "b": [0.9, 0], "c": [2.2, 0], "d": [3.1, 0.75], "e": [2.2, 1.5], "f": [0.9, 1.5]}, "e": ["a b", "b f", "f a", "b c", "f e", "c e", "b e", "f c", "c d", "d e"], "unit": 52, "sub": {"a": "2", "b": "4", "c": "4", "d": "2", "e": "4", "f": "4"}}, {"t": "graph", "at": {"a": [0, 0], "b": [1.3, 0], "c": [2.2, 0.75], "d": [1.3, 1.5], "e": [0, 1.5]}, "e": ["a b", "a e", "a d", "e b", "e d", "b d", "b c", "c d"], "on": ["a", "e"], "unit": 52, "sub": {"a": "3", "b": "4", "c": "2", "d": "4", "e": "3"}}, {"t": "graph", "at": {"a": [0, 0], "b": [1.3, 0], "c": [1.3, 1.5], "d": [0, 1.5]}, "e": ["a b", "b c", "c d", "a d", "a c", "b d"], "on": ["a", "b", "c", "d"], "unit": 52, "sub": {"a": "3", "b": "3", "c": "3", "d": "3"}}], "text": ["tour", "path only", "neither"], "gap": 46} --><figcaption>Degrees next to the vertices; odd ones are dark. (The crossing of the two diagonals has degree 4 if it is counted as a vertex, so it changes nothing.)</figcaption></figure>
+<ul><li>First: all degrees are even. Start and end at the same place: a, b, f, c, e, b, c, d, e, f, a.</li>
+<li>Second: a and e are odd. It can be drawn from a to e only: a, b, c, d, b, e, d, a, e.</li>
+<li>Third: four odd vertices. It cannot be drawn.</li></ul></div>
+<div class="example long"><p class="h" style="break-after:avoid">Exercises 7.2 and 7.3: Proofs of the degree rules</p>
+<p class="src" style="break-after:avoid">Weekplan: Introduction to graphs, exercises 7.2 and 7.3</p>
+<p style="break-inside:avoid"><strong>Tour ⇒ even degrees.</strong> Each time the tour passes a vertex it uses one edge in and one edge out. The first and the last edge pair up at the start vertex. All edges are used once, so every degree is even.</p>
+<p><strong>Even degrees ⇒ tour.</strong> Start at \(v\) and walk along unused edges until stuck. When the walk enters a vertex \(x\ne v\), an odd number of its edges are used, so one is left: the walk can only get stuck at \(v\). This gives a closed walk \(C\). If edges are left over, remove \(C\). All degrees are still even, and since \(G\) is connected, some vertex \(x\) on \(C\) has an unused edge. Make a closed walk from \(x\) in the same way and insert it into \(C\) at \(x\). Repeat until all edges are used.</p>
+<p><strong>Path ⇔ 0 or 2 odd vertices.</strong> (⇒) If the path ends where it starts, it is a tour: 0 odd vertices. Otherwise the two ends each have one unpaired edge and are odd, and all others are even. (⇐) With 0 odd vertices there is a tour. With two odd vertices \(u\) and \(v\), add a new vertex \(w\) with edges \((u,w)\) and \((w,v)\). Now all degrees are even, so there is a tour. Remove \(w\) from it: what is left is an Euler path from \(u\) to \(v\).</p></div>
+<div class="example long"><p class="h" style="break-after:avoid">Exercises 7.4 and 7.5: Deciding and finding an Euler tour</p>
+<p class="src" style="break-after:avoid">Weekplan: Introduction to graphs, exercises 7.4 and 7.5</p>
+<p style="break-inside:avoid"><strong>Decide.</strong> Go through the adjacency lists, compute every degree and check that all are even. (If it is not given that \(G\) is connected, check that with one DFS.) Time \(O(n+m)\).</p>
+<p><strong>Find.</strong> First check the degrees. Then do the construction in the proof with a recursive walk:</p>
+<pre style="break-inside:avoid">TOUR(v)
+    while v has an unused edge (v, u)
+        mark the edge (v, u) used
+        TOUR(u)
+    output v</pre>
+<figure><!--fig {"t": "row", "items": [{"t": "graph", "at": {"a": [0, 0.75], "b": [0.9, 0], "c": [2.2, 0], "d": [3.1, 0.75], "e": [2.2, 1.5], "f": [0.9, 1.5]}, "e": ["a b - on", "b f", "f a - on", "b c - on", "f e - on", "c e", "b e", "f c", "c d - on", "d e - on"], "on": ["b"], "unit": 52}, {"t": "graph", "at": {"a": [0, 0.75], "b": [0.9, 0], "c": [2.2, 0], "d": [3.1, 0.75], "e": [2.2, 1.5], "f": [0.9, 1.5]}, "e": ["a b - off", "b f - ok", "f a - off", "b c - off", "f e - off", "c e - ok", "b e - ok", "f c - ok", "c d - off", "d e - off"], "on": ["b"], "unit": 52}], "text": ["first closed walk: a b c d e f a", "second one from b: b f c e b"], "gap": 60} --><figcaption>Insert the second walk at b: a, b f c e b, c, d, e, f, a.</figcaption></figure>
+<p>Each edge is used once. Keep a pointer into every adjacency list, so that used edges are never looked at again, and link the two copies of each edge so that both can be marked in \(O(1)\).</p>
+<p class="answer">Time O(n + m).</p></div>
+<div class="note"><p>Euler = every <em>edge</em> once: easy, check the degrees. Hamilton = every <em>vertex</em> once: no efficient algorithm is known for general graphs.</p></div>
+
+<h2 id="gr-diameter">Diameter of a tree</h2>
+<p>The <strong>diameter</strong> of a tree \(T\) is the longest of all shortest paths between two vertices. In a tree there is exactly one path between two vertices, and \(m=n-1\), so one BFS takes \(O(n)\).</p>
+<div class="example long"><p class="h" style="break-after:avoid">Exercises 8.1 and 8.2: Diameter in O(n²) and in O(n)</p>
+<p class="src" style="break-after:avoid">Weekplan: Introduction to graphs, exercise 8</p>
+<p style="break-inside:avoid"><strong>In \(O(n^2)\).</strong> Run BFS from every vertex and return the largest distance found. That is \(n\) runs of \(O(n)\) each.</p>
+<p><strong>In \(O(n)\), two searches.</strong> Run BFS from any vertex \(s\) and let \(u\) be a vertex farthest away. Run BFS from \(u\). The largest distance found now is the diameter.</p>
+<figure><!--fig {"t": "row", "items": [{"t": "tree", "root": ["r*", ["a", ["c", "e", ["f", "h+"]], "d"], ["b", "g"]], "sub": {"r": "0", "a": "1", "b": "1", "c": "2", "d": "2", "g": "2", "e": "3", "f": "3", "h": "4"}}, {"t": "tree", "root": ["r", ["a", ["c", "e", ["f", "h*"]], "d"], ["b", "g+"]], "sub": {"r": "4", "a": "3", "b": "5", "c": "2", "d": "4", "g": "6", "e": "3", "f": "1", "h": "0"}}], "text": ["distances from r: h is farthest", "distances from h: 6 to g"], "gap": 60} --><figcaption>The diameter is 6, the path h, f, c, a, r, b, g.</figcaption></figure>
+<p><strong>Why \(u\) is an end of a longest path.</strong> Let \(a\) to \(b\) be a longest path and let \(x\) be the vertex on it nearest to \(s\).</p>
+<ul><li>The path from \(s\) to \(u\) passes \(x\): then \(d(x,u)\ge d(x,a)\) and \(d(x,u)\ge d(x,b)\), because \(u\) is farthest from \(s\). After \(x\) the path to \(u\) can follow the longest path towards at most one of its ends, say not towards \(a\). Then \(d(a,u)=d(a,x)+d(x,u)\ge d(a,b)\).</li>
+<li>It leaves the path from \(s\) to \(x\) earlier, at \(y\): then \(d(y,u)\ge d(y,x)+d(x,b)\ge d(x,b)\), so \(d(a,u)=d(a,x)+d(x,y)+d(y,u)\ge d(a,b)\).</li></ul>
+<p>In both cases a longest path ends in \(u\), and the second BFS finds its length.</p>
+<p><strong>In \(O(n)\), bottom-up.</strong> Root the tree anywhere. Let \(h(v)\) be the height of \(v\) (0 for a leaf). The longest path whose top vertex is \(v\) goes down into its two deepest children, so its length is the sum of the two largest values \(h(c)+1\) over the children \(c\) (missing values count as 0). A postorder traversal computes \(h\), and the answer is the maximum over all \(v\). In the figure: \(h(a)=3\), \(h(b)=1\), so the root gives \(4+2=6\).</p>
+<p class="answer">O(n²) with a search from every vertex, O(n) with two searches or one postorder traversal.</p></div>
+<div class="note"><p>Two searches work for <em>trees</em>. In a general graph they can give too small a value; there, run BFS from every vertex in \(O(n(n+m))\).</p></div>
+
+<h2 id="gr-exercises">Exercises: undirected graphs</h2>
+<div class="example long"><p class="h" style="break-after:avoid">Exercise 1.1: Adjacency lists and matrices</p>
+<p class="src" style="break-after:avoid">Weekplan: Introduction to graphs, exercise 1.1 (graphs a and c)</p>
+<p style="break-inside:avoid">Graph (a) is the Petersen graph: 10 vertices, 15 edges, all degrees 3. Edges: 0–1, 0–4, 0–5, 1–2, 1–6, 2–3, 2–7, 3–4, 3–8, 4–9, 5–7, 5–8, 6–8, 6–9, 7–9.</p>
+<figure><!--fig {"t": "row", "items": [{"t": "graph", "at": {"0": [2.17, 0.0], "1": [4.32, 1.54], "2": [3.49, 4.06], "3": [0.81, 4.06], "4": [0.0, 1.54], "5": [2.17, 1.13], "6": [3.26, 1.91], "7": [2.83, 3.16], "8": [1.5, 3.16], "9": [1.09, 1.91]}, "e": ["0 1", "0 4", "0 5", "1 2", "1 6", "2 3", "2 7", "3 4", "3 8", "4 9", "5 7", "5 8", "6 8", "6 9", "7 9"], "unit": 50}, {"t": "grid", "rows": [[0, 1, 0, 0, 1, 1, 0, 0, 0, 0], [1, 0, 1, 0, 0, 0, 1, 0, 0, 0], [0, 1, 0, 1, 0, 0, 0, 1, 0, 0], [0, 0, 1, 0, 1, 0, 0, 0, 1, 0], [1, 0, 0, 1, 0, 0, 0, 0, 0, 1], [1, 0, 0, 0, 0, 0, 0, 1, 1, 0], [0, 1, 0, 0, 0, 0, 0, 0, 1, 1], [0, 0, 1, 0, 0, 1, 0, 0, 0, 1], [0, 0, 0, 1, 0, 1, 1, 0, 0, 0], [0, 0, 0, 0, 1, 0, 1, 1, 0, 0]], "idx": true, "cell": 19, "ok": [[0, 1], [0, 4], [0, 5], [1, 0], [1, 2], [1, 6], [2, 1], [2, 3], [2, 7], [3, 2], [3, 4], [3, 8], [4, 0], [4, 3], [4, 9], [5, 0], [5, 7], [5, 8], [6, 1], [6, 8], [6, 9], [7, 2], [7, 5], [7, 9], [8, 3], [8, 5], [8, 6], [9, 4], [9, 6], [9, 7]]}], "gap": 60, "middle": true} --></figure>
+<table><tr><td><strong>0</strong>: 1, 4, 5</td><td><strong>2</strong>: 1, 3, 7</td><td><strong>4</strong>: 0, 3, 9</td><td><strong>6</strong>: 1, 8, 9</td><td><strong>8</strong>: 3, 5, 6</td></tr><tr><td><strong>1</strong>: 0, 2, 6</td><td><strong>3</strong>: 2, 4, 8</td><td><strong>5</strong>: 0, 7, 8</td><td><strong>7</strong>: 2, 5, 9</td><td><strong>9</strong>: 4, 6, 7</td></tr></table>
+<p>Graph (c) has 10 vertices and 8 edges: 0–4, 0–5, 1–3, 1–6, 2–6, 4–9, 5–9, 6–7. Vertex 8 has no edges.</p>
+<figure><!--fig {"t": "row", "items": [{"t": "graph", "at": {"0": [1.52, 0.0], "1": [4.24, 0.21], "2": [2.48, 0.36], "3": [2.48, 1.9], "4": [0.0, 1.9], "5": [1.99, 2.2], "6": [3.98, 2.04], "7": [2.71, 3.42], "8": [1.21, 3.42], "9": [0.89, 2.46]}, "e": ["0 4", "0 5", "1 3", "1 6", "2 6", "4 9", "5 9", "6 7"], "unit": 52}, {"t": "grid", "rows": [[0, 0, 0, 0, 1, 1, 0, 0, 0, 0], [0, 0, 0, 1, 0, 0, 1, 0, 0, 0], [0, 0, 0, 0, 0, 0, 1, 0, 0, 0], [0, 1, 0, 0, 0, 0, 0, 0, 0, 0], [1, 0, 0, 0, 0, 0, 0, 0, 0, 1], [1, 0, 0, 0, 0, 0, 0, 0, 0, 1], [0, 1, 1, 0, 0, 0, 0, 1, 0, 0], [0, 0, 0, 0, 0, 0, 1, 0, 0, 0], [0, 0, 0, 0, 0, 0, 0, 0, 0, 0], [0, 0, 0, 0, 1, 1, 0, 0, 0, 0]], "idx": true, "cell": 19, "ok": [[0, 4], [0, 5], [1, 3], [1, 6], [2, 6], [3, 1], [4, 0], [4, 9], [5, 0], [5, 9], [6, 1], [6, 2], [6, 7], [7, 6], [9, 4], [9, 5]]}], "gap": 60, "middle": true} --></figure>
+<table><tr><td><strong>0</strong>: 4, 5</td><td><strong>2</strong>: 6</td><td><strong>4</strong>: 0, 9</td><td><strong>6</strong>: 1, 2, 7</td><td><strong>8</strong>: (empty)</td></tr><tr><td><strong>1</strong>: 3, 6</td><td><strong>3</strong>: 1</td><td><strong>5</strong>: 0, 9</td><td><strong>7</strong>: 6</td><td><strong>9</strong>: 4, 5</td></tr></table>
+<p>Check: the lists have 2m entries, 30 for (a) and 16 for (c), and both matrices are symmetric.</p></div>
+
+<div class="example long"><p class="h" style="break-after:avoid">Exercise 1.2: DFS on the Petersen graph from 0</p>
+<p class="src" style="break-after:avoid">Weekplan: Introduction to graphs, exercise 1.2</p>
+<p style="break-inside:avoid">Sorted adjacency lists. The search only gets stuck at 7, so the DFS tree is one long path:</p>
+<p>0 → 1 → 2 → 3 → 4 → 9 → 6 → 8 → 5 → 7</p>
+<table><tr><th>vertex</th><th>0</th><th>1</th><th>2</th><th>3</th><th>4</th><th>5</th><th>6</th><th>7</th><th>8</th><th>9</th></tr>
+<tr><td>discovery d</td><td>0</td><td>1</td><td>2</td><td>3</td><td>4</td><td>8</td><td>6</td><td>9</td><td>7</td><td>5</td></tr>
+<tr><td>finish f</td><td>19</td><td>18</td><td>17</td><td>16</td><td>15</td><td>11</td><td>13</td><td>10</td><td>12</td><td>14</td></tr>
+<tr><td>parent π</td><td>none</td><td>0</td><td>1</td><td>2</td><td>3</td><td>8</td><td>9</td><td>5</td><td>6</td><td>4</td></tr></table>
+<p>Example of a choice: at 9 the list is 4, 6, 7. Vertex 4 is marked, so the search goes to 6.</p>
+<figure><!--fig {"t": "row", "items": [{"t": "graph", "at": {"0": [2.17, 0.0], "1": [4.32, 1.54], "2": [3.49, 4.06], "3": [0.81, 4.06], "4": [0.0, 1.54], "5": [2.17, 1.13], "6": [3.26, 1.91], "7": [2.83, 3.16], "8": [1.5, 3.16], "9": [1.09, 1.91]}, "e": ["0 1 - on", "0 4", "0 5", "1 2 - on", "1 6", "2 3 - on", "2 7", "3 4 - on", "3 8", "4 9 - on", "5 7 - on", "5 8 - on", "6 8 - on", "6 9 - on", "7 9"], "on": ["0"], "unit": 50}, {"t": "graph", "at": {"0": [2.17, 0.0], "1": [4.32, 1.54], "2": [3.49, 4.06], "3": [0.81, 4.06], "4": [0.0, 1.54], "5": [2.17, 1.13], "6": [3.26, 1.91], "7": [2.83, 3.16], "8": [1.5, 3.16], "9": [1.09, 1.91]}, "e": ["0 1 - on", "0 4 - on", "0 5 - on", "1 2 - on", "1 6 - on", "2 3", "2 7", "3 4 - on", "3 8", "4 9 - on", "5 7 - on", "5 8 - on", "6 8", "6 9", "7 9"], "on": ["0"], "ok": ["1", "4", "5"], "unit": 50}], "text": ["DFS tree (this exercise)", "BFS tree (next exercise)"], "gap": 60} --></figure></div>
+
+<div class="example"><p class="h" style="break-after:avoid">Exercise 1.3: BFS on the Petersen graph from 0</p>
+<p class="src">Weekplan: Introduction to graphs, exercise 1.3</p>
+<table><tr><th>Dequeue</th><th>New</th><th>Queue afterwards</th></tr>
+<tr><td>0</td><td>1, 4, 5</td><td>1, 4, 5</td></tr><tr><td>1</td><td>2, 6</td><td>4, 5, 2, 6</td></tr>
+<tr><td>4</td><td>3, 9</td><td>5, 2, 6, 3, 9</td></tr><tr><td>5</td><td>7, 8</td><td>2, 6, 3, 9, 7, 8</td></tr>
+<tr><td>2, 6, 3, 9, 7, 8</td><td>none</td><td>empty in the end</td></tr></table>
+<p class="answer">Distances: 0 for vertex 0; 1 for 1, 4, 5; 2 for 2, 3, 6, 7, 8, 9. Parents: 1, 4, 5 have parent 0; 2, 6 have parent 1; 3, 9 have parent 4; 7, 8 have parent 5.</p></div>
+
+<div class="example long"><p class="h" style="break-after:avoid">Exercises 1.4 and 1.5: Components and bipartite graphs</p>
+<p class="src" style="break-after:avoid">Weekplan: Introduction to graphs, exercises 1.4 and 1.5</p>
+<p style="break-inside:avoid">Graph (b) has 13 edges: 0–2, 0–4, 0–5, 1–3, 1–6, 2–3, 2–6, 3–5, 4–9, 5–9, 6–7, 7–8, 8–9.</p>
+<figure><!--fig {"t": "row", "items": [{"t": "graph", "at": {"0": [1.52, 0.0], "2": [2.48, 0.38], "1": [4.24, 0.23], "3": [2.48, 1.85], "4": [0.0, 1.9], "5": [1.96, 2.3], "6": [3.98, 2.05], "7": [2.71, 3.44], "8": [1.23, 3.44], "9": [0.89, 2.48]}, "e": ["0 2 - on", "0 4 - on", "0 5", "1 3", "1 6", "2 3", "2 6 - on", "3 5", "4 9 - on", "5 9", "6 7 - on", "7 8 - on", "8 9 - on"], "unit": 58}, {"t": "graph", "at": {"0": [1.52, 0.0], "1": [4.24, 0.21], "2": [2.48, 0.36], "3": [2.48, 1.9], "4": [0.0, 1.9], "5": [1.99, 2.2], "6": [3.98, 2.04], "7": [2.71, 3.42], "8": [1.21, 3.42], "9": [0.89, 2.46]}, "e": ["0 4", "0 5", "1 3", "1 6", "2 6", "4 9", "5 9", "6 7"], "on": ["0", "9", "1", "2", "7"], "unit": 58}], "text": ["(b) with an odd cycle", "(c) with two colours"], "gap": 40} --></figure>
+<p><strong>Components.</strong> (a) and (b) are connected: one component each. (c) has three: {0, 4, 5, 9}, {1, 2, 3, 6, 7} and {8}.</p>
+<p><strong>Bipartite.</strong></p>
+<ul><li>(a): no. 0, 1, 2, 3, 4, 0 is a cycle of length 5.</li>
+<li>(b): no. All the small cycles have length 4, but 0, 4, 9, 8, 7, 6, 2, 0 has length 7. BFS from 0 finds it: 7 and 8 are both in layer 3 and are joined.</li>
+<li>(c): yes. \(V_1\) = {0, 9, 1, 2, 7} and \(V_2\) = {4, 5, 3, 6, 8}. Its only cycle, 0, 4, 9, 5, 0, has length 4.</li></ul></div>
+
+<div class="example long"><p class="h" style="break-after:avoid">Exercise 5: Mazes and grid graphs (exam 2010)</p>
+<p class="src" style="break-after:avoid">Weekplan: Introduction to graphs, exercise 5</p>
+<p style="break-inside:avoid">A \(k\times k\) grid graph has its vertices in \(k\) rows of \(k\), with edges only between horizontal or vertical neighbours. A \(k\times k\) maze has \(k^2\) fields; each side of a field is a wall or empty. The maze is <em>happy</em> if there is exactly one walk from begin to end, every field can be reached from begin, and there is no circular walk.</p>
+<p><strong>5.1</strong> \(n=k^2=\Theta(k^2)\). There are at most \(k(k-1)\) horizontal and \(k(k-1)\) vertical edges, so \(m\le 2k(k-1)=O(k^2)\).</p>
+<p><strong>5.2</strong> One vertex per field. An edge between two neighbouring fields exactly when their shared side is empty (no wall). A walk in the maze is then a path in the graph.</p>
+<p><strong>5.3</strong> The happy 6 × 6 maze from the exercise and its grid graph, with 36 vertices and 35 edges. The path from begin (top left) to end (bottom right) is dark; it has 18 edges.</p>
+<div class="cols"><figure><svg viewBox="0 0 152 152" width="152" height="152"><path d="M4 28h144M28 4v144" stroke="#d5dae0" stroke-width="1"/><path d="M4 52h144M52 4v144" stroke="#d5dae0" stroke-width="1"/><path d="M4 76h144M76 4v144" stroke="#d5dae0" stroke-width="1"/><path d="M4 100h144M100 4v144" stroke="#d5dae0" stroke-width="1"/><path d="M4 124h144M124 4v144" stroke="#d5dae0" stroke-width="1"/><path d="M4 28h24" stroke="#1d1d1f" stroke-width="3" stroke-linecap="square"/><path d="M52 28h24" stroke="#1d1d1f" stroke-width="3" stroke-linecap="square"/><path d="M100 28h24" stroke="#1d1d1f" stroke-width="3" stroke-linecap="square"/><path d="M124 28h24" stroke="#1d1d1f" stroke-width="3" stroke-linecap="square"/><path d="M52 52h24" stroke="#1d1d1f" stroke-width="3" stroke-linecap="square"/><path d="M28 76h24" stroke="#1d1d1f" stroke-width="3" stroke-linecap="square"/><path d="M28 100h24" stroke="#1d1d1f" stroke-width="3" stroke-linecap="square"/><path d="M52 100h24" stroke="#1d1d1f" stroke-width="3" stroke-linecap="square"/><path d="M28 124h24" stroke="#1d1d1f" stroke-width="3" stroke-linecap="square"/><path d="M52 124h24" stroke="#1d1d1f" stroke-width="3" stroke-linecap="square"/><path d="M76 4v24" stroke="#1d1d1f" stroke-width="3" stroke-linecap="square"/><path d="M28 28v24" stroke="#1d1d1f" stroke-width="3" stroke-linecap="square"/><path d="M100 28v24" stroke="#1d1d1f" stroke-width="3" stroke-linecap="square"/><path d="M28 52v24" stroke="#1d1d1f" stroke-width="3" stroke-linecap="square"/><path d="M52 52v24" stroke="#1d1d1f" stroke-width="3" stroke-linecap="square"/><path d="M76 52v24" stroke="#1d1d1f" stroke-width="3" stroke-linecap="square"/><path d="M100 52v24" stroke="#1d1d1f" stroke-width="3" stroke-linecap="square"/><path d="M124 52v24" stroke="#1d1d1f" stroke-width="3" stroke-linecap="square"/><path d="M76 76v24" stroke="#1d1d1f" stroke-width="3" stroke-linecap="square"/><path d="M100 76v24" stroke="#1d1d1f" stroke-width="3" stroke-linecap="square"/><path d="M124 76v24" stroke="#1d1d1f" stroke-width="3" stroke-linecap="square"/><path d="M28 100v24" stroke="#1d1d1f" stroke-width="3" stroke-linecap="square"/><path d="M100 100v24" stroke="#1d1d1f" stroke-width="3" stroke-linecap="square"/><path d="M124 100v24" stroke="#1d1d1f" stroke-width="3" stroke-linecap="square"/><path d="M124 124v24" stroke="#1d1d1f" stroke-width="3" stroke-linecap="square"/><path d="M4 28V148H148V124M148 124V4H4" fill="none" stroke="#1d1d1f" stroke-width="3"/><text x="16" y="20" font-size="10" text-anchor="middle">b</text><text x="136" y="140" font-size="10" text-anchor="middle">e</text></svg></figure>
+<figure><!--fig { t: 'graph', unit: 26, r: 5, at: {v00: [0,0], v01: [1,0], v02: [2,0], v03: [3,0], v04: [4,0], v05: [5,0], v10: [0,1], v11: [1,1], v12: [2,1], v13: [3,1], v14: [4,1], v15: [5,1], v20: [0,2], v21: [1,2], v22: [2,2], v23: [3,2], v24: [4,2], v25: [5,2], v30: [0,3], v31: [1,3], v32: [2,3], v33: [3,3], v34: [4,3], v35: [5,3], v40: [0,4], v41: [1,4], v42: [2,4], v43: [3,4], v44: [4,4], v45: [5,4], v50: [0,5], v51: [1,5], v52: [2,5], v53: [3,5], v54: [4,5], v55: [5,5]}, label: {v00: '', v01: '', v02: '', v03: '', v04: '', v05: '', v10: '', v11: '', v12: '', v13: '', v14: '', v15: '', v20: '', v21: '', v22: '', v23: '', v24: '', v25: '', v30: '', v31: '', v32: '', v33: '', v34: '', v35: '', v40: '', v41: '', v42: '', v43: '', v44: '', v45: '', v50: '', v51: '', v52: '', v53: '', v54: '', v55: ''}, e: ['v00 v01 - on', 'v01 v11 - on', 'v01 v02', 'v03 v13', 'v03 v04', 'v04 v05', 'v10 v20', 'v11 v21', 'v11 v12 - on', 'v12 v13 - on', 'v13 v23 - on', 'v14 v24 - on', 'v14 v15 - on', 'v15 v25 - on', 'v20 v30', 'v22 v32', 'v23 v33 - on', 'v24 v34 - on', 'v25 v35 - on', 'v30 v40', 'v30 v31', 'v31 v32', 'v33 v43 - on', 'v34 v44 - on', 'v35 v45 - on', 'v40 v50', 'v41 v42', 'v42 v43', 'v43 v53 - on', 'v44 v54 - on', 'v45 v55 - on', 'v50 v51', 'v51 v52', 'v52 v53', 'v53 v54 - on'], ok: ['v00','v55'] } --></figure></div>
+<p><strong>5.4</strong> The three conditions say that the grid graph is connected and has no cycles, so it is a tree. (In a tree there is exactly one path between two vertices, so the first condition then holds by itself.)</p>
+<p><strong>Algorithm:</strong> run DFS from begin. If the search meets a marked neighbour that is not the parent, answer "unhappy". If some vertex is unmarked at the end, answer "unhappy". Otherwise answer "happy". Shorter version: the maze is happy exactly when DFS marks all \(k^2\) vertices and \(m=k^2-1\).</p>
+<p class="answer">Time O(n + m) = O(k²).</p></div>
+
+<div class="example"><p class="h" style="break-after:avoid">Exercise 6: Construction work</p>
+<p class="src" style="break-after:avoid">Weekplan: Introduction to graphs, exercise 6</p>
+<p style="break-inside:avoid">There are \(N\) buildings and \(M\) paths between them. Can one get from building \(a\) to building \(b\)?</p>
+<p>Vertices are buildings, edges are paths. Build adjacency lists from the input, run DFS (or BFS) from \(a\), and answer YES if \(b\) is marked at the end.</p>
+<p class="answer">Time and space O(N + M).</p></div>
+
+<!-- index
+adjacency list | gr-representation, dg-representation
+adjacency matrix | gr-representation, dg-representation
+BFS (breadth-first search) | gr-bfs, dg-search
+bipartite graph | gr-bipartite
+connected components | gr-components
+construction work | gr-exercises
+cycle, undirected graph | gr-cycle
+degree | gr-terms
+DFS (depth-first search) | gr-dfs, dg-search
+DFS with a stack | gr-dfs
+diameter of a tree | gr-diameter
+discovery and finish time | gr-dfs
+Euler path | gr-euler
+Euler tour | gr-euler
+flood fill | gr-components
+forest | gr-terms
+grid graph | gr-components, gr-exercises
+Hamilton cycle | gr-terms
+layers in BFS | gr-bfs, gr-bipartite
+maze, happy | gr-exercises
+number of shortest paths | gr-paths
+odd cycle | gr-bipartite
+Petersen graph | gr-exercises
+shortest path, unweighted | gr-bfs
+sparse and dense graphs | gr-terms, gr-representation
+tree, number of edges | gr-terms
+-->

@@ -1,50 +1,126 @@
 <h1 id="look">Quick lookup</h1>
-<p>Short tables for use while solving exercises.</p>
+<p>Short tables for the exam. Find the row, then turn to the page given for the explanation and a worked example. \(n\) is the number of elements or vertices, \(m\) the number of edges, and \(\log\) is \(\log_2\).</p>
+
+<h2 id="look-patterns">Which tool fits the problem?</h2>
+<table style="break-inside:auto"><tr><th>The problem asks for</th><th>Think of</th><th>Time</th><th>Where</th></tr>
+<tr><td>find a value in sorted data</td><td>binary search</td><td>\(O(\log n)\)</td><td><a data-see="sort-binary"></a></td></tr>
+<tr><td>duplicates, closest pair, pairs with a given sum</td><td>sort first, then scan or binary search</td><td>\(O(n\log n)\)</td><td><a data-see="sort-applications"></a></td></tr>
+<tr><td>undo, matching brackets, most recent first</td><td>stack</td><td>\(O(1)\) per operation</td><td><a data-see="lst-stackqueue"></a></td></tr>
+<tr><td>first come, first served</td><td>queue</td><td>\(O(1)\) per operation</td><td><a data-see="lst-stackqueue"></a></td></tr>
+<tr><td>again and again the largest (or smallest) while elements arrive</td><td>priority queue (heap)</td><td>\(O(\log n)\) per operation</td><td><a data-see="hp-pq"></a></td></tr>
+<tr><td>are these two connected, while links are <em>added</em></td><td>union find</td><td>\(O(\log n)\) per operation</td><td><a data-see="uf-connectivity"></a></td></tr>
+<tr><td>predecessor, successor or a range of keys in a changing set</td><td>balanced search tree</td><td>\(O(\log n)\) per operation</td><td><a data-see="st-balanced"></a></td></tr>
+<tr><td>range minimum or range sum while values change</td><td>segment tree</td><td>\(O(\log n)\) per operation</td><td><a data-see="rg-segment"></a></td></tr>
+<tr><td>range sums, values never change</td><td>prefix sums</td><td>\(O(1)\) per query</td><td><a data-see="rg-prefix"></a></td></tr>
+<tr><td>is there a path, which vertices belong together</td><td>DFS or BFS</td><td>\(O(n+m)\)</td><td><a data-see="gr-components"></a></td></tr>
+<tr><td>fewest steps, moves or edges</td><td>BFS</td><td>\(O(n+m)\)</td><td><a data-see="gr-bfs"></a></td></tr>
+<tr><td>split into two groups with no edge inside a group</td><td>bipartite test with BFS</td><td>\(O(n+m)\)</td><td><a data-see="gr-bipartite"></a></td></tr>
+<tr><td>an order that respects dependencies, or "is there a circular dependency"</td><td>topological sorting</td><td>\(O(n+m)\)</td><td><a data-see="dg-topsort"></a></td></tr>
+<tr><td>a puzzle or game with states and moves</td><td>implicit graph and BFS</td><td>\(O(\text{states}+\text{moves})\)</td><td><a data-see="dg-implicit"></a></td></tr>
+<tr><td>cheapest way to connect <em>everything</em></td><td>minimum spanning tree</td><td>\(O(m\log n)\)</td><td><a data-see="mst-kruskal"></a></td></tr>
+<tr><td>cheapest route from one place, weights \(\ge0\)</td><td>Dijkstra</td><td>\(O(m\log n)\)</td><td><a data-see="sp-dijkstra"></a></td></tr>
+<tr><td>cheapest or longest route, no directed cycles</td><td>relax in topological order</td><td>\(O(n+m)\)</td><td><a data-see="sp-dag"></a></td></tr></table>
+<div class="note"><p><strong>Easy to mix up.</strong> An MST makes the <em>total</em> cable length small; a shortest-path tree makes each <em>single</em> route from the start short. BFS counts edges and ignores weights. Union find handles added edges only, not removed ones.</p></div>
 
 <h2 id="look-structures">Data structures</h2>
-<table><tr><th>Structure</th><th>Operations and time</th></tr>
-<tr><td>stack, queue</td><td>insert, remove \(O(1)\)</td></tr>
-<tr><td>dynamic array</td><td>access \(O(1)\), append \(O(1)\) amortized</td></tr>
-<tr><td>linked list</td><td>insert at front \(O(1)\), search \(O(n)\)</td></tr>
-<tr><td>binary heap</td><td>max \(O(1)\), insert and extract \(O(\log n)\), build \(O(n)\)</td></tr>
-<tr><td>weighted union-find</td><td>find, union \(O(\log n)\)</td></tr>
-<tr><td>binary search tree</td><td>all \(O(h)\)</td></tr>
-<tr><td>balanced search tree</td><td>all \(O(\log n)\)</td></tr>
-<tr><td>prefix sums</td><td>sum \(O(1)\), update \(O(n)\)</td></tr>
-<tr><td>segment tree</td><td>query, update \(O(\log n)\)</td></tr>
-<tr><td>hash table (chaining)</td><td>\(O(1)\) expected</td></tr></table>
+<table><tr><th>Structure</th><th>Operations and worst-case time</th><th>Space</th><th>Where</th></tr>
+<tr><td>array</td><td>access by index \(O(1)\); search \(O(n)\), if sorted \(O(\log n)\); insert or delete in the middle \(O(n)\)</td><td>\(O(n)\)</td><td><a data-see="lst-linked"></a></td></tr>
+<tr><td>stack, queue</td><td>PUSH, POP, ENQUEUE, DEQUEUE, ISEMPTY \(O(1)\)</td><td>\(O(n)\) or \(O(N)\) for capacity \(N\)</td><td><a data-see="lst-stackqueue"></a></td></tr>
+<tr><td>dynamic array (doubling)</td><td>\(n\) PUSH take \(O(n)\) in total; a single one can take \(O(n)\)</td><td>\(O(n)\)</td><td><a data-see="lst-dynamic"></a></td></tr>
+<tr><td>linked list</td><td>insert or delete at the front \(O(1)\); search \(O(n)\)</td><td>\(O(n)\)</td><td><a data-see="lst-linkedops"></a></td></tr>
+<tr><td>binary heap (max)</td><td>MAX \(O(1)\); INSERT, EXTRACTMAX, INCREASEKEY \(O(\log n)\); build \(O(n)\)</td><td>\(O(n)\)</td><td><a data-see="hp-operations"></a></td></tr>
+<tr><td>quick find</td><td>FIND \(O(1)\); UNION \(O(n)\)</td><td>\(O(n)\)</td><td><a data-see="uf-quickfind"></a></td></tr>
+<tr><td>quick union</td><td>FIND and UNION \(O(d)\), \(d\) the depth, up to \(n-1\)</td><td>\(O(n)\)</td><td><a data-see="uf-quickunion"></a></td></tr>
+<tr><td>weighted quick union</td><td>FIND and UNION \(O(\log n)\)</td><td>\(O(n)\)</td><td><a data-see="uf-weighted"></a></td></tr>
+<tr><td>binary search tree</td><td>search, insert, delete, predecessor, successor \(O(h)\), with \(h\) up to \(n-1\)</td><td>\(O(n)\)</td><td><a data-see="st-operations"></a></td></tr>
+<tr><td>2-3 tree</td><td>the same operations \(O(\log n)\)</td><td>\(O(n)\)</td><td><a data-see="st-23"></a></td></tr>
+<tr><td>segment tree</td><td>range query and update \(O(\log n)\); build \(O(n)\)</td><td>\(O(n)\)</td><td><a data-see="rg-segment"></a></td></tr>
+<tr><td>adjacency list</td><td>neighbours of \(v\), adjacency test, insert \(O(\deg v)\)</td><td>\(O(n+m)\)</td><td><a data-see="gr-representation"></a></td></tr>
+<tr><td>adjacency matrix</td><td>adjacency test, insert \(O(1)\); neighbours \(O(n)\)</td><td>\(O(n^2)\)</td><td><a data-see="gr-representation"></a></td></tr></table>
 
 <h2 id="look-algorithms">Algorithms</h2>
-<table><tr><th>Algorithm</th><th>Time</th></tr>
-<tr><td>binary search, 1D peak</td><td>\(O(\log n)\)</td></tr>
-<tr><td>2D peak</td><td>\(O(n\log n)\) on \(n\times n\)</td></tr>
-<tr><td>insertion sort</td><td>\(O(n^2)\), \(O(n)\) if sorted</td></tr>
-<tr><td>merge sort, heapsort</td><td>\(O(n\log n)\)</td></tr>
-<tr><td>BFS, DFS, components, topological sort</td><td>\(O(n+m)\)</td></tr>
-<tr><td>Prim (heap), Kruskal</td><td>\(O(m\log n)\)</td></tr>
-<tr><td>Dijkstra (heap)</td><td>\(O(m\log n)\)</td></tr>
-<tr><td>shortest paths in DAG</td><td>\(O(n+m)\)</td></tr></table>
+<table><tr><th>Algorithm</th><th>Worst-case time</th><th>Needs</th><th>Where</th></tr>
+<tr><td>peak finding, recursive</td><td>\(O(\log n)\)</td><td>any array</td><td><a data-see="int-peaks-fast"></a></td></tr>
+<tr><td>linear search, find max</td><td>\(O(n)\)</td><td>any array</td><td><a data-see="sort-linear"></a></td></tr>
+<tr><td>binary search</td><td>\(O(\log n)\)</td><td>sorted array</td><td><a data-see="sort-binary"></a></td></tr>
+<tr><td>insertion sort</td><td>\(O(n^2)\); \(O(n)\) if already sorted</td><td></td><td><a data-see="sort-insertion"></a></td></tr>
+<tr><td>merge sort</td><td>\(O(n\log n)\)</td><td>\(O(n)\) extra space</td><td><a data-see="sort-merge"></a></td></tr>
+<tr><td>heapsort</td><td>\(O(n\log n)\)</td><td>sorts in place</td><td><a data-see="hp-heapsort"></a></td></tr>
+<tr><td>tree traversal</td><td>\(O(n)\)</td><td></td><td><a data-see="lst-traversal"></a></td></tr>
+<tr><td>DFS, BFS, components, bipartite test</td><td>\(O(n+m)\)</td><td>adjacency lists</td><td><a data-see="gr-dfs"></a></td></tr>
+<tr><td>topological sorting, DAG test</td><td>\(O(n+m)\)</td><td>in-degree table</td><td><a data-see="dg-topsort"></a></td></tr>
+<tr><td>Prim</td><td>\(O(m\log n)\) with a heap</td><td>connected graph</td><td><a data-see="mst-prim"></a></td></tr>
+<tr><td>Kruskal</td><td>\(O(m\log n)\)</td><td>sorting and union find</td><td><a data-see="mst-kruskal"></a></td></tr>
+<tr><td>Dijkstra</td><td>\(O(m\log n)\) with a heap, all vertices reachable</td><td>weights \(\ge0\)</td><td><a data-see="sp-dijkstra"></a></td></tr>
+<tr><td>shortest paths in a DAG</td><td>\(O(n+m)\)</td><td>no directed cycle</td><td><a data-see="sp-dag"></a></td></tr></table>
 
-<h2 id="look-patterns">Which tool?</h2>
-<table><tr><th>The problem asks for</th><th>Think of</th></tr>
-<tr><td>fewest steps</td><td>BFS</td></tr>
-<tr><td>cheapest route</td><td>Dijkstra</td></tr>
-<tr><td>cheapest way to connect everything</td><td>MST</td></tr>
-<tr><td>an order respecting dependencies</td><td>topological sort</td></tr>
-<tr><td>groups while links are added</td><td>union-find</td></tr>
-<tr><td>repeatedly the smallest or largest</td><td>priority queue</td></tr>
-<tr><td>range sums or minima with updates</td><td>segment tree</td></tr>
-<tr><td>order queries on a changing set</td><td>balanced search tree</td></tr></table>
+<h2 id="look-formulas">Growth, logarithms and sums</h2>
+<div class="formula">\[ 1\;\ll\;\log n\;\ll\;\sqrt n\;\ll\;n\;\ll\;n\log n\;\ll\;n^2\;\ll\;n^3\;\ll\;2^n \]</div>
+<div class="cols"><div>
+<table><tr><th>Logarithms and powers</th></tr>
+<tr><td>\(\log(ab)=\log a+\log b\)</td></tr>
+<tr><td>\(\log(a^k)=k\log a\)</td></tr>
+<tr><td>\(\log_a n=\dfrac{\log_2 n}{\log_2 a}=\Theta(\log n)\)</td></tr>
+<tr><td>\(2^{\log_2 n}=n\), \(\;a^{\log_b n}=n^{\log_b a}\)</td></tr>
+<tr><td>\(\log(n!)=\Theta(n\log n)\)</td></tr>
+<tr><td>\(2^{n+1}=\Theta(2^n)\), but \(2^{2n}\ne O(2^n)\)</td></tr></table>
+</div><div>
+<table><tr><th>Sums</th></tr>
+<tr><td>\(1+2+\dots+n=\dfrac{n(n+1)}2=\Theta(n^2)\)</td></tr>
+<tr><td>\(1+2+4+\dots+2^k=2^{k+1}-1\)</td></tr>
+<tr><td>\(n+\dfrac n2+\dfrac n4+\dots+1<2n\)</td></tr>
+<tr><td>\(\sum_v\deg(v)=2m\) (undirected)</td></tr>
+<tr><td>\(\sum_v\deg^+(v)=\sum_v\deg^-(v)=m\) (directed)</td></tr></table>
+</div></div>
+<table><tr><th>Recurrence, \(T(1)=\Theta(1)\)</th><th>Solution</th><th>Example</th></tr>
+<tr><td>\(T(n)=T(n/2)+\Theta(1)\)</td><td>\(\Theta(\log n)\)</td><td>binary search</td></tr>
+<tr><td>\(T(n)=T(n/2)+\Theta(n)\)</td><td>\(\Theta(n)\)</td><td>halving with a scan</td></tr>
+<tr><td>\(T(n)=2T(n/2)+\Theta(1)\)</td><td>\(\Theta(n)\)</td><td>visiting a balanced tree</td></tr>
+<tr><td>\(T(n)=2T(n/2)+\Theta(n)\)</td><td>\(\Theta(n\log n)\)</td><td>merge sort</td></tr>
+<tr><td>\(T(n)=T(n-1)+\Theta(1)\)</td><td>\(\Theta(n)\)</td><td>recursive sum of an array</td></tr>
+<tr><td>\(T(n)=T(n-1)+\Theta(n)\)</td><td>\(\Theta(n^2)\)</td><td>recursive insertion sort</td></tr></table>
+<table><tr><th>Loop</th><th>Rounds</th></tr>
+<tr><td><code>for i = 1 to n</code></td><td>\(n\)</td></tr>
+<tr><td><code>i = 1; while i &lt;= n: i = 2*i</code></td><td>\(\lfloor\log_2 n\rfloor+1\)</td></tr>
+<tr><td><code>i = n; while i &gt;= 1: i = i/2</code> (rounded down)</td><td>\(\lfloor\log_2 n\rfloor+1\)</td></tr>
+<tr><td><code>i = 1; while i*i &lt;= n: i = i+1</code></td><td>\(\lfloor\sqrt n\rfloor\)</td></tr>
+<tr><td>loops inside each other</td><td>multiply, or sum the inner rounds if they depend on the outer loop</td></tr>
+<tr><td>loops after each other</td><td>add; the largest term wins</td></tr></table>
+
+<h2 id="look-byhand">Running an algorithm by hand</h2>
+<table><tr><th>Task</th><th>Remember</th><th>Example</th></tr>
+<tr><td>Binary search</td><td>\(m=\lfloor(i+j)/2\rfloor\), then leave out \(m\) itself</td><td><a data-see="sort-binary"></a></td></tr>
+<tr><td>Insertion sort</td><td>after round \(i\) only \(A[0..i]\) is sorted</td><td><a data-see="sort-insertion"></a></td></tr>
+<tr><td>Heap INSERT</td><td>place last, bubble <em>up</em></td><td><a data-see="hp-operations"></a></td></tr>
+<tr><td>Heap EXTRACTMAX</td><td>last element to the root, bubble <em>down</em>, swap with the <em>larger</em> child</td><td><a data-see="hp-operations"></a></td></tr>
+<tr><td>Build heap</td><td>bubble down from \(\lfloor n/2\rfloor\) to 1</td><td><a data-see="hp-build"></a></td></tr>
+<tr><td>UNION</td><td>link <em>roots</em>, not the elements; read the tie rule in the question</td><td><a data-see="uf-weighted"></a></td></tr>
+<tr><td>DFS and BFS</td><td>take neighbours in adjacency-list order; BFS marks when a vertex enters the queue</td><td><a data-see="gr-bfs"></a></td></tr>
+<tr><td>Topological sorting</td><td>remove a vertex of in-degree 0, lower its neighbours' in-degrees</td><td><a data-see="dg-topsort"></a></td></tr>
+<tr><td>Prim</td><td>key = lightest single edge into the tree</td><td><a data-see="mst-prim"></a></td></tr>
+<tr><td>Kruskal</td><td>edges by weight, skip an edge inside one component, stop at \(n-1\) edges</td><td><a data-see="mst-kruskal"></a></td></tr>
+<tr><td>Dijkstra</td><td>key = whole distance from \(s\); a removed vertex is final</td><td><a data-see="sp-example"></a></td></tr>
+<tr><td>2-3 tree insert</td><td>add to a leaf, split a node with three keys, middle key goes up</td><td><a data-see="st-23insert"></a></td></tr>
+<tr><td>Segment tree</td><td>leaf \(i\) is at \(n+i\), parent at \(\lfloor k/2\rfloor\)</td><td><a data-see="rg-query"></a></td></tr></table>
 
 <h2 id="look-terms">Terms in English and Danish</h2>
-<table><tr><th>English</th><th>Danish</th></tr>
+<div class="cols"><div><table><tr><th>English</th><th>Danish</th></tr>
 <tr><td>running time</td><td>køretid</td></tr>
-<tr><td>stack</td><td>stak</td></tr>
-<tr><td>queue</td><td>kø</td></tr>
+<tr><td>worst case</td><td>værste tilfælde</td></tr>
+<tr><td>stack, queue</td><td>stak, kø</td></tr>
 <tr><td>linked list</td><td>hægtet liste</td></tr>
-<tr><td>heap</td><td>hob</td></tr>
+<tr><td>priority queue, heap</td><td>prioritetskø, hob</td></tr>
 <tr><td>search tree</td><td>søgetræ</td></tr>
-<tr><td>sorting</td><td>sortering</td></tr>
+<tr><td>insertion sort</td><td>indsættelsessortering</td></tr>
+<tr><td>merge sort</td><td>flettesortering</td></tr>
+<tr><td>binary search</td><td>binær søgning</td></tr></table></div><div>
+<table><tr><th>English</th><th>Danish</th></tr>
 <tr><td>vertex, edge</td><td>knude, kant</td></tr>
+<tr><td>directed, undirected graph</td><td>orienteret, uorienteret graf</td></tr>
+<tr><td>connected component</td><td>sammenhængskomponent</td></tr>
+<tr><td>cycle</td><td>kreds</td></tr>
+<tr><td>topological sorting</td><td>topologisk sortering</td></tr>
+<tr><td>union find</td><td>foren og find</td></tr>
 <tr><td>minimum spanning tree</td><td>mindste udspændende træ</td></tr>
-<tr><td>shortest path</td><td>korteste vej</td></tr></table>
+<tr><td>shortest path</td><td>korteste vej</td></tr>
+<tr><td>weight</td><td>vægt</td></tr></table></div></div>

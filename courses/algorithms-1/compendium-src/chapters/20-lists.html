@@ -1,40 +1,305 @@
 <h1 id="lst">Stacks, queues, lists and trees</h1>
-<p>These are the basic building blocks. A data structure is described by the operations it offers and what each of them costs.</p>
+<p style="break-after:avoid">A <strong>data structure</strong> is a way to organise data so that it can be accessed, searched and changed efficiently. We want it <em>fast</em> and <em>compact</em> (little space). An <strong>abstract</strong> data structure says which operations exist (a stack has PUSH and POP). A <strong>concrete</strong> one says how they are carried out (an array and an index). A <strong>static</strong> structure never changes after it is built; a <strong>dynamic</strong> one supports updates.</p>
+<table><tr><th>Structure</th><th>PUSH / ENQUEUE</th><th>POP / DEQUEUE</th><th>ISEMPTY</th><th>Space</th></tr>
+<tr><td>Array with fixed capacity \(N\)</td><td>\(O(1)\)</td><td>\(O(1)\)</td><td>\(O(1)\)</td><td>\(O(N)\), also when nearly empty</td></tr>
+<tr><td>Linked list</td><td>\(O(1)\)</td><td>\(O(1)\)</td><td>\(O(1)\)</td><td>\(O(n)\)</td></tr>
+<tr><td>Dynamic array 1: grow by one cell</td><td>\(O(n)\)</td><td>\(O(1)\) amortized</td><td>\(O(1)\)</td><td>\(O(n)\)</td></tr>
+<tr><td>Dynamic array 2: double the size</td><td>\(O(1)\) amortized</td><td>\(O(1)\) amortized</td><td>\(O(1)\)</td><td>\(O(n)\)</td></tr>
+<tr><td>Dynamic array 3: spread the copying out</td><td>\(O(1)\)</td><td>\(O(1)\)</td><td>\(O(1)\)</td><td>\(O(n)\)</td></tr></table>
+<p>\(N\) is the capacity, \(n\) the number of elements stored right now.</p>
 
 <h2 id="lst-stackqueue">Stacks and queues</h2>
-<p>A <strong>stack</strong> is last in, first out: <code>push(x)</code>, <code>pop()</code>, <code>isEmpty()</code>. In an array, keep the number of elements \(top\) and push and pop at that end.</p>
-<p>A <strong>queue</strong> is first in, first out: <code>enqueue(x)</code>, <code>dequeue()</code>. Use a <em>circular array</em> with head and tail indices that wrap around: <code>tail = (tail + 1) mod capacity</code>. All operations are \(\Theta(1)\).</p>
-<div class="example"><p class="h">Example: postfix evaluation with a stack</p>
-<p>Push numbers; an operator pops two values and pushes the result. For <code>3 4 + 5 *</code>: the stack is [3], [3,4], [7], [7,5], [35].</p>
-<p class="answer">35</p></div>
+<div class="cols" style="break-inside:avoid"><div>
+<p style="break-after:avoid"><strong>Stack</strong>: last in, first out (LIFO).</p>
+<ul><li>PUSH(x): add x.</li><li>POP(): remove and return the <em>most recently</em> added element.</li><li>ISEMPTY(): true if the stack is empty.</li></ul>
+<p>Used for function calls, parsing, backtracking, virtual machines.</p>
+</div><div>
+<p style="break-after:avoid"><strong>Queue</strong>: first in, first out (FIFO).</p>
+<ul><li>ENQUEUE(x): add x.</li><li>DEQUEUE(): remove and return the <em>earliest</em> added element.</li><li>ISEMPTY(): true if the queue is empty.</li></ul>
+<p>Used for scheduling, buffering, breadth-first search.</p>
+</div></div>
+<h3>In an array</h3>
+<div class="cols" style="break-inside:avoid"><pre style="break-inside:avoid">Stack: array S[0..N-1], top = -1
+
+PUSH(x):    top = top + 1
+            S[top] = x
+POP():      x = S[top]
+            top = top - 1
+            return x
+ISEMPTY():  return top == -1</pre>
+<pre style="break-inside:avoid">Queue: array Q[0..N-1]
+       head = tail = count = 0
+ENQUEUE(x): Q[tail] = x
+            tail = (tail + 1) mod N
+            count = count + 1
+DEQUEUE():  x = Q[head]
+            head = (head + 1) mod N
+            count = count - 1
+            return x</pre></div>
+<figure><!--fig {"t":"row","gap":40,"items":[{"t":"array","cell":26,"rows":[{"v":[16,18,4,3,28,"","","","",""],"ok":[4],"marks":{"4":"top"}}]},{"t":"array","cell":26,"rows":[{"v":["","",8,4,15,1,22,"","",""],"marks":{"2":"head","7":"tail"}}]}],"text":["stack, N = 10","queue, N = 10, count = 5"]} -->
+<figcaption><em>top</em> is the last used cell. <em>head</em> is the element that leaves next. <em>tail</em> is the first free cell.</figcaption></figure>
+<p>All operations are \(O(1)\) and the space is \(O(N)\). Check for <strong>overflow</strong> (add when full) and <strong>underflow</strong> (remove when empty). Limits: the capacity must be known in advance, and an almost empty array wastes space.</p>
+<p>The indices of the queue move <strong>cyclically</strong>: after cell \(N-1\) comes cell 0. So the queue may lie in two pieces, one at the end of the array and one at the start.</p>
+<div class="note"><p><code>head == tail</code> holds both when the queue is empty and when it is full. That is why the counter is there.</p></div>
+
+<div class="example long"><p class="h" style="break-after:avoid">Exercises 1.1 and 1.3: run a stack and a queue by hand, capacity 6</p>
+<p style="break-after:avoid">Stack: PUSH(4), PUSH(1), PUSH(3), POP, PUSH(8), POP.</p>
+<figure><!--fig {"t":"row","items":[{"t":"array","cell":24,"idx":0,"rows":[{"v":[4,"","","","",""],"ok":[0],"marks":{"0":"top"}}]},{"t":"array","cell":24,"idx":0,"rows":[{"v":[4,1,"","","",""],"ok":[1],"marks":{"1":"top"}}]},{"t":"array","cell":24,"idx":0,"rows":[{"v":[4,1,3,"","",""],"ok":[2],"marks":{"2":"top"}}]},{"t":"array","cell":24,"idx":0,"rows":[{"v":[4,1,"","","",""],"ok":[],"marks":{"1":"top"}}]},{"t":"array","cell":24,"idx":0,"rows":[{"v":[4,1,8,"","",""],"ok":[2],"marks":{"2":"top"}}]},{"t":"array","cell":24,"idx":0,"rows":[{"v":[4,1,"","","",""],"ok":[],"marks":{"1":"top"}}]}],"text":["PUSH(4)","PUSH(1)","PUSH(3)","POP returns 3","PUSH(8)","POP returns 8"],"gap":34} --></figure>
+<p style="break-after:avoid">Queue: ENQUEUE(4), ENQUEUE(1), ENQUEUE(3), DEQUEUE, ENQUEUE(8), DEQUEUE.</p>
+<figure><!--fig {"t":"row","items":[{"t":"array","cell":24,"rows":[{"v":[4,"","","","",""],"ok":[0],"marks":{"0":"head","1":"tail"}}]},{"t":"array","cell":24,"rows":[{"v":[4,1,"","","",""],"ok":[1],"marks":{"0":"head","2":"tail"}}]},{"t":"array","cell":24,"rows":[{"v":[4,1,3,"","",""],"ok":[2],"marks":{"0":"head","3":"tail"}}]},{"t":"array","cell":24,"rows":[{"v":["",1,3,"","",""],"ok":[],"marks":{"1":"head","3":"tail"}}]},{"t":"array","cell":24,"rows":[{"v":["",1,3,8,"",""],"ok":[3],"marks":{"1":"head","4":"tail"}}]},{"t":"array","cell":24,"rows":[{"v":["","",3,8,"",""],"ok":[],"marks":{"2":"head","4":"tail"}}]}],"text":["ENQUEUE(4)","ENQUEUE(1)","ENQUEUE(3)","DEQUEUE returns 4","ENQUEUE(8)","DEQUEUE returns 1"],"gap":34} --></figure>
+<p class="answer">Stack at the end: 4, 1 with top = 1. Queue at the end: 3, 8 with head = 2, tail = 4, count = 2.</p>
+<p>In memory a removed value may still be in its cell. It does not count, because it is outside the range that top, or head and count, describe.</p>
+<p class="src" style="break-before:avoid">Weekplan: Introduction to data structures, exercises 1.1 and 1.3</p></div>
+
+<div class="example"><p class="h" style="break-after:avoid">Exercise 2: letters and stars</p>
+<p style="break-after:avoid">A letter means PUSH, * means POP. Which letters are popped, in order, by <code>D*TU**IN*FOR*M*ATIK</code>?</p>
+<table><tr><th>Read</th><th>D*</th><th>TU*</th><th>*</th><th>IN*</th><th>FOR*</th><th>M*</th><th>ATIK</th></tr>
+<tr><td>Popped</td><td>D</td><td>U</td><td>T</td><td>N</td><td>R</td><td>M</td><td>nothing</td></tr>
+<tr><td>Stack after</td><td>empty</td><td>T</td><td>empty</td><td>I</td><td>I F O</td><td>I F O</td><td>I F O A T I K</td></tr></table>
+<p class="answer">DUTNRM (option C).</p>
+<p>Quick check: 6 stars give exactly 6 popped letters, so options with another length are out at once. The letters after the last star are never popped.</p>
+<p class="src" style="break-before:avoid">Weekplan: Introduction to data structures, exercise 2 (exam 2011, 5.1)</p></div>
+
+<div class="tip"><p><strong>Running such a sequence on paper:</strong> write the stack as a row with the top to the right. PUSH: write the letter at the end. POP: strike out the last letter that is not struck out, and copy it to the output line. For a queue, strike out the <em>first</em> one instead.</p></div>
 
 <h2 id="lst-linked">Linked lists</h2>
-<p>Each node holds an element and a pointer <code>next</code>; a doubly linked list also has <code>prev</code>.</p>
+<p style="break-after:avoid">A <strong>linked list</strong> is a sequence of nodes. Each node stores an item (<code>x.key</code>) and a reference <code>x.next</code> to the next node; the last one refers to null. Recursively: a linked list is either empty, or a reference to a node that has a reference to a linked list. A <strong>doubly linked list</strong> also has <code>x.prev</code>.</p>
+<figure><!--fig {"t":"row","gap":40,"items":[{"t":"list","v":[35,42,18],"head":"head"},{"t":"list","v":[35,42,18],"dbl":true,"head":"head","tail":"tail"}],"text":["singly linked","doubly linked"]} --></figure>
+<p>A list of \(n\) items uses \(O(n)\) space. The same idea of nodes with references also gives cyclic lists, trees and graphs.</p>
+<h3>Stack and queue with a linked list</h3>
+<ul><li><strong>Stack:</strong> the top is the head. PUSH inserts at the head, POP deletes at the head.</li>
+<li><strong>Queue:</strong> keep pointers to head and tail. ENQUEUE inserts at the <em>tail</em>, DEQUEUE deletes at the <em>head</em>. (The other way round fails: deleting at the tail of a singly linked list needs the node before it.)</li></ul>
+<div class="cols" style="break-inside:avoid"><pre style="break-inside:avoid">PUSH(x):   t = new node(x)
+           t.next = head
+           head = t
+POP():     x = head.key
+           head = head.next
+           return x</pre>
+<pre style="break-inside:avoid">ENQUEUE(x): t = new node(x), t.next = null
+            if head == null: head = t
+            else: tail.next = t
+            tail = t
+DEQUEUE():  x = head.key
+            head = head.next
+            if head == null: tail = null
+            return x</pre></div>
+<p>All are \(O(1)\) in the worst case, and the space is \(O(n)\) with no fixed capacity.</p>
+<h3>What the operations cost</h3>
 <table><tr><th>Operation</th><th>Array</th><th>Singly linked</th><th>Doubly linked</th></tr>
-<tr><td>access element \(i\)</td><td>\(\Theta(1)\)</td><td>\(\Theta(n)\)</td><td>\(\Theta(n)\)</td></tr>
-<tr><td>search for a value</td><td>\(\Theta(n)\)</td><td>\(\Theta(n)\)</td><td>\(\Theta(n)\)</td></tr>
-<tr><td>insert at the front</td><td>\(\Theta(n)\)</td><td>\(\Theta(1)\)</td><td>\(\Theta(1)\)</td></tr>
-<tr><td>delete a node given by pointer</td><td>\(\Theta(n)\)</td><td>\(\Theta(n)\)</td><td>\(\Theta(1)\)</td></tr></table>
-<p>Stacks and queues can also be built on linked lists (for a queue, keep a tail pointer).</p>
+<tr><td>access element number \(i\)</td><td>\(O(1)\)</td><td>\(O(n)\)</td><td>\(O(n)\)</td></tr>
+<tr><td>search for a value, traverse all</td><td>\(O(n)\)</td><td>\(O(n)\)</td><td>\(O(n)\)</td></tr>
+<tr><td>search in sorted order</td><td>\(O(\log n)\), binary search</td><td>\(O(n)\)</td><td>\(O(n)\)</td></tr>
+<tr><td>insert at the head</td><td>\(O(n)\), all must move</td><td>\(O(1)\)</td><td>\(O(1)\)</td></tr>
+<tr><td>delete at the head</td><td>\(O(n)\), if all must move</td><td>\(O(1)\)</td><td>\(O(1)\)</td></tr>
+<tr><td>insert at the tail, tail pointer known</td><td>\(O(1)\) if there is room</td><td>\(O(1)\)</td><td>\(O(1)\)</td></tr>
+<tr><td>delete at the tail, tail pointer known</td><td>\(O(1)\)</td><td>\(O(n)\), must find the one before</td><td>\(O(1)\)</td></tr>
+<tr><td>insert after a given node x</td><td>\(O(n)\)</td><td>\(O(1)\)</td><td>\(O(1)\)</td></tr>
+<tr><td>delete a given node x</td><td>\(O(n)\)</td><td>\(O(n)\), must find the one before</td><td>\(O(1)\)</td></tr></table>
+
+<h2 id="lst-linkedops">Insert, delete and reverse in linked lists</h2>
+<p>Think of each assignment as moving <em>one</em> arrow. Draw the list, and redraw the arrows in the order of the statements.</p>
+<div class="example long"><p class="h" style="break-after:avoid">Exercise 4: what do these snippets do?</p>
+<p style="break-after:avoid"><strong>4.1</strong> <code>x.next = x.next.next;</code> removes the node <em>after</em> x from the list (x is not the last node).</p>
+<figure><!--fig {"t":"list","v":[7,42,18,23],"head":"head","cut":[1,2],"skip":[[1,3]],"off":[2],"marks":{"1":"x"}} --><figcaption>x.next now goes past 18. The node 18 still exists, but no node in the list refers to it.</figcaption></figure>
+<p style="break-after:avoid"><strong>4.2</strong> <code>t.next = x.next; x.next = t;</code> inserts the new node t right after x.</p>
+<figure><!--fig {"t":"row","arrow":true,"gap":58,"items":[{"t":"list","v":[7,42,18],"nul":false,"marks":{"1":"x"}},{"t":"list","v":[7,42,"t",18],"nul":false,"ok":[2],"marks":{"1":"x"}}]} --></figure>
+<p><strong>4.3</strong> In the opposite order, <code>x.next = t; t.next = x.next;</code>, the second line reads the <em>new</em> x.next, which is t. So <code>t.next = t</code>: t refers to itself, everything after x is lost, and a traversal never ends.</p>
+<p class="answer">First hang the new node onto the list, then change the old link.</p>
+<p class="src" style="break-before:avoid">Weekplan: Introduction to data structures, exercise 4</p></div>
+
+<div class="example long"><p class="h" style="break-after:avoid">Exercise 5: delete in a doubly linked list in constant time</p>
+<p style="break-after:avoid"><strong>5.1</strong> Delete x: let its two neighbours refer to each other.</p>
+<pre style="break-inside:avoid">DELETE(x):
+    if x.prev != null: x.prev.next = x.next   else: head = x.next
+    if x.next != null: x.next.prev = x.prev   else: tail = x.prev</pre>
+<figure><!--fig {"t":"row","arrow":true,"gap":58,"items":[{"t":"list","v":[7,42,18,23],"dbl":true,"on":[2],"marks":{"2":"x"}},{"t":"list","v":[7,42,23],"dbl":true}]} --></figure>
+<p style="break-after:avoid"><strong>5.2</strong> Delete everything from x to y (x comes before y): use the same code with x.prev on the left side and y.next on the right side.</p>
+<pre style="break-inside:avoid">    if x.prev != null: x.prev.next = y.next   else: head = y.next
+    if y.next != null: y.next.prev = x.prev   else: tail = x.prev</pre>
+<p class="answer">At most two references change, no matter how many nodes lie between x and y: \(O(1)\).</p>
+<p class="src" style="break-before:avoid">Weekplan: Introduction to data structures, exercise 5</p></div>
+
+<div class="example long"><p class="h" style="break-after:avoid">Exercise 8: reverse a linked list in \(O(n)\) time and \(O(1)\) extra space</p>
+<p style="break-after:avoid">Walk through the list and turn each arrow around. Three pointers are enough.</p>
+<div class="cols" style="break-inside:avoid"><pre style="break-inside:avoid">REVERSE(head):
+    prev = null
+    x = head
+    while x != null:
+        next = x.next    # save the rest
+        x.next = prev    # turn the arrow
+        prev = x         # step forward
+        x = next
+    return prev          # the new head</pre>
+<table><tr><th>After round</th><th>Reversed part, from prev</th><th>Rest, from x</th></tr>
+<tr><td>0</td><td>null</td><td>7 → 42 → 18 → null</td></tr>
+<tr><td>1</td><td>7 → null</td><td>42 → 18 → null</td></tr>
+<tr><td>2</td><td>42 → 7 → null</td><td>18 → null</td></tr>
+<tr><td>3</td><td>18 → 42 → 7 → null</td><td>null</td></tr></table></div>
+<p><strong>Why it works:</strong> before every round, prev starts the visited part in reversed order and x starts the untouched part. When x is null, everything is reversed. One round per node gives \(O(n)\).</p>
+<p class="src" style="break-before:avoid">Weekplan: Introduction to data structures, exercise 8</p></div>
 
 <h2 id="lst-dynamic">Dynamic arrays</h2>
-<p>When the array is full, allocate one of twice the size and copy. When it is only a quarter full, halve it.</p>
-<div class="formula">\[ 1+2+4+\dots+\tfrac n2+\ldots&lt;2n\ \text{copies for } n \text{ appends}\;\Rightarrow\;\Theta(1)\text{ amortized per append} \]</div>
-<p><strong>Amortized</strong> cost is the average over a worst-case sequence of operations; one single operation may still take \(\Theta(n)\).</p>
-<div class="note"><p>Halving already at half full is bad: alternating append and delete at the boundary would copy everything every time.</p></div>
+<p style="break-after:avoid">Goal: a stack in an array <em>without</em> a known capacity, with space \(O(n)\) for the \(n\) elements stored. When the array is full, move everything to a larger array. How much larger decides the running time.</p>
+<table><tr><th></th><th>Solution 1: size + 1</th><th>Solution 2: twice the size</th></tr>
+<tr><td>PUSH(x)</td><td>allocate one more cell and move all elements, every time</td><td>only if the array is full: allocate twice the size and move all elements</td></tr>
+<tr><td>\(n\) pushes in total</td><td>\(1+2+3+\dots+n=O(n^2)\)</td><td>\(1+2+4+\dots+2^{\log n}+n=O(n)\)</td></tr>
+<tr><td>one PUSH</td><td>\(O(n)\)</td><td>worst case \(O(n)\), but \(O(1)\) <strong>amortized</strong></td></tr></table>
+<figure><!--fig {"t":"row","items":[{"t":"array","cell":24,"idx":false,"rows":[{"v":["a"],"ok":[0]}]},{"t":"array","cell":24,"idx":false,"rows":[{"v":["a","b"],"ok":[1]}]},{"t":"array","cell":24,"idx":false,"rows":[{"v":["a","b","c",""],"ok":[2]}]},{"t":"array","cell":24,"idx":false,"rows":[{"v":["a","b","c","d"],"ok":[3]}]},{"t":"array","cell":24,"idx":false,"rows":[{"v":["a","b","c","d","e","","",""],"ok":[4]}]}],"text":["copy 0","copy 1","copy 2","copy 0","copy 4"],"gap":22} -->
+<figcaption>Solution 2, PUSH of a, b, c, d, e. The size goes 1, 2, 4, 4, 8. Copying happens at push number 2, 3, 5, 9, 17, ...</figcaption></figure>
+<div class="formula"><p>Copies during \(n\) pushes with doubling, where \(2^k\) is the last full size that was copied, so \(2^k&lt;n\):</p>
+\[ 1+2+4+\dots+2^k = 2^{k+1}-1 &lt; 2n \qquad\Rightarrow\qquad O(n)\text{ in total},\quad O(1)\text{ amortized per PUSH} \]</div>
+<p><strong>Amortized time</strong> is the total time of any sequence of operations divided by the number of operations. It is not a probability and not an average over random input: it holds for every sequence. One single operation may still be slow.</p>
+<p>The technique is called <strong>global rebuilding</strong>: now and then, build the whole structure again. It turns static structures into dynamic ones. A queue works the same way (at a rebuild, copy the elements from head to tail to the start of the new array).</p>
+
+<div class="example long"><p class="h" style="break-after:avoid">Exercise 9.1: let the array shrink too</p>
+<p style="break-after:avoid">Support PUSH and POP so that any \(n\) operations take \(O(n)\) time, and the space is always linear in the number of elements now stored.</p>
+<ul><li>PUSH on a full array: move to an array of <strong>twice</strong> the size.</li>
+<li>POP that leaves the array only <strong>a quarter full</strong>: move to an array of <strong>half</strong> the size.</li></ul>
+<p><strong>Space:</strong> at least about a quarter of the cells are used, so \(O(n)\).</p>
+<p><strong>Time:</strong> right after a rebuild to size \(L\) the array is half full, with \(L/2\) elements. The next rebuild comes after at least \(L/2\) pushes (copies \(L\)) or at least \(L/4\) pops (copies \(L/4\)). So each operation since the last rebuild pays for at most 2 copies: \(O(1)\) amortized.</p>
+<p class="src" style="break-before:avoid">Weekplan: Introduction to data structures, exercise 9.1</p></div>
+<div class="note"><p><strong>Halving already at half full is wrong.</strong> With \(L\) elements in an array of size \(L\): PUSH doubles, POP halves, PUSH doubles, ... Each copies about \(L\) elements, so \(n\) operations can take \(\Theta(n^2)\).</p></div>
+
+<div class="example long"><p class="h" style="break-after:avoid">Exercise 9.2 (hard): \(O(1)\) worst-case time per PUSH</p>
+<p style="break-after:avoid">Build the next array a little at a time, <em>before</em> it is needed. Keep the array \(A\) of size \(L\) and an array \(B\) of size \(2L\) at the same time. When we start using \(A\) it is half full.</p>
+<ul><li>PUSH(x): put x in \(A\). Then copy the <strong>next two</strong> elements that are not yet copied from \(A\) to \(B\).</li>
+<li>After \(L/2\) pushes \(A\) is full, and \(2\cdot L/2=L\) elements have been copied, which is all of them. Now \(B\) takes the place of \(A\) (it is half full), and a new empty \(B\) of size \(4L\) is allocated.</li></ul>
+<p class="answer">At most 3 writes per PUSH: \(O(1)\) worst case. Space \(L+2L=3L\le 6n\): linear.</p>
+<p>This assumes that allocating an array without filling it takes \(O(1)\) time.</p>
+<p class="src" style="break-before:avoid">Weekplan: Introduction to data structures, exercise 9.2</p></div>
 
 <h2 id="lst-trees">Rooted trees</h2>
-<p>Every node except the <strong>root</strong> has one parent. A node without children is a <strong>leaf</strong>. The <strong>depth</strong> of a node is the number of edges from the root; the <strong>height</strong> of the tree is the largest depth. A binary tree has at most two children per node, a left and a right one.</p>
-<div class="formula">\[ \text{binary tree of height } h:\quad h+1\le n\le 2^{h+1}-1,\qquad h\ge\lfloor\log_2 n\rfloor \]</div>
-<p>A <strong>complete</strong> binary tree fills every level, except that the last may be filled only from the left.</p>
+<p style="break-after:avoid">A <strong>rooted tree</strong> is a set of nodes (vertices) connected with edges. It is connected, has no cycles, and one node is chosen as the <strong>root</strong>. A tree with \(n\) nodes has \(n-1\) edges: every node except the root has exactly one edge up to its parent.</p>
+<div class="cols" style="break-inside:avoid"><figure><!--fig {"t":"tree","root":["15",["8+",["1",null,"3"],["14",["11",null,"13"],null]],"20"],"sub":{"20":"leaf"}} --><figcaption>A binary tree with 8 nodes. Node 8 is marked.</figcaption></figure>
+<div><p style="break-after:avoid">For node 8 in the figure:</p><ul><li><strong>parent</strong> 15, <strong>children</strong> 1 and 14</li><li><strong>ancestors</strong>: the nodes on the path up to the root</li><li><strong>descendants</strong>: 1, 3, 14, 11, 13</li><li><strong>depth</strong> 1, <strong>height</strong> 3 (longest way down: 14, 11, 13)</li></ul>
+<p><strong>Leaves</strong> (no children): 3, 13, 20. The other nodes are <strong>internal</strong>. The tree has height 4.</p></div></div>
+<table><tr><th>Term</th><th>Meaning (always count <em>edges</em>, not nodes)</th></tr>
+<tr><td>depth of v</td><td>length of the path from v to the root. The root has depth 0.</td></tr>
+<tr><td>height of v</td><td>length of a longest path from v down to a leaf below it. A leaf has height 0.</td></tr>
+<tr><td>height of the tree = depth of the tree</td><td>length of a longest path from the root to a leaf</td></tr>
+<tr><td>binary tree</td><td>each node has at most two children, called the left and the right child</td></tr>
+<tr><td>complete binary tree</td><td>all levels are full</td></tr>
+<tr><td>almost complete binary tree</td><td>a complete binary tree where 0 or more of the <em>rightmost</em> leaves are deleted</td></tr></table>
+<div class="formula"><table><tr><th>Binary tree of height \(h\)</th><th>Number of nodes \(n\)</th><th>Height from \(n\)</th></tr>
+<tr><td>any</td><td>\(h+1\le n\le 2^{h+1}-1\)</td><td>\(\lfloor\log_2 n\rfloor\le h\le n-1\)</td></tr>
+<tr><td>complete</td><td>\(n=2^{h+1}-1\), of which \(2^h\) are leaves</td><td>\(h=\log_2(n+1)-1\)</td></tr>
+<tr><td>almost complete</td><td>\(2^h\le n\le 2^{h+1}-1\)</td><td>\(h=\lfloor\log_2 n\rfloor=\Theta(\log n)\)</td></tr></table></div>
+<div class="note"><p>Some books call an almost complete tree "complete". In this course, complete means that every level is full. Watch the word in true/false questions.</p></div>
+<p><strong>Representation:</strong> each node stores key, parent, left and right (null when missing). Going to the parent or a child is \(O(1)\), and the space is \(O(n)\). An almost complete tree can be stored in an array without pointers: <a data-see="hp-structure"></a>.</p>
 
 <h2 id="lst-traversal">Tree traversals</h2>
-<table><tr><th>Traversal</th><th>Order</th></tr>
-<tr><td>preorder</td><td>node, left, right</td></tr>
-<tr><td>inorder</td><td>left, node, right</td></tr>
-<tr><td>postorder</td><td>left, right, node</td></tr>
-<tr><td>level order</td><td>by depth, using a queue</td></tr></table>
-<p>Each visits every node once: \(\Theta(n)\).</p>
-<div class="example"><p class="h">Example</p>
-<p>Root 50 with children 30 and 70; 30 has children 20, 40; 70 has 60, 80.</p>
-<p>Preorder 50 30 20 40 70 60 80. Inorder 20 30 40 50 60 70 80. Postorder 20 40 30 60 80 70 50.</p></div>
+<p style="break-after:avoid">A traversal visits every node once. The three recursive ones differ only in <em>when the node itself is written</em> compared to its two subtrees.</p>
+<div class="cols" style="break-inside:avoid"><pre style="break-inside:avoid">INORDER(x):
+    if x != null:
+        INORDER(x.left)
+        print x.key
+        INORDER(x.right)</pre>
+<table><tr><th>Name</th><th>Order</th></tr>
+<tr><td>preorder</td><td><strong>node</strong>, left, right</td></tr>
+<tr><td>inorder</td><td>left, <strong>node</strong>, right</td></tr>
+<tr><td>postorder</td><td>left, right, <strong>node</strong></td></tr>
+<tr><td>level order</td><td>level by level, left to right (use a queue)</td></tr></table></div>
+<p><strong>Time \(O(n)\)</strong>: each node is visited once with constant work. The space for the recursion is the height of the tree.</p>
+<div class="example"><p class="h" style="break-after:avoid">Example: all four orders on the same tree</p>
+<div class="cols" style="break-inside:avoid"><figure><!--fig {"t":"tree","root":["15",["8",["1",null,"3"],["14",["11",null,"13"],null]],"20"]} --></figure>
+<table><tr><td>Preorder</td><td>15, 8, 1, 3, 14, 11, 13, 20</td></tr>
+<tr><td>Inorder</td><td>1, 3, 8, 11, 13, 14, 15, 20</td></tr>
+<tr><td>Postorder</td><td>3, 1, 13, 11, 14, 8, 20, 15</td></tr>
+<tr><td>Level order</td><td>15, 8, 20, 1, 14, 3, 11, 13</td></tr></table></div>
+<p>The inorder is sorted only because this tree is a binary search tree, see <a data-see="st-property"></a>.</p></div>
+<div class="tip"><p><strong>By hand:</strong> draw a line around the tree, starting to the left of the root and going down the left side. Every node is passed on its left side, from below, and on its right side. Write it down when you pass its <em>left side</em> for preorder, <em>below</em> it for inorder, and its <em>right side</em> for postorder.</p>
+<p><strong>Rule out options:</strong> the root is first in preorder and last in postorder. In inorder, everything left of the root's position is its left subtree. The leaves come in the same left-to-right order in all three.</p></div>
+
+<h2 id="lst-exercises">Exercises: lists and stacks</h2>
+<div class="example"><p class="h" style="break-after:avoid">Exercise 1.2: two stacks in one array</p>
+<p>Store two stacks in \(A[0..N-1]\) so that overflow happens only when they hold more than \(N\) elements <em>together</em>. PUSH and POP must take \(O(1)\) time.</p>
+<p style="break-after:avoid">Let stack 1 grow from the left end and stack 2 from the right end. Start with <code>top1 = -1</code> and <code>top2 = N</code>. PUSH on stack 1 increases top1, PUSH on stack 2 decreases top2, and POP does the opposite.</p>
+<figure><!--fig {"t":"array","cell":26,"rows":[{"v":[5,2,9,"","","",7,4],"ok":[0,1,2],"marks":{"2":"top1","6":"top2"}}]} --></figure>
+<p class="answer">The array is full exactly when top1 + 1 = top2, that is when all \(N\) cells are used.</p>
+<p class="src" style="break-before:avoid">Weekplan: Introduction to data structures, exercise 1.2</p></div>
+
+<div class="example long"><p class="h" style="break-after:avoid">Exercise 1.4 (hard): a queue from two stacks</p>
+<p style="break-after:avoid">Use a stack IN and a stack OUT.</p>
+<pre style="break-inside:avoid">ENQUEUE(x):  IN.PUSH(x)
+DEQUEUE():   if OUT is empty:
+                 while IN is not empty: OUT.PUSH(IN.POP())
+             return OUT.POP()</pre>
+<table><tr><th>Operation</th><th>IN (top to the right)</th><th>OUT (top to the right)</th><th>Returned</th></tr>
+<tr><td>ENQUEUE 4, 1, 3</td><td>4 1 3</td><td></td><td></td></tr>
+<tr><td>DEQUEUE</td><td></td><td>3 1</td><td>4 (after moving all three)</td></tr>
+<tr><td>ENQUEUE 8</td><td>8</td><td>3 1</td><td></td></tr>
+<tr><td>DEQUEUE</td><td>8</td><td>3</td><td>1</td></tr></table>
+<p><strong>Why it works:</strong> moving from IN to OUT turns the order around, so the oldest element ends on top of OUT. Everything in OUT is older than everything in IN, so we refill OUT only when it is empty.</p>
+<p><strong>Time:</strong> ENQUEUE is \(O(1)\). One DEQUEUE can take \(\Theta(n)\). But each element is pushed at most twice and popped at most twice in its life, so \(n\) operations take \(O(n)\).</p>
+<p class="answer">\(O(1)\) amortized per operation.</p>
+<p class="src" style="break-before:avoid">Weekplan: Introduction to data structures, exercise 1.4</p></div>
+
+<div class="example long"><p class="h" style="break-after:avoid">Exercise 3: two algorithms on a linked list</p>
+<div class="cols" style="break-inside:avoid"><pre style="break-inside:avoid">FOO(head):
+    x = head
+    c = 0
+    while x != null:
+        x = x.next
+        c = c + 1
+    return c</pre>
+<pre style="break-inside:avoid">BAR(x, s):
+    if x == null:
+        return s
+    else:
+        return BAR(x.next, s + x.key)</pre></div>
+<figure><!--fig {"t":"list","v":[7,42,18,23,5],"head":"head"} --></figure>
+<p><strong>FOO(head):</strong> c is 1, 2, 3, 4, 5 after the rounds. FOO returns <strong>5</strong>, the <em>number of nodes</em>.</p>
+<p><strong>BAR(head, 0):</strong> the calls have s = 0, 7, 49, 67, 90, 95, and the last one has x = null. BAR returns <strong>95</strong>. BAR(head, 0) computes the <em>sum of the keys</em>; in general BAR(x, s) returns s plus the sum of the keys from x on.</p>
+<p class="answer">Both take \(O(n)\) time. FOO uses \(O(1)\) extra space, BAR uses \(O(n)\) for the recursion.</p>
+<p class="src" style="break-before:avoid">Weekplan: Introduction to data structures, exercise 3</p></div>
+
+<div class="example long"><p class="h" style="break-after:avoid">Exercise 7: sorted linked lists</p>
+<p style="break-after:avoid"><strong>7.1 Insert k and keep the order.</strong> Walk until the next node has a key of at least k, and insert there. A new smallest element becomes the head.</p>
+<pre style="break-inside:avoid">INSERT(k):
+    t = new node(k)
+    if head == null or k &lt;= head.key:
+        t.next = head;  head = t
+    else:
+        x = head
+        while x.next != null and x.next.key &lt; k:  x = x.next
+        t.next = x.next;  x.next = t</pre>
+<p>The worst case is \(\Theta(n)\), when k belongs at the end. The insertion itself is \(O(1)\); the time goes into finding the place.</p>
+<p><strong>7.2 Binary search on the list?</strong> No. Binary search needs the middle element in \(O(1)\) time. In a list we must follow references to get there, already \(n/2\) steps for the first middle.</p>
+<p class="answer">Binary search on a linked list is no faster than linear search: \(\Theta(n)\).</p>
+<p class="src" style="break-before:avoid">Weekplan: Introduction to data structures, exercise 7</p></div>
+
+<div class="example long"><p class="h" style="break-after:avoid">Exercise 10: death by light switches</p>
+<p>32 prisoners. Each day a random one is taken to a room with \(k\) switches, all off at the start. Someone must say, with certainty, "all 32 have been here". They may agree on a plan first.</p>
+<p><strong>k = 32:</strong> give each prisoner a switch. You turn on your own. Whoever sees all 32 on says it.</p>
+<p><strong>k = 5:</strong> read the switches as a binary number, which can be 0 to 31. It counts the prisoners who have been there. On your <em>first</em> visit, add 1. If you are there for the first time and the number is already 31, you are number 32: say it.</p>
+<p style="break-after:avoid"><strong>k = 1 (hard):</strong> choose one prisoner as the counter.</p>
+<ul><li>Everyone else: the <em>first</em> time you find the light off, turn it on. Do nothing on all other visits.</li>
+<li>The counter: each time you find the light on, turn it off and add 1 to your count. At 31, say it.</li></ul>
+<p class="answer">Every other prisoner turns the light on exactly once, so 31 counted signals mean 31 different people, plus the counter.</p>
+<p class="src" style="break-before:avoid">Weekplan: Introduction to data structures, exercise 10</p></div>
+<!-- index
+stack (PUSH, POP) | lst-stackqueue, lst-linked
+queue (ENQUEUE, DEQUEUE) | lst-stackqueue, lst-linked
+LIFO and FIFO | lst-stackqueue
+circular array (cyclic queue) | lst-stackqueue
+overflow and underflow | lst-stackqueue
+data structure, abstract and concrete | lst
+linked list, singly and doubly | lst-linked
+linked list: insert, delete | lst-linkedops
+reverse a linked list | lst-linkedops
+dynamic array | lst-dynamic
+amortized time | lst-dynamic
+doubling and halving an array | lst-dynamic
+global rebuilding | lst-dynamic
+rooted tree | lst-trees
+depth and height of a node | lst-trees
+leaf, internal node, ancestor, descendant | lst-trees
+binary tree | lst-trees
+complete binary tree, almost complete | lst-trees
+preorder, inorder, postorder | lst-traversal, st-traversal
+level order | lst-traversal, hp-structure
+two stacks in one array | lst-exercises
+queue from two stacks | lst-exercises
+sorted linked list | lst-exercises, hp-pq
+light switches (prisoners) | lst-exercises
+-->

@@ -1,36 +1,257 @@
 <h1 id="sp">Shortest paths</h1>
-<p>In a weighted directed graph the length of a path is the sum of its edge weights. We want the shortest paths from one source \(s\) to all vertices.</p>
+<p>Given a <strong>directed, weighted</strong> graph \(G\) and a source vertex \(s\), find a shortest path from \(s\) to every vertex. The length of a path is the sum of its edge weights. Used in routing, scheduling and pipelining. \(n\) = vertices, \(m\) = edges.</p>
+<table>
+<tr><th>At a glance</th><th>Requires</th><th>Time</th></tr>
+<tr><td>BFS</td><td>all weights equal (unweighted)</td><td>\(O(n+m)\)</td></tr>
+<tr><td>DAG algorithm (topological order)</td><td>no directed cycle; negative weights allowed</td><td>\(O(n+m)\)</td></tr>
+<tr><td>Dijkstra, binary heap</td><td>non-negative weights</td><td>\(O(m\log n)\)</td></tr>
+<tr><td>Dijkstra, array / Fibonacci heap</td><td>non-negative weights</td><td>\(O(n^2)\) / \(O(m+n\log n)\)</td></tr>
+</table>
+<p><strong>Shortest path tree:</strong> the shortest paths from \(s\) can be stored as a tree rooted at \(s\), one parent \(v.\pi\) per vertex. The path to \(v\) is read by following parents back to \(s\) (\(n-1\) edges in total).</p>
+<figure><!--fig { t: 'graph', at: { '0': [0, 0.45], '1': [2.25, 0], '2': [5.1, 0], '3': [1.4, 1.55], '4': [3.35, 1.2], '5': [2.5, 2.45], '6': [0, 3.25], '7': [5.4, 3.25] }, e: ['0 1 5 ok', '0 3 8 ok', '0 6 9 ok', '1 2 15', '1 3 4', '1 4 12', '2 7 9', '3 4 7', '3 5 6', '4 2 3 ok', '4 7 11 ok', '5 4 1 ok', '5 7 13', '6 3 5', '6 5 4 ok', '6 7 20'], dir: true, unit: 64, ok: [], sub: {"0": "0", "1": "5", "2": "17", "3": "8", "4": "14", "5": "13", "6": "9", "7": "25"}, subUp: ["0", "1", "2", "3", "4"] } --><figcaption>Shortest path tree from 0 (warm), with the distance at each vertex. Edges (u→v: weight): 0→1: 5, 0→3: 8, 0→6: 9, 1→2: 15, 1→3: 4, 1→4: 12, 2→7: 9, 3→4: 7, 3→5: 6, 4→2: 3, 4→7: 11, 5→4: 1, 5→7: 13, 6→3: 5, 6→5: 4, 6→7: 20.</figcaption></figure>
 
 <h2 id="sp-relax">Relaxation</h2>
-<p>Keep \(d[v]\), the length of the best path found so far (\(d[s]=0\), others \(\infty\)), and a parent pointer.</p>
-<div class="formula">\[ \text{relax}(u,v):\quad\text{if } d[u]+w(u,v)&lt;d[v]\text{ then } d[v]=d[u]+w(u,v),\ \pi[v]=u \]</div>
-<p>The parent pointers form a <strong>shortest-path tree</strong>.</p>
+<p>Each vertex has a <strong>distance estimate</strong> \(v.d\) = length of the shortest path from \(s\) to \(v\) <em>known so far</em>. Start: \(s.d=0\), all others ∞. Estimates only decrease, and are never below the true distance. Relaxing edge \((u,v)\) asks: is it better to reach \(v\) through \(u\)?</p>
+<pre>RELAX(u,v)
+    if (v.d &gt; u.d + w(u,v))
+        v.d = u.d + w(u,v)
+        v.π = u</pre>
+<table>
+<tr><th>u.d</th><th>w(u,v)</th><th>v.d before</th><th>v.d after</th></tr>
+<tr><td>5</td><td>2</td><td>9</td><td>7 (improved, \(v.\pi=u\))</td></tr>
+<tr><td>5</td><td>2</td><td>6</td><td>6 (unchanged, 7 is not smaller)</td></tr>
+</table>
+
+<h2 id="sp-properties">Properties of shortest paths</h2>
+<p>Assume for simplicity that all vertices are reachable from \(s\). Then a shortest path to each vertex exists (given no negative cycle).</p>
+<div class="formula"><p><strong>Subpath property:</strong> any subpath of a shortest path is a shortest path.</p></div>
+<p><strong>Proof:</strong> split a shortest path from \(s\) to \(t\) into \(p_1\) (\(s\) to \(u\)), \(p_2\) (\(u\) to \(v\)), \(p_3\) (\(v\) to \(t\)). If some path \(q_2\) from \(u\) to \(v\) were shorter than \(p_2\), then \(p_1,q_2,p_3\) would be shorter than the whole path.</p>
+<figure><!--fig { t: 'graph', at: { 's': [0, 0], 'u': [1.6, 0], 'x': [2.7, 1], 'v': [3.8, 0], 't': [5.4, 0] }, e: ['s u p1', 'u v p2', 'v t p3', 'u x q2 ok', 'x v - ok'], dir: true, unit: 58, label: {"x": "…"} } --><figcaption>If q2 were shorter than p2, then p1, q2, p3 would be a shorter path from s to t than p1, p2, p3.</figcaption></figure>
+<p><strong>Consequences to use as checks</strong> (\(\delta(v)\) = true distance):</p>
+<ul>
+<li>\(\delta(v)\le\delta(u)+w(u,v)\) for every edge \((u,v)\).</li>
+<li>Edge \((u,v)\) can be in a shortest path tree only if \(\delta(v)=\delta(u)+w(u,v)\).</li>
+<li>Correct distances: \(s.d=0\), no edge can be relaxed, and each \(v\ne s\) has a tight incoming edge in the tree.</li>
+</ul>
 
 <h2 id="sp-dijkstra">Dijkstra's algorithm</h2>
-<p>Requires <strong>non-negative</strong> weights. Repeatedly take the unprocessed vertex with the smallest \(d\) from a priority queue and relax its outgoing edges. When taken, its distance is final.</p>
-<table><tr><th>Priority queue</th><th>Time</th></tr>
-<tr><td>unsorted array</td><td>\(O(n^2)\)</td></tr>
-<tr><td>binary heap</td><td>\(O((n+m)\log n)\), which is \(O(m\log n)\) if all vertices are reachable</td></tr></table>
+<p>For <strong>non-negative</strong> weights. <strong>Idea:</strong> grow a tree \(T\) from \(s\). In each step add the vertex with the smallest distance estimate to \(T\) and relax all its outgoing edges. It is greedy. The vertices outside \(T\) are in a min-priority queue with key \(v.d\).</p>
+<pre>DIJKSTRA(G, s)
+    for all vertices v∈V
+        v.d = ∞
+        v.π = null
+        INSERT(P,v)
+    DECREASE-KEY(P,s,0)
+    while (P ≠ ∅)
+        u = EXTRACT-MIN(P)
+        for all v that u point to
+            RELAX(u,v)
 
-<h2 id="sp-example">Worked example</h2>
-<div class="example long"><p class="h">s→a 4, s→b 1, b→a 2, a→c 1, b→c 5, c→d 3, a→d 6</p>
-<table><tr><th>Taken</th><th>a</th><th>b</th><th>c</th><th>d</th></tr>
-<tr><td>s (0)</td><td>4</td><td>1</td><td>∞</td><td>∞</td></tr>
-<tr><td>b (1)</td><td>3</td><td>1</td><td>6</td><td>∞</td></tr>
-<tr><td>a (3)</td><td>3</td><td>1</td><td>4</td><td>9</td></tr>
-<tr><td>c (4)</td><td>3</td><td>1</td><td>4</td><td>7</td></tr></table>
-<p class="answer">The distance to d is 7, along s, b, a, c, d.</p></div>
+RELAX(u,v)
+    if (v.d &gt; u.d + w(u,v))
+        v.d = u.d + w(u,v)
+        DECREASE-KEY(P,v,v.d)
+        v.π = u</pre>
+<div class="formula"><p>\(n\) INSERT, \(n\) EXTRACT-MIN, fewer than \(m\) DECREASE-KEY.</p><p>Min-heap: \(O(n\log n+n\log n+m\log n)=O(m\log n)\) (all vertices reachable).</p></div>
+<table>
+<tr><th>Priority queue</th><th>INSERT</th><th>EXTRACT-MIN</th><th>DECREASE-KEY</th><th>Total</th></tr>
+<tr><td>array</td><td>\(O(1)\)</td><td>\(O(n)\)</td><td>\(O(1)\)</td><td>\(O(n^2)\)</td></tr>
+<tr><td>binary heap</td><td>\(O(\log n)\)</td><td>\(O(\log n)\)</td><td>\(O(\log n)\)</td><td>\(O(m\log n)\)</td></tr>
+<tr><td>Fibonacci heap (amortized)</td><td>\(O(1)\)</td><td>\(O(\log n)\)</td><td>\(O(1)\)</td><td>\(O(m+n\log n)\)</td></tr>
+</table>
+<p>Dense graph (\(m=\Theta(n^2)\)): array \(O(n^2)\) and Fibonacci heap \(O(n^2)\) beat the binary heap \(O(n^2\log n)\). Sparse graph (\(m=O(n)\)): binary heap \(O(n\log n)\) beats the array \(O(n^2)\).</p>
+<h3 id="sp-correct">Why Dijkstra is correct</h3>
+<ol>
+<li>Assume the distances of the vertices in \(T\) are correct.</li>
+<li>Let \(u\) be the vertex <em>closest to \(s\)</em> that is not in \(T\).</li>
+<li>A shortest path to \(u\) ends with some edge \((v,u)\). \(v\) is closer to \(s\) than \(u\) (weights are non-negative), so \(v\) is in \(T\).</li>
+<li>So the edge \((v,u)\) has been relaxed, and \(u.d\) is the true distance. \(u\) has the smallest estimate, so Dijkstra adds it next.</li>
+<li>By induction \(T\) is a shortest path tree after \(n-1\) added edges.</li>
+</ol>
+<p>Step 3 is where negative weights break the argument.</p>
+<div class="note"><p>Prim and Dijkstra have the same structure. Prim's key is \(w(u,v)\) (one edge). Dijkstra's key is \(u.d+w(u,v)\) (whole path). Their trees can differ.</p></div>
 
-<h2 id="sp-negative">Negative weights</h2>
-<p>Take s→a 2, s→b 3, b→a −2. Dijkstra settles a with distance 2 before looking at b, but the path through b has length 1.</p>
-<div class="note"><p>Adding a constant to all weights to make them non-negative changes the answer: paths with more edges are penalised more.</p></div>
+<h2 id="sp-example">Worked examples of Dijkstra</h2>
+<h3 id="sp-example-trace">Trace from vertex 0</h3>
+<div class="example long"><p class="h">The lecture graph at the start of the chapter</p>
+<table>
+<tr><th>extract (d)</th><th>relaxations that change something</th><th>queue afterwards (vertex:d)</th></tr>
+<tr><td>start</td><td></td><td>0:0</td></tr>
+<tr><td>0 (0)</td><td>1=5, 3=8, 6=9</td><td>1:5, 3:8, 6:9</td></tr>
+<tr><td>1 (5)</td><td>2=20, 4=17</td><td>3:8, 6:9, 4:17, 2:20</td></tr>
+<tr><td>3 (8)</td><td>4=15, 5=14</td><td>6:9, 5:14, 4:15, 2:20</td></tr>
+<tr><td>6 (9)</td><td>5=13, 7=29</td><td>5:13, 4:15, 2:20, 7:29</td></tr>
+<tr><td>5 (13)</td><td>4=14, 7=26</td><td>4:14, 2:20, 7:26</td></tr>
+<tr><td>4 (14)</td><td>2=17, 7=25</td><td>2:17, 7:25</td></tr>
+<tr><td>2 (17)</td><td>none (17+9 = 26)</td><td>7:25</td></tr>
+<tr><td>7 (25)</td><td>none</td><td>empty</td></tr>
+</table>
+<figure><!--fig { t: 'row', gap: 28, items: [{ t: 'graph', at: { '0': [0, 0.45], '1': [2.25, 0], '2': [5.1, 0], '3': [1.4, 1.55], '4': [3.35, 1.2], '5': [2.5, 2.45], '6': [0, 3.25], '7': [5.4, 3.25] }, e: ['0 1 5 ok', '0 3 8 ok', '0 6 9 ok', '1 2 15', '1 3 4', '1 4 12', '2 7 9', '3 4 7', '3 5 6', '4 2 3', '4 7 11', '5 4 1', '5 7 13', '6 3 5', '6 5 4', '6 7 20'], dir: true, unit: 46, ok: ["0"], sub: {"0": "0", "1": "5", "2": "∞", "3": "8", "4": "∞", "5": "∞", "6": "9", "7": "∞"}, subUp: [] }, { t: 'graph', at: { '0': [0, 0.45], '1': [2.25, 0], '2': [5.1, 0], '3': [1.4, 1.55], '4': [3.35, 1.2], '5': [2.5, 2.45], '6': [0, 3.25], '7': [5.4, 3.25] }, e: ['0 1 5 ok', '0 3 8 ok', '0 6 9 ok', '1 2 15 ok', '1 3 4', '1 4 12 ok', '2 7 9', '3 4 7', '3 5 6', '4 2 3', '4 7 11', '5 4 1', '5 7 13', '6 3 5', '6 5 4', '6 7 20'], dir: true, unit: 46, ok: ["0", "1", "3"], sub: {"0": "0", "1": "5", "2": "20", "3": "8", "4": "15", "5": "14", "6": "9", "7": "∞"}, subUp: [] }, { t: 'graph', at: { '0': [0, 0.45], '1': [2.25, 0], '2': [5.1, 0], '3': [1.4, 1.55], '4': [3.35, 1.2], '5': [2.5, 2.45], '6': [0, 3.25], '7': [5.4, 3.25] }, e: ['0 1 5 ok', '0 3 8 ok', '0 6 9 ok', '1 2 15 ok', '1 3 4', '1 4 12', '2 7 9', '3 4 7', '3 5 6', '4 2 3', '4 7 11', '5 4 1 ok', '5 7 13', '6 3 5', '6 5 4 ok', '6 7 20 ok'], dir: true, unit: 46, ok: ["0", "1", "3", "6", "5"], sub: {"0": "0", "1": "5", "2": "20", "3": "8", "4": "14", "5": "13", "6": "9", "7": "26"}, subUp: [] }, { t: 'graph', at: { '0': [0, 0.45], '1': [2.25, 0], '2': [5.1, 0], '3': [1.4, 1.55], '4': [3.35, 1.2], '5': [2.5, 2.45], '6': [0, 3.25], '7': [5.4, 3.25] }, e: ['0 1 5 ok', '0 3 8 ok', '0 6 9 ok', '1 2 15', '1 3 4', '1 4 12', '2 7 9', '3 4 7', '3 5 6', '4 2 3 ok', '4 7 11 ok', '5 4 1 ok', '5 7 13', '6 3 5', '6 5 4 ok', '6 7 20'], dir: true, unit: 46, ok: ["0", "1", "2", "3", "4", "5", "6", "7"], sub: {"0": "0", "1": "5", "2": "17", "3": "8", "4": "14", "5": "13", "6": "9", "7": "25"}, subUp: [] }], text: ["taken: 0", "taken: 0, 1, 3", "taken: 0, 1, 3, 6, 5", "all taken"] } --><figcaption>Warm vertices are taken (distance final). Warm edges are the current parent edges. The number at a vertex is v.d.</figcaption></figure>
+<p class="answer">Order 0, 1, 3, 6, 5, 4, 2, 7. Distances 0, 5, 17, 8, 14, 13, 9, 25 for vertices 0 to 7.</p></div>
+<div class="example long"><p class="h">Lecture exercise: 9 vertices, with edges in both directions</p>
+<table>
+<tr><th>extract (d)</th><th>changes</th><th>queue afterwards</th></tr>
+<tr><td>0 (0)</td><td>1=7, 3=4</td><td>3:4, 1:7</td></tr>
+<tr><td>3 (4)</td><td>4=5, 6=7</td><td>4:5, 1:7, 6:7</td></tr>
+<tr><td>4 (5)</td><td>1=6, 2=11, 5=9, 7=7</td><td>1:6, 6:7, 7:7, 5:9, 2:11</td></tr>
+<tr><td>1 (6)</td><td>2=10</td><td>6:7, 7:7, 5:9, 2:10</td></tr>
+<tr><td>6 (7)</td><td>none</td><td>7:7, 5:9, 2:10</td></tr>
+<tr><td>7 (7)</td><td>5=8, 8=17</td><td>5:8, 2:10, 8:17</td></tr>
+<tr><td>5 (8)</td><td>2=9</td><td>2:9, 8:17</td></tr>
+<tr><td>2 (9)</td><td>8=11</td><td>8:11</td></tr>
+<tr><td>8 (11)</td><td>none</td><td>empty</td></tr>
+</table>
+<figure><!--fig { t: 'graph', at: { '0': [0, 0.35], '1': [2.7, 0], '2': [5.4, 0.05], '3': [0.35, 1.6], '4': [2.6, 1.45], '5': [4.6, 1.6], '6': [0.9, 2.7], '7': [2.7, 2.95], '8': [5.5, 2.95] }, e: ['0 1 7', '0 3 4 ok', '1 2 4', '1 4 1', '4 1 1 ok', '4 2 6', '3 4 1 ok', '4 5 4', '5 2 1 ok', '2 8 2 ok', '3 6 3 ok', '6 7 7', '4 7 2 ok', '7 4 2', '7 5 1 ok', '7 8 10'], dir: true, unit: 64, sub: {"0": "0", "1": "6", "2": "9", "3": "4", "4": "5", "5": "8", "6": "7", "7": "7", "8": "11"}, subUp: ["0", "1", "2"] } --><figcaption>Shortest path tree warm, v.d at the vertices. Edges: 0→1: 7, 0→3: 4, 1→2: 4, 1→4: 1, 4→1: 1, 4→2: 6, 3→4: 1, 4→5: 4, 5→2: 1, 2→8: 2, 3→6: 3, 6→7: 7, 4→7: 2, 7→4: 2, 7→5: 1, 7→8: 10.</figcaption></figure>
+<p class="answer">Order 0, 3, 4, 1, 6, 7, 5, 2, 8 (tie 6/7: smallest number first).</p></div>
+<h3 id="sp-method">Method: run Dijkstra by hand</h3>
+<ol>
+<li>Make a table with one column per vertex (\(d\) and \(\pi\)). Start \(s=0\), rest ∞.</li>
+<li>Circle the smallest \(d\) among vertices not yet circled. It is final.</li>
+<li>For each edge <em>out of</em> it: compute \(u.d+w\). If smaller, cross out the old value, write the new one and the parent.</li>
+<li>Repeat. The extracted values never decrease: if they do, you made an error.</li>
+<li>Check: for every edge \(v.d\le u.d+w(u,v)\).</li>
+</ol>
+<div class="note"><p>Follow arrow directions. A decreased key is not a new queue entry: each vertex is in \(P\) once. The <em>order of extraction</em> is not the order of vertex numbers or of path edges.</p></div>
+
+<h2 id="sp-negative">Negative weights and negative cycles</h2>
+<p>Dijkstra can be <strong>wrong</strong> with negative edges: it fixes a vertex before a later, cheaper route to it is found.</p>
+<figure><!--fig { t: 'row', gap: 60, items: [{ t: 'graph', at: { 's': [0, 1], 'a': [2.4, 1], 'b': [1.2, 0], 'c': [3.7, 1] }, e: ['s a 2', 's b 3', 'b a -2', 'a c 1'], dir: true, unit: 62, sub: {"s": "0", "a": "1", "b": "3", "c": "3"} }, { t: 'graph', at: { 's': [0, 1], 'a': [2.4, 1], 'b': [1.2, 0], 'c': [3.7, 1] }, e: ['s a 2', 's b 3', 'b a -2', 'a c 1'], dir: true, unit: 62, sub: {"s": "0", "a": "1", "b": "3", "c": "2"} }], text: ["Dijkstra answers (wrong at c)", "Correct distances"] } --><figcaption>Edges: s→a: 2, s→b: 3, b→a: −2, a→c: 1.</figcaption></figure>
+<p>Order of extraction: \(s\) (0), \(a\) (2), which sets \(c.d=3\), then \(b\) (3), which lowers \(a.d\) to 1. But \(a\) has left the queue, so the edge \(a\to c\) is never relaxed again and \(c.d\) stays 3. The true distance is 2.</p>
+<p>A <strong>negative cycle</strong> (total weight below 0) reachable on the way to \(v\) means no shortest path exists: go around once more and get shorter.</p>
+<div class="note"><p>You cannot repair negative weights by adding a constant to all edges: a path with more edges is penalised more, so another path can become shortest (<a data-see="sp-exercises"></a>, exercise 1.4). Negative weights <em>are</em> fine in a DAG.</p></div>
 
 <h2 id="sp-dag">Shortest paths in DAGs</h2>
-<p>Process the vertices in topological order and relax each one's outgoing edges. This takes \(\Theta(n+m)\) and allows negative weights. Longest paths in a DAG follow by negating the weights.</p>
+<p>On a directed acyclic graph it is easier: process the vertices in <strong>topological order</strong> (<a data-see="dg-topsort"></a>) and relax all outgoing edges of each. No priority queue. <strong>Negative weights are allowed.</strong></p>
+<pre>DAG-SHORTEST-PATHS(G, s)
+    sort the vertices in topological order
+    s.d = 0, v.d = ∞ for all other v
+    for all vertices u in topological order
+        for all v that u point to
+            RELAX(u,v)</pre>
+<div class="formula"><p>Topological sort \(O(n+m)\), each edge relaxed once. Total \(O(n+m)\).</p></div>
+<p><strong>Why it is correct:</strong> assume the vertices processed so far have correct distances and \(u\) is next. Every path to \(u\) consists of processed vertices plus one last edge into \(u\). All those edges have been relaxed, so \(u.d\) is the shortest distance.</p>
+<div class="example"><p class="h">Trace with negative weights</p>
+<figure><!--fig { t: 'graph', at: { 's': [0.0, 0.0], 'b': [1.5, 1.3], 'a': [3.0, 0.0], 'c': [4.5, 1.3], 'd': [6.0, 0.0], 'e': [7.5, 1.3] }, e: ['s a 2', 's b 5 ok', 'b a -4 ok', 'a c 3 ok', 'b c 2', 'a d 6', 'c d 1 ok', 'c e 5', 'd e -2 ok'], dir: true, unit: 66, pos: {"b a": [-8, -7], "d e": [8, -7]}, sub: {"s": "0", "a": "1", "b": "5", "c": "4", "d": "5", "e": "3"} } --><figcaption>Vertices drawn from left to right in topological order s, b, a, c, d, e. Shortest path tree warm, final v.d below the vertices.</figcaption></figure>
+<table>
+<tr><th>process</th><th>a</th><th>b</th><th>c</th><th>d</th><th>e</th></tr>
+<tr><td>s</td><td>2</td><td>5</td><td>∞</td><td>∞</td><td>∞</td></tr>
+<tr><td>b</td><td>1</td><td>5</td><td>7</td><td>∞</td><td>∞</td></tr>
+<tr><td>a</td><td>1</td><td>5</td><td>4</td><td>7</td><td>∞</td></tr>
+<tr><td>c</td><td>1</td><td>5</td><td>4</td><td>5</td><td>9</td></tr>
+<tr><td>d</td><td>1</td><td>5</td><td>4</td><td>5</td><td>3</td></tr>
+</table>
+<p>Edges: s→a: 2, s→b: 5, b→a: −4, a→c: 3, b→c: 2, a→d: 6, c→d: 1, c→e: 5, d→e: −2.</p>
+<p class="answer">The path to e is s, b, a, c, d, e of length 3.</p></div>
 
-<h2 id="sp-modelling">Choosing the algorithm</h2>
-<table><tr><th>Situation</th><th>Algorithm</th></tr>
-<tr><td>unweighted, or all weights equal</td><td>BFS</td></tr>
-<tr><td>DAG, any weights</td><td>topological order</td></tr>
-<tr><td>non-negative weights</td><td>Dijkstra</td></tr></table>
-<div class="tip"><p>For a single target, Dijkstra can stop as soon as the target is taken from the queue.</p></div>
+<h2 id="sp-variants">Variants of the problem</h2>
+<table>
+<tr><th>What varies</th><th>Cases</th></tr>
+<tr><td>Vertices</td><td>single source; single source and single target; all pairs</td></tr>
+<tr><td>Edge weights</td><td>non-negative; arbitrary; Euclidean distances</td></tr>
+<tr><td>Cycles</td><td>no cycles (DAG); no negative cycles</td></tr>
+</table>
+<ul>
+<li><strong>Single target:</strong> Dijkstra can stop as soon as \(t\) is extracted. Worst case time is unchanged.</li>
+<li><strong>All pairs, non-negative weights:</strong> run Dijkstra from every vertex, \(O(nm\log n)\) with a binary heap, \(O(n^3)\) with an array.</li>
+<li><strong>Undirected graph:</strong> replace each edge by two directed edges (non-negative weights).</li>
+<li><strong>Single destination</strong> (from all vertices to \(t\)): reverse all edges and run from \(t\).</li>
+</ul>
+
+<h2 id="sp-modelling">Modelling: choosing and transforming</h2>
+<table>
+<tr><th>The problem says</th><th>Do this</th></tr>
+<tr><td>fewest edges / stops / moves</td><td>BFS, \(O(n+m)\)</td></tr>
+<tr><td>cheapest route, weights \(\ge0\)</td><td>Dijkstra</td></tr>
+<tr><td>no cycles (tasks, time order)</td><td>topological order, \(O(n+m)\)</td></tr>
+<tr><td>longest path in a DAG</td><td>take max instead of min (or negate weights)</td></tr>
+<tr><td>a cost per vertex</td><td>add it to every incoming edge</td></tr>
+<tr><td>maximize a product of probabilities</td><td>weight \(-\log s(e)\), then Dijkstra</td></tr>
+<tr><td>nearest of several sources</td><td>new super source with 0-weight edges to them</td></tr>
+<tr><td>extra state (e.g. one free ride, parity)</td><td>copy the graph once per state</td></tr>
+<tr><td>connect everything, minimum total</td><td>not shortest paths: MST (<a data-see="mst"></a>)</td></tr>
+</table>
+<div class="tip"><p>Write on the exam: what the vertices are, what the edges and weights are, which algorithm, and the running time <em>in the problem's own parameters</em>.</p></div>
+
+<h2 id="sp-exercises">Exercises: shortest paths</h2>
+<div class="example long"><p class="h">Exercise 1.1: shortest path tree from node 0</p>
+<figure><!--fig { t: 'graph', at: { '0': [0, 0], '1': [1.2, 0.6], '2': [2.9, 0], '3': [5.95, 0], '4': [0, 1.25], '5': [2.25, 1.25], '6': [4.35, 1.0], '7': [5.95, 1.0], '8': [1.2, 2.15], '9': [2.9, 2.15], '10': [4.35, 2.15], '11': [5.95, 2.15] }, e: ['0 2 4 ok', '0 1 6 ok', '0 4 3 ok', '2 3 6 ok', '1 2 1', '1 4 8', '1 5 3', '2 5 4', '2 9 4 ok', '2 6 8 ok', '3 7 7', '4 5 4 ok', '4 8 5 ok', '9 5 6', '6 10 1', '10 7 7', '8 9 1', '9 10 4 ok', '10 11 2 ok', '11 7 2 ok'], dir: true, unit: 78, sub: {"0": "0", "1": "6", "2": "4", "3": "10", "4": "3", "5": "7", "6": "12", "7": "16", "8": "8", "9": "8", "10": "12", "11": "14"}, subUp: ["0", "2", "3"] } --><figcaption>Shortest path tree warm, distances from 0 at the vertices. Edges: 0→2: 4, 0→1: 6, 0→4: 3, 2→3: 6, 1→2: 1, 1→4: 8, 1→5: 3, 2→5: 4, 2→9: 4, 2→6: 8, 3→7: 7, 4→5: 4, 4→8: 5, 9→5: 6, 6→10: 1, 10→7: 7, 8→9: 1, 9→10: 4, 10→11: 2, 11→7: 2.</figcaption></figure>
+<table>
+<tr><th>v</th><th>0</th><th>1</th><th>2</th><th>3</th><th>4</th><th>5</th><th>6</th><th>7</th><th>8</th><th>9</th><th>10</th><th>11</th></tr>
+<tr><td>d</td><td>0</td><td>6</td><td>4</td><td>10</td><td>3</td><td>7</td><td>12</td><td>16</td><td>8</td><td>8</td><td>12</td><td>14</td></tr>
+<tr><td>π</td><td></td><td>0</td><td>0</td><td>2</td><td>0</td><td>4</td><td>2</td><td>11</td><td>4</td><td>2</td><td>9</td><td>10</td></tr>
+</table>
+<p>Extraction order: 0, 4, 2, 1, 5, 8, 9, 3, 6, 10, 11, 7.</p>
+<p class="src">Weekplan: Shortest paths, exercise 1.1</p></div>
+<div class="example"><p class="h">Exercise 1.2: negative edges where Dijkstra fails</p>
+<p>Use the four-vertex graph in <a data-see="sp-negative"></a>: s→a: 2, s→b: 3, b→a: −2, a→c: 1. There is no cycle at all, Dijkstra answers \(c=3\), the truth is 2.</p>
+<p class="src">Weekplan: Shortest paths, exercise 1.2</p></div>
+<div class="example"><p class="h">Exercise 1.3: is T a shortest path tree from s?</p>
+<p><strong>Algorithm:</strong> (1) Traverse \(T\) from \(s\) (DFS or BFS) and set \(v.d=u.d+w(u,v)\) for each tree edge. (2) Check that every vertex reachable from \(s\) in \(G\) is in \(T\) (one BFS in \(G\)). (3) For every edge \((u,v)\) of \(G\) with \(u\) in \(T\), check \(v.d\le u.d+w(u,v)\). Answer yes if all checks pass.</p>
+<p><strong>Correct:</strong> \(v.d\) is the length of a real path, so it is not too small. If no edge can be relaxed, then along any path \(s=x_0,x_1,\dots,x_k=v\) we get \(v.d\le\) the sum of the weights, so it is not too large. If some edge can be relaxed, \(T\) does not give a shortest path.</p>
+<p class="answer">\(O(n+m)\). No need to run Dijkstra. Also works with negative weights (no negative cycle).</p>
+<p class="src">Weekplan: Shortest paths, exercise 1.3</p></div>
+<div class="example"><p class="h">Exercise 1.4: add a constant c to all weights</p>
+<p class="answer">No, T need not stay a shortest path tree.</p>
+<p>Edges s→t: 3, s→a: 1, a→t: 1. The shortest path to t is s, a, t (length 2). With \(c=2\) the weights are 5, 3, 3: the direct edge (5) now beats s, a, t (6). A path with \(k\) edges grows by \(kc\). (Multiplying by \(c&gt;0\) does keep the tree.)</p>
+<p class="src">Weekplan: Shortest paths, exercise 1.4</p></div>
+<div class="example"><p class="h">Exercise 2.1: Cable routing, best signal</p>
+<p>\(X\) houses, one base station, \(K\) cables with lengths. Quality drops with cable length, so every house wants the shortest route.</p>
+<p><strong>Model:</strong> vertices = the \(X+1\) boxes, each cable = two directed edges with weight = length. Run Dijkstra from the base station and route along the shortest path tree.</p>
+<p class="answer">\(O((X+K)\log X)=O(K\log X)\), since the network connects all houses (\(K\ge X\)).</p>
+<p class="src">Weekplan: Shortest paths, exercise 2.1</p></div>
+<div class="example"><p class="h">Exercise 2.2: Cable routing, a box costs 5 meters</p>
+<p>Add 5 to the weight of every cable and run Dijkstra as before. A route with \(k\) cables then costs its length plus \(5k\). It passes \(k-1\) boxes on the way (or \(k\) counting the house's own), which differs from \(k\) by the same constant for all routes to that house, so the best route is the same.</p>
+<p class="answer">\(O(K\log X)\).</p>
+<p class="src">Weekplan: Shortest paths, exercise 2.2</p></div>
+<div class="example"><p class="h">Exercise 2.3: Cable routing, cheapest maintenance</p>
+<p>Now the <em>total</em> length of the cables in use matters, not each house's distance, and all houses must be connected: a minimum spanning tree with weight = length (Prim or Kruskal). The price of 42,000 kr. per meter is a positive factor and does not change the tree.</p>
+<p class="answer">\(O(K\log X)\).</p>
+<p class="src">Weekplan: Shortest paths, exercise 2.3</p></div>
+<div class="example"><p class="h">Exercise 3: longest path in a DAG</p>
+<p>Start with \(v.d=0\) for all \(v\) (a path may start anywhere). Go through the vertices in topological order, and for each edge \((u,v)\): if \(u.d+w(u,v)&gt;v.d\), set \(v.d=u.d+w(u,v)\) and \(v.\pi=u\). The largest \(v.d\) is the length; follow parents back to get the path. With no weights use \(w=1\). (From a given \(s\): start with \(s.d=0\), others \(-\infty\).)</p>
+<p>Correct for the same reason as the shortest path version: when \(u\) is processed, all edges into \(u\) have been looked at.</p>
+<p class="answer">\(O(n+m)\). This does not work on graphs with cycles.</p>
+<p class="src">Weekplan: Shortest paths, exercise 3</p></div>
+<div class="example long"><p class="h">Exercise 4: Zombie travel (safest path)</p>
+<p>Edge \(e\) is survived with probability \(s(e)\). Maximize the product along a path from \(s\) to \(t\).</p>
+<figure><!--fig { t: 'graph', at: { '1': [0, 0], '3': [1.2, 1.1], '2': [3.2, 1.1], '4': [0, 2.2] }, e: ['2 1 0.2', '3 1 0.1', '2 3 0.7 ok', '1 4 0.5', '3 4 0.9 ok', '2 4 0.5'], dir: true, unit: 62 } --><figcaption>The safest path from 2 to 4 is 2, 3, 4 with probability 0.7 · 0.9 = 0.63.</figcaption></figure>
+<p><strong>Algorithm:</strong> give each edge weight \(-\log s(e)\ge0\) (remove edges with \(s(e)=0\)) and run Dijkstra from \(s\). Since \(-\log\prod s(e)=\sum(-\log s(e))\) and \(\log\) is increasing, the shortest path is the safest one.</p>
+<p>Same thing without logarithms: Dijkstra with \(s.d=1\), others 0, a max-priority queue, and RELAX: if \(u.d\cdot s(u,v)&gt;v.d\) then \(v.d=u.d\cdot s(u,v)\). Correct because a factor at most 1 never increases the product.</p>
+<p class="answer">\(O(m\log n)\).</p>
+<p class="src">Weekplan: Shortest paths, exercise 4</p></div>
+<div class="example"><p class="h">Exercise 5.1: Dijkstra on a loopy tree</p>
+<p>A loopy tree is a binary tree plus an edge from each leaf to the root, weights \(\ge0\).</p>
+<figure><!--fig { t: 'graph', at: { 'r': [2, 0], 'x': [1, 0.9], 'y': [3, 0.9], 'p': [0.35, 1.9], 'q': [1.65, 1.9], 'z': [3, 1.9] }, e: ['r x 5', 'r y 8', 'x p 17', 'x q 0', 'y z 1', 'p r 4', 'q r 16', 'z r 7'], dir: true, unit: 66, bend: {"p r": 60, "q r": -28, "z r": -55} } --><figcaption>A small loopy tree: tree edges go down, each leaf has one edge back to the root r.</figcaption></figure>
+<p>There are \(n-1\) tree edges and at most one extra edge per leaf, so \(m\le 2n-1=O(n)\).</p>
+<p class="answer">\(O((n+m)\log n)=O(n\log n)\) with a binary heap (also with a Fibonacci heap).</p>
+<p class="src">Weekplan: Shortest paths, exercise 5.1</p></div>
+<div class="example long"><p class="h">Exercise 5.2: a faster algorithm for loopy trees</p>
+<ol>
+<li>Traverse the subtree of \(s\) from \(s\): \(v.d=u.d+w(u,v)\). There is only one way to these vertices (any way through the root passes \(s\) again).</li>
+<li>Every other vertex is reached through the root \(r\). Set \(r.d=\min\) over the leaves \(\ell\) in the subtree of \(s\) of \(\ell.d+w(\ell,r)\).</li>
+<li>Traverse the tree from \(r\) and set the distances of the vertices not yet done (skip the subtree of \(s\)).</li>
+</ol>
+<p>If \(s=r\), step 1 is everything. Example: in the figure with \(s=x\) (the left child of \(r\)): \(p=17\), \(q=0\), so \(r=\min(17+4,\,0+16)=16\), then \(y=24\), \(z=25\).</p>
+<p class="answer">\(O(n)\).</p>
+<p class="src">Weekplan: Shortest paths, exercise 5.2</p></div>
+
+<!-- index
+shortest path | sp, sp-modelling
+shortest path tree | sp, sp-exercises
+relaxation (RELAX) | sp-relax
+distance estimate v.d | sp-relax
+subpath property | sp-properties
+Dijkstra's algorithm | sp-dijkstra, sp-example
+priority queue in Dijkstra | sp-dijkstra
+negative weights | sp-negative, sp-dag
+negative cycle | sp-negative
+DAG, shortest paths | sp-dag
+longest path in a DAG | sp-modelling, sp-exercises
+single source, single target, all pairs | sp-variants
+adding a constant to weights | sp-negative, sp-exercises
+check a shortest path tree | sp-exercises
+Cable routing | sp-exercises
+Zombie travel (maximum product) | sp-exercises
+Loopy trees | sp-exercises
+super source | sp-modelling
+-->

@@ -1,43 +1,296 @@
 <h1 id="an">Asymptotic analysis</h1>
-<p>Asymptotic notation describes how running time grows with the input size, ignoring constant factors and small inputs. This lets us compare algorithms independently of the computer.</p>
+<p>We predict the resources an algorithm uses (time and space) as a function of the input size \(n\), and describe how fast that function grows, without constant factors. In this book \(\log n\) means \(\log_2 n\), and \(\log^k n\) means \((\log n)^k\).</p>
+<table><tr><th>Task</th><th>Method</th><th>Where</th></tr>
+<tr><td>Write an expression in Θ-notation</td><td>keep the fastest-growing term, drop its constant</td><td><a data-see="an-growth"></a></td></tr>
+<tr><td>True or false: \(f=O(g)\)?</td><td>compare the dominating terms</td><td><a data-see="an-growth"></a></td></tr>
+<tr><td>Running time of loops</td><td>count how often the innermost line runs</td><td><a data-see="an-loops"></a></td></tr>
+<tr><td>Running time of a recursive algorithm</td><td>recurrence and recursion tree</td><td><a data-see="an-recurrences"></a></td></tr>
+<tr><td>Running time from measurements</td><td>double the input, look at the ratio</td><td><a data-see="an-experiments"></a></td></tr></table>
 
-<h2 id="an-cases">Model and cases</h2>
-<p>Count elementary operations (arithmetic, comparison, reading or writing one memory word), each taking constant time. The <strong>worst case</strong> is the largest count over all inputs of size \(n\); the <strong>best case</strong> the smallest; the <strong>average case</strong> the expected count under an assumed distribution. Worst case is the default.</p>
-<p><strong>Space</strong> is the number of memory words used.</p>
+<h2 id="an-cases">Running time, space and cases</h2>
+<p><strong>Running time</strong> \(T(n)\): the number of steps on an input of size \(n\). Reading or writing memory, arithmetic and boolean operations, comparisons, and program flow (if, while, for, function call) are one step each. <strong>Space:</strong> the number of memory cells used. A variable or a pointer is 1 cell, an array of length \(k\) is \(k\) cells.</p>
+<table><tr><th>Case</th><th>Definition</th><th>Linear search</th><th>Insertion sort</th></tr>
+<tr><td>Worst case</td><td>maximal running time over all inputs of size n</td><td>\(\Theta(n)\)</td><td>\(\Theta(n^2)\)</td></tr>
+<tr><td>Best case</td><td>minimal running time over all inputs of size n</td><td>\(\Theta(1)\)</td><td>\(\Theta(n)\)</td></tr>
+<tr><td>Average case</td><td>average running time over all inputs of size n</td><td>\(\Theta(n)\)</td><td>\(\Theta(n^2)\)</td></tr></table>
+<p>"Time" means <strong>worst-case</strong> running time unless something else is said.</p>
+<div class="note"><p>The best case is not "when n is small". It is the most favourable input <em>of size n</em>, for every n.</p></div>
 
 <h2 id="an-notation">O, Ω and Θ</h2>
-<div class="formula">\[ f=O(g):\ \exists c,n_0&gt;0\ \forall n\ge n_0:\ f(n)\le c\,g(n) \]
-\[ f=\Omega(g):\ \exists c,n_0&gt;0\ \forall n\ge n_0:\ f(n)\ge c\,g(n) \]
-\[ f=\Theta(g):\ f=O(g)\text{ and }f=\Omega(g) \]</div>
-<p>\(O\) is an upper bound, \(\Omega\) a lower bound and \(\Theta\) a tight bound. In a sum only the fastest-growing term matters, and constant factors are dropped.</p>
-<div class="example"><p class="h">Example: \(3n^2+10n\) is \(\Theta(n^2)\)</p>
-<p>Lower: \(3n^2+10n\ge 3n^2\) for all \(n\ge1\). Upper: for \(n\ge10\), \(10n\le n^2\), so \(3n^2+10n\le 4n^2\).</p>
-<p class="answer">\(c=3\) below, and \(c=4,\ n_0=10\) above.</p></div>
-<div class="note"><p>\(O\) does not mean "worst case". Both the worst-case and the best-case running time are functions, and each can be bounded with \(O\), \(\Omega\) or \(\Theta\).</p></div>
+<div class="formula">
+<p>\(f(n)=O(g(n))\) if constants \(c,n_0&gt;0\) exist with \(f(n)\le c\,g(n)\) for all \(n\ge n_0\). &nbsp;<strong>Upper bound.</strong></p>
+<p>\(f(n)=\Omega(g(n))\) if constants \(c,n_0&gt;0\) exist with \(f(n)\ge c\,g(n)\) for all \(n\ge n_0\). &nbsp;<strong>Lower bound.</strong></p>
+<p>\(f(n)=\Theta(g(n))\) if \(f(n)=O(g(n))\) and \(f(n)=\Omega(g(n))\). &nbsp;<strong>Tight bound, same growth.</strong></p></div>
+<figure><!--fig { t:'row', gap:14, items:[
+{ t:'plot', w:135, h:105, x:[0,8], y:[0,16], xlab:'n', f:[{ f:'x+3', text:'f' }, { f:'0.5*x*x', text:'c·g', dash:true }], vline:[[3.65,'n₀']] },
+{ t:'plot', w:135, h:105, x:[0,8], y:[0,16], xlab:'n', f:[{ f:'0.4*x*x', text:'f' }, { f:'1.4*x', text:'c·g', dash:true }], vline:[[3.5,'n₀']] },
+{ t:'plot', w:135, h:105, x:[0,8], y:[0,16], xlab:'n', f:[{ f:'x+1.2*sin(x)', text:'f' }, { f:'1.6*x', text:'c₂·g', dash:true }, { f:'0.5*x', text:'c₁·g', dash:true }], vline:[[1.8,'n₀']] }],
+text:['f = O(g): below c·g from n₀ on','f = Ω(g): above c·g from n₀ on','f = Θ(g): between the two'] } --></figure>
+<p>What happens before \(n_0\) does not matter, and you may choose \(c\) and \(n_0\) freely as long as they are constants. They must not depend on \(n\).</p>
+<div class="example"><p class="h">Finding c and n₀: \(3n^2+10n=\Theta(n^2)\)</p>
+<p><strong>O:</strong> replace every smaller term by a larger one of the form constant · \(n^2\). For \(n\ge1\), \(10n\le10n^2\), so \(3n^2+10n\le13n^2\). Take \(c=13,\ n_0=1\). (Also right: for \(n\ge10\), \(10n\le n^2\), so \(c=4,\ n_0=10\).) <strong>Ω:</strong> \(3n^2+10n\ge3n^2\), so \(c=3,\ n_0=1\).</p>
+<p><strong>With a negative term:</strong> \(n^2-6n=\Omega(n^2)\): for \(n\ge12\), \(6n\le n^2/2\), so \(n^2-6n\ge\frac12n^2\). Take \(c=\frac12,\ n_0=12\).</p></div>
+<table><tr><th>The claim</th><th>Answer</th><th>Why</th></tr>
+<tr><td>\(5n^2=O(n^2)\)</td><td>true</td><td>\(\le5n^2\)</td></tr>
+<tr><td>\(5n^2+3=O(n^2)\)</td><td>true</td><td>\(\le6n^2\) for \(n\ge2\)</td></tr>
+<tr><td>\(5n^2+3n=O(n^2)\)</td><td>true</td><td>\(\le6n^2\) for \(n\ge3\)</td></tr>
+<tr><td>\(5n^2+3n^2=O(n^2)\)</td><td>true</td><td>\(=8n^2\)</td></tr>
+<tr><td>\(5n^3=O(n^2)\)</td><td><strong>false</strong></td><td>\(5n^3\le cn^2\) means \(n\le c/5\), which fails for large n</td></tr></table>
+<div class="note"><p><strong>Traps.</strong></p>
+<ul><li>\(O(g)\) is a <em>set</em> of functions, and = means "is in". \(n=O(n^2)\) is right; \(O(n^2)=n\) has no meaning.</li>
+<li>O is only an upper bound: \(n=O(n^2)\) and \(n=O(2^n)\) are true. Only Θ says that the growth is the same.</li>
+<li>O is not "worst case" and Ω is not "best case". The worst case and the best case are two functions, and each can be bounded with O, Ω and Θ. "Insertion sort takes \(O(n^2)\) time" holds for all inputs; "insertion sort takes \(\Theta(n^2)\) time on every input" is false.</li></ul></div>
 
-<h2 id="an-growth">Growth order</h2>
-<div class="formula">\[ 1\ll\log n\ll\sqrt n\ll n\ll n\log n\ll n^2\ll n^3\ll 2^n\ll n! \]</div>
-<p>Useful facts: the base of a logarithm only changes a constant factor; \(\log(n^k)=k\log n\); \(\log(n!)=\Theta(n\log n)\); \(2^{\log_2 n}=n\).</p>
+<h2 id="an-properties">Rules and proofs</h2>
+<table><tr><th>Rule</th><th>In symbols</th></tr>
+<tr><td>Constants disappear</td><td>\(c\cdot f=\Theta(f)\) for a constant \(c&gt;0\); every constant is \(\Theta(1)\)</td></tr>
+<tr><td>Sum = the largest term</td><td>\(f+g=\Theta(\max(f,g))\)</td></tr>
+<tr><td>Products multiply</td><td>\(f_1=O(g_1),\ f_2=O(g_2)\Rightarrow f_1f_2=O(g_1g_2)\)</td></tr>
+<tr><td>Polynomial = leading term</td><td>\(a_0+a_1n+\cdots+a_dn^d=\Theta(n^d)\) for \(a_d&gt;0\)</td></tr>
+<tr><td>All logarithms are the same</td><td>\(\log_a n=\dfrac{\log_b n}{\log_b a}=\Theta(\log_b n)\) for constants \(a,b&gt;1\)</td></tr>
+<tr><td>Logarithms lose to polynomials</td><td>\(\log^k n=O(n^d)\) for all constants \(k,d&gt;0\), also \(d=0.01\)</td></tr>
+<tr><td>Polynomials lose to exponentials</td><td>\(n^d=O(r^n)\) for all constants \(d&gt;0,\ r&gt;1\)</td></tr>
+<tr><td>Turning around</td><td>\(f=O(g)\iff g=\Omega(f)\); &nbsp; \(f=\Theta(g)\iff g=\Theta(f)\)</td></tr>
+<tr><td>Chains (transitive)</td><td>\(f=O(g)\) and \(g=O(h)\Rightarrow f=O(h)\); the same for Ω and Θ</td></tr></table>
+<div class="formula"><p><strong>Test with the ratio.</strong> Look at \(f(n)/g(n)\) for \(n\to\infty\):</p>
+<p>→ 0: \(f=O(g)\), not Θ. &nbsp;&nbsp; → a constant &gt; 0: \(f=\Theta(g)\). &nbsp;&nbsp; → ∞: \(f=\Omega(g)\), not O.</p></div>
+<div class="formula"><p><strong>Logarithms and powers.</strong> \(2^{\log_2 n}=n\), \(\quad\log(ab)=\log a+\log b\), \(\quad\log(n^k)=k\log n\)</p>
+<p>\(a^{\log_b n}=n^{\log_b a}\), \(\quad\)\(\log_4 n=\frac12\log_2 n\), \(\quad\sqrt n=n^{1/2}\), \(\quad 2^{n+1}=2\cdot2^n\), \(\quad 2^{2n}=4^n=(2^n)^2\)</p></div>
+<div class="note"><p>A constant <em>factor</em> disappears, a constant in the <em>exponent</em> does not. \(\log(n^3)=3\log n=\Theta(\log n)\), but \(\log^3 n=(\log n)^3\) is larger than \(\log n\). \(2^{2n}\) is much larger than \(2^n\).</p></div>
+
+<div class="example"><p class="h">Exercise 6.1: \(\max(f(n),g(n))=\Theta(f(n)+g(n))\)</p><p class="src">Weekplan: Analysis of algorithms, exercise 6.1</p>
+<p>\(f\) and \(g\) are non-negative for \(n\ge n_0\). For these \(n\):</p>
+<p>\[ \tfrac12\bigl(f+g\bigr)\ \le\ \max(f,g)\ \le\ f+g \]</p>
+<p>Left: both terms are at most the maximum, so \(f+g\le2\max(f,g)\). Right: the maximum is one of the terms, and the other is ≥ 0. So \(c_1=\frac12\) and \(c_2=1\) work.</p></div>
+<div class="example"><p class="h">Exercise 6.2 and 6.3: "At least O(n²)", and exponents</p><p class="src">Weekplan: Analysis of algorithms, exercises 6.2 and 6.3</p>
+<p><strong>"The running time is at least \(O(n^2)\)" says nothing.</strong> O is an upper bound, and the set \(O(n^2)\) also contains the constant functions. "At least a function that may be constant" is true for every algorithm. Write \(\Omega(n^2)\) for "at least".</p>
+<p><strong>Is \(2^{n+1}=O(2^n)\)?</strong> Yes: \(2^{n+1}=2\cdot2^n\), so \(c=2\). <strong>Is \(2^{2n}=O(2^n)\)?</strong> No: \(2^{2n}/2^n=2^n\) grows beyond every constant.</p></div>
+<div class="example"><p class="h">Exercise 6.4 and 6.5: \(\log_2(n!)=\Theta(n\log n)\)</p><p class="src">Weekplan: Analysis of algorithms, exercises 6.4 and 6.5</p>
+<p>\(\log_2(n!)=\log_2 1+\log_2 2+\cdots+\log_2 n\).</p>
+<p><strong>Upper bound:</strong> all \(n\) terms are at most \(\log_2 n\), so the sum is at most \(n\log_2 n\).</p>
+<p><strong>Lower bound:</strong> keep only the largest half of the terms. At least \(n/2\) terms are at least \(\log_2(n/2)=\log_2 n-1\). For \(n\ge4\), \(\log_2 n-1\ge\frac12\log_2 n\), so</p>
+<p>\[ \log_2(n!)\ \ge\ \frac n2\left(\log_2 n-1\right)\ \ge\ \frac14\,n\log_2 n \]</p></div>
+
+<h2 id="an-growth">Growth order, true or false</h2>
+<div class="formula">\[ 1\ll\log n\ll\log^2 n\ll\sqrt n\ll n\ll n\log n\ll n\sqrt n\ll n^2\ll n^2\log n\ll n^3\ll 2^n\ll 3^n\ll n! \]</div>
+<div class="cols"><div><table><tr><th>n</th><th>log n</th><th>√n</th><th>n log n</th><th>n²</th><th>n³</th></tr>
+<tr><td>4</td><td>2</td><td>2</td><td>8</td><td>16</td><td>64</td></tr>
+<tr><td>16</td><td>4</td><td>4</td><td>64</td><td>256</td><td>4096</td></tr>
+<tr><td>64</td><td>6</td><td>8</td><td>384</td><td>4096</td><td>262 144</td></tr>
+<tr><td>1000</td><td>10</td><td>32</td><td>9966</td><td>10⁶</td><td>10⁹</td></tr>
+<tr><td>10⁶</td><td>20</td><td>1000</td><td>2·10⁷</td><td>10¹²</td><td>10¹⁸</td></tr></table>
+<p>\(2^n\): 16, 65 536, 1.8·10¹⁹, 10³⁰¹ for n = 4, 16, 64, 1000. Note that \(\log n\ge\sqrt n\) for n = 4 to 16: small n can fool you.</p></div>
+<div><figure><!--fig { t:'plot', w:225, h:165, x:[1,32], y:[0,170], xlab:'n', f:[{ f:'pow(2,x)', text:'2ⁿ' }, { f:'x*x', text:'n²' }, { f:'x*log2(x)', text:'n log n' }, { f:'x', text:'n' }, { f:'log2(x)', text:'log n' }] } --></figure></div></div>
+<table><tr><th>10⁹ steps per second</th><th>log n</th><th>n</th><th>n log n</th><th>n²</th><th>n³</th><th>2ⁿ</th><th>n!</th></tr>
+<tr><td>time for n = 1 000 000</td><td>20 ns</td><td>1 ms</td><td>20 ms</td><td>17 min</td><td>32 years</td><td colspan="2">never</td></tr>
+<tr><td>largest n in 1 second</td><td>huge</td><td>10⁹</td><td>4·10⁷</td><td>31 623</td><td>1000</td><td>29</td><td>12</td></tr></table>
+<div class="tip"><p><strong>True or false in four steps.</strong></p>
+<ol><li>Multiply out and rewrite logarithms and powers: \(n(n-6)\to n^2\), \(\log_4 n\to\log n\), \(2^{\log_2 n}\to n\), \(\sqrt n\to n^{1/2}\).</li>
+<li>On each side keep only the fastest-growing term, without its constant.</li>
+<li>Compare: first exponentials, then the power of \(n\), and only if these are equal the power of \(\log n\).</li>
+<li>\(f=O(g)\) is true if \(f\) is smaller or the same, \(f=\Omega(g)\) if \(f\) is larger or the same, \(f=\Theta(g)\) only if they are the same.</li></ol></div>
+<div class="example long"><p class="h" style="break-after:avoid">Exercise 1 and 2: Order and Θ-notation</p><p class="src" style="break-after:avoid">Weekplan: Analysis of algorithms, exercises 1 and 2, with extra examples</p>
+<p><strong>Increasing order:</strong> \(\sqrt n,\ \ n,\ \ n\log n,\ \ n^2,\ \ n^3,\ \ 2^n\).</p>
+<table style="break-inside:auto"><thead><tr><th>Expression</th><th>Θ</th><th>Why</th></tr></thead>
+<tr><td>\(n^2+n^3/2\)</td><td>\(\Theta(n^3)\)</td><td>highest power</td></tr>
+<tr><td>\(2^n+n^4\)</td><td>\(\Theta(2^n)\)</td><td>exponential beats polynomial</td></tr>
+<tr><td>\(\log_2 n+n\sqrt n\)</td><td>\(\Theta(n\sqrt n)=\Theta(n^{3/2})\)</td><td></td></tr>
+<tr><td>\(n(n-6)\)</td><td>\(\Theta(n^2)\)</td><td>\(=n^2-6n\)</td></tr>
+<tr><td>\(4\sqrt n\)</td><td>\(\Theta(\sqrt n)\)</td><td></td></tr>
+<tr><td>\(8\log_2^7n+34\log_2n+\frac1{1000}n\)</td><td>\(\Theta(n)\)</td><td>every power of log n loses to n, small constant or not</td></tr>
+<tr><td>\(2^n\cdot7+5\log_2^3n\)</td><td>\(\Theta(2^n)\)</td><td></td></tr>
+<tr><td>\(n(n^2-18)\log_2n\)</td><td>\(\Theta(n^3\log n)\)</td><td>a log <em>factor</em> stays</td></tr>
+<tr><td>\(n\log_2^4n+n^2\)</td><td>\(\Theta(n^2)\)</td><td>divide by n: \(\log^4n\) against \(n\)</td></tr>
+<tr><td>\(n^3\log_2n+\sqrt n\log_2n\)</td><td>\(\Theta(n^3\log n)\)</td><td></td></tr>
+<tr><td>\((n+1)(n+2)/2\)</td><td>\(\Theta(n^2)\)</td><td>extra example</td></tr>
+<tr><td>\(\log(n^5)+\log^2n\)</td><td>\(\Theta(\log^2n)\)</td><td>\(\log(n^5)=5\log n\)</td></tr>
+<tr><td>\(3^n+2^{n+5}+n!\)</td><td>\(\Theta(n!)\)</td><td>factorial beats \(r^n\)</td></tr>
+<tr><td>\(4^{\log_2n}+n\log n\)</td><td>\(\Theta(n^2)\)</td><td>\(4^{\log_2n}=n^{\log_24}=n^2\)</td></tr>
+<tr><td>\(\sqrt{n^3}+n\log^2n\)</td><td>\(\Theta(n^{3/2})\)</td><td>\(\sqrt n\) beats \(\log^2n\)</td></tr>
+<tr><td>\(1+2+\cdots+n\)</td><td>\(\Theta(n^2)\)</td><td>\(=n(n+1)/2\)</td></tr>
+<tr><td>\(1+2+4+\cdots+n\), n a power of 2</td><td>\(\Theta(n)\)</td><td>\(=2n-1\), the last term dominates</td></tr></table></div>
+<div class="example long"><p class="h" style="break-after:avoid">Which statements are true? The questions from the lecture</p><p class="src" style="break-after:avoid">Slides: Analysis of algorithms</p>
+<table style="break-inside:auto"><thead><tr><th>Statement</th><th></th><th>Why</th></tr></thead>
+<tr><td>\(3n+2n^3-n^2=O(n^2)\)</td><td><strong>false</strong></td><td>the left side is \(\Theta(n^3)\)</td></tr>
+<tr><td>\(3n^2+\log n=O(n^3)\)</td><td>true</td><td>\(n^2\) is below \(n^3\); O need not be tight</td></tr>
+<tr><td>\(5n^7+2^n=O(n^7)\)</td><td><strong>false</strong></td><td>\(2^n\) dominates</td></tr>
+<tr><td>\(n\log^3n=O(n^2\log n)\)</td><td>true</td><td>divide by \(n\log n\): \(\log^2n\) against \(n\)</td></tr>
+<tr><td>\(4n^2+\log n=O(n^3)\)</td><td>true</td><td></td></tr>
+<tr><td>\(n(n+3)/1000+10000\log^4n=O(n^2)\)</td><td>true</td><td>constants do not matter</td></tr>
+<tr><td>\(n\log^3n=O(n^2)\)</td><td>true</td><td>\(\log^3n\) against \(n\)</td></tr>
+<tr><td>\(2^n+5n^7=\Omega(n^3)\)</td><td>true</td><td>grows at least as fast</td></tr>
+<tr><td>\(n^2(n-5)/5=\Theta(n^2)\)</td><td><strong>false</strong></td><td>it is \(\Theta(n^3)\)</td></tr>
+<tr><td>\(4n^{1/100}=\Omega(n)\)</td><td><strong>false</strong></td><td>power 1/100 is less than 1</td></tr>
+<tr><td>\(n^3/300+15\log n=\Theta(n^3)\)</td><td>true</td><td></td></tr>
+<tr><td>\(2^{\log n}=O(n)\)</td><td>true</td><td>it equals \(n\)</td></tr>
+<tr><td>\(\log^2n+n+7=\Omega(\log n)\)</td><td>true</td><td>\(n\) is above \(\log n\)</td></tr>
+</table></div>
+<div class="example long"><p class="h" style="break-after:avoid">Exercise 4: Which statements are true?</p><p class="src" style="break-after:avoid">Weekplan: Analysis of algorithms, exercise 4</p>
+<table style="break-inside:auto"><thead><tr><th>Statement</th><th></th><th>Why</th></tr></thead>
+<tr><td>\(\frac1{20}n^2+100n^3=O(n^2)\)</td><td><strong>false</strong></td><td>\(\Theta(n^3)\)</td></tr>
+<tr><td>\(\log_2n+n=O(n)\)</td><td>true</td><td></td></tr>
+<tr><td>\(n^3(n-1)/5=\Theta(n^3)\)</td><td><strong>false</strong></td><td>\(\Theta(n^4)\)</td></tr>
+<tr><td>\(\log_2^2n+n=\Theta(n)\)</td><td>true</td><td></td></tr>
+<tr><td>\(n^3/1000+n+100=\Omega(n^2)\)</td><td>true</td><td></td></tr>
+<tr><td>\(2^n+n^2=\Omega(n)\)</td><td>true</td><td></td></tr>
+<tr><td>\(\log_4n+\log_{16}n=\Theta(\log n)\)</td><td>true</td><td>\(=\frac12\log_2n+\frac14\log_2n\)</td></tr>
+<tr><td>\(n^{1/4}+n^2=\Theta(n)\)</td><td><strong>false</strong></td><td>\(\Theta(n^2)\)</td></tr>
+<tr><td>\(2^{\log_4n}=\Theta(\sqrt n)\)</td><td>true</td><td>\(2^{\frac12\log_2n}=n^{1/2}\)</td></tr>
+</table></div>
+<div class="example long"><p class="h" style="break-after:avoid">More statements of the same kind</p>
+<table style="break-inside:auto"><thead><tr><th>Statement</th><th></th><th>Why</th></tr></thead>
+<tr><td>\(n=\Theta(n^2)\)</td><td><strong>false</strong></td><td>O holds, Ω does not</td></tr>
+<tr><td>\(n\log n=\Omega(n)\)</td><td>true</td><td></td></tr>
+<tr><td>\(\sqrt n\,\log n=O(n)\)</td><td>true</td><td>divide by \(\sqrt n\): \(\log n\) against \(\sqrt n\)</td></tr>
+<tr><td>\(\log(\sqrt n)=\Theta(\log n)\)</td><td>true</td><td>\(=\frac12\log n\)</td></tr>
+<tr><td>\(\sqrt{\log n}=\Theta(\log n)\)</td><td><strong>false</strong></td><td>the power \(\frac12\) is on the log itself</td></tr>
+<tr><td>\(3^n=O(2^n)\)</td><td><strong>false</strong></td><td>\((3/2)^n\to\infty\)</td></tr>
+<tr><td>\(1000=\Theta(1)\)</td><td>true</td><td></td></tr>
+<tr><td>\(n^2=O(n\log n)\)</td><td><strong>false</strong></td><td>divide by \(n\): \(n\) against \(\log n\)</td></tr></table></div>
 
 <h2 id="an-loops">Analysing loops</h2>
-<table><tr><th>Pattern</th><th>Time</th></tr>
-<tr><td><code>for i = 1..n</code> with constant body</td><td>\(\Theta(n)\)</td></tr>
-<tr><td>two nested loops up to \(n\), or inner <code>j = i..n</code></td><td>\(\Theta(n^2)\)</td></tr>
-<tr><td><code>i = 1; while i &lt; n: i = 2i</code></td><td>\(\Theta(\log n)\)</td></tr>
-<tr><td>outer \(n\) rounds, inner doubling loop</td><td>\(\Theta(n\log n)\)</td></tr>
-<tr><td>\(i=1,2,4,\dots,n\), inner loop \(i\) rounds</td><td>\(\Theta(n)\)</td></tr></table>
-<div class="formula">\[ \sum_{i=1}^{n}i=\frac{n(n+1)}{2} \qquad \sum_{i=0}^{k}2^i=2^{k+1}-1 \]</div>
+<div class="tip"><p><strong>Recipe.</strong> (1) Find the innermost line and ask how many times it runs. (2) Loops after each other: add, so the largest counts. (3) Nested loops where the inner count does not depend on the outer variable: multiply. (4) If it depends, write down the count for each outer round and add up the row. (5) A counter that is <em>multiplied</em> gives a logarithm; a counter that is <em>added to</em> gives a division. (6) If a loop calls an algorithm, multiply by that algorithm's time.</p></div>
+<table style="break-inside:auto"><thead><tr><th>Loop (constant work inside)</th><th>Number of rounds</th><th>Time</th></tr></thead>
+<tr><td><code>for i = 1 to n</code></td><td>\(n\)</td><td>\(\Theta(n)\)</td></tr>
+<tr><td><code>for i = 1 to n</code>, <code>for j = 1 to n</code></td><td>\(n\cdot n\)</td><td>\(\Theta(n^2)\)</td></tr>
+<tr><td><code>for i = 1 to n</code>, <code>for j = i to n</code></td><td>\(n+(n-1)+\cdots+1=n(n+1)/2\)</td><td>\(\Theta(n^2)\)</td></tr>
+<tr><td>three nested loops, \(i\le j\le k\le n\)</td><td>\(n(n+1)(n+2)/6\)</td><td>\(\Theta(n^3)\)</td></tr>
+<tr><td><code>i = 1; while i ≤ n: i = i + 3</code></td><td>\(\lceil n/3\rceil\)</td><td>\(\Theta(n)\)</td></tr>
+<tr><td><code>i = 1; while i ≤ n: i = 2·i</code></td><td>\(\lfloor\log_2n\rfloor+1\)</td><td>\(\Theta(\log n)\)</td></tr>
+<tr><td><code>i = n; while i ≥ 1: i = ⌊i/2⌋</code></td><td>\(\lfloor\log_2n\rfloor+1\)</td><td>\(\Theta(\log n)\)</td></tr>
+<tr><td><code>i = 1; while i·i ≤ n: i = i + 1</code></td><td>\(\lfloor\sqrt n\rfloor\)</td><td>\(\Theta(\sqrt n)\)</td></tr>
+<tr><td><code>i = 2; while i ≤ n: i = i·i</code></td><td>about \(\log\log n\): 2, 4, 16, 256, ...</td><td>\(\Theta(\log\log n)\)</td></tr>
+<tr><td><code>for i = 1 to n</code>, inner <code>j = 1; while j ≤ n: j = 2·j</code></td><td>\(n(\lfloor\log_2n\rfloor+1)\)</td><td>\(\Theta(n\log n)\)</td></tr>
+<tr><td><code>i = 1, 2, 4, ... ≤ n</code>, <code>for j = 1 to n</code></td><td>\(n(\lfloor\log_2n\rfloor+1)\)</td><td>\(\Theta(n\log n)\)</td></tr>
+<tr><td><code>i = 1, 2, 4, ... ≤ n</code>, <code>for j = 1 to i</code></td><td>\(1+2+4+\cdots&lt;2n\)</td><td>\(\Theta(n)\)</td></tr>
+<tr><td><code>for i = 1 to n</code>, inner <code>j = 1; while j ≤ n: j = j + i</code></td><td>\(\approx n+\frac n2+\frac n3+\cdots+\frac nn\)</td><td>\(\Theta(n\log n)\)</td></tr>
+<tr><td><code>for i = 1 to n</code>, then <code>for j = 1 to n</code></td><td>\(n+n\)</td><td>\(\Theta(n)\)</td></tr>
+<tr><td><code>for i = 1 to n</code>: binary search in an array of size n</td><td>\(n\cdot O(\log n)\)</td><td>\(O(n\log n)\)</td></tr></table>
+<div class="formula"><p><strong>Sums to know.</strong></p>
+\[ \sum_{i=1}^{n}i=\frac{n(n+1)}2 \qquad \sum_{i=0}^{k}2^i=2^{k+1}-1 \qquad \sum_{i=0}^{\infty}\frac1{2^i}=2 \qquad \sum_{i=1}^{n}\frac1i=\Theta(\log n) \qquad \sum_{i=1}^{n}i^2=\Theta(n^3) \]</div>
+<div class="example long"><p class="h" style="break-after:avoid">Exercise 3: Loopy loops</p><p class="src" style="break-after:avoid">Weekplan: Analysis of algorithms, exercise 3</p>
+<div class="cols"><div><pre>LOOP1(n)              LOOP2(n)
+  i = 1                 i = 1
+  while i ≤ n           while i ≤ n
+    print "*"             print "*"
+    i = 2·i               i = 5·i</pre></div><div><pre>LOOP3(n)
+  for i = 1 to n
+    j = 1
+    while j ≤ n
+      print "*"
+      j = 2·j</pre></div></div>
+<p><strong>LOOP1:</strong> after \(k\) rounds \(i=2^k\). The loop stops when \(2^k&gt;n\), so there are \(\lfloor\log_2n\rfloor+1\) rounds. For n = 10: i = 1, 2, 4, 8 gives 4 stars. <strong>LOOP2:</strong> \(\lfloor\log_5n\rfloor+1\) rounds. For n = 10: i = 1, 5 gives 2 stars. The base only changes a constant. <strong>LOOP3:</strong> LOOP1 repeated n times. For n = 10: 40 stars.</p>
+<p class="answer">LOOP1 and LOOP2: O(log n). LOOP3: O(n log n).</p></div>
 
 <h2 id="an-recurrences">Recurrences</h2>
-<p>Draw the recursion tree and add up the cost level by level.</p>
-<table><tr><th>Recurrence</th><th>Solution</th><th>Example</th></tr>
-<tr><td>\(T(n)=T(n/2)+\Theta(1)\)</td><td>\(\Theta(\log n)\)</td><td>binary search</td></tr>
-<tr><td>\(T(n)=T(n/2)+\Theta(n)\)</td><td>\(\Theta(n)\)</td><td>halving with a scan</td></tr>
-<tr><td>\(T(n)=2T(n/2)+\Theta(1)\)</td><td>\(\Theta(n)\)</td><td>tree traversal</td></tr>
-<tr><td>\(T(n)=2T(n/2)+\Theta(n)\)</td><td>\(\Theta(n\log n)\)</td><td>merge sort</td></tr>
-<tr><td>\(T(n)=T(n-1)+\Theta(n)\)</td><td>\(\Theta(n^2)\)</td><td>recursive insertion sort, worst case</td></tr></table>
+<p>A recurrence describes the running time of a recursive algorithm by its own value on smaller inputs: <strong>number of recursive calls · T(size of each) + time for the rest</strong>. In all of them \(T(1)=\Theta(1)\).</p>
+<table><tr><th>Recurrence</th><th>Solution</th><th>Example</th><th>Cost per level in the recursion tree</th></tr>
+<tr><td>\(T(n)=T(n/2)+\Theta(1)\)</td><td>\(\Theta(\log n)\)</td><td>binary search, PEAK3</td><td>\(c,c,c,\dots\), \(\log n\) levels</td></tr>
+<tr><td>\(T(n)=2T(n/2)+\Theta(n)\)</td><td>\(\Theta(n\log n)\)</td><td>merge sort</td><td>\(cn,cn,cn,\dots\), \(\log n\) levels</td></tr>
+<tr><td>\(T(n)=2T(n/2)+\Theta(1)\)</td><td>\(\Theta(n)\)</td><td>max by halves, visiting a tree</td><td>\(c,2c,4c,\dots,cn\): the leaves dominate</td></tr>
+<tr><td>\(T(n)=T(n/2)+\Theta(n)\)</td><td>\(\Theta(n)\)</td><td>SELECT, 2D peak</td><td>\(cn,\frac{cn}2,\frac{cn}4,\dots\): the root dominates</td></tr>
+<tr><td>\(T(n)=3T(n/3)+\Theta(n)\)</td><td>\(\Theta(n\log n)\)</td><td>3-merge sort</td><td>\(cn\) on each of \(\log_3n\) levels</td></tr>
+<tr><td>\(T(n)=T(n-1)+\Theta(1)\)</td><td>\(\Theta(n)\)</td><td>recursive sum of an array</td><td>\(c\), \(n\) levels</td></tr>
+<tr><td>\(T(n)=T(n-1)+\Theta(n)\)</td><td>\(\Theta(n^2)\)</td><td>recursive insertion sort</td><td>\(cn,c(n-1),\dots\), \(n\) levels</td></tr>
+<tr><td>\(T(n)=2T(n-1)+\Theta(1)\)</td><td>\(\Theta(2^n)\)</td><td>trying all subsets</td><td>\(c,2c,4c,\dots,2^{n-1}c\)</td></tr></table>
+<figure><svg xmlns="http://www.w3.org/2000/svg" width="560" height="128" viewBox="-2 -3 560 128" font-family="Inter, sans-serif"><rect x="5" y="0" width="140" height="13" fill="#e4e9ef" stroke="#5b6673"/><rect x="5" y="17" width="140" height="13" fill="#fbe3cb" stroke="#5b6673"/><rect x="5" y="34" width="140" height="13" fill="#e4e9ef" stroke="#5b6673"/><rect x="5" y="51" width="140" height="13" fill="#fbe3cb" stroke="#5b6673"/><rect x="5" y="68" width="140" height="13" fill="#e4e9ef" stroke="#5b6673"/><text x="75" y="102" text-anchor="middle" font-size="12" fill="#1d1d1f" font-weight="600">2T(n/2) + cn</text><text x="75" y="118" text-anchor="middle" font-size="12" fill="#1d1d1f" >equal levels: n log n</text><rect x="205" y="0" width="140" height="13" fill="#e4e9ef" stroke="#5b6673"/><rect x="240" y="17" width="70" height="13" fill="#fbe3cb" stroke="#5b6673"/><rect x="257.5" y="34" width="35" height="13" fill="#e4e9ef" stroke="#5b6673"/><rect x="266.25" y="51" width="17.5" height="13" fill="#fbe3cb" stroke="#5b6673"/><rect x="270.625" y="68" width="8.75" height="13" fill="#e4e9ef" stroke="#5b6673"/><text x="275" y="102" text-anchor="middle" font-size="12" fill="#1d1d1f" font-weight="600">T(n/2) + cn</text><text x="275" y="118" text-anchor="middle" font-size="12" fill="#1d1d1f" >shrinking: first level, n</text><rect x="470.625" y="0" width="8.75" height="13" fill="#e4e9ef" stroke="#5b6673"/><rect x="466.25" y="17" width="17.5" height="13" fill="#fbe3cb" stroke="#5b6673"/><rect x="457.5" y="34" width="35" height="13" fill="#e4e9ef" stroke="#5b6673"/><rect x="440" y="51" width="70" height="13" fill="#fbe3cb" stroke="#5b6673"/><rect x="405" y="68" width="140" height="13" fill="#e4e9ef" stroke="#5b6673"/><text x="475" y="102" text-anchor="middle" font-size="12" fill="#1d1d1f" font-weight="600">2T(n/2) + c</text><text x="475" y="118" text-anchor="middle" font-size="12" fill="#1d1d1f" >growing: last level, n</text></svg><figcaption>The width of a bar is the cost of one level of the recursion tree, root on top.</figcaption></figure>
+<div class="tip"><p><strong>Solving a recurrence by hand.</strong></p>
+<ol><li>Draw the root with the non-recursive cost, and its children with the same cost at their smaller size.</li>
+<li>For depth \(k\) write: number of calls, size of each, cost of the level. For \(T(n)=2T(n/2)+cn\): \(2^k\) calls, size \(n/2^k\), cost \(2^k\cdot cn/2^k=cn\).</li>
+<li>Find the depth: size 1 is reached when \(n/2^k=1\), so \(k=\log_2n\). With \(T(n-1)\) the depth is \(n-1\).</li>
+<li>Add the levels. Equal levels: cost · number of levels. Halving levels: the first level times 2. Doubling levels: the last level times 2.</li></ol>
+<p><strong>Shortcut</strong> for \(T(n)=a\,T(n/b)+\Theta(n^d)\): compare \(a\) with \(b^d\). If \(a&lt;b^d\): \(\Theta(n^d)\). If \(a=b^d\): \(\Theta(n^d\log n)\). If \(a&gt;b^d\): \(\Theta(n^{\log_ba})\).</p></div>
+<div class="example"><p class="h">Unrolling \(T(n)=2T(n/2)+c\), \(T(1)=c\)</p>
+<p>\(T(n)=2T(\frac n2)+c=4T(\frac n4)+2c+c=8T(\frac n8)+4c+2c+c=\cdots=2^kT(\frac n{2^k})+(2^k-1)c\)</p>
+<p>With \(2^k=n\): \(T(n)=nc+(n-1)c=(2n-1)c=\Theta(n)\). Check for n = 4: \(T(4)=2T(2)+c=2(2c+c)+c=7c\), and \(2\cdot4-1=7\).</p></div>
+<div class="example"><p class="h">More with the shortcut</p>
+<ul><li>\(4T(n/2)+\Theta(n)\): \(4&gt;2^1\), so \(\Theta(n^{\log_24})=\Theta(n^2)\).</li><li>\(2T(n/2)+\Theta(n^2)\): \(2&lt;2^2\), so \(\Theta(n^2)\).</li><li>\(T(n/2)+\Theta(1)\): \(a=1=2^0\), so \(\Theta(\log n)\).</li><li>\(3T(n/2)+\Theta(n)\): \(3&gt;2\), so \(\Theta(n^{\log_23})\approx\Theta(n^{1.58})\).</li></ul></div>
 
-<h2 id="an-experiments">Empirical analysis</h2>
-<p>Time the program on inputs of size \(n,2n,4n,\dots\). If \(T(n)\approx a n^b\), then</p>
-<div class="formula">\[ \frac{T(2n)}{T(n)}\approx 2^b \qquad b\approx\log_2\frac{T(2n)}{T(n)} \]</div>
-<div class="example"><p class="h">Example</p><p>Times 0.5 s, 2.0 s, 8.1 s for \(n=1000, 2000, 4000\) give ratios of about 4.</p><p class="answer">\(b\approx2\): the program behaves quadratically.</p></div>
+<h2 id="an-experiments">Experimental analysis</h2>
+<p><strong>Doubling technique.</strong> Measure the time for \(n,2n,4n,\dots\) and look at the ratio \(T(2n)/T(n)\). If \(T(n)=cn^b\), then \(T(2n)=c\,2^bn^b\), so the ratio is \(2^b\), whatever \(c\) is.</p>
+<div class="cols"><div><table><tr><th>n</th><th>Time (s)</th><th>Ratio</th></tr>
+<tr><td>5000</td><td>0</td><td>-</td></tr><tr><td>10 000</td><td>0.2</td><td>-</td></tr><tr><td>20 000</td><td>0.6</td><td>3</td></tr><tr><td>40 000</td><td>2.3</td><td>3.8</td></tr><tr><td>80 000</td><td>9.4</td><td>4</td></tr><tr><td>160 000</td><td>37.8</td><td>4</td></tr></table>
+<p>The ratio approaches 4, so the program probably runs in quadratic time. The small inputs are unreliable.</p></div>
+<div><table><tr><th>When n is doubled</th><th>T(n)</th></tr>
+<tr><td>time unchanged</td><td>\(\Theta(1)\)</td></tr>
+<tr><td>a constant is <em>added</em></td><td>\(\Theta(\log n)\)</td></tr>
+<tr><td>× 1.41</td><td>\(\Theta(\sqrt n)\)</td></tr>
+<tr><td>× 2</td><td>\(\Theta(n)\)</td></tr>
+<tr><td>slightly more than × 2</td><td>\(\Theta(n\log n)\)</td></tr>
+<tr><td>× 4</td><td>\(\Theta(n^2)\)</td></tr>
+<tr><td>× 8</td><td>\(\Theta(n^3)\)</td></tr>
+<tr><td>the time is squared</td><td>\(2^n\)</td></tr></table></div></div>
+<div class="example"><p class="h">Exercise 5: Doubling hypothesis</p><p class="src">Weekplan: Analysis of algorithms, exercise 5</p>
+<p><strong>5.1</strong> Exactly \(7n^3\) steps: \(7(2n)^3=8\cdot7n^3\), so 8 times slower. The 7 has no influence.</p>
+<p><strong>5.2</strong> 5, 20, 45, 80, 125 seconds for n = 1000, 2000, 3000, 4000, 5000. From 1000 to 2000 and from 2000 to 4000 the ratio is 4, so \(T(n)=c\,n^2\). From \(T(1000)=5\): \(T(n)=5\cdot(n/1000)^2\), which also gives 45 and 125. For n = 6000: \(5\cdot36=180\) seconds. \(O(n^2)\).</p>
+<p><strong>5.3</strong> 3 seconds slower for every doubling: after \(k\) doublings from size 1, \(n=2^k\) and \(T(n)=T(1)+3k=T(1)+3\log_2n\). So \(O(\log n)\).</p></div>
+<div class="tip"><p>To predict a time: \(T(n_2)=T(n_1)\cdot g(n_2)/g(n_1)\), where \(T=\Theta(g)\). Example: a \(\Theta(n^3)\) program takes 2 s for n = 100. For n = 500 expect \(2\cdot5^3=250\) s.</p></div>
+
+<h2 id="an-subarray">The maximal subarray problem</h2>
+<p>Given \(A[0..n-1]\) with positive and negative integers, find \(i\le j\) such that \(A[i]+\cdots+A[j]\) is as large as possible. The problem shows four running times for the same task.</p>
+<figure><!--fig { t:'array', rows:[{ v:[3,-5,4,-1,2,1,-6,5], ok:[2,3,4,5], bar:[[2,5,'largest sum: 4 - 1 + 2 + 1 = 6']] }] } --></figure>
+<table><tr><th></th><th>Algorithm</th><th>Time</th></tr>
+<tr><td>8.1</td><td>For all \(i\le j\): add up \(A[i..j]\) with a loop, and keep the best. \(\Theta(n^2)\) subarrays, \(O(n)\) for each.</td><td>\(\Theta(n^3)\)</td></tr>
+<tr><td>8.2</td><td>Prefix sums \(P[0]=0,\ P[k]=A[0]+\cdots+A[k-1]\) in \(\Theta(n)\) time. Then the sum of \(A[i..j]\) is \(P[j+1]-P[i]\) in \(O(1)\) time. Test all \(i\le j\).</td><td>\(\Theta(n^2)\)</td></tr>
+<tr><td>8.3</td><td>Divide and conquer, below.</td><td>\(\Theta(n\log n)\)</td></tr>
+<tr><td>8.4</td><td>One scan, below.</td><td>\(\Theta(n)\)</td></tr></table>
+<p class="src">Weekplan: Analysis of algorithms, exercise 8. More on prefix sums: <a data-see="rg-prefix"></a>.</p>
+<p>Prefix sums of the example: \(P=[0,3,-2,2,1,3,4,-2,3]\). The sum of \(A[2..5]\) is \(P[6]-P[2]=4-(-2)=6\).</p>
+<h3 id="an-subarray-dc">Divide and conquer: \(\Theta(n\log n)\)</h3>
+<p>Let \(m\) be the middle. The best subarray lies in the left half, in the right half, or it crosses the middle. The first two are found recursively. A crossing one consists of the best subarray that <em>ends</em> at \(m\) and the best that <em>starts</em> at \(m+1\). Each is found with one scan away from the middle, \(\Theta(n)\) together.</p>
+<figure><!--fig { t:'array', cell:40, rows:[
+{ name:'A', v:[3,-5,4,-1,2,1,-6,5], ok:[2,3,4,5], bar:[[0,3,'left half: best 4'],[4,7,'right half: best 5']] },
+{ name:'sum from the middle', v:[1,-2,3,-1,2,3,-3,2], on:[2,5], bar:[[0,3,'ends at 3: best 3'],[4,7,'starts at 4: best 3']] }] } --><figcaption>Crossing: 3 + 3 = 6. The result is max(4, 5, 6) = 6.</figcaption></figure>
+<div class="formula">\[ T(n)=2T(n/2)+\Theta(n)=\Theta(n\log n) \]</div>
+<h3 id="an-subarray-linear">One scan: \(\Theta(n)\)</h3>
+<p>Let \(e\) be the largest sum of a subarray that <em>ends</em> at position \(i\). It is either \(A[i]\) alone, or \(A[i]\) added to the best one that ends at \(i-1\).</p>
+<div class="cols"><div><pre>MAXSUBARRAY(A, n)
+  e = A[0];  best = A[0]
+  for i = 1 to n-1
+    e = max(A[i], e + A[i])
+    best = max(best, e)
+  return best</pre></div>
+<div><figure><!--fig { t:'array', cell:27, rows:[{ name:'A', v:[3,-5,4,-1,2,1,-6,5] }, { name:'e', v:[3,-2,4,3,5,6,0,5], on:[5] }, { name:'best', v:[3,3,4,4,5,6,6,6], ok:[7] }] } --></figure></div></div>
+<p><strong>Why:</strong> every subarray ends somewhere, so the largest \(e\) is the answer. A negative sum before position \(i\) can only hurt, and then a new subarray starts at \(i\). To report \(i\) and \(j\) also, remember the start each time \(A[i]\) alone is chosen. If all numbers are negative, the result is the largest single number.</p>
+
+<h2 id="an-exercises">Exercises: asymptotic analysis</h2>
+<table><tr><th>Exercise in the weekplan</th><th>Solved in</th></tr>
+<tr><td>1 Growth, 2 Θ-notation, 4 Asymptotic statements</td><td><a data-see="an-growth"></a></td></tr>
+<tr><td>3 Loopy loops</td><td><a data-see="an-loops"></a></td></tr>
+<tr><td>5 Doubling hypothesis</td><td><a data-see="an-experiments"></a></td></tr>
+<tr><td>6 Asymptotic properties</td><td><a data-see="an-properties"></a></td></tr>
+<tr><td>8 Maximal subarray</td><td><a data-see="an-subarray"></a></td></tr></table>
+<div class="example long"><p class="h" style="break-after:avoid">Exercise 7: 3-merge sort and k-merge sort</p><p class="src" style="break-after:avoid">Weekplan: Analysis of algorithms, exercise 7</p>
+<p>Split the array into 3 parts instead of 2, sort each recursively, and merge the 3 sorted parts.</p>
+<p><strong>7.1 Merge 3 sorted arrays in linear time:</strong> keep a pointer to the front of each array. In each step compare the (at most) 3 front entries, copy the smallest, and move its pointer. A step takes \(O(1)\) time, since 3 is a constant, and copies one entry. Total \(\Theta(n)\) for \(n\) entries. (Or merge two of them first, and then the result with the third: also \(\Theta(n)\).)</p>
+<p><strong>7.2 Running time:</strong> \(T(n)=3T(n/3)+cn\). Depth \(k\) has \(3^k\) calls of cost \(cn/3^k\), so each level costs \(cn\), and there are \(\log_3n\) levels: \(T(n)=cn\log_3n+dn=\Theta(n\log n)\).</p>
+<p><strong>7.3 k parts:</strong> the recursion tree has \(\log_kn\) levels. Finding the smallest of \(k\) front entries takes \(\Theta(k)\) time, so a level costs \(\Theta(kn)\):</p>
+<div class="formula">\[ T(n)=k\,T(n/k)+\Theta(kn)=\Theta(k\,n\log_kn)=\Theta\!\left(\frac{k}{\log_2k}\;n\log_2n\right) \]</div>
+<p class="answer">For constant k it is still Θ(n log n), so no asymptotic improvement. The factor k / log₂k grows with k from k = 3 on, so large k is worse; k = n gives Θ(n²).</p>
+<p>With a heap over the \(k\) front entries (<a data-see="hp-pq"></a>) a step costs \(\Theta(\log k)\), and the total is \(n\log_2k\cdot\log_kn=n\log_2n\): again no improvement.</p></div>
+<div class="example"><p class="h">Extra: Choose the fastest algorithm</p>
+<p>Three algorithms solve the same problem with \(T_1(n)=100n\log_2n\), \(T_2(n)=n^2\) and \(T_3(n)=2^n\) steps. For very large n, \(T_1\) wins, since \(n\log n\) grows slowest. For small n the constants matter: \(n^2&lt;100n\log_2n\) as long as \(n&lt;100\log_2n\), which holds from n = 2 up to n = 996. For n = 8: 2400, 64 and 256 steps.</p>
+<p class="answer">Asymptotic notation decides for large n, and constants decide for small n.</p></div>
+<!-- index
+running time | an-cases
+worst case, best case, average case | an-cases
+space | an-cases
+O-notation | an-notation
+Ω-notation (Omega) | an-notation
+Θ-notation (Theta) | an-notation, an-growth
+asymptotic notation, rules | an-properties
+logarithm rules | an-properties
+log(n!) | an-properties
+growth order of functions | an-growth
+true or false, asymptotic statements | an-growth
+loops, running time | an-loops
+sums (arithmetic, geometric, harmonic) | an-loops
+Loopy loops | an-loops
+recurrences | an-recurrences
+recursion tree | an-recurrences
+doubling technique | an-experiments
+experimental analysis | an-experiments
+maximal subarray | an-subarray
+prefix sums | an-subarray
+3-merge sort, k-merge sort | an-exercises
+-->

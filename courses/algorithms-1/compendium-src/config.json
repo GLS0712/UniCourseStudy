@@ -1,10 +1,10 @@
 {
   "title": "Algorithms and data structures 1 compendium",
-  "intro": "This compendium collects baseline theory, algorithms, complexities and worked examples on algorithms and data structures. It was written from the course's learning goals and public week plan (DTU 02105) before the course started, so notation may differ from the lectures. Each flashcard in UniCourseStudy links to the section here that explains it.",
+  "intro": "These notes cover the whole course: theory, pseudocode, running times, algorithms run step by step, and solved weekly exercises. They follow the course's slides and week plans (DTU 02105) and are made to be printed. To find something, use the contents below, the quick lookup tables near the end, or the index on the last pages. References in the text give the section and the page. In figures, dark means looked at now, a thick border means new or chosen, and pale means finished or ruled out. Unless stated otherwise, log is the base-2 logarithm and running times are worst case.",
   "parts": {
     "10": "Foundations",
     "20": "Data structures",
     "30": "Graph algorithms",
-    "50": "Quick lookup"
+    "50": "Quick lookup and index"
   }
 }

@@ -1,26 +1,289 @@
 <h1 id="mst">Minimum spanning trees</h1>
-<p>A spanning tree connects all vertices of a connected graph with \(n-1\) edges. A <strong>minimum</strong> spanning tree (MST) has the smallest total weight.</p>
+<p>Each edge \(e\) of the graph has a weight \(w(e)\). We want to connect all vertices with edges of smallest total weight (network design: roads, cables, pipes). Here \(n\) is the number of vertices and \(m\) the number of edges.</p>
+<table>
+<tr><th>At a glance</th><th>Time</th><th>Data structure</th></tr>
+<tr><td>Prim (binary heap)</td><td>\(O(m\log n)\)</td><td>priority queue on vertices</td></tr>
+<tr><td>Prim (array / Fibonacci heap)</td><td>\(O(n^2)\) / \(O(m+n\log n)\)</td><td>priority queue on vertices</td></tr>
+<tr><td>Kruskal</td><td>\(O(m\log n)\)</td><td>sorting + union-find</td></tr>
+<tr><td>Any spanning tree (BFS or DFS)</td><td>\(O(n+m)\)</td><td>queue or recursion</td></tr>
+</table>
+<p>The bounds assume \(G\) is connected. Without that assumption Prim and Kruskal are \(O((n+m)\log n)\). Space is \(O(n+m)\).</p>
 
 <h2 id="mst-definition">Definition</h2>
-<p>If all edge weights are distinct, the MST is unique. Adding the same constant to every weight does not change which trees are minimum, since all spanning trees have \(n-1\) edges.</p>
+<div class="formula">
+<p><strong>Spanning tree:</strong> a subgraph \(T\) of \(G\) on <em>all</em> vertices that is <strong>connected</strong> and <strong>acyclic</strong>. It has exactly \(n-1\) edges.</p>
+<p><strong>Minimum spanning tree (MST):</strong> a spanning tree of minimum total weight.</p>
+</div>
+<figure><!--fig { t: 'row', gap: 40, items: [{ t: 'graph', at: { '0': [0, 0.7], '1': [1.5, 0], '2': [4.5, 0], '3': [2.1, 1.25], '4': [1.35, 2.45], '5': [3.05, 1.75], '6': [4.5, 1.25], '7': [4.85, 2.35] }, e: ['0 1 4 ok', '0 3 6 ok', '0 4 16', '1 2 24 ok', '2 3 23 ok', '2 5 18', '2 6 9 ok', '3 4 8', '3 5 5', '4 5 10', '4 7 21', '5 6 11 ok', '5 7 14', '6 7 7 ok'], unit: 50 }, { t: 'graph', at: { '0': [0, 0.7], '1': [1.5, 0], '2': [4.5, 0], '3': [2.1, 1.25], '4': [1.35, 2.45], '5': [3.05, 1.75], '6': [4.5, 1.25], '7': [4.85, 2.35] }, e: ['0 1 4 ok', '0 3 6 ok', '0 4 16', '1 2 24', '2 3 23', '2 5 18', '2 6 9 ok', '3 4 8 ok', '3 5 5 ok', '4 5 10', '4 7 21', '5 6 11 ok', '5 7 14', '6 7 7 ok'], unit: 50 }], text: ["A spanning tree, weight 88", "The MST, weight 50"] } --><figcaption>The graph of the lectures. Edges (u-v: weight): 0-1: 4, 0-3: 6, 0-4: 16, 1-2: 24, 2-3: 23, 2-5: 18, 2-6: 9, 3-4: 8, 3-5: 5, 4-5: 10, 4-7: 21, 5-6: 11, 5-7: 14, 6-7: 7.</figcaption></figure>
+<p>A subgraph that is not connected, or that has a cycle, is not a spanning tree. To check a proposed tree fast: count \(n-1\) edges and check that there is no cycle (then it is connected too).</p>
+
+<h2 id="mst-representation">Representing weighted graphs</h2>
+<p>As for unweighted graphs, with the weight stored together with the edge. The same is done for directed graphs.</p>
+<ul>
+<li><strong>Adjacency matrix:</strong> entry \([u][v]\) is \(w(u,v)\), and 0 when there is no edge. Space \(O(n^2)\), look up an edge in \(O(1)\).</li>
+<li><strong>Adjacency list:</strong> for each vertex a list of pairs (neighbour, weight). Space \(O(n+m)\), visit the neighbours of \(u\) in \(O(\deg(u))\). Prim, Kruskal and Dijkstra use this.</li>
+</ul>
+<figure><!--fig { t: 'graph', at: { '0': [0, 1], '1': [1, 0], '2': [1, 1], '3': [1, 2], '4': [2.2, 0], '5': [2.2, 1], '6': [2.2, 2], '7': [3.2, 1] }, e: ['0 1 6', '0 2 8', '0 3 2', '1 2 3', '1 4 4', '2 3 4', '2 4 2', '2 5 6', '3 6 7', '4 5 1', '4 7 1', '5 6 2', '5 7 7', '6 7 5'], unit: 62 } --><figcaption>Edges: 0-1: 6, 0-2: 8, 0-3: 2, 1-2: 3, 1-4: 4, 2-3: 4, 2-4: 2, 2-5: 6, 3-6: 7, 4-5: 1, 4-7: 1, 5-6: 2, 5-7: 7, 6-7: 5.</figcaption></figure>
+<table>
+<tr><th>vertex</th><th>adjacency list (neighbour, weight)</th><th>matrix row 0 1 2 3 4 5 6 7</th></tr>
+<tr><td>0</td><td>(1,6) (2,8) (3,2)</td><td>0 6 8 2 0 0 0 0</td></tr>
+<tr><td>2</td><td>(0,8) (1,3) (4,2) (5,6) (3,4)</td><td>8 3 0 4 2 6 0 0</td></tr>
+<tr><td>4</td><td>(1,4) (2,2) (5,1) (7,1)</td><td>0 4 2 0 0 1 0 1</td></tr>
+</table>
 
 <h2 id="mst-cut">Cut and cycle properties</h2>
-<p>A <strong>cut</strong> splits the vertices into two non-empty groups. With distinct weights:</p>
-<div class="formula">\[ \text{lightest edge crossing a cut}\in\text{MST}\qquad\text{heaviest edge on a cycle}\notin\text{MST} \]</div>
-<p>Both follow from an exchange argument: swapping one edge for another keeps a spanning tree and lowers the weight.</p>
+<p>Assume for now that all edge weights are <strong>distinct</strong> and \(G\) is connected. Then the MST exists and is <strong>unique</strong>.</p>
+<p><strong>Cut:</strong> a partition of the vertices into two non-empty sets. <strong>Cut edge:</strong> an edge with one end in each set.</p>
+<div class="formula">
+<p><strong>Cut property:</strong> for any cut, the <em>lightest</em> cut edge is in the MST.</p>
+<p><strong>Cycle property:</strong> for any cycle, the <em>heaviest</em> edge is not in the MST.</p>
+</div>
+<figure><!--fig { t: 'row', gap: 70, items: [{ t: 'graph', at: { 'a': [0, 0], 'b': [0, 1.4], 'c': [2, 0], 'd': [2, 1.4] }, e: ['a b 2', 'c d 3', 'a c 7', 'b c 4 on', 'b d 9'], unit: 62, ok: ["a", "b"], pos: {"b c": [-14, 4]} }, { t: 'graph', at: { 'p': [0, 0], 'q': [1.3, 0], 'r': [2, 0.9], 's': [0.65, 1.5], 't': [-0.3, 0.95] }, e: ['p q 3', 'q r 5', 'r s 8 x', 's t 2', 't p 4'], unit: 62 }], text: ["Cut {a, b} | {c, d}: take 4", "Cycle: 8 is never used"] } --><figcaption>Left: the shaded vertices are one side of the cut. The edges a-c (7), b-c (4), b-d (9) cross it. Right: the heaviest edge of the cycle is crossed out.</figcaption></figure>
+<p><strong>Proof of the cut property.</strong> Suppose the lightest cut edge \(e\) is not in the MST. Adding \(e\) to the MST makes a cycle. The cycle crosses the cut at least twice, so it has another cut edge \(f\), and \(w(f)&gt;w(e)\). Remove \(f\): we have a spanning tree that is lighter. Contradiction.</p>
+<p><strong>Proof of the cycle property.</strong> Suppose the heaviest edge \(f\) of a cycle is in the MST. Remove \(f\): the tree falls into two parts. The rest of the cycle joins the two parts, so it has an edge \(e\) crossing between them, and \(w(e)&lt;w(f)\). Adding \(e\) gives a lighter spanning tree. Contradiction.</p>
+<div class="note"><p>The cut property speaks about the lightest edge <em>across a cut</em>, not about every light edge. The lightest edge at any vertex \(v\) is always in the MST (cut \(\{v\}\) against the rest). The second lightest edge of the graph is also always in it (two edges cannot form a cycle), but the third lightest need not be.</p></div>
 
 <h2 id="mst-prim">Prim's algorithm</h2>
-<p>Grow one tree from a start vertex, always adding the lightest edge that leaves it. Keep the vertices outside in a min-priority queue keyed by their cheapest edge into the tree.</p>
-<div class="formula">\[ \text{binary heap: }O(m\log n)\qquad\text{array: }O(n^2) \]</div>
+<p><strong>Idea:</strong> grow one tree \(T\) from a start vertex \(s\). In each step add the lightest edge with exactly one endpoint in \(T\). Stop when \(T\) has \(n-1\) edges.</p>
+<p><strong>Why it is correct:</strong> look at the cut between \(T\) and the other vertices. Prim adds the lightest cut edge, which is in the MST by the cut property. After \(n-1\) steps \(T\) is the MST.</p>
+<p><strong>Implementation:</strong> the vertices outside \(T\) are kept in a min-priority queue (<a data-see="hp-pq"></a>). Key of \(v\) = weight of the lightest edge from \(T\) to \(v\), or ∞ if there is none. <span>\(v.\pi\)</span> remembers the other end of that edge.</p>
+<pre>PRIM(G, s)
+    for all vertices v∈V
+        v.key = ∞
+        v.π = null
+        INSERT(P,v)
+    DECREASE-KEY(P,s,0)
+    while (P ≠ ∅)
+        u = EXTRACT-MIN(P)
+        for all neighbors v of u
+            if (v ∈ P and w(u,v) &lt; v.key)
+                DECREASE-KEY(P,v,w(u,v))
+                v.π = u</pre>
+<div class="formula"><p>\(n\) INSERT, \(n\) EXTRACT-MIN, \(O(m)\) DECREASE-KEY.</p><p>Min-heap: \(O(n\log n+n\log n+m\log n)=O(m\log n)\) (connected, so \(m\ge n-1\)).</p></div>
+<table>
+<tr><th>Priority queue</th><th>INSERT</th><th>EXTRACT-MIN</th><th>DECREASE-KEY</th><th>Prim total</th></tr>
+<tr><td>array</td><td>\(O(1)\)</td><td>\(O(n)\)</td><td>\(O(1)\)</td><td>\(O(n^2)\)</td></tr>
+<tr><td>binary heap</td><td>\(O(\log n)\)</td><td>\(O(\log n)\)</td><td>\(O(\log n)\)</td><td>\(O(m\log n)\)</td></tr>
+<tr><td>Fibonacci heap (amortized)</td><td>\(O(1)\)</td><td>\(O(\log n)\)</td><td>\(O(1)\)</td><td>\(O(m+n\log n)\)</td></tr>
+</table>
+<p>For a dense graph (\(m=\Theta(n^2)\)) the array is best: \(O(n^2)\) against \(O(n^2\log n)\). Prim is a <strong>greedy</strong> algorithm: locally optimal choices give a globally optimal solution.</p>
+
+<h3 id="mst-prim-trace">Trace: Prim from vertex 0</h3>
+<div class="example long"><p class="h">The lecture graph (figure in <a data-see="mst-definition"></a>)</p>
+<p>The queue is written as vertex:key in order of priority. Vertices with key ∞ are left out.</p>
+<table>
+<tr><th>extract</th><th>edge added</th><th>DECREASE-KEY</th><th>queue afterwards</th></tr>
+<tr><td>start</td><td></td><td>0:0</td><td>0:0</td></tr>
+<tr><td>0</td><td>none</td><td>1:4, 3:6, 4:16</td><td>1:4, 3:6, 4:16</td></tr>
+<tr><td>1</td><td>0-1 (4)</td><td>2:24</td><td>3:6, 4:16, 2:24</td></tr>
+<tr><td>3</td><td>0-3 (6)</td><td>2:23, 4:8, 5:5</td><td>5:5, 4:8, 2:23</td></tr>
+<tr><td>5</td><td>3-5 (5)</td><td>2:18, 6:11, 7:14</td><td>4:8, 6:11, 7:14, 2:18</td></tr>
+<tr><td>4</td><td>3-4 (8)</td><td>none (5 is in T; 21 &gt; 14)</td><td>6:11, 7:14, 2:18</td></tr>
+<tr><td>6</td><td>5-6 (11)</td><td>2:9, 7:7</td><td>7:7, 2:9</td></tr>
+<tr><td>7</td><td>6-7 (7)</td><td>none</td><td>2:9</td></tr>
+<tr><td>2</td><td>6-2 (9)</td><td>none</td><td>empty</td></tr>
+</table>
+<figure><!--fig { t: 'row', gap: 30, items: [{ t: 'graph', at: { '0': [0, 0.7], '1': [1.5, 0], '2': [4.5, 0], '3': [2.1, 1.25], '4': [1.35, 2.45], '5': [3.05, 1.75], '6': [4.5, 1.25], '7': [4.85, 2.35] }, e: ['0 1 4 ok', '0 3 6 on', '0 4 16 on', '1 2 24 on', '2 3 23', '2 5 18', '2 6 9', '3 4 8', '3 5 5', '4 5 10', '4 7 21', '5 6 11', '5 7 14', '6 7 7'], unit: 49, ok: ["0", "1"] }, { t: 'graph', at: { '0': [0, 0.7], '1': [1.5, 0], '2': [4.5, 0], '3': [2.1, 1.25], '4': [1.35, 2.45], '5': [3.05, 1.75], '6': [4.5, 1.25], '7': [4.85, 2.35] }, e: ['0 1 4 ok', '0 3 6 ok', '0 4 16 on', '1 2 24 on', '2 3 23 on', '2 5 18 on', '2 6 9', '3 4 8 on', '3 5 5 ok', '4 5 10 on', '4 7 21', '5 6 11 on', '5 7 14 on', '6 7 7'], unit: 49, ok: ["0", "1", "3", "5"] }, { t: 'graph', at: { '0': [0, 0.7], '1': [1.5, 0], '2': [4.5, 0], '3': [2.1, 1.25], '4': [1.35, 2.45], '5': [3.05, 1.75], '6': [4.5, 1.25], '7': [4.85, 2.35] }, e: ['0 1 4 ok', '0 3 6 ok', '0 4 16', '1 2 24 on', '2 3 23 on', '2 5 18 on', '2 6 9 on', '3 4 8 ok', '3 5 5 ok', '4 5 10', '4 7 21 on', '5 6 11 ok', '5 7 14 on', '6 7 7 on'], unit: 49, ok: ["0", "1", "3", "4", "5", "6"] }, { t: 'graph', at: { '0': [0, 0.7], '1': [1.5, 0], '2': [4.5, 0], '3': [2.1, 1.25], '4': [1.35, 2.45], '5': [3.05, 1.75], '6': [4.5, 1.25], '7': [4.85, 2.35] }, e: ['0 1 4 ok', '0 3 6 ok', '0 4 16', '1 2 24', '2 3 23', '2 5 18', '2 6 9 ok', '3 4 8 ok', '3 5 5 ok', '4 5 10', '4 7 21', '5 6 11 ok', '5 7 14', '6 7 7 ok'], unit: 49, ok: ["0", "1", "2", "3", "4", "5", "6", "7"] }], text: ["after taking 0, 1", "after 0, 1, 3, 5", "after 0, 1, 3, 5, 4, 6", "final MST, weight 50"] } --><figcaption>Warm: tree vertices and tree edges. Dark: cut edges (one end in the tree, one outside).</figcaption></figure>
+<p class="answer">MST edges in the order Prim adds them: 0-1, 0-3, 3-5, 3-4, 5-6, 6-7, 6-2. Weight 4+6+5+8+11+7+9 = 50.</p></div>
+
+<h3 id="mst-prim-method">Method: run Prim by hand</h3>
+<ol>
+<li>Make a column per vertex for <em>key</em> and \(\pi\). Start: key 0 for \(s\), ∞ for the rest.</li>
+<li>Pick the vertex outside \(T\) with the smallest key (tie: state your rule, e.g. smallest number). Write down the edge (\(\pi\), vertex).</li>
+<li>For each neighbour \(v\) <em>not yet in \(T\)</em>: if the edge weight is smaller than the key of \(v\), cross out the key, write the new one and set \(\pi\).</li>
+<li>Repeat until all vertices are taken. You should have \(n-1\) edges.</li>
+</ol>
+<div class="tip"><p>Exam shortcut for "which is the \(k\)-th edge Prim adds": no table is needed. Circle the tree vertices and each time take the lightest edge leaving the circle.</p></div>
+<div class="note"><p>The key is the weight of <em>one edge</em>, not a distance from \(s\) (that is Dijkstra, <a data-see="sp-dijkstra"></a>). Vertices already in \(T\) are never updated.</p></div>
 
 <h2 id="mst-kruskal">Kruskal's algorithm</h2>
-<p>Go through the edges from lightest to heaviest and keep an edge if it joins two different trees, tested with union-find.</p>
-<div class="formula">\[ \text{sorting }O(m\log m)=O(m\log n),\ \text{ plus near-linear union-find work} \]</div>
+<p><strong>Idea:</strong> look at the edges from lightest to heaviest. Add an edge to \(T\) if it does not make a cycle. Stop when \(T\) has \(n-1\) edges.</p>
+<p><strong>Why it is correct.</strong> Look at edge \(e=(u,v)\) when it is considered.</p>
+<ul>
+<li>\(e\) makes a cycle and is skipped: it is the heaviest edge on that cycle, so by the cycle property it is not in the MST.</li>
+<li>\(e\) makes no cycle and is added: it is the lightest edge crossing the cut (component of \(u\) | rest), so by the cut property it is in the MST.</li>
+</ul>
+<p><strong>Implementation:</strong> "does \(e\) make a cycle?" is a dynamic connectivity question, solved with union-find (<a data-see="uf-connectivity"></a>). CONNECTED asks, INSERT adds the edge.</p>
+<pre>KRUSKAL(G)
+    Sort edges
+    INIT(n)
+    for all edges (u,v) in sorted order
+        if (!CONNECTED(u,v))
+            INSERT(u,v)
+    return all inserted edges</pre>
+<div class="formula"><p>Sorting \(m\) edges, 1 INIT, \(m\) CONNECTED, at most \(n-1\) INSERT. With weighted union (CONNECTED and INSERT in \(O(\log n)\)):</p>
+<p>\(O(m\log m+n+m\log n+n\log n)=O(m\log n)\)</p></div>
+<p>\(\log m\le\log n^2=2\log n\), so \(O(\log m)=O(\log n)\). If the edges are already sorted (or can be counting sorted), the rest is still \(O(m\log n)\) with weighted quick union. Kruskal is also greedy.</p>
 
-<h2 id="mst-example">Worked example</h2>
-<div class="example long"><p class="h">AB 4, AC 2, BC 1, BD 5, CD 8, CE 10, DE 2, DF 6, EF 3</p>
-<p><strong>Kruskal:</strong> take BC 1, AC 2, DE 2, EF 3; reject AB 4 (cycle); take BD 5. All six vertices are connected.</p>
-<p><strong>Prim from A:</strong> AC, CB, BD, DE, EF.</p>
-<p class="answer">The same tree, of weight 13.</p></div>
-<div class="note"><p>Prim compares edge weights; Dijkstra compares distances from the start. Their trees can differ.</p></div>
-<div class="tip"><p>For a <em>maximum</em> spanning tree, negate the weights or sort in decreasing order.</p></div>
+<h3 id="mst-kruskal-trace">Trace: Kruskal on 9 vertices</h3>
+<div class="example"><p class="h">17 edges, sorted by weight</p>
+<table>
+<tr><th>edge</th><th>w</th><th>result</th><th>components with 2+ vertices afterwards</th></tr>
+<tr><td>h-i</td><td>1</td><td>add</td><td>{h,i}</td></tr>
+<tr><td>b-h</td><td>2</td><td>add</td><td>{b,h,i}</td></tr>
+<tr><td>e-f</td><td>3</td><td>add</td><td>{b,h,i} {e,f}</td></tr>
+<tr><td>e-g</td><td>4</td><td>add</td><td>{b,h,i} {e,f,g}</td></tr>
+<tr><td>g-f</td><td>5</td><td>skip (cycle)</td><td>unchanged</td></tr>
+<tr><td>a-d</td><td>6</td><td>add</td><td>{a,d} {b,h,i} {e,f,g}</td></tr>
+<tr><td>d-e</td><td>7</td><td>add</td><td>{a,d,e,f,g} {b,h,i}</td></tr>
+<tr><td>b-e</td><td>8</td><td>add</td><td>{a,b,d,e,f,g,h,i}</td></tr>
+<tr><td>9, 9, 10, 11, 12, 13, 15</td><td></td><td>all skipped</td><td>both ends already in the big component</td></tr>
+<tr><td>c-e</td><td>16</td><td>add</td><td>all 9 vertices: 8 edges, stop</td></tr>
+</table>
+<figure><!--fig { t: 'row', gap: 50, items: [{ t: 'graph', at: { 'a': [0.55, 0], 'b': [3.9, 0], 'c': [1.5, 0.55], 'd': [0.1, 1.3], 'e': [1.5, 1.55], 'f': [3.3, 1.25], 'g': [0.45, 2.4], 'h': [3.9, 2.1], 'i': [3.0, 3.1] }, e: ['a b 11', 'a c 17', 'a d 6', 'a e 9', 'b e 8', 'b f 12', 'b h 2 ok', 'c e 16', 'd e 7', 'e f 3 ok', 'd g 15', 'e g 4 ok', 'g f 5 x', 'f h 13', 'f i 9', 'g i 10', 'h i 1 ok'], unit: 56 }, { t: 'graph', at: { 'a': [0.55, 0], 'b': [3.9, 0], 'c': [1.5, 0.55], 'd': [0.1, 1.3], 'e': [1.5, 1.55], 'f': [3.3, 1.25], 'g': [0.45, 2.4], 'h': [3.9, 2.1], 'i': [3.0, 3.1] }, e: ['a b 11 x', 'a c 17', 'a d 6 ok', 'a e 9 x', 'b e 8 ok', 'b f 12 x', 'b h 2 ok', 'c e 16 ok', 'd e 7 ok', 'e f 3 ok', 'd g 15 x', 'e g 4 ok', 'g f 5 x', 'f h 13 x', 'f i 9 x', 'g i 10 x', 'h i 1 ok'], unit: 56 }], text: ["after weight 5: g-f rejected", "final MST, weight 47"] } --><figcaption>Edges: a-b: 11, a-c: 17, a-d: 6, a-e: 9, b-e: 8, b-f: 12, b-h: 2, c-e: 16, d-e: 7, e-f: 3, d-g: 15, e-g: 4, g-f: 5, f-h: 13, f-i: 9, g-i: 10, h-i: 1. Crossed out: rejected.</figcaption></figure>
+<p class="answer">Weight 1+2+3+4+6+7+8+16 = 47. The edge of weight 17 is never looked at.</p></div>
+
+<h3 id="mst-kruskal-method">Method: run Kruskal by hand</h3>
+<ol>
+<li>List all edges sorted by weight. Check that the list has \(m\) entries.</li>
+<li>Go down the list. Keep the components as sets (or colour them on the drawing). Same component: skip. Different: take and merge.</li>
+<li>Stop after \(n-1\) edges.</li>
+</ol>
+<div class="note"><p>Skip an edge only if it closes a <em>cycle</em> in \(T\). Both ends being touched already is not enough: they may be in different trees (b-e above).</p></div>
+
+<h2 id="mst-example">Both algorithms on one graph</h2>
+<div class="example"><p class="h">Lecture exercise: Prim from vertex 0, and Kruskal</p>
+<figure><!--fig { t: 'graph', at: { '0': [0, 1], '1': [1, 0], '2': [1, 1], '3': [1, 2], '4': [2.2, 0], '5': [2.2, 1], '6': [2.2, 2], '7': [3.2, 1] }, e: ['0 1 11', '0 2 8', '0 3 2 ok', '1 2 5 ok', '1 4 16', '2 3 6 ok', '2 4 4 ok', '2 5 10', '3 6 7 ok', '4 5 1 ok', '4 7 3 ok', '5 6 14', '5 7 9', '6 7 18'], unit: 70 } --><figcaption>The MST is warm and thick. Edges: 0-1: 11, 0-2: 8, 0-3: 2, 1-2: 5, 1-4: 16, 2-3: 6, 2-4: 4, 2-5: 10, 3-6: 7, 4-5: 1, 4-7: 3, 5-6: 14, 5-7: 9, 6-7: 18.</figcaption></figure>
+<table>
+<tr><th>Prim: extract (edge)</th><th>queue afterwards</th></tr>
+<tr><td>0</td><td>3:2, 2:8, 1:11</td></tr>
+<tr><td>3 (0-3, 2)</td><td>2:6, 6:7, 1:11</td></tr>
+<tr><td>2 (3-2, 6)</td><td>4:4, 1:5, 6:7, 5:10</td></tr>
+<tr><td>4 (2-4, 4)</td><td>5:1, 7:3, 1:5, 6:7</td></tr>
+<tr><td>5 (4-5, 1)</td><td>7:3, 1:5, 6:7</td></tr>
+<tr><td>7 (4-7, 3)</td><td>1:5, 6:7</td></tr>
+<tr><td>1 (2-1, 5)</td><td>6:7</td></tr>
+<tr><td>6 (3-6, 7)</td><td>empty</td></tr>
+</table>
+<p><strong>Kruskal</strong> takes: 4-5 (1), 0-3 (2), 4-7 (3), 2-4 (4), 1-2 (5), 2-3 (6), 3-6 (7) and stops.</p>
+<p class="answer">The same edges in another order, weight 28.</p></div>
+
+<h2 id="mst-ties">Equal weights and all MSTs</h2>
+<p>With equal weights there can be several MSTs. All of them have the same total weight (and the same multiset of edge weights). Distinct weights give a unique MST, but a graph with equal weights can also have only one (e.g. a tree).</p>
+<div class="formula">
+<p><strong>Cut property (ties allowed):</strong> for any cut, each lightest cut edge is in <em>some</em> MST. If it is the only lightest one, it is in <em>every</em> MST.</p>
+<p><strong>Cycle property (ties allowed):</strong> for any cycle, there is an MST without a given heaviest edge. If it is the only heaviest one, it is in <em>no</em> MST.</p>
+</div>
+<p><strong>Method: find all MSTs.</strong> Run Kruskal one weight at a time. For each weight class, list every largest set of its edges that can be added without a cycle. Only classes with a real choice branch. Example with a choice: <a data-see="mst-exercises"></a>, exercise 1.3.</p>
+
+<h2 id="mst-variants">Variants and quick facts</h2>
+<table>
+<tr><th>Question</th><th>Answer</th></tr>
+<tr><td>Maximum spanning tree</td><td>negate all weights (or take heaviest first). Same time.</td></tr>
+<tr><td>Add a constant to all weights</td><td>same MSTs (all spanning trees have \(n-1\) edges). Shortest paths can change.</td></tr>
+<tr><td>Multiply all weights by \(c&gt;0\), or square positive weights</td><td>same MSTs (same sorted order).</td></tr>
+<tr><td>Negative weights</td><td>no problem for Prim and Kruskal (only comparisons).</td></tr>
+<tr><td>Graph not connected</td><td>no spanning tree. Kruskal returns one MST per component.</td></tr>
+<tr><td>Lightest edge</td><td>in some MST (in every MST if unique).</td></tr>
+<tr><td>Heaviest edge</td><td>can be in the MST (a bridge must be).</td></tr>
+<tr><td>Path in the MST between \(u\) and \(v\)</td><td>need <em>not</em> be a shortest path.</td></tr>
+</table>
+<p><strong>Best known MST algorithms:</strong> \(O(m\log n)\) classical (Jarník/Prim, Kruskal, Borůvka), later \(O(m\log\log n)\), \(O(m\log^* n)\), randomized \(O(m)\), \(O(m\,\alpha(m,n))\), and an optimal deterministic algorithm (2002) whose exact running time is not known.</p>
+<div class="tip"><p>Recognise an MST problem: "connect <em>everything</em> at minimum <em>total</em> cost" (cables, roads, pipes). "Shortest or cheapest route <em>from one place</em> to the others" is shortest paths.</p></div>
+
+<h2 id="mst-exercises">Exercises: spanning trees</h2>
+<p>Exercises 1 and 2 use this graph.</p>
+<figure><!--fig { t: 'graph', at: { '0': [0, 0.75], '1': [0.9, 0], '2': [2.3, 0], '3': [3.7, 0], '4': [1.6, 0.75], '5': [0.9, 1.6], '6': [2.3, 1.6], '7': [3.7, 1.6], '8': [4.6, 0.75] }, e: ['0 1 4', '0 5 8', '1 2 8', '1 5 11', '2 3 7', '2 4 2', '2 7 4', '3 7 14', '3 8 9', '4 5 7', '4 6 6', '5 6 1', '6 7 2', '7 8 10'], unit: 70 } --><figcaption>Graph G of the weekplan (9 vertices, 14 edges). Edges: 0-1: 4, 0-5: 8, 1-2: 8, 1-5: 11, 2-3: 7, 2-4: 2, 2-7: 4, 3-7: 14, 3-8: 9, 4-5: 7, 4-6: 6, 5-6: 1, 6-7: 2, 7-8: 10.</figcaption></figure>
+<div class="example"><p class="h">Exercise 1.1: Kruskal by hand</p>
+<p>Sorted: 5-6 (1) add, 2-4 (2) add, 6-7 (2) add, 0-1 (4) add, 2-7 (4) add, 4-6 (6) skip, 2-3 (7) add, 4-5 (7) skip, 0-5 (8) add, 1-2 (8) skip, 3-8 (9) add. Eight edges, stop.</p>
+<p class="answer">{5-6, 2-4, 6-7, 0-1, 2-7, 2-3, 0-5, 3-8}, weight 37.</p>
+<p class="src">Weekplan: Minimum spanning trees, exercise 1.1</p></div>
+<div class="example long"><p class="h">Exercise 1.2: Prim from vertex 0, with the priority queue</p>
+<p>Tie rule: smallest vertex number first. Keys ∞ not shown.</p>
+<table>
+<tr><th>extract (edge)</th><th>DECREASE-KEY</th><th>queue afterwards</th></tr>
+<tr><td>0</td><td>1:4, 5:8</td><td>1:4, 5:8</td></tr>
+<tr><td>1 (0-1)</td><td>2:8</td><td>2:8, 5:8</td></tr>
+<tr><td>2 (1-2)</td><td>3:7, 4:2, 7:4</td><td>4:2, 7:4, 3:7, 5:8</td></tr>
+<tr><td>4 (2-4)</td><td>5:7, 6:6</td><td>7:4, 6:6, 3:7, 5:7</td></tr>
+<tr><td>7 (2-7)</td><td>6:2, 8:10</td><td>6:2, 3:7, 5:7, 8:10</td></tr>
+<tr><td>6 (7-6)</td><td>5:1</td><td>5:1, 3:7, 8:10</td></tr>
+<tr><td>5 (6-5)</td><td>none</td><td>3:7, 8:10</td></tr>
+<tr><td>3 (2-3)</td><td>8:9</td><td>8:9</td></tr>
+<tr><td>8 (3-8)</td><td>none</td><td>empty</td></tr>
+</table>
+<p class="answer">Weight 4+8+2+4+2+1+7+9 = 37.</p>
+<p class="src">Weekplan: Minimum spanning trees, exercise 1.2</p></div>
+<div class="example"><p class="h">Exercise 1.3: all minimum spanning trees</p>
+<p>Weights 1, 2, 4 are all forced. 4-6 and 4-5 close cycles, 2-3 is forced. In weight class 8, both 0-5 and 1-2 join the component of 0 and 1 to the rest, so exactly one of them is used. 3-8 is forced.</p>
+<figure><!--fig { t: 'row', gap: 50, items: [{ t: 'graph', at: { '0': [0, 0.75], '1': [0.9, 0], '2': [2.3, 0], '3': [3.7, 0], '4': [1.6, 0.75], '5': [0.9, 1.6], '6': [2.3, 1.6], '7': [3.7, 1.6], '8': [4.6, 0.75] }, e: ['0 1 4 ok', '0 5 8 ok', '1 2 8 off', '1 5 11 off', '2 3 7 ok', '2 4 2 ok', '2 7 4 ok', '3 7 14 off', '3 8 9 ok', '4 5 7 off', '4 6 6 off', '5 6 1 ok', '6 7 2 ok', '7 8 10 off'], unit: 52 }, { t: 'graph', at: { '0': [0, 0.75], '1': [0.9, 0], '2': [2.3, 0], '3': [3.7, 0], '4': [1.6, 0.75], '5': [0.9, 1.6], '6': [2.3, 1.6], '7': [3.7, 1.6], '8': [4.6, 0.75] }, e: ['0 1 4 ok', '0 5 8 off', '1 2 8 ok', '1 5 11 off', '2 3 7 ok', '2 4 2 ok', '2 7 4 ok', '3 7 14 off', '3 8 9 ok', '4 5 7 off', '4 6 6 off', '5 6 1 ok', '6 7 2 ok', '7 8 10 off'], unit: 52 }], text: ["MST 1: uses 0-5", "MST 2: uses 1-2"] } --></figure>
+<p class="answer">There are exactly two MSTs, both of weight 37.</p>
+<p class="src">Weekplan: Minimum spanning trees, exercise 1.3</p></div>
+<div class="example"><p class="h">Exercise 1.4: find any spanning tree</p>
+<p>Run DFS or BFS from any vertex (<a data-see="gr-dfs"></a>, <a data-see="gr-bfs"></a>) and return the tree edges \((v.\pi, v)\). All vertices are reached since \(G\) is connected, and each gets one parent, so there are \(n-1\) edges and no cycle.</p>
+<p class="answer">\(O(n+m)\): faster than computing an MST.</p>
+<p class="src">Weekplan: Minimum spanning trees, exercise 1.4</p></div>
+<div class="example long"><p class="h">Exercise 2.1: Reverse deletion by hand</p>
+<p>Go from heaviest to lightest and remove an edge if the graph stays connected. Ties: the order below.</p>
+<table>
+<tr><th>edge</th><th>decision</th></tr>
+<tr><td>3-7 (14), 1-5 (11), 7-8 (10)</td><td>remove</td></tr>
+<tr><td>3-8 (9)</td><td>keep (8 would be cut off)</td></tr>
+<tr><td>0-5 (8)</td><td>remove</td></tr>
+<tr><td>1-2 (8), 2-3 (7)</td><td>keep</td></tr>
+<tr><td>4-5 (7), 4-6 (6)</td><td>remove</td></tr>
+<tr><td>0-1, 2-7, 2-4, 6-7, 5-6</td><td>keep: 8 edges left, all needed</td></tr>
+</table>
+<p class="answer">The result is MST 2 above (with 1-2), weight 37. Looking at 1-2 before 0-5 gives MST 1.</p>
+<p class="src">Weekplan: Minimum spanning trees, exercise 2.1</p></div>
+<div class="example"><p class="h">Exercise 2.2: why reverse deletion finds an MST</p>
+<p>The graph stays connected, since we never remove an edge that disconnects it. At the end there is no cycle: every edge of a cycle can be removed without disconnecting, so the first edge of the cycle that was looked at would have been removed. So the result is a spanning tree.</p>
+<p>Each removed edge \(e\) was, at that moment, on a cycle, and it was a heaviest edge on it (all heavier edges on the cycle would already have been removed). By the cycle property some MST does not use \(e\), so the remaining graph still contains an MST. At the end the remaining graph is a tree, so it is that MST.</p>
+<p>Time: \(m\) connectivity checks with DFS, \(O(m(n+m))=O(m^2)\).</p>
+<p class="src">Weekplan: Minimum spanning trees, exercise 2.2</p></div>
+<div class="example"><p class="h">Exercise 3.1: lightest and heaviest edge</p>
+<p>Let \(e=(u,v)\) be a lightest edge. It is a lightest edge across the cut \(\{u\}\) | rest, so by the cut property it is in an MST. (Directly: if an MST lacks \(e\), add \(e\), remove another edge on the cycle. The weight does not go up.)</p>
+<p>The heaviest edge can also be in every MST: if it is the only edge to some vertex (a bridge), every spanning tree uses it. It is avoidable only if it lies on a cycle.</p>
+<p class="src">Weekplan: Minimum spanning trees, exercise 3.1</p></div>
+<div class="example"><p class="h">Exercise 3.2: scale all weights by c, where c is positive</p>
+<p>A spanning tree of weight \(W\) now has weight \(cW\). Since \(c&gt;0\), \(W_1\le W_2\) exactly when \(cW_1\le cW_2\).</p>
+<p class="answer">The MSTs are the same edge sets. Only the total weight is multiplied by \(c\).</p>
+<p class="src">Weekplan: Minimum spanning trees, exercise 3.2</p></div>
+<div class="example"><p class="h">Exercise 3.3: distinct weights give a unique MST</p>
+<p>Let \(T\) be any MST and \(e\in T\). Removing \(e\) splits \(T\) in two parts, which define a cut. \(e\) must be the lightest edge across it, otherwise swapping in the lightest one gives a lighter tree. So every edge of every MST is the lightest edge of some cut, and by the cut property such an edge is in every MST. Hence two MSTs have the same edges.</p>
+<p class="src">Weekplan: Minimum spanning trees, exercise 3.3</p></div>
+<div class="example"><p class="h">Exercise 4: Fiber optic cables</p>
+<p>Connect \(N\) buildings using a list of \(M\) priced cables, as cheaply as possible.</p>
+<p><strong>Model:</strong> vertices = buildings, edges = possible cables, weight = price. The answer is the weight of an MST. Run Kruskal: sort the \(M\) prices, use union-find on \(N\) elements, add up the accepted prices.</p>
+<p class="answer">\(O(M\log N)\).</p>
+<p class="src">Weekplan: Minimum spanning trees, exercise 4</p></div>
+<div class="example"><p class="h">Exercise 5: Maximal spanning tree</p>
+<p>Replace every weight \(w(e)\) by \(-w(e)\) and compute an MST. Every spanning tree of weight \(W\) now has weight \(-W\), so the lightest is the original heaviest. (Or run Kruskal from heaviest to lightest.) With positive-only algorithms use \(C-w(e)\) for a large \(C\): all trees change by \((n-1)C\).</p>
+<p class="answer">\(O(m\log n)\).</p>
+<p class="src">Weekplan: Minimum spanning trees, exercise 5</p></div>
+<div class="example long"><p class="h">Exercise 6.1: cut and cycle properties with equal weights</p>
+<p>The statements are those in <a data-see="mst-ties"></a>.</p>
+<p><strong>Cut:</strong> let \(e\) be a lightest cut edge and \(T\) an MST without \(e\). \(T+e\) has a cycle with another cut edge \(f\), and \(w(f)\ge w(e)\). \(T-f+e\) is a spanning tree with weight at most that of \(T\), so it is an MST containing \(e\). If \(e\) is the only lightest, then \(w(f)&gt;w(e)\), which is impossible, so every MST contains \(e\).</p>
+<p><strong>Cycle:</strong> let \(f\) be a heaviest edge on a cycle and \(T\) an MST with \(f\). \(T-f\) has two parts; another cycle edge \(e\) crosses between them, \(w(e)\le w(f)\). \(T-f+e\) is an MST without \(f\). If \(f\) is the only heaviest, the new tree is strictly lighter, so no MST contains \(f\).</p>
+<p class="src">Weekplan: Minimum spanning trees, exercise 6.1</p></div>
+<div class="example"><p class="h">Exercise 6.2: Prim and Kruskal work with equal weights</p>
+<p>Invariant: the chosen edges are all part of one MST \(T\). Both algorithms add an edge \(e\) that is a lightest edge of a cut that no chosen edge crosses (Prim: tree | rest. Kruskal: the component of \(u\) | rest). If \(e\notin T\), the swap from 6.1 gives an MST \(T-f+e\). The removed \(f\) crosses the cut, so it is not a chosen edge. So the invariant still holds, and after \(n-1\) edges the result is an MST.</p>
+<p class="src">Weekplan: Minimum spanning trees, exercise 6.2</p></div>
+<div class="example"><p class="h">Exercise 6.3: every MST can come out of Kruskal</p>
+<p>For a given MST \(T\), sort by weight and break ties by putting edges of \(T\) first. Suppose Kruskal rejects some \(e\in T\), and take the first one. It closes a cycle with edges chosen earlier. Those are not heavier than \(e\). One of them, \(f\), is not in \(T\) (else \(T\) has a cycle) and crosses the two parts of \(T-e\). Since non-\(T\) edges of the same weight come after \(e\), \(w(f)&lt;w(e)\). Then \(T-e+f\) is lighter than \(T\). Contradiction. So Kruskal takes all \(n-1\) edges of \(T\) and returns \(T\).</p>
+<p class="src">Weekplan: Minimum spanning trees, exercise 6.3</p></div>
+<div class="example"><p class="h">Exercise 7: MST when all weights are 1 to 10</p>
+<p>Use Prim with a priority queue made of 10 doubly linked lists, one per key value (plus one for ∞), and a pointer from each vertex to its list element. INSERT and DECREASE-KEY move an element in \(O(1)\). EXTRACT-MIN looks at no more than 11 lists, \(O(1)\).</p>
+<p class="answer">\(O(n+m)\). (Kruskal with counting sort sorts in \(O(m)\), but union-find still costs \(O(m\log n)\).)</p>
+<p class="src">Weekplan: Minimum spanning trees, exercise 7</p></div>
+
+<!-- index
+minimum spanning tree (MST) | mst-definition
+spanning tree | mst-definition, mst-exercises
+weighted graph, representation | mst-representation
+adjacency matrix with weights | mst-representation
+cut and cut edge | mst-cut
+cut property | mst-cut, mst-ties
+cycle property | mst-cut, mst-ties
+Prim's algorithm | mst-prim, mst-example
+priority queue in Prim | mst-prim
+Kruskal's algorithm | mst-kruskal, mst-example
+greedy algorithm | mst-prim, mst-kruskal
+equal edge weights | mst-ties
+all minimum spanning trees | mst-ties, mst-exercises
+unique MST | mst-cut, mst-exercises
+maximum spanning tree | mst-variants, mst-exercises
+reverse deletion | mst-exercises
+Fiber optic cables | mst-exercises
+small edge weights (1 to 10) | mst-exercises
+-->
